@@ -1,7 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    //deviceSizes: [''],
+    //remotePatterns: [],
+    //imageSizes
+    //path
+    //dangerouslyAllowSVG
+    //disableStaticImages
+    //loaderFile
+    localPatterns: [
+      {
+        pathname: './src/shared/assets/images/**'
+      }
+    ]
+    //contentDispositionType
+    //contentSecurityPolicy
+  }
 };
 
 export default nextConfig;
