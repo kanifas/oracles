@@ -27,6 +27,7 @@ export default {
         foreground: "var(--foreground)",
         sienna: '#c36739',
         peach: '#f2e8e0',
+        'brand-black': '#1e1d2b',
         'footer': '#1e1d2b',
         'footer-white': '#FCF9F7',
         'footer-light': '#c1ae91',
