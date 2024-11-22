@@ -1,0 +1,101 @@
+import { Button } from '@/shared/ui'
+import { Card } from '@/shared/ui'
+import img5 from '@/shared/assets/images/img5.svg'
+import img6 from '@/shared/assets/images/img6.svg'
+import img7 from '@/shared/assets/images/img7.svg'
+import img8 from '@/shared/assets/images/img8.svg'
+import img9 from '@/shared/assets/images/img9.svg'
+import img10 from '@/shared/assets/images/img10.svg'
+import img11 from '@/shared/assets/images/img11.svg'
+import img12 from '@/shared/assets/images/img12.svg'
+
+const Trusts = () => {
+  return (
+    <div className="mt-13">
+      <h2 className="text-xl font-serif mb-4">Выберите направление</h2>
+
+      <div
+        className="
+          grid
+          gap-4
+          grid-cols-[repeat(2,minmax(150px,1fr))]
+          md:grid-cols-4
+          font-bold text-brand-black
+        "
+      >
+        <Card
+          text="Таро"
+          imageWidth="72%"
+          color="#e1d1c5"
+          image={img5}
+          textPosition="bottom"
+          imagePosition={['5px', '10px', 'auto', 'auto']}
+          className='aspect-square'
+        />
+        <Card
+          text="Астралогия"
+          color="#f2e8e0"
+          image={img6}
+          textPosition="bottom"
+          imagePosition={['16px', '16px', 'auto', 'auto']}
+          className='aspect-square'
+        />
+        <Card
+          text="Матрица судьбы"
+          textColor="#FCF9F7"
+          color="#5c5652"
+          image={img7}
+          imagePosition={['auto', '20px', '-20px', 'auto']}
+          className='aspect-square'
+        />
+        <Card
+          text="Нумералогия"
+          color="#c1ae91"
+          image={img8}
+          textPosition="bottom"
+          imagePosition={['16px', 'auto', 'auto', '16px']}
+          className='aspect-square'
+        />
+        <Card
+          text="Руны"
+          color="#f2e8e0"
+          image={img9}
+          imagePosition={['16px', '16px', 'auto', 'auto']}
+          className='aspect-square'
+        />
+        <Card
+          text="Психо-соматика"
+          textColor="#FCF9F7"
+          color="#6f6964"
+          image={img10}
+          imagePosition={['auto', '16px', '12px', 'auto']}
+          className='aspect-square'
+        />
+        <Card
+          text="Нотальная карта"
+          textColor="#FCF9F7"
+          color="#b59f7f"
+          image={img11}
+          textPosition="bottom"
+          imagePosition={['10px', '10px', 'auto', 'auto']}
+          className='aspect-square'
+        />
+        <Card
+          text="Диагностика и снятие блоков"
+          color="#e1d1c5"
+          image={img12}
+          imagePosition={['auto', '16px', '-4px', 'auto']}
+          className='aspect-square'
+        />
+      </div>
+
+      <p className="text-gray-400 text-center mt-4">Не знаешь, что выбрать?</p>
+
+      <Button secondary className="max-w-80 mx-auto mt-6">
+        Доверься судьбе
+      </Button>
+    </div>
+  )
+}
+
+export default Trusts

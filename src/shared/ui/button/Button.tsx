@@ -1,5 +1,6 @@
 import clsx from 'clsx'
 import { FC, ReactNode } from 'react'
+import Link from 'next/link'
 
 interface IProps {
   children: ReactNode
@@ -9,6 +10,11 @@ interface IProps {
   secondary?: boolean
   compact?: boolean
   inline?: boolean
+  href?: string
+}
+
+interface IWrapperProps {
+  children: ReactNode
 }
 
 const Button: FC<IProps> = ({
@@ -18,28 +24,30 @@ const Button: FC<IProps> = ({
   // animated,
   secondary,
   compact,
-  inline
+  inline,
+  href = ''
+
 }) => {
-  return (
-    <div className={clsx(`
-      rounded-3xl
-      text-white
-      whitespace-nowrap
-      text-center
-      box-border
-      leading-none`,
+  const button = <div className={clsx(`
+    rounded-3xl
+    text-white
+    whitespace-nowrap
+    text-center
+    box-border
+    leading-none`,
 
-      className,
+    !disabled && 'cursor-pointer',
+    disabled && 'opacity-50 cursor-default',
+    secondary ? 'bg-brand-black' : 'bg-sienna',
+    compact ? 'p-3' : 'p-4',
+    inline && 'inline-block align-middle',
 
-      !disabled && 'cursor-pointer',
-      disabled && 'opacity-50 cursor-default',
-      secondary ? 'bg-brand-black' : 'bg-sienna',
-      compact ? 'p-3' : 'p-4',
-      inline && 'inline-block align-middle'
-    )}>
-      {children}
-    </div>
-  )
+    className,
+  )}>
+    {children}
+</div>
+
+  return href ? <Link href={href}>{button}</Link> : button
 }
 
 export default Button

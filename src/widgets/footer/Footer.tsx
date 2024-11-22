@@ -20,7 +20,7 @@ const Footer: FC = () => {
             <h1 className="font-serif leading-5 mt-4">Онлайн консультации с экспертами в области эзотерики</h1>
           </div>
           <div className="">
-            <h2 className="text-footer-white font-serif text-base mb-3">О нас</h2>
+            <h2 className="text-brand-white font-serif text-base mb-3">О нас</h2>
             <ul className="space-y-2 font-bold">
               <li>О сервисе</li>
               <li>Гарантии</li>
@@ -31,7 +31,7 @@ const Footer: FC = () => {
             </ul>
           </div>
           <div className="">
-            <h2 className="text-footer-white font-serif text-base mb-3">Знания</h2>
+            <h2 className="text-brand-white font-serif text-base mb-3">Знания</h2>
             <ul className="space-y-2 font-bold">
               <li>Курсы Таро</li>
               <li>Гид по картам Таро</li>
@@ -43,10 +43,10 @@ const Footer: FC = () => {
           </div>
           <div className="flex flex-col justify-between">
             <div className="mb-6">
-              <h2 className="text-footer-white font-serif text-base mb-3">Ищем экспертов в эзотерике</h2>
+              <h2 className="text-brand-white font-serif text-base mb-3">Ищем экспертов в эзотерике</h2>
               <p className="font-bold">Напишите нам о себе и своем опыте работы на info@oracles.ru</p>
             </div>
-            {/* <h2 className="text-footer-white font-serif text-base">Способы оплаты</h2> */}
+            {/* <h2 className="text-brand-white font-serif text-base">Способы оплаты</h2> */}
             <Image src={payMethods} alt="Способы оплаты" />
           </div>
         </div>
