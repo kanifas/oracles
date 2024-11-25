@@ -26,16 +26,7 @@ export default function RootLayout({
         ">
           <Header />
 
-          <main className="px-4 pb-8 max-w-5xl mx-auto w-full">
-            {/* <div style={{
-              width: 'calc(100% + 32px)',
-              margin: '0 -16px 0 -16px'
-
-            }}></div> */}
-
-            {/* <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-angelica-serif)]">
-            </ol> */}
-
+          <main className="row-start-2 px-4 pb-8 max-w-5xl mx-auto w-full">
             {children}
           </main>
 

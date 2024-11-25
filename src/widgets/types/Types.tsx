@@ -1,3 +1,4 @@
+import { FC } from 'react'
 import { Button } from '@/shared/ui'
 import { Card } from '@/shared/ui'
 import img5 from '@/shared/assets/images/img5.svg'
@@ -9,16 +10,20 @@ import img10 from '@/shared/assets/images/img10.svg'
 import img11 from '@/shared/assets/images/img11.svg'
 import img12 from '@/shared/assets/images/img12.svg'
 
-const Trusts = () => {
+interface IProps {
+  className?: string
+}
+
+const Trusts: FC<IProps> = ({ className = '' }) => {
   return (
-    <div className="mt-13">
-      <h2 className="text-xl font-serif mb-4">Выберите направление</h2>
+    <div className={className}>
+      <h2 className="text-xl md:text-2xl font-serif mb-4">Выберите направление</h2>
 
       <div
         className="
           grid
           gap-4
-          grid-cols-[repeat(2,minmax(150px,1fr))]
+          grid-cols-[repeat(2,minmax(156px,1fr))]
           md:grid-cols-4
           font-bold text-brand-black
         "
@@ -30,7 +35,7 @@ const Trusts = () => {
           image={img5}
           textPosition="bottom"
           imagePosition={['5px', '10px', 'auto', 'auto']}
-          className='aspect-square'
+          className='aspect-square text-xl leading-5'
         />
         <Card
           text="Астралогия"
@@ -38,7 +43,7 @@ const Trusts = () => {
           image={img6}
           textPosition="bottom"
           imagePosition={['16px', '16px', 'auto', 'auto']}
-          className='aspect-square'
+          className='aspect-square text-xl leading-5'
         />
         <Card
           text="Матрица судьбы"
@@ -46,7 +51,7 @@ const Trusts = () => {
           color="#5c5652"
           image={img7}
           imagePosition={['auto', '20px', '-20px', 'auto']}
-          className='aspect-square'
+          className='aspect-square text-xl leading-5'
         />
         <Card
           text="Нумералогия"
@@ -54,14 +59,14 @@ const Trusts = () => {
           image={img8}
           textPosition="bottom"
           imagePosition={['16px', 'auto', 'auto', '16px']}
-          className='aspect-square'
+          className='aspect-square text-xl leading-5'
         />
         <Card
           text="Руны"
           color="#f2e8e0"
           image={img9}
           imagePosition={['16px', '16px', 'auto', 'auto']}
-          className='aspect-square'
+          className='aspect-square text-xl leading-5'
         />
         <Card
           text="Психо-соматика"
@@ -69,7 +74,7 @@ const Trusts = () => {
           color="#6f6964"
           image={img10}
           imagePosition={['auto', '16px', '12px', 'auto']}
-          className='aspect-square'
+          className='aspect-square text-xl leading-5'
         />
         <Card
           text="Нотальная карта"
@@ -78,14 +83,14 @@ const Trusts = () => {
           image={img11}
           textPosition="bottom"
           imagePosition={['10px', '10px', 'auto', 'auto']}
-          className='aspect-square'
+          className='aspect-square text-xl leading-5'
         />
         <Card
           text="Диагностика и снятие блоков"
           color="#e1d1c5"
           image={img12}
           imagePosition={['auto', '16px', '-4px', 'auto']}
-          className='aspect-square'
+          className='aspect-square text-xl leading-5'
         />
       </div>
 

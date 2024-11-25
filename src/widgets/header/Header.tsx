@@ -1,7 +1,7 @@
 import { FC } from 'react'
 import Image from "next/image";
 import logo from '@/shared/assets/images/logo.svg'
-import anonymAvatar from '@/shared/assets/images/anonym-avatar.svg'
+import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 
 const Header: FC = () => {
   return (
@@ -22,7 +22,7 @@ const Header: FC = () => {
       />
 
       <Image
-        src={anonymAvatar}
+        src={defaultAvatar}
         alt="Avatar"
         priority
       />

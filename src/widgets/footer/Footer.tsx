@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import Image from "next/image";
+import Image from 'next/image'
 import logo from '@/shared/assets/images/logo-invert.svg'
 import payMethods from '@/shared/assets/images/pay-methods.svg'
 

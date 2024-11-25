@@ -1,13 +1,27 @@
+import { Hero } from '@/shared/ui'
 import { Divider } from '@/shared/ui'
-import { Trusts } from '@/widgets'
-import { Types } from '@/widgets'
+import {
+  TypesSlider,
+  Trusts,
+  Experts,
+  Types
+} from '@/widgets'
+
 
 export default function Main() {
   return (
     <>
-      <Divider/>
-      <Trusts />
-      <Types />
+      <Divider />
+
+      <Hero />
+
+      <TypesSlider className="mt-5 md:mt-9" />
+
+      <Trusts className="mt-13" />
+
+      <Experts className="mt-13" />
+
+      <Types className="mt-13" />
     </>
   );
 }

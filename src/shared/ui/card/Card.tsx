@@ -47,7 +47,7 @@ const Card: FC<IProps> = ({
   return (
     <div className={clsx(`
       px-4
-      py-5
+      py-4
       relative
       overflow-hidden
       rounded-[10]
@@ -59,7 +59,7 @@ const Card: FC<IProps> = ({
     )}
     style={{background: color}}
     >
-      <h3 className="leading-5 text-base md:text-3xl relative" style={{color: textColor || '', zIndex: 1}}>
+      <h3 className="relative" style={{color: textColor || '', zIndex: 1}}>
         {text}
       </h3>
       <Image

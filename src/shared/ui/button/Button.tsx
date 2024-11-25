@@ -13,10 +13,6 @@ interface IProps {
   href?: string
 }
 
-interface IWrapperProps {
-  children: ReactNode
-}
-
 const Button: FC<IProps> = ({
   children,
   className = '',
@@ -39,7 +35,7 @@ const Button: FC<IProps> = ({
     !disabled && 'cursor-pointer',
     disabled && 'opacity-50 cursor-default',
     secondary ? 'bg-brand-black' : 'bg-sienna',
-    compact ? 'p-3' : 'p-4',
+    compact ? 'p-3 text-sm' : 'p-4 text-base',
     inline && 'inline-block align-middle',
 
     className,

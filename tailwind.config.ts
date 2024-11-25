@@ -12,10 +12,26 @@ export default {
   ],
   theme: {
     screens: {
-      sm: '480px',
+      xsm: '480px',
+
+      sm: '640px',
+      // => @media (min-width: 640px) { ... }
+
       md: '768px',
-      lg: '976px',
-      xl: '1440px',
+      // => @media (min-width: 768px) { ... }
+
+      lg: '1024px',
+      // => @media (min-width: 1024px) { ... }
+
+      xl: '1280px',
+      // => @media (min-width: 1280px) { ... }
+
+      //'2xl': '1536px',
+      // => @media (min-width: 1536px) { ... }
+      col1: '328px',
+      col2: '540px',
+      col3: '928px',
+      col4: '1024px',
     },
     extend: {
       fontFamily: {
@@ -53,6 +69,17 @@ export default {
       // borderRadius: {
       //   '4xl': '2rem',
       // }
+      gridTemplateColumns: {
+        // Simple 16 column grid
+       // '16': 'repeat(16, minmax(0, 1fr))',
+
+        // Complex site-specific column configuration
+        //'expert-teaser': 'minmax(100px, 182px) 200px minmax(900px, 1fr) 100px',
+        'expert-teaser': 'minmax(100px, 182px) 1fr',
+      },
+
+      gridTemplateRows: {
+      }
     },
   },
   plugins: [],
