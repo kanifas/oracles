@@ -43,6 +43,7 @@ const Card: FC<IProps> = ({
     imageStyle.left = '50%'
     imageStyle.transform = 'translateX(-50%)'
   }
+console.log(imageWidth);
 
   return (
     <div className={clsx(`
