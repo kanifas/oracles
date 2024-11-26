@@ -4,7 +4,8 @@ import {
   TypesSlider,
   Trusts,
   Experts,
-  Types
+  Types,
+  OurWork
 } from '@/widgets'
 
 
@@ -22,6 +23,8 @@ export default function Main() {
       <Experts className="mt-13" />
 
       <Types className="mt-13" />
+
+      <OurWork className="mt-13" />
     </>
   );
 }

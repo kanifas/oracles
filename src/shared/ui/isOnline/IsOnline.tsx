@@ -11,10 +11,20 @@ const IsOnline:FC<IProps> = ({
   return (
     <div className={clsx(`
       text-sm
+      leading-none
     `,
       off ? 'text-gray-500' : 'text-sienna'
     )}>
-      <span className="text-3xl leading-none align-middle mr-1">•</span>
+      <div className={clsx(`
+        inline-block
+        h-2
+        w-2
+        align-middle
+        mr-1
+        rounded-xl
+      `,
+        off ? 'bg-gray-500' : 'bg-sienna'
+      )}/>
       <span className="align-middle leading-none">сейчас {!off ? 'онлайн' : 'оффлайн'}</span>
     </div>
   )

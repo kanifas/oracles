@@ -1,8 +1,6 @@
 import type { Config } from "tailwindcss";
 import defaultTheme from 'tailwindcss/defaultTheme'
 
-console.log(defaultTheme.colors)
-
 export default {
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -32,6 +30,10 @@ export default {
       col2: '540px',
       col3: '928px',
       col4: '1024px',
+
+      swiper1: '477px',
+      swiper2: '745px',
+      swiper3: '1000px',
     },
     extend: {
       fontFamily: {

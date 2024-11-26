@@ -17,7 +17,8 @@ const nextConfig: NextConfig = {
     ]
     //contentDispositionType
     //contentSecurityPolicy
-  }
+  },
+  //output: 'standalone',
 };
 
 export default nextConfig;

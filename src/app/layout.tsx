@@ -26,7 +26,7 @@ export default function RootLayout({
         ">
           <Header />
 
-          <main className="row-start-2 px-4 pb-8 max-w-5xl mx-auto w-full">
+          <main className="row-start-2 px-4 pb-8 max-w-5xl mx-auto w-screen">
             {children}
           </main>
 

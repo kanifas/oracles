@@ -21,7 +21,7 @@ const Card: FC<IProps> = ({
   textPosition = 'top',
   textColor,
   className = '',
-  imageWidth = '',
+  // imageWidth = '',
 }) => {
   const imageStyle: CSSProperties = {
     // width: imageWidth,
@@ -33,6 +33,8 @@ const Card: FC<IProps> = ({
     bottom: bottom !== undefined ? bottom : 'auto',
     left: left !== undefined && left !== 'center' ? left : 'auto',
     transform: '',
+    width: '75%',
+    maxWidth: 150
   }
 
   if (top === 'center') {
@@ -43,7 +45,6 @@ const Card: FC<IProps> = ({
     imageStyle.left = '50%'
     imageStyle.transform = 'translateX(-50%)'
   }
-console.log(imageWidth);
 
   return (
     <div className={clsx(`
@@ -54,13 +55,14 @@ console.log(imageWidth);
       rounded-[10]
       flex
       flex-col
+      whitespace-pre-line
       `,
       textPosition === 'bottom' && 'justify-end',
       className
     )}
     style={{background: color}}
     >
-      <h3 className="relative" style={{color: textColor || '', zIndex: 1}}>
+      <h3 className="relative z-10" style={{color: textColor || ''}}>
         {text}
       </h3>
       <Image
