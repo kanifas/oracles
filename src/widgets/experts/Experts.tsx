@@ -1,5 +1,6 @@
 import { FC } from 'react'
-import { ExpertTeaser } from '@/shared/ui'
+import Link from 'next/link'
+import { ExpertTeaser, Button } from '@/shared/ui'
 import ava1 from '@/shared/assets/images/ava1.svg'
 import ava2 from '@/shared/assets/images/ava2.svg'
 import ava3 from '@/shared/assets/images/ava3.svg'
@@ -66,7 +67,14 @@ const Experts: FC<IProps> = ({
     <div className={className}>
       <div className="flex justify-between mb-4">
         <h2 className="text-xl md:text-2xl font-serif">Эксперты онлайн</h2>
-        <span className="text-sienna cursor-pointer">Смотреть всех</span>
+        <Link href="/experts" className="
+          hover:underline
+          text-sienna
+          cursor-pointer
+          md:hidden
+        ">
+          Смотреть всех
+        </Link>
       </div>
 
       <div className="
@@ -87,6 +95,7 @@ const Experts: FC<IProps> = ({
           return (
             <ExpertTeaser
               key={id}
+              id={id}
               name={name}
               avatar={avatar}
               sign={sign}
@@ -96,6 +105,10 @@ const Experts: FC<IProps> = ({
           )
         })}
       </div>
+
+      <Button href="/experts" className="max-w-80 mx-auto mt-6 hidden md:block">
+        Смотреть всех
+      </Button>
     </div>
   )
 }

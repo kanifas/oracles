@@ -1,5 +1,6 @@
+"use client"
 import clsx from 'clsx'
-import { FC, ReactNode } from 'react'
+import { FC, MouseEventHandler, ReactNode } from 'react'
 import Link from 'next/link'
 
 interface IProps {
@@ -11,6 +12,7 @@ interface IProps {
   compact?: boolean
   inline?: boolean
   href?: string
+  onClick?: MouseEventHandler
 }
 
 const Button: FC<IProps> = ({
@@ -21,17 +23,19 @@ const Button: FC<IProps> = ({
   secondary,
   compact,
   inline,
-  href = ''
-
+  href = '',
+  onClick = () => {},
 }) => {
-  const button = <div className={clsx(`
-    rounded-3xl
-    text-white
-    whitespace-nowrap
-    text-center
-    box-border
-    leading-none`,
-
+  const button = <div
+    onClick={onClick}
+    className={clsx(`
+      rounded-3xl
+      text-white
+      whitespace-nowrap
+      text-center
+      box-border
+      leading-none
+    `,
     !disabled && 'cursor-pointer',
     disabled && 'opacity-50 cursor-default',
     secondary ? 'bg-brand-black' : 'bg-sienna',

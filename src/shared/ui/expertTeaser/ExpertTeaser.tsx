@@ -1,8 +1,11 @@
+"use client"
 import { FC } from 'react'
+import Link from 'next/link'
 import Image, { StaticImageData } from 'next/image'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 
 interface IProps {
+  id: string
   avatar: StaticImageData
   name: string
   sign: string
@@ -11,6 +14,7 @@ interface IProps {
 }
 
 const ExpertTeaser: FC<IProps> = ({
+  id,
   name,
   avatar,
   sign,
@@ -18,15 +22,18 @@ const ExpertTeaser: FC<IProps> = ({
   achievements,
 }) => {
   return (
-    <div className="
-      bg-peach
-      p-4
-      rounded-[10px]
-      grid
-      gap-3
-      grid-cols-[minmax(100px,182px)_60%]
-      grid-rows-[minmax(100px,auto)_1fr_auto]
-    ">
+    <Link
+      href={`/experts/${id}`}
+      className="
+        bg-peach
+        p-4
+        rounded-[10px]
+        grid
+        gap-3
+        grid-cols-[minmax(100px,182px)_60%]
+        grid-rows-[minmax(100px,auto)_1fr_auto]
+      "
+    >
       <Image
         src={avatar}
         alt={name}
@@ -65,10 +72,18 @@ const ExpertTeaser: FC<IProps> = ({
         {achievements}
 
         <div className="mt-4">
-          <Button secondary compact>Получить консцльтацию сейчас</Button>
+          <Button
+            secondary
+            compact
+            onClick={(event) => {
+              console.log(event);
+              event.stopPropagation()
+              event.preventDefault()
+            }}
+          >Получить консцльтацию сейчас</Button>
         </div>
       </div>
-    </div>
+    </Link>
   )
 }
 
