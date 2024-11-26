@@ -1,6 +1,5 @@
 "use client"
 import { FC } from 'react'
-import Link from 'next/link'
 import Image, { StaticImageData } from 'next/image'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 
@@ -22,8 +21,7 @@ const ExpertTeaser: FC<IProps> = ({
   achievements,
 }) => {
   return (
-    <Link
-      href={`/experts/${id}`}
+    <div
       className="
         bg-peach
         p-4
@@ -75,15 +73,11 @@ const ExpertTeaser: FC<IProps> = ({
           <Button
             secondary
             compact
-            onClick={(event) => {
-              console.log(event);
-              event.stopPropagation()
-              event.preventDefault()
-            }}
+            href={`/experts/${id}`}
           >Получить консцльтацию сейчас</Button>
         </div>
       </div>
-    </Link>
+    </div>
   )
 }
 

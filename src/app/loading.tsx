@@ -1,0 +1,22 @@
+import Image from 'next/image'
+import img from '@/shared/assets/images/loading.svg'
+
+const NotFound = () => {
+  return (
+    <div className="
+      flex
+      flex-col
+      items-center
+      justify-center
+    ">
+        <Image src={img} alt="alt" width={233} height={200} />
+
+        <h1 className="text-center font-serif text-lg leading-[22px]">
+          {`Прислушиваемся
+          к вселенной...`}
+        </h1>
+    </div>
+  )
+}
+
+export default NotFound
