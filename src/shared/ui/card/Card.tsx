@@ -52,7 +52,7 @@ const Card: FC<IProps> = ({
       py-4
       relative
       overflow-hidden
-      rounded-[10]
+      rounded-[10px]
       flex
       flex-col
       whitespace-pre-line
