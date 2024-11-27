@@ -15,7 +15,7 @@ export default {
       sm: '640px',
       // => @media (min-width: 640px) { ... }
 
-      md: '768px',
+      md: '790px',
       // => @media (min-width: 768px) { ... }
 
       lg: '1024px',
@@ -64,6 +64,9 @@ export default {
         'types6': '#6f6964',
         'types7': '#b59f7f',
         'types8': '#e1d1c5',
+
+        'filter-on': '##c36739',
+        'filter-off': '#eeecea',
       },
       spacing: {
         '13': '3.379rem'

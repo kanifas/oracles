@@ -40,7 +40,7 @@ const Button: FC<IProps> = ({
     disabled && 'opacity-50 cursor-default',
     secondary ? 'bg-brand-black' : 'bg-sienna',
     compact ? 'p-3 text-sm' : 'p-4 text-base',
-    inline && 'inline-block align-middle',
+    inline && 'inline-block align-middle px-5',
 
     className,
   )}>

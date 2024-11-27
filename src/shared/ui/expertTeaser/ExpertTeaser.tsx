@@ -1,4 +1,5 @@
 "use client"
+import clsx from 'clsx'
 import { FC } from 'react'
 import Image, { StaticImageData } from 'next/image'
 import { Button, Rating, IsOnline } from '@/shared/ui'
@@ -10,6 +11,7 @@ interface IProps {
   sign: string
   isOnline: boolean
   achievements: string
+  compact: boolean
 }
 
 const ExpertTeaser: FC<IProps> = ({
@@ -19,62 +21,95 @@ const ExpertTeaser: FC<IProps> = ({
   sign,
   isOnline,
   achievements,
+  compact,
 }) => {
   return (
     <div
-      className="
+      className={clsx(`
         bg-peach
         p-4
         rounded-[10px]
         grid
         gap-3
-        grid-cols-[minmax(100px,182px)_60%]
-        grid-rows-[minmax(100px,auto)_1fr_auto]
-      "
+        col3:gap-y-0
+        grid-cols-[100px_1fr]
+        grid-rows-[1fr_auto]
+      `,
+      compact && 'md:grid-cols-[182px_1fr]'
+    )}
     >
-      <Image
-        src={avatar}
-        alt={name}
-        className="rounded-[10px] col-start-1 row-start-1 w-full"
-      />
+      <div className={clsx(`
+        col-start-1
+        col-end-2
+      `,
+        compact && 'md:row-start-1 md:row-end-3'
+      )}>
+        <Image
+          src={avatar}
+          alt={name}
+          className="rounded-[10px] w-full"
+        />
+      </div>
 
       <div className="
         col-start-2
-        row-start-1
         grid
+        grid-cols-1
         grid-rows-[auto_1fr_auto]
         content-between
         justify-between
+        gap-3
       ">
-        <div>
-          <Rating value={4.5} />
+        <div className="
+          col-start-1 col-end-2
+          row-start-1 row-end-2
+        ">
+          <Rating className="__col3:float-right" value={4.5} />
         </div>
-        <div className="content-center">
-          <h3 className="text-lg leading-none font-serif">{name}</h3>
-          <h4 className="text-sm leading-none text-gray-500">{sign}</h4>
+
+        <div className="content-center place-content-center">
+          <h3 className="text-lg leading-none font-serif">
+            {name}
+          </h3>
+          <h4 className="text-sm leading-none text-gray-500">
+            {sign}
+          </h4>
         </div>
-        <div>
+
+        <div className={clsx(compact && `
+          md:col-start-1
+          md:row-start-1
+          md:flex
+          md:justify-end
+        `)}>
           <IsOnline off={!isOnline} />
         </div>
       </div>
 
 
-      <div className="
-        text-sm
-        text-gray-700
+      <div className={clsx(`
         col-start-1 col-end-3
-        row-start-2
+        row-start-2 row-end-3
 
-        _place-content-end
-      ">
+        text-[15px]
+        leading-[18px]
+        text-gray-700
+
+        place-content-end
+      `,
+        compact && 'md:col-start-2'
+      )}>
         {achievements}
 
-        <div className="mt-4">
+        <div className="mt-3">
           <Button
             secondary
             compact
+            inline
             href={`/experts/${id}`}
-          >Получить консцльтацию сейчас</Button>
+          >
+            Перейти в профиль
+          </Button>
         </div>
       </div>
     </div>

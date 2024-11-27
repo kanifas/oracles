@@ -16,18 +16,21 @@ const Header: FC = () => {
       items-center
       justify-between
     ">
-      <Image
-        src={logo}
-        alt="Oracles"
-        priority
-      />
+      <Link href="/">
+        <Image
+          src={logo}
+          alt="Oracles"
+          priority
+        />
+      </Link>
 
       <div className="
         text-gray-600
         font-serif
         text-[15px]
         gap-9
-        flex
+        hidden
+        md:flex
       ">
         <Link href="/experts">
           Каталог экспертов

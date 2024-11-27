@@ -1,16 +1,19 @@
+import clsx from 'clsx'
 import { FC } from 'react'
 import Image from 'next/image'
 import star from '@/shared/assets/images/star.svg'
 
 interface IProps {
   value: string | number
+  className?: string
 }
 
 const Rating: FC<IProps> = ({
-  value
+  value,
+  className = '',
 }) => {
   return (
-    <div className="
+    <div className={clsx(`
       align-middle
       rounded-xl
       bg-[#b59f7f]
@@ -20,7 +23,9 @@ const Rating: FC<IProps> = ({
       inline-flex
       items-center
       gap-1
-    ">
+    `,
+      className
+    )}>
       {value}
       <Image
         className="inline-block align-middle"
