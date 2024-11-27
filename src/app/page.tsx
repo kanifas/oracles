@@ -8,7 +8,6 @@ import {
   OurWork
 } from '@/widgets'
 
-
 export default function MainPage() {
   return (
     <>

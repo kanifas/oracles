@@ -31,11 +31,10 @@ const ExpertTeaser: FC<IProps> = ({
         rounded-[10px]
         grid
         gap-3
-        col3:gap-y-0
         grid-cols-[100px_1fr]
         grid-rows-[1fr_auto]
       `,
-      compact && 'md:grid-cols-[182px_1fr]'
+      compact && 'md:grid-cols-[182px_1fr] md:gap-y-0'
     )}
     >
       <div className={clsx(`

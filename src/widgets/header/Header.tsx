@@ -1,10 +1,16 @@
+"use client"
+import clsx from 'clsx'
 import { FC } from 'react'
 import Image from "next/image";
 import Link from 'next/link'
 import logo from '@/shared/assets/images/logo.svg'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
+import { useRouter, usePathname } from 'next/navigation'
 
 const Header: FC = () => {
+  const pathname = usePathname();
+  console.log('RRR:', pathname)
+
   return (
     <header className="
       row-start-1
@@ -32,19 +38,19 @@ const Header: FC = () => {
         hidden
         md:flex
       ">
-        <Link href="/experts">
+        <Link  href="/experts" className={clsx(pathname == "/experts" && 'text-brand-black')}>
           Каталог экспертов
         </Link>
 
-        <Link href="/experts">
+        <Link href="/services"  className={clsx(pathname == "/services" && 'text-brand-black')}>
           Услуги экспертов
         </Link>
 
-        <Link href="/experts">
+        <Link href="/etic"  className={clsx(pathname == "/etic" && 'text-brand-black')}>
           Этика
         </Link>
 
-        <Link href="/experts">
+        <Link href="/lib"  className={clsx(pathname == "/lib" && 'text-brand-black')}>
           Знания
         </Link>
       </div>
