@@ -56,7 +56,7 @@ interface IProps {
   className?: string
 }
 
-const TypesSlider: FC<IProps> = ({ className = '' }) => {
+const ServicesSlider: FC<IProps> = ({ className = '' }) => {
   return (
     <div className={clsx(`
         overflow-hidden
@@ -108,4 +108,4 @@ const TypesSlider: FC<IProps> = ({ className = '' }) => {
   )
 }
 
-export default TypesSlider
+export default ServicesSlider

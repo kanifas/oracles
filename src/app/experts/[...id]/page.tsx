@@ -1,3 +1,5 @@
+import { ExpertHero, Feedbacks } from '@/widgets'
+import { Chips, Hello } from '@/shared/ui'
 
 export default async function ExpertsPage({
   params,
@@ -5,5 +7,71 @@ export default async function ExpertsPage({
   params: Promise<{ id: string }>
 }) {
   const id = (await params).id
-  return <div>My Post: {id}</div>
+  return (
+    <div className="
+      mb-10
+      grid
+      gap-4
+      grid-cols-1
+      md:grid-cols-[1fr_328px]
+    ">
+      <div>
+        <ExpertHero />
+
+        <h2 className="
+          mt-8
+          text-lg
+          leading-5
+          font-serif
+        ">
+          “К таро я пришла в поисках ответов. Карты спасли меня!”
+        </h2>
+
+        <Hello/>
+
+        <h2 className="
+          mt-8
+          text-lg
+          leading-none
+          font-serif
+          mb-3
+        ">
+          О себе
+        </h2>
+        <p className="text-base mb-3 leading-[19px]">Практический опыт более 10 лет. Имею классическое психологическое образование и в своей работе использую знания Таро, рун, магии, психологии и психотехник из НЛП.</p>
+        <p className="text-base mb-3 leading-[19px]">С удовольствием сделаю для Вас расклады на Таро, а также метафорических или коучинговых колодах. На консультации вы получите не только диагностику значения вопроса, но и наиболее благоприятные вариант решения.</p>
+
+        <h2 className="
+          mt-8
+          text-lg
+          leading-none
+          font-serif
+          mb-3
+        ">
+          Работаю со сферами жизни
+        </h2>
+        <Chips color='#f2e8e0'>
+          {[
+            'Личная жизнь и семья',
+            'Саморазвитие',
+            'Деньги и бизнес',
+            'Совместимость',
+            'Путешествия и переезды'
+          ]}
+        </Chips>
+
+        <Feedbacks/>
+      </div>
+
+      <aside className="hidden md:block">
+        <h2 className="text-lg leading-[22px] mb-5">
+          Фильтры
+        </h2>
+
+        <div className="shadow-2xl bg-gray-300 h-52 mt-5 flex items-center justify-center rounded-[10px]">
+          Advertising
+        </div>
+      </aside>
+    </div>
+  )
 }

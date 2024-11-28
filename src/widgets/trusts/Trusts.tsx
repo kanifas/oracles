@@ -10,7 +10,7 @@ interface IProps {
   className?: string
 }
 
-const Types: FC<IProps> = ({ className = '' }) => {
+const Trusts: FC<IProps> = ({ className = '' }) => {
   return (
     <div className={className}>
       <h2 className="text-xl md:text-2xl font-serif mb-4">Нам доверяют потому что:</h2>
@@ -212,4 +212,4 @@ const Types: FC<IProps> = ({ className = '' }) => {
   )
 }
 
-export default Types
+export default Trusts

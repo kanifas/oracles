@@ -63,7 +63,7 @@ const ExpertTeaser: FC<IProps> = ({
           col-start-1 col-end-2
           row-start-1 row-end-2
         ">
-          <Rating className="__col3:float-right" value={4.5} />
+          <Rating value={4.5} />
         </div>
 
         <div className="content-center place-content-center">

@@ -14,7 +14,7 @@ interface IProps {
   className?: string
 }
 
-const Trusts: FC<IProps> = ({ className = '' }) => {
+const Services: FC<IProps> = ({ className = '' }) => {
   return (
     <div className={className}>
       <h2 className="text-xl md:text-2xl font-serif mb-4">Выберите направление</h2>
@@ -104,4 +104,4 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
   )
 }
 
-export default Trusts
+export default Services

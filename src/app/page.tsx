@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { Hero, Divider, Button } from '@/shared/ui'
 import {
-  TypesSlider,
+  ServicesSlider,
   Trusts,
   Experts,
-  Types,
+  Services,
   OurWork
 } from '@/widgets'
 
@@ -15,7 +15,7 @@ export default function MainPage() {
 
       <Hero />
 
-      <TypesSlider className="mt-5 md:mt-9" />
+      <ServicesSlider className="mt-5 md:mt-9" />
 
       {/* Нам доверяют потому что */}
       <Trusts className="mt-13" />
@@ -39,7 +39,7 @@ export default function MainPage() {
         Смотреть всех
       </Button>
 
-      <Types className="mt-13" />
+      <Services className="mt-13" />
 
       {/* Как мы работаем */}
       <OurWork className="mt-13" />

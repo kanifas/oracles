@@ -1,6 +1,4 @@
-import {
-  Experts,
-} from '@/widgets'
+import { Experts } from '@/widgets'
 import { Filters } from "@/shared/ui";
 //import { useState } from "react";
 

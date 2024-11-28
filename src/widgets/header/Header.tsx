@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from 'next/link'
 import logo from '@/shared/assets/images/logo.svg'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
-import { useRouter, usePathname } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 
 const Header: FC = () => {
   const pathname = usePathname();
@@ -30,7 +30,7 @@ const Header: FC = () => {
         />
       </Link>
 
-      <div className="
+      <nav className="
         text-gray-600
         font-serif
         text-[15px]
@@ -53,7 +53,7 @@ const Header: FC = () => {
         <Link href="/lib"  className={clsx(pathname == "/lib" && 'text-brand-black')}>
           Знания
         </Link>
-      </div>
+      </nav>
 
       <Image
         src={defaultAvatar}

@@ -84,6 +84,11 @@ export default {
       },
 
       gridTemplateRows: {
+      },
+
+      animation: {
+        'ping-slow': 'ping 2s linear infinite',
+        'spin-slow': 'spin 3s linear infinite',
       }
     },
   },

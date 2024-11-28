@@ -47,7 +47,9 @@ const Button: FC<IProps> = ({
     {children}
 </div>
 
-  return href ? <Link href={href}>{button}</Link> : button
+  return (
+    href ? <Link href={href}>{button}</Link> : button
+  )
 }
 
 export default Button

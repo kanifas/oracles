@@ -23,9 +23,12 @@ const IsOnline:FC<IProps> = ({
         mr-1
         rounded-xl
       `,
-        off ? 'bg-gray-500' : 'bg-sienna'
+        off ? 'bg-gray-500' : 'bg-sienna',
+        !off && 'animate-ping-slow'
       )}/>
-      <span className="align-middle leading-none">сейчас {!off ? 'онлайн' : 'оффлайн'}</span>
+      <span className="align-middle leading-none">
+        сейчас {!off ? 'онлайн' : 'оффлайн'}
+      </span>
     </div>
   )
 }
