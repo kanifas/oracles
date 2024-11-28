@@ -31,7 +31,10 @@ export const ExpertHero = () => {
         p-5
       ">
         <div className="flex gap-2 items-center">
-          <Rating value={4.5} className="px-3 pb-[5px]" />
+          <Rating
+            value={4.5}
+            className="px-3 pb-[5px] hidden md:inline-flex"
+          />
           <span className="
             align-middle
             rounded-xl
@@ -42,16 +45,17 @@ export const ExpertHero = () => {
             inline-block
             text-brand-white
             font-semibold
+            ml-auto md:ml-0
           ">
             Сейчас онлайн
           </span>
         </div>
 
         <div>
-          <h1 className="text-brand-white text-2xl font-serif mb-5">
+          <h1 className="text-brand-white text-2xl font-serif md:mb-5 md:leading-none">
             Мария Лунная
           </h1>
-          <div className="flex gap-5 text-[#858493]">
+          <div className="hidden md:flex gap-5 text-[#858493]">
             <div>
               <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
                 <Image src={rune1} alt="" />
@@ -59,13 +63,13 @@ export const ExpertHero = () => {
               таролог
             </div>
             <div>
-            <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
+              <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
                 <Image src={rune2} alt="" />
               </div>
               рунолог
             </div>
             <div>
-            <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
+              <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
                 <Image src={rune3} alt="" />
               </div>
               психолог
@@ -73,7 +77,7 @@ export const ExpertHero = () => {
           </div>
         </div>
 
-        <div>
+        <div className="hidden md:block">
           <Button href="/" inline className="px-6 font-bold">
             Получить консультацию
           </Button>

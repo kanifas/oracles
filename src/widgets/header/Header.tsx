@@ -9,7 +9,6 @@ import { usePathname } from 'next/navigation'
 
 const Header: FC = () => {
   const pathname = usePathname();
-  console.log('RRR:', pathname)
 
   return (
     <header className="
@@ -38,19 +37,19 @@ const Header: FC = () => {
         hidden
         md:flex
       ">
-        <Link  href="/experts" className={clsx(pathname == "/experts" && 'text-brand-black')}>
+        <Link  href="/experts" className={clsx(pathname === "/experts" && 'text-brand-black')}>
           Каталог экспертов
         </Link>
 
-        <Link href="/services"  className={clsx(pathname == "/services" && 'text-brand-black')}>
+        <Link href="/services"  className={clsx(pathname === "/services" && 'text-brand-black')}>
           Услуги экспертов
         </Link>
 
-        <Link href="/etic"  className={clsx(pathname == "/etic" && 'text-brand-black')}>
+        <Link href="/etic"  className={clsx(pathname === "/etic" && 'text-brand-black')}>
           Этика
         </Link>
 
-        <Link href="/lib"  className={clsx(pathname == "/lib" && 'text-brand-black')}>
+        <Link href="/lib"  className={clsx(pathname === "/lib" && 'text-brand-black')}>
           Знания
         </Link>
       </nav>

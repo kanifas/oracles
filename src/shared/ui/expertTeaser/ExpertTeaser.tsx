@@ -1,6 +1,7 @@
 "use client"
 import clsx from 'clsx'
 import { FC } from 'react'
+import { usePathname } from 'next/navigation'
 import Image, { StaticImageData } from 'next/image'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 
@@ -23,6 +24,8 @@ const ExpertTeaser: FC<IProps> = ({
   achievements,
   compact,
 }) => {
+  const pathname = usePathname();
+
   return (
     <div
       className={clsx(`
@@ -104,7 +107,7 @@ const ExpertTeaser: FC<IProps> = ({
           <Button
             secondary
             compact
-            inline
+            inline={pathname !== "/"}
             href={`/experts/${id}`}
           >
             Перейти в профиль

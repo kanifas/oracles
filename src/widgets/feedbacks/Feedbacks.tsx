@@ -78,7 +78,7 @@ const Feedbacks: FC = () => {
         ))}
       </div>
 
-      <Button secondary className="mt-6">
+      <Button secondary className="mt-4">
         Показать больше отзывов
       </Button>
     </div>

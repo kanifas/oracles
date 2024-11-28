@@ -1,5 +1,5 @@
 import { ExpertHero, Feedbacks } from '@/widgets'
-import { Chips, Hello } from '@/shared/ui'
+import { Chips, Hello, ConsultDetails } from '@/shared/ui'
 
 export default async function ExpertsPage({
   params,
@@ -7,6 +7,8 @@ export default async function ExpertsPage({
   params: Promise<{ id: string }>
 }) {
   const id = (await params).id
+  console.log(id);
+
   return (
     <div className="
       mb-10
@@ -61,13 +63,15 @@ export default async function ExpertsPage({
         </Chips>
 
         <Feedbacks/>
+
+        <div className="md:hidden mt-8">
+          <ConsultDetails />
+        </div>
       </div>
 
       <aside className="hidden md:block">
-        <h2 className="text-lg leading-[22px] mb-5">
-          Фильтры
-        </h2>
-
+        <ConsultDetails />
+        <br />
         <div className="shadow-2xl bg-gray-300 h-52 mt-5 flex items-center justify-center rounded-[10px]">
           Advertising
         </div>

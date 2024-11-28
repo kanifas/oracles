@@ -9,7 +9,7 @@ interface IProps  {
 }
 
 const FeedbackRating:FC<IProps> = ({
-  value,
+  //value,
   className = '',
 }) => {
   return (
