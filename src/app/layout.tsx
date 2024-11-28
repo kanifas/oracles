@@ -3,6 +3,8 @@ import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
 import "./globals.css";
 
+import PrelineScript from '@/shared/lib/PrelineScript'
+
 export const metadata: Metadata = {
   title: "Oracles",
   description: "Онлайн консультации с экспертами в области эзотерики",
@@ -32,6 +34,8 @@ export default function RootLayout({
 
           <Footer />
         </div>
+
+        <PrelineScript />
       </body>
     </html>
   );

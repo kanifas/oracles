@@ -1,5 +1,10 @@
 import { ExpertHero, Feedbacks } from '@/widgets'
 import { Chips, Hello, ConsultDetails } from '@/shared/ui'
+import Image from 'next/image'
+import img from '@/shared/assets/images/sample-expert-hero.jpg'
+import rune1 from '@/shared/assets/images/rune-taro.svg'
+import rune2 from '@/shared/assets/images/rune-rune.svg'
+import rune3 from '@/shared/assets/images/rune-psyho.svg'
 
 export default async function ExpertsPage({
   params,
@@ -19,6 +24,27 @@ export default async function ExpertsPage({
     ">
       <div>
         <ExpertHero />
+
+        <div className="flex md:hidden mt-8 gap-5 text-[#858493]">
+          <div>
+            <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
+              <Image src={rune1} alt="" />
+            </div>
+            таролог
+          </div>
+          <div>
+            <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
+              <Image src={rune2} alt="" />
+            </div>
+            рунолог
+          </div>
+          <div>
+            <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
+              <Image src={rune3} alt="" />
+            </div>
+            психолог
+          </div>
+        </div>
 
         <h2 className="
           mt-8

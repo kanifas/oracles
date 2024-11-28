@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 import defaultTheme from 'tailwindcss/defaultTheme'
+import prelinePlugin from 'preline/plugin'
 
 export default {
   content: [
@@ -7,6 +8,7 @@ export default {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/widgets/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/shared/ui/**/*.{js,ts,jsx,tsx,mdx}",
+    "node_modules/preline/dist/*.js",
   ],
   theme: {
     screens: {
@@ -92,5 +94,7 @@ export default {
       }
     },
   },
-  plugins: [],
+  plugins: [
+    prelinePlugin,
+  ],
 } satisfies Config;
