@@ -1,7 +1,6 @@
 import { ExpertHero, Feedbacks } from '@/widgets'
 import { Chips, Hello, ConsultDetails } from '@/shared/ui'
 import Image from 'next/image'
-import img from '@/shared/assets/images/sample-expert-hero.jpg'
 import rune1 from '@/shared/assets/images/rune-taro.svg'
 import rune2 from '@/shared/assets/images/rune-rune.svg'
 import rune3 from '@/shared/assets/images/rune-psyho.svg'
