@@ -1,55 +1,68 @@
 "use client"
-
-import { FC, useEffect, useState } from "react"
-
-const data = [
-  {
-    id: 'taro',
-    name: 'Таро'
-  },
-  {
-    id: 'astro',
-    name: 'Астрология'
-  },
-  {
-    id: 'rune',
-    name: 'Руны'
-  },
-  {
-    id: 'num',
-    name: 'Нумерология'
-  },
-  {
-    id: 'matrix',
-    name: 'Матрица судьбы'
-  },
-]
+import { FC, useEffect, useState, memo, useCallback } from 'react';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation'
+import { ITag } from '@/shared/types'
 
 interface IProps {
-  onSelect?: (selected: string[]) => void
+  tags: ITag[]
+  onChange?: (selected: ITag[]) => void
 }
 
 const Filters:FC<IProps> = ({
-  onSelect = () => {}
+  tags = [],
+  onChange = () => {}
 }) => {
-  const [selected, setSelected] = useState<Record<string, boolean>>({})
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
 
-  const clickHandler = (id: string) => {
-    if (!selected[id]) {
-      setSelected({
-        ...selected,
-        [id]: true
-      })
-    } else {
-      const clone = {...selected}
-      delete clone[id]
-      setSelected(clone)
-    }
-  }
+  const [selected, setSelected] = useState<ITag[]>([])
+
+  const createQueryString = useCallback((name: string, value: string) => {
+    const params = new URLSearchParams(searchParams?.toString())
+    params.set(name, value)
+    return params.toString()
+  }, [searchParams])
 
   useEffect(() => {
-    onSelect(Object.keys(selected))
-  }, [selected, onSelect])
+    if (!searchParams || tags.length === 0) {
+      return
+    }
+    const urlStringTags = searchParams.get('tags')?.split('.')
+
+    if (!urlStringTags || !urlStringTags[0]) {
+      return
+    }
+
+    const urlObjectTags: ITag[] = []
+    urlStringTags.forEach(tagString => {
+      const foundTag = tags.find(item => item.tag === tagString)
+      if (foundTag) {
+        return urlObjectTags.push(foundTag)
+      }
+    })
+
+    if (urlObjectTags.length > 0) {
+      setSelected(urlObjectTags)
+    }
+  }, [searchParams, tags])
+
+  useEffect(() => {
+    onChange(selected)
+  }, [selected, onChange])
+
+  const clickHandler = (tag: ITag) => {
+    let newSelected:ITag[] = []
+    if (selected.some(item => item.tag === tag.tag)) {
+      newSelected = selected.filter(item => item.tag !== tag.tag)
+    } else {
+      newSelected = [...selected, tag]
+    }
+    const tagsSearchParam = newSelected.map(item => item.tag).join('.')
+    router.push(pathname + '?' + createQueryString('tags', tagsSearchParam))
+
+    setSelected(newSelected)
+  }
 
   return (
     <div className="
@@ -58,11 +71,10 @@ const Filters:FC<IProps> = ({
       gap-x-2
       gap-y-2
     ">
-      {data.map(({ id, name }) => {
-        const active = selected[id];
-
+      {tags.map((tag) => {
+        const isSelected = selected.some(item => item.tag === tag.tag)
         return <div
-          key={id}
+          key={tag.tag}
           className={`
             pt-[6px] pb-[8px]
             px-[14px]
@@ -72,13 +84,15 @@ const Filters:FC<IProps> = ({
             rounded-2xl
             text-[15px]
             font-medium
-            ${active ? 'bg-sienna text-white' : 'bg-filter-off text-black'}
+            ${isSelected ? 'bg-sienna text-white' : 'bg-filter-off text-black'}
           `}
-          onClick={() => clickHandler(id)}
-        >{name}</div>
+          onClick={() => clickHandler(tag)}
+        >
+          {tag.name}
+        </div>
       })}
     </div>
   )
 }
 
-export default Filters
+export default memo(Filters)

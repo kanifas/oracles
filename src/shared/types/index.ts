@@ -8,3 +8,8 @@ export interface IFeedback {
   comment: string
   avatar?: string | StaticImageData
 }
+
+export interface ITag {
+  tag: string
+  name: string
+}

@@ -52,21 +52,31 @@ export const ExpertHero = () => {
         </div>
 
         <div>
-          <h1 className="text-brand-white text-2xl font-serif md:mb-5 md:leading-none">
+          <h1 className="
+            text-brand-white
+            text-2xl
+            font-serif
+            md:mb-5
+            md:leading-none
+          ">
             Мария Лунная
           </h1>
-          <div className="hidden md:flex gap-5 text-[#858493]">
-            <div>
+          <div className="hidden md:flex gap-5">
+            <div className=''>
               <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
                 <Image src={rune1} alt="" />
               </div>
-              таролог
+              <span className="">
+                таролог
+              </span>
             </div>
             <div>
               <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
                 <Image src={rune2} alt="" />
               </div>
-              рунолог
+              <span className="">
+                рунолог
+              </span>
             </div>
             <div>
               <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">

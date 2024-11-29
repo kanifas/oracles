@@ -30,6 +30,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
         "
       >
         <Card
+          tag="taro"
           text="Таро"
           imageWidth="72%"
           color="#e1d1c5"
@@ -39,6 +40,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
+          tag="astrology"
           text="Астрология"
           color="#f2e8e0"
           image={img6}
@@ -46,6 +48,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
+          tag="matrix"
           text="Матрица судьбы"
           textColor="#FCF9F7"
           color="#5c5652"
@@ -55,6 +58,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
+          tag="numerology"
           text="Нумерология"
           color="#c1ae91"
           image={img8}
@@ -63,6 +67,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
+          tag="runes"
           text="Руны"
           color="#f2e8e0"
           image={img9}
@@ -70,6 +75,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
+          tag="psychosomatics"
           text="Психосоматика"
           textColor="#FCF9F7"
           color="#6f6964"
@@ -78,6 +84,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
+          tag="natal"
           text="Натальная карта"
           textColor="#FCF9F7"
           color="#b59f7f"
@@ -87,6 +94,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
+          tag="blocks"
           text="Диагностика и снятие блоков"
           color="#e1d1c5"
           image={img12}

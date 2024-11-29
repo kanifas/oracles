@@ -1,8 +1,10 @@
 import clsx from 'clsx'
 import { FC, CSSProperties } from "react"
+import Link from 'next/link'
 import Image from "next/image";
 
 interface IProps {
+  tag: string
   text: string
   color: string
   image: string
@@ -14,6 +16,7 @@ interface IProps {
 }
 
 const Card: FC<IProps> = ({
+  tag,
   text,
   color,
   image,
@@ -47,7 +50,7 @@ const Card: FC<IProps> = ({
   }
 
   return (
-    <div className={clsx(`
+    <Link href={`/experts?tags=${tag}`} className={clsx(`
       px-4
       py-4
       relative
@@ -70,7 +73,7 @@ const Card: FC<IProps> = ({
         alt={text}
         style={imageStyle}
       />
-    </div>
+    </Link>
   )
 }
 

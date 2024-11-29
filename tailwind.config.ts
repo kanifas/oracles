@@ -89,7 +89,7 @@ export default {
       },
 
       animation: {
-        'ping-slow': 'ping 2s linear infinite',
+        'ping-slow': 'ping 1.2s linear infinite',
         'spin-slow': 'spin 3s linear infinite',
       }
     },
