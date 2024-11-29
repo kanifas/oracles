@@ -9,7 +9,7 @@ data.sort((a,) => a.isOnline ? -1 : 1)
 interface IProps {
   className?: string
   compact?: boolean
-  tags: string[]
+  tags?: string[]
 }
 
 const Experts: FC<IProps> = ({
