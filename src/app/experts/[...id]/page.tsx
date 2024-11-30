@@ -1,5 +1,10 @@
 import { ExpertHero, Feedbacks } from '@/widgets'
-import { Chips, Hello, ConsultDetails } from '@/shared/ui'
+import {
+  Chips,
+  Hello,
+  ConsultDetails,
+  Timetable,
+} from '@/shared/ui'
 import Image from 'next/image'
 import rune1 from '@/shared/assets/images/rune-taro.svg'
 import rune2 from '@/shared/assets/images/rune-rune.svg'
@@ -95,11 +100,9 @@ export default async function ExpertsPage({
       </div>
 
       <aside className="hidden md:block">
+        <Timetable/>
         <ConsultDetails />
-        <br />
-        <div className="shadow-2xl bg-gray-300 h-52 mt-5 flex items-center justify-center rounded-[10px]">
-          Advertising
-        </div>
+
       </aside>
     </div>
   )
