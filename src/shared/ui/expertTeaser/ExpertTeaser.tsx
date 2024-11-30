@@ -13,6 +13,7 @@ interface IProps {
   isOnline: boolean
   achievements: string
   compact: boolean
+  withButton?: boolean
 }
 
 const ExpertTeaser: FC<IProps> = ({
@@ -23,6 +24,7 @@ const ExpertTeaser: FC<IProps> = ({
   isOnline,
   achievements,
   compact,
+  withButton = true,
 }) => {
   const pathname = usePathname();
 
@@ -103,16 +105,18 @@ const ExpertTeaser: FC<IProps> = ({
       )}>
         {achievements}
 
-        <div className="mt-3">
-          <Button
-            secondary
-            compact
-            inline={pathname !== "/"}
-            href={`/experts/${id}`}
-          >
-            Перейти в профиль
-          </Button>
-        </div>
+        {withButton && (
+          <div className="mt-3">
+            <Button
+              secondary
+              compact
+              inline={pathname !== "/"}
+              href={`/experts/${id}`}
+            >
+              Перейти в профиль
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   )

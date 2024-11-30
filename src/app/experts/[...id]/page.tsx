@@ -4,6 +4,7 @@ import {
   Hello,
   ConsultDetails,
   Timetable,
+  GetConsultMobile,
 } from '@/shared/ui'
 import Image from 'next/image'
 import rune1 from '@/shared/assets/images/rune-taro.svg'
@@ -96,13 +97,13 @@ export default async function ExpertsPage({
 
         <div className="md:hidden mt-8">
           <ConsultDetails />
+          <GetConsultMobile />
         </div>
       </div>
 
       <aside className="hidden md:block">
         <Timetable/>
         <ConsultDetails />
-
       </aside>
     </div>
   )

@@ -1,3 +1,5 @@
+'use client'
+
 import clsx from 'clsx'
 import { FC } from 'react'
 import Image from 'next/image'
@@ -6,19 +8,18 @@ import ar from '@/shared/assets/images/arrow-right.svg'
 import { Input, /*Chips*/ } from '@/shared/ui'
 
 interface IProps {
-  className?: ''
+  className?: string
 }
 
 const Timetable:FC<IProps> = ({
   className,
 }) => {
   return (
-    <div className={clsx(`
-      mb-10
-    `,
+    <div className={clsx(
+      'mb-10',
       className
     )}>
-      <div className="mb-4 flex justify-between">
+      <div className="mb-4 hidden md:flex justify-between">
         <h2 className="text-lg leading-none font-serif">
           Расписание эксперта
         </h2>
@@ -29,11 +30,13 @@ const Timetable:FC<IProps> = ({
       </div>
 
       <div className="
-        mb-10
+        mb-8
+        pb-4
         w-full
+        overflow-x-scroll
         md:overflow-hidden
       ">
-        <div className="flex gap-4">
+        <div className="flex gap-[1.6%]">
           <div className="">
             <div className="leading-none font-semibold text-base mb-2">
               8 авг, чт
@@ -62,6 +65,16 @@ const Timetable:FC<IProps> = ({
               <div className="bg-[#f2e8e0] text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">21:00-23:00</div>
             </div>
           </div>
+          <div className="md:hidden">
+            <div className="leading-none font-semibold text-base mb-2">
+              12 авг, пн
+            </div>
+            <div className="flex flex-col gap-4 text-center">
+              <div className="bg-[#f2e8e0] text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">10:00-14:00</div>
+              <div className="bg-[#f2e8e0] text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">16:00-18:00</div>
+              <div className="bg-[#f2e8e0] text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">21:00-23:00</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -70,14 +83,14 @@ const Timetable:FC<IProps> = ({
       </h2>
 
       <div className="bg-[#f2e8e0] p-4 rounded-xl">
-        <div className="flex justify-between gap-4">
+        <div className="flex justify-between gap-4 max-w-96">
           <div>
             Начало сеанса<br />
-            <Input value="11:00" className="mt-1" />
+            <Input onChange={() => {}} value="11:00" className="mt-1" />
           </div>
           <div>
             Длительность<br />
-            <Input value="00:30" className="mt-1"/>
+            <Input onChange={() => {}} value="00:30" className="mt-1"/>
           </div>
         </div>
         <div className="mt-[10px] mb-6 text-sm text-[#B59F7F]">Прекрасный выбор! Это время доступно.</div>

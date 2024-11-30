@@ -1,14 +1,16 @@
 import clsx from 'clsx'
-import { FC } from 'react'
+import { ChangeEvent, FC } from 'react'
 
 interface IProps {
   className?: string
   value?: string
+  onChange: (event: ChangeEvent) => void
 }
 
 const Input:FC<IProps> = ({
   className = '',
   value,
+  onChange = () => {}
 }) => {
   return (
     <div className={clsx(`
@@ -18,7 +20,8 @@ const Input:FC<IProps> = ({
       border-solid
       border-brand-black
       px-4
-      py-3
+      pt-[12px]
+      pb-[8px]
       flex
       items-center
       justify-center
@@ -32,10 +35,11 @@ const Input:FC<IProps> = ({
           p-0
           w-full
           text-base
-          leading-none
+          leading-[18px]
           font-serif
         "
         value={value}
+        onChange={onChange}
       />
     </div>
   )

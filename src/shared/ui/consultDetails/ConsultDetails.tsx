@@ -1,4 +1,3 @@
-import { Button } from '@/shared/ui'
 import Image from 'next/image'
 import sandClockIcon from '@/shared/assets/images/sand-clock.svg'
 
@@ -39,10 +38,6 @@ export const ConsultDescription = () => {
           Всесторонний анализ вопроса, поиск ответов в прошлом, развитие событий в будущем. Совет, как поступить в конкретной ситуации. Какой жизненный урок Вы сейчас проходите, и что нужно понять для себя.
         </dd>
       </dl>
-      <br />
-      <Button className="px-6 font-bold md:hidden">
-        Получить консультацию
-      </Button>
     </div>
   )
 }
