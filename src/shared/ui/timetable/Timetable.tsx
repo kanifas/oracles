@@ -3,7 +3,7 @@ import { FC } from 'react'
 import Image from 'next/image'
 import al from '@/shared/assets/images/arrow-left.svg'
 import ar from '@/shared/assets/images/arrow-right.svg'
-import { Input, Chips } from '@/shared/ui'
+import { Input, /*Chips*/ } from '@/shared/ui'
 
 interface IProps {
   className?: ''
