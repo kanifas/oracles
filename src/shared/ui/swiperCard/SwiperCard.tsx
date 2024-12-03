@@ -11,7 +11,9 @@ interface IProps {
   className?: string
   link?: string,
   titleColor: string
-  subtitleColor: string
+  subtitleColor: string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  width: string | number,
 }
 
 export const SwiperCard:FC<IProps> = ({
@@ -22,22 +24,22 @@ export const SwiperCard:FC<IProps> = ({
   className,
   // link,
   titleColor,
-  subtitleColor
+  subtitleColor,
+  width,
 }) => {
 
   return (
-    <div style={{background: background}} className={clsx(`
+    <div style={{background: background, width: width}} className={clsx(`
       p-4
       flex
       flex-col
       rounded-[10px]
-      min-w-[calc(100vw-64px)]
-      swiper1:min-w-[calc((100vw-80px)/2)]
-      swiper2:min-w-[calc((100vw-96px)/3)]
-      swiper3:min-w-0
-      _md:w-[241px]
+      __min-w-[calc(100vw-64px)]
+      __swiper1:min-w-[calc((100vw-80px)/2)]
+      __swiper2:min-w-[calc((100vw-96px)/3)]
+      __swiper3:min-w-0
+      __md:w-[241px]
       justify-between
-
     `,
       className
     )}>
