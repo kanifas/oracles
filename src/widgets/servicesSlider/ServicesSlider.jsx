@@ -110,7 +110,7 @@ const ServicesSlider = ({ className = '' }) => {
           <Carousel
             containerProps={{
               style: {
-                gap: '16',
+                gap: '16px',
                 width: "100%",
                 justifyContent: "space-between",
                 userSelect: "none"
@@ -128,6 +128,7 @@ const ServicesSlider = ({ className = '' }) => {
             forwardBtnProps={{
               children: ">",
               style: {
+                display: 'none',
                 width: 60,
                 height: 60,
                 minWidth: 60,
@@ -137,6 +138,7 @@ const ServicesSlider = ({ className = '' }) => {
             backwardBtnProps={{
               children: "<",
               style: {
+                display: 'none',
                 width: 60,
                 height: 60,
                 minWidth: 60,
@@ -145,7 +147,7 @@ const ServicesSlider = ({ className = '' }) => {
             }}
             dotsNav={{}}
             itemsToShow={2}
-            speed={400}
+            speed={200}
             centerMode
           >
             {data.map(({
@@ -162,7 +164,7 @@ const ServicesSlider = ({ className = '' }) => {
                 return (
                   <SwiperCard
                     width={frameWidth}
-                    className="mx-2"
+                    className=""
                     key={id}
                     background={background}
                     titleColor={titleColor}
