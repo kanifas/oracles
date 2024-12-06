@@ -1,8 +1,8 @@
-'use client'
-import { useState, useRef, useEffect } from 'react';
+"use client"
+
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { Button, SwiperCard } from '@/shared/ui'
 import clsx from 'clsx'
-import Carousel from "react-simply-carousel";
 
 
 import slide1 from '@/shared/assets/images/slide1.svg'
@@ -13,7 +13,7 @@ import slide4 from '@/shared/assets/images/slide4.svg'
 const data = [
   {
     id: 'd7s78f',
-    title: 'Расклады Таро',
+    title: 'Расклады Таро 1',
     subtitle: 'Онлайн-консультация',
     image: slide1,
     link: '/catalog?s=taro',
@@ -23,7 +23,7 @@ const data = [
   },
   {
     id: 'dsf8f8',
-    title: 'Матрица судьбы',
+    title: 'Матрица судьбы 2',
     subtitle: 'Онлайн-консультация',
     image: slide2,
     link: '/catalog?s=matrix',
@@ -33,7 +33,7 @@ const data = [
   },
   {
     id: '8dsf8f',
-    title: 'Натальная карта',
+    title: 'Натальная карта 3',
     subtitle: 'Онлайн-консультация',
     image: slide3,
     link: '/catalog?s=natal',
@@ -43,7 +43,47 @@ const data = [
   },
   {
     id: '4dadff',
-    title: 'Астрология',
+    title: 'Астрология 4',
+    subtitle: 'Онлайн-консультация',
+    image: slide4,
+    link: '/catalog?s=astro',
+    background: '#1e1d2b',
+    titleColor: '#FCF9F7',
+    subtitleColor: '#858493',
+  },
+  {
+    id: 'df8e5',
+    title: 'Расклады Таро 5',
+    subtitle: 'Онлайн-консультация',
+    image: slide1,
+    link: '/catalog?s=taro',
+    background: '#f2e8e0',
+    titleColor: '#1E1D2B',
+    subtitleColor: '#858493',
+  },
+  {
+    id: 'hhdtwue',
+    title: 'Матрица судьбы 6',
+    subtitle: 'Онлайн-консультация',
+    image: slide2,
+    link: '/catalog?s=matrix',
+    background: '#e3d4c8',
+    titleColor: '#1E1D2B',
+    subtitleColor: '#858493',
+  },
+  {
+    id: 'fdg4df56gh46',
+    title: 'Натальная карта 7',
+    subtitle: 'Онлайн-консультация',
+    image: slide3,
+    link: '/catalog?s=natal',
+    background: '#b59f7f',
+    titleColor: '#1E1D2B',
+    subtitleColor: '#FCF9F7',
+  },
+  {
+    id: 'dg5df45f47fwg',
+    title: 'Астрология 8',
     subtitle: 'Онлайн-консультация',
     image: slide4,
     link: '/catalog?s=astro',
@@ -53,28 +93,135 @@ const data = [
   },
 ]
 
-const INITIAL = {
-  CARD_WIDTH: 296,
-  VIEWPORT_WIDTH_PER: 82,
-  GAP: 16
-}
-
 const ServicesSlider = ({ className = '' }) => {
-  const [activeSlide, setActiveSlide] = useState(0);
-
+  const gap = 16
+  const transition = 'transform 0.3s ease-in-out'
   const wrapperRef = useRef()
   const itemsContainerRef = useRef()
+
+  const [frames, setFrames] = useState([])
+  const [viewportW, setViewportW] = useState(window.innerWidth)
+  const [frameW, setFrameW] = useState(viewportW / 100 * 82)
+
+  console.log(viewportW);
+
+
+  const [shift, setShift] = useState(
+    ((frameW*2 + gap*2) - ((viewportW-frameW)/2)) * -1
+  )
+
   const prevButtonRef = useRef()
   const nextButtonRef = useRef()
 
-  const frameWidth = document?.documentElement?.clientWidth / 100 * 82
+  const linkedListData = data.map((item, index, source) => {
+    return {
+      ...item,
+      prevIndex: index === 0 ? source.length - 1 : index - 1,
+      nextIndex: index === source.length - 1 ? 0 : index + 1,
+    }
+  })
 
+  const scaling = useCallback((once) => {
+    let start = performance.now()
+    const wrapperRect = wrapperRef.current.getBoundingClientRect()
+    const frames = wrapperRef.current.querySelectorAll('.frame')
+
+    requestAnimationFrame(function animate(time) {
+      const duration = 200 // продолжительность аниации
+      let timeFraction = (time - start) / duration;
+      if (timeFraction > 1) timeFraction = 1;
+
+      for (const f of frames) {
+        const fRect = f.getBoundingClientRect()
+
+        if (fRect.left > wrapperRect.left && fRect.right < wrapperRect.right) {
+          f.style.transform = 'scaleY(1)'
+        }
+        else if (fRect.left < wrapperRect.left && fRect.right > wrapperRect.left) {
+          const coef = (fRect.right - wrapperRect.left) / fRect.width
+          const exponent = Math.pow(coef, 1/20)
+          f.style.transform = `scaleY(${exponent})`
+        }
+        else if (fRect.left < wrapperRect.right && fRect.right > wrapperRect.right) {
+          const coef = (wrapperRect.right - fRect.left) / fRect.width
+          const exponent = Math.pow(coef, 1/20)
+          f.style.transform = `scaleY(${exponent})`
+        }
+        else {
+          f.style.transform = ''
+        }
+      }
+
+      if (!once && timeFraction < 1){
+        requestAnimationFrame(animate);
+      }
+    })
+  }, [])
+
+  useEffect(() => {
+    setFrames([
+      linkedListData.at(-2),
+      linkedListData.at(-1),
+      linkedListData[0],
+      linkedListData[1],
+      linkedListData[2]
+    ])
+
+    setViewportW(window.innerWidth)
+    setFrameW(window.innerWidth / 100 * 82)
+
+    setTimeout(() => {
+      scaling(true)
+    }, 50)
+  }, [])
+
+  function left() {
+    setShift(currentShift => currentShift - frameW - gap)
+    scaling()
+    setTimeout(() => {
+      itemsContainerRef.current.style.transition = ''
+
+      setFrames(currentFrames => {
+        const nextIndex = currentFrames.at(-1).nextIndex
+        return [
+          ...currentFrames.slice(1),
+          linkedListData[nextIndex]
+        ]
+      })
+      setShift(currentShift => currentShift + frameW + gap)
+      setTimeout(() => {
+        itemsContainerRef.current.style.transition = transition
+      }, 50)
+    }, 200)
+  }
+
+  function right() {
+    setShift(currentShift => currentShift + frameW + gap)
+    scaling()
+    setTimeout(() => {
+      itemsContainerRef.current.style.transition = ''
+
+      setFrames(currentFrames => {
+        const prevIndex = currentFrames.at(0).prevIndex
+        return [
+          linkedListData[prevIndex],
+          ...currentFrames.slice(0, -1)
+        ]
+      })
+      setShift(currentShift => currentShift - frameW - gap)
+      setTimeout(() => {
+        itemsContainerRef.current.style.transition = transition
+      }, 50)
+    }, 200)
+  }
 
   return (
     <div
+      ref={wrapperRef}
+      style={{width: viewportW}}
       className={clsx(`
         overflow-hidden
-        w-screen
+        __w-screen
         -mx-[16px]
         md:w-full
         md:mx-0
@@ -87,99 +234,53 @@ const ServicesSlider = ({ className = '' }) => {
         Наши направления
       </h2>
 
-    <div
-        ref={wrapperRef}
-        className="
-          relative
-          __w-[82%]
-          __left-[9%]
-          overflow-visible
-          bg-red-400
-          py-3
-        ">
-        <div
-          ref={itemsContainerRef}
-          style={{
-            // top: 0,
-            // left: -(frameWidth + INITIAL.GAP),
-            // width: 50000,
-            // transition: 'left .2s ease-out',
-          }}
-          className="flex gap-4 flex-nowrap">
-
-          <Carousel
-            containerProps={{
-              style: {
-                gap: '16px',
-                width: "100%",
-                justifyContent: "space-between",
-                userSelect: "none"
-              }
-            }}
-            preventScrollOnSwipe
-            swipeTreshold={60}
-            activeSlideIndex={activeSlide}
-            activeSlideProps={{
-              style: {
-                background: "blue"
-              }
-            }}
-            onRequestChange={setActiveSlide}
-            forwardBtnProps={{
-              children: ">",
-              style: {
-                display: 'none',
-                width: 60,
-                height: 60,
-                minWidth: 60,
-                alignSelf: "center"
-              }
-            }}
-            backwardBtnProps={{
-              children: "<",
-              style: {
-                display: 'none',
-                width: 60,
-                height: 60,
-                minWidth: 60,
-                alignSelf: "center"
-              }
-            }}
-            dotsNav={{}}
-            itemsToShow={2}
-            speed={200}
-            centerMode
-          >
-            {data.map(({
-                id,
-                title,
-                subtitle,
-                image,
-                link,
-                background,
-                titleColor,
-                subtitleColor,
-                // foreground,
-              }) => {
-                return (
-                  <SwiperCard
-                    width={frameWidth}
-                    className=""
-                    key={id}
-                    background={background}
-                    titleColor={titleColor}
-                    subtitleColor={subtitleColor}
-                    title={title}
-                    subtitle={subtitle}
-                    image={image}
-                    link={link}
-                  />
-                )
-              })}
-          </Carousel>
+      <h1 className='text-3xl mb-5 flex gap-5'>
+        <div onClick={left} className='cursor-pointer'>
+          Left
         </div>
-      </div>
+        <div onClick={right} className='cursor-pointer'>
+          right
+        </div>
+      </h1>
 
+      <div
+        ref={itemsContainerRef}
+        className="flex gap-[16px]"
+        style={{
+          transition: transition,
+          transform: `translateX(${shift}px)`
+        }}
+      >
+        {frames.map(({
+            id,
+            title,
+            subtitle,
+            image,
+            link,
+            background,
+            titleColor,
+            subtitleColor,
+            // foreground,
+          }) => {
+            return (
+              <SwiperCard
+                styleProps={{
+                  width: frameW,
+                  minWidth: frameW,
+                  background: background,
+                }}
+                className="frame"
+                key={id}
+                titleColor={titleColor}
+                subtitleColor={subtitleColor}
+                title={title}
+                subtitle={subtitle}
+                image={image}
+                link={link}
+              />
+            )
+          })}
+      </div>
 
       <Button secondary className="max-w-80 mx-auto mt-6">
         Получить консультацию

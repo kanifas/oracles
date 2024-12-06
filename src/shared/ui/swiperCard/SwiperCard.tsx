@@ -13,23 +13,27 @@ interface IProps {
   titleColor: string
   subtitleColor: string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  width: string | number,
+  styleProps: {
+    width: string | number,
+    minWidth: string | number,
+    background: string,
+  }
 }
 
 export const SwiperCard:FC<IProps> = ({
-  background,
   image,
   title,
   subtitle,
-  className,
+  className = '',
   // link,
   titleColor,
   subtitleColor,
-  width,
+  styleProps,
 }) => {
+  console.log(styleProps);
 
   return (
-    <div style={{background: background, width: width}} className={clsx(`
+    <div style={{...styleProps}} className={clsx(`
       p-4
       flex
       flex-col
