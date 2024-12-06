@@ -1,6 +1,7 @@
 export { default as Header } from './header/Header'
 export { default as Footer } from './footer/Footer'
-export { default as ServicesSlider } from './servicesSlider/ServicesSlider'
+export { default as ServicesSliderMobile } from './servicesSlider/ServicesSliderMobile'
+export { default as ServicesSliderDesktop } from './servicesSlider/ServicesSliderDesktop'
 export { default as Trusts } from './trusts/Trusts'
 export { default as Services } from './services/Services'
 export { default as Experts } from './experts/Experts'

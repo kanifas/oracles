@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { Hero, Divider, Button } from '@/shared/ui'
 import {
-  ServicesSlider,
+  ServicesSliderMobile,
+  ServicesSliderDesktop,
   Trusts,
   Experts,
   Services,
@@ -15,7 +16,8 @@ export default function MainPage() {
 
       <Hero />
 
-      <ServicesSlider className="mt-5 md:mt-9" />
+      <ServicesSliderMobile className="mt-5 md:mt-9 md:hidden" />
+      <ServicesSliderDesktop className="mt-5 md:mt-9 hidden md:block" />
 
       {/* Нам доверяют потому что */}
       <Trusts className="mt-13" />
