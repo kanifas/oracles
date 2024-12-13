@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState, KeyboardEvent, useCallback } from 'react'
 
 enum EUserType {
   Client,
@@ -20,12 +20,8 @@ const Auth = () => {
   const [step, setStep] = useState<EStep>(EStep.Phone)
   const [buttonDisabled, setButtonDisabled] = useState(true)
   const timerRef = useRef<number>()
-  const [seconds, setSeconds] = useState(60)
+  const [, setSeconds] = useState(60)
   const [codeStepText, setCodeStepText] = useState('')
-
-  useEffect(() => {
-    //setCodeStepText(`Код отправлен. Повторная отправка возможна через ${seconds} секунд.`)
-  }, [seconds])
 
   const toggleUserType = () => {
     if (userType === EUserType.Client) {
@@ -52,12 +48,24 @@ const Auth = () => {
       setSeconds(seconds => {
         if (seconds-1 < 0) {
           window.clearInterval(timerRef.current)
+          setCodeStepText(`Запросите повторную отправку кода, если до текущего момента не получили СМС.`)
           setButtonDisabled(false)
           return 60
         }
+        setCodeStepText(`Код отправлен. Повторная отправка возможна через ${seconds-1} секунд.`)
         return seconds-1
       })
     }, 1000)
+  }
+
+  const onSmsCodeComplete = useCallback((code: string) => {
+    console.log(code)
+  }, [])
+
+  const onKeyDownPhone = (event: KeyboardEvent) => {
+    if (event.code === 'Enter' && !buttonDisabled) {
+      onGetCodeClick()
+    }
   }
 
   return (
@@ -69,6 +77,7 @@ const Auth = () => {
             key={key}
             focus
             onChange={onChangePhone}
+            onKeyDown={onKeyDownPhone}
           />
         </>
       )}
@@ -76,7 +85,7 @@ const Auth = () => {
       {step === EStep.Code && (
         <>
           <div className="mb-2">Введите код из СМС-сообщения</div>
-          <SmsCode onComplete={code => console.log(code)} />
+          <SmsCode onComplete={onSmsCodeComplete} />
         </>
       )}
 

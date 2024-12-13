@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, useEffect, useRef, useState } from 'react'
+import { FC, useEffect, useRef, useState/*, KeyboardEvent*/ } from 'react'
 
 interface IProps {
   onComplete: (result: string) => void
@@ -23,22 +23,35 @@ const SmsCode:FC<IProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [nums, setNums] = useState<string[]>([])
+  const CODE_LENGTH = 6
 
   useEffect(() => {
     const code = nums.join('')
-    if (code.length === 6) {
+    if (code.length === CODE_LENGTH) {
       onComplete(code)
     }
   }, [nums, onComplete])
 
+  useEffect(() => {
+    const inputs = containerRef.current?.querySelectorAll('input')
+    if (inputs) {
+      inputs[0].focus()
+    }
+  }, [])
+
   return (
     <div ref={containerRef} className="flex justify-between">
-      {Array(6).fill(1).map((item, index) => {
+      {Array(CODE_LENGTH).fill(1).map((item, index) => {
         return (
           <input
             key={index}
             className={inputClassName}
             maxLength={1}
+            // onKeyDown={(event: KeyboardEvent) => {
+            //   if (!/^\d$/.test(event.key) && event.code.startsWith('Digit')) {
+            //     event.preventDefault()
+            //   }
+            // }}
             onChange={(event) => {
               const value = event.target.value.trim()
               if (value === '') {
@@ -52,7 +65,7 @@ const SmsCode:FC<IProps> = ({
                   return [...nums]
                 })
 
-                if (index + 1 < 6) {
+                if (index + 1 < CODE_LENGTH) {
                   const inputs = containerRef.current?.querySelectorAll('input')
                   if (inputs) {
                     inputs[index+1].focus()

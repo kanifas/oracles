@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, ReactNode } from 'react'
+import { FC, ReactNode, KeyboardEvent } from 'react'
 import Image from 'next/image'
 import closeSVG from '@/shared/assets/images/close-modal.svg'
 
@@ -28,6 +28,9 @@ const Modal:FC<IProps> = ({
   return (
     <div
       onClick={onClose}
+      onKeyDown={
+        (event: KeyboardEvent) => event.code === 'Escape' && closeModal()
+      }
       className="
         fixed
         left-0

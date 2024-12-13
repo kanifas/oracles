@@ -1,13 +1,14 @@
 'use client'
 
 import clsx from 'clsx'
-import { ChangeEvent, FC, useEffect } from 'react'
+import { ChangeEvent, FC, KeyboardEvent, useEffect } from 'react'
 import { useMask, format, unformat } from '@react-input/mask'
 
 interface IProps {
   focus?: boolean,
   className?: string
   onChange: (value: string) => void
+  onKeyDown?: (event: KeyboardEvent) => void
 }
 
 const options = {
@@ -18,7 +19,8 @@ const options = {
 const PhoneInput:FC<IProps> = ({
   focus = false,
   className = '',
-  onChange = () => {}
+  onChange = () => {},
+  onKeyDown = () => {},
 }) => {
   const inputRef = useMask(options)
   const defaultValue = format('9', options);
@@ -69,6 +71,7 @@ const PhoneInput:FC<IProps> = ({
         defaultValue={defaultValue}
         onChange={handleInputChange}
         type="tel"
+        onKeyDown={onKeyDown}
       />
     </div>
   )
