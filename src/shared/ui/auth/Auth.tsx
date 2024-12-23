@@ -1,12 +1,14 @@
 'use client'
 
+import axios from 'axios'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
 import { useRef, useState, KeyboardEvent, useCallback } from 'react'
 
 enum EUserType {
-  Client,
-  Expert,
+  Client = 'client',
+  Expert = 'expert',
 }
 
 enum EStep {
@@ -15,13 +17,21 @@ enum EStep {
 }
 
 const Auth = () => {
+  const RESEND_CODE_SECONDS = 60
   const [key, setKey] = useState(Math.random())
   const [userType, setUserType] = useState<EUserType>(EUserType.Client)
   const [step, setStep] = useState<EStep>(EStep.Phone)
   const [buttonDisabled, setButtonDisabled] = useState(true)
-  const timerRef = useRef<number>()
-  const [, setSeconds] = useState(60)
+  const timerRef = useRef<number>(0)
+  const [, setSeconds] = useState(RESEND_CODE_SECONDS)
   const [codeStepText, setCodeStepText] = useState('')
+  const [isCodeComplete, setIsCodeComplete] = useState(false)
+  const [helpText, setHelpText] = useState<string | null>(null)
+  const [errorText, setErrorText] = useState<string | null>(null)
+  const [phone, setPhone] = useState('')
+  const [smsCodeKey, setSmsCodeKey] = useState(1)
+
+  const router = useRouter()
 
   const toggleUserType = () => {
     if (userType === EUserType.Client) {
@@ -33,6 +43,7 @@ const Auth = () => {
   }
 
   const onChangePhone = (value: string) => {
+    setPhone(value)
     if (value.length === 10) {
       setButtonDisabled(false)
     } else {
@@ -41,8 +52,31 @@ const Auth = () => {
   }
 
   const onGetCodeClick = () => {
+    if (buttonDisabled) {
+      return
+    }
+
     setStep(EStep.Code)
     setButtonDisabled(true)
+    setHelpText(null)
+    setErrorText(null)
+    setIsCodeComplete(false)
+
+    axios.post(`http://localhost:5000/api/login`, {
+      phone,
+      role: userType
+    })
+    .then(function (response) {
+      const { message } = response.data
+      setHelpText(message)
+    })
+    .catch(function (error) {
+      setErrorText(error.response.data.message);
+      setButtonDisabled(false)
+      setHelpText(null)
+      setIsCodeComplete(false)
+    });
+
     window.clearInterval(timerRef.current)
     timerRef.current = window.setInterval(() => {
       setSeconds(seconds => {
@@ -50,7 +84,10 @@ const Auth = () => {
           window.clearInterval(timerRef.current)
           setCodeStepText(`Запросите повторную отправку кода, если до текущего момента не получили СМС.`)
           setButtonDisabled(false)
-          return 60
+          setSmsCodeKey(Math.random())
+          setIsCodeComplete(false)
+          setHelpText(null)
+          return RESEND_CODE_SECONDS
         }
         setCodeStepText(`Код отправлен. Повторная отправка возможна через ${seconds-1} секунд.`)
         return seconds-1
@@ -59,8 +96,40 @@ const Auth = () => {
   }
 
   const onSmsCodeComplete = useCallback((code: string) => {
-    console.log(code)
-  }, [])
+    setIsCodeComplete(true)
+    axios.post('http://localhost:5000/api/login', {
+      phone,
+      code,
+      role: userType
+    })
+    .then(function (response) {
+      const {
+        data,
+        status,
+      } = response
+
+      if (status === 200 && data.user) {
+        router.push(`/lk/${data.user.id}`)
+      }
+      // data
+      //   accessToken
+      //   refreshToken
+      //   user
+      //     id
+      //     phone
+      //     role
+
+      // status 200
+      setHelpText(null)
+    })
+    .catch(function (error) {
+      setErrorText(error.response.data.message);
+      setButtonDisabled(false)
+      setHelpText(null)
+      setIsCodeComplete(false)
+      setSmsCodeKey(Math.random())
+    })
+  }, [phone, userType])
 
   const onKeyDownPhone = (event: KeyboardEvent) => {
     if (event.code === 'Enter' && !buttonDisabled) {
@@ -85,7 +154,14 @@ const Auth = () => {
       {step === EStep.Code && (
         <>
           <div className="mb-2">Введите код из СМС-сообщения</div>
-          <SmsCode onComplete={onSmsCodeComplete} />
+          <SmsCode key={smsCodeKey} disabled={isCodeComplete} onComplete={onSmsCodeComplete} />
+          {helpText && <div className='mt-2'>{helpText}</div>}
+        </>
+      )}
+
+      {errorText && (
+        <>
+          <div className="text-red-500 mt-2">{errorText}</div>
         </>
       )}
 

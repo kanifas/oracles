@@ -1,8 +1,17 @@
 'use client'
 
-import { FC, useEffect, useRef, useState/*, KeyboardEvent*/ } from 'react'
+import {
+  FC,
+  useEffect,
+  useRef,
+  useState,
+  memo/*, KeyboardEvent*/
+} from 'react'
+
+import clsx from 'clsx'
 
 interface IProps {
+  disabled: boolean
   onComplete: (result: string) => void
 }
 
@@ -19,6 +28,7 @@ const inputClassName = `
   text-center
 `
 const SmsCode:FC<IProps> = ({
+  disabled = false,
   onComplete = () => {}
 }) => {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -40,10 +50,11 @@ const SmsCode:FC<IProps> = ({
   }, [])
 
   return (
-    <div ref={containerRef} className="flex justify-between">
+    <div ref={containerRef} className={clsx('flex justify-between', disabled && 'opacity-50')}>
       {Array(CODE_LENGTH).fill(1).map((item, index) => {
         return (
           <input
+            disabled={disabled}
             key={index}
             className={inputClassName}
             maxLength={1}
@@ -80,4 +91,4 @@ const SmsCode:FC<IProps> = ({
   )
 }
 
-export default SmsCode
+export default memo(SmsCode)

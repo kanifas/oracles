@@ -14,7 +14,6 @@ const Header: FC = () => {
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-
   return (
     <>
       <header className="
@@ -22,7 +21,7 @@ const Header: FC = () => {
         max-w-5xl
         mx-auto
         w-full
-        px-4 py-5
+        py-5
         flex
         items-center
         justify-between
