@@ -10,7 +10,7 @@ export default async function ExpertsPage({
   params: Promise<{ id: string }>
 }) {
   const id = (await params).id
-
+  console.log(id)
   return (
     <div className="
       grid
