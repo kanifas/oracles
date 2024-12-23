@@ -4,7 +4,7 @@ import { FC } from 'react'
 import {
   Input,
 } from '@/shared/ui'
-import Image from 'next/image'
+// import Image from 'next/image'
 
 const userPersonal: FC = () => {
   return (
