@@ -27,7 +27,7 @@ const Chips:FC<IProps> = ({
       textColor && `text-[${textColor}]`,
     )}>
       {Children.map(children, child => (
-        <span
+        <div
           style={{
             background: color ? color : '#b59f7f',
           }}
@@ -35,7 +35,7 @@ const Chips:FC<IProps> = ({
             cursor-pointer
             align-middle
             rounded-[50px]
-            px-3 pt-[8px] pb-[9px]
+            px-3 pt-[8px] pb-[10px]
             leading-none
             text-[15px]
             inline-block
@@ -44,7 +44,7 @@ const Chips:FC<IProps> = ({
           `,
           textColor ? `text-[${textColor}]` : 'text-brand-black',
           )}
-        >{child}</span>
+        >{child}</div>
       ))}
     </div>
   )

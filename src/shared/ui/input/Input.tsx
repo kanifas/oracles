@@ -1,17 +1,37 @@
+'use client'
+
 import clsx from 'clsx'
-import { ChangeEvent, FC } from 'react'
+import { ChangeEvent, FC, useEffect, useRef, useState } from 'react'
 
 interface IProps {
+  focus?: boolean,
   className?: string
-  value?: string
-  onChange: (event: ChangeEvent) => void
+  defaultValue?: string
+  type?: string
+  onChange: (value: string) => void
 }
 
 const Input:FC<IProps> = ({
+  focus = false,
   className = '',
-  value,
+  defaultValue = '',
+  type = 'text',
   onChange = () => {}
 }) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [value, setValue] = useState('')
+
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setValue(event.target.value)
+    onChange(event.target.value)
+  }
+
+  useEffect(() => {
+    if (focus && inputRef.current) {
+      inputRef.current.focus()
+    }
+  }, [focus])
+
   return (
     <div className={clsx(`
       bg-white
@@ -38,8 +58,11 @@ const Input:FC<IProps> = ({
           leading-[18px]
           font-serif
         "
+        ref={inputRef}
         value={value}
-        onChange={onChange}
+        defaultValue={defaultValue}
+        onChange={handleInputChange}
+        type={type}
       />
     </div>
   )
