@@ -121,7 +121,7 @@ const ServicesSlider = ({ className = '' }) => {
     centerMode: true,
     infinite: true,
     centerPadding: 0,
-    slidesToShow: window.innerWidth > 700 ? 2 : 1,
+    slidesToShow: 1,
     //slidesToScroll: 1,
     speed: 300,
     initialSlide: 0,

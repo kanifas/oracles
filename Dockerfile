@@ -4,10 +4,17 @@ WORKDIR /app
 
 COPY package*.json ./
 
+# Во время сборки образа
+# и каждая RUNинструкция создает новый слой в образе Docker
+# RUN npm i --legacy-peer-deps
 RUN npm i --legacy-peer-deps
 
 COPY . .
 
+# RUN npm run build
+# CMD ["npm", "run", "start"]
+
+# команду по умолчанию для запуска при запуске контейнера из образа
 CMD ["npm", "run", "dev"]
 
 #FROM base as builder
