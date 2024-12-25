@@ -62,7 +62,7 @@ const Auth = () => {
     setErrorText(null)
     setIsCodeComplete(false)
 
-    axios.post(`http://localhost:5000/api/login`, {
+    axios.post('/api/login', {
       phone,
       role: userType
     })
@@ -97,7 +97,7 @@ const Auth = () => {
 
   const onSmsCodeComplete = useCallback((code: string) => {
     setIsCodeComplete(true)
-    axios.post('http://localhost:5000/api/login', {
+    axios.post('/api/login', {
       phone,
       code,
       role: userType
