@@ -1,5 +1,8 @@
+Dockerfile
+.dockerignore
 node_modules
-public
-*.env
-.vscode
-.gitignore
+npm-debug.log
+README.md
+.env*
+.next
+.git

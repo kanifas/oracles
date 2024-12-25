@@ -1,21 +1,30 @@
-FROM node:latest
-
+FROM node:22-slim as dependencies
 WORKDIR /app
-
 COPY package*.json ./
-
-# Во время сборки образа
-# и каждая RUNинструкция создает новый слой в образе Docker
-# RUN npm i --legacy-peer-deps
 RUN npm i --legacy-peer-deps
 
+FROM node:22-slim as builder
+WORKDIR /app
 COPY . .
+COPY --from=dependencies /app/node_modules ./node_modules
+RUN npm run build
 
-# RUN npm run build
-# CMD ["npm", "run", "start"]
+FROM node:22-slim as runner
+WORKDIR /app
+ENV NODE_ENV production
+
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/node_modules ./node_modules
+
+EXPOSE 3000
+CMD ["npm", "run", "start"]
+
+#======================================
 
 # команду по умолчанию для запуска при запуске контейнера из образа
-CMD ["npm", "run", "dev"]
+# CMD ["npm", "run", "dev"]
 
 #FROM base as builder
 #WORKDIR /app
