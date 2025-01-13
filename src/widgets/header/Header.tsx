@@ -1,8 +1,10 @@
 'use client'
 
 import clsx from 'clsx'
+import useSWR from 'swr'
+import axios from 'axios'
 import { FC, useState } from 'react'
-import Image from "next/image";
+import Image from "next/image"
 import Link from 'next/link'
 import logo from '@/shared/assets/images/logo.svg'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
@@ -10,9 +12,43 @@ import { usePathname } from 'next/navigation'
 
 import { Modal, Auth } from '@/shared/ui'
 
+import CONSTANTS from '@/shared/const'
+
+const getAvatar = async () => {
+  console.log(CONSTANTS.API.GET_CLIENT_AVATAR);
+  
+  const result = await axios.get(CONSTANTS.API.GET_CLIENT_AVATAR,  {
+    // headers: { withCredentials: true },
+    withCredentials: true,
+  })
+  const result2 = await axios.get(CONSTANTS.API.GET_CLIENT,  {
+    // headers: { withCredentials: true },
+    withCredentials: true,
+  })
+  console.log(result);  
+  console.log(result2);
+  
+}
+
+getAvatar()
+
+
+const getUser = async () => {
+  const result2 = await axios.get(CONSTANTS.API.GET_CLIENT,  {
+    // headers: { withCredentials: true },
+    withCredentials: true,
+  })
+  console.log(result2);
+}
+
+getUser()
+
 const Header: FC = () => {
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [avatar, setAvatar] = useState(defaultAvatar)
+
+  //const { data } = useSWR(CONSTANTS.API.GET_CLIENT_AVATAR, getAvatar)
 
   return (
     <>
@@ -61,7 +97,7 @@ const Header: FC = () => {
 
         <Image
           className="cursor-pointer"
-          src={defaultAvatar}
+          src={avatar}
           alt="Avatar"
           priority
           onClick={() => setIsModalOpen(true)}
@@ -73,7 +109,7 @@ const Header: FC = () => {
         open={isModalOpen}
         onClose={() => setIsModalOpen(false)}
       >
-        <Auth />
+        <Auth onComplete={() => setIsModalOpen(false)} />
       </Modal>
     </>
   )
