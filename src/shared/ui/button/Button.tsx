@@ -35,9 +35,10 @@ const Button: FC<IProps> = ({
       text-center
       box-border
       leading-none
+      font-semibold
     `,
     !disabled && 'cursor-pointer',
-    disabled && 'opacity-50 cursor-default',
+    disabled && 'opacity-30 cursor-not-allowed',
     secondary ? 'bg-brand-black' : 'bg-sienna',
     compact ? 'p-3 text-sm' : 'p-4 text-base',
     inline && 'inline-block align-middle px-5',

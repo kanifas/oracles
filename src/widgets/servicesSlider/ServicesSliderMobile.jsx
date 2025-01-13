@@ -20,7 +20,7 @@ const data = [
     title: 'Расклады Таро',
     subtitle: 'Онлайн-консультация',
     image: slide1,
-    link: '/catalog?tags=taro',
+    link: '/experts?tags=taro',
     background: '#f2e8e0',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
@@ -30,7 +30,7 @@ const data = [
     title: 'Матрица судьбы',
     subtitle: 'Онлайн-консультация',
     image: slide2,
-    link: '/catalog?tags=matrix',
+    link: '/experts?tags=matrix',
     background: '#e3d4c8',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
@@ -40,7 +40,7 @@ const data = [
     title: 'Натальная карта',
     subtitle: 'Онлайн-консультация',
     image: slide3,
-    link: '/catalog?tags=natal',
+    link: '/experts?tags=natal',
     background: '#b59f7f',
     titleColor: '#1E1D2B',
     subtitleColor: '#FCF9F7',
@@ -50,7 +50,7 @@ const data = [
     title: 'Астрология',
     subtitle: 'Онлайн-консультация',
     image: slide4,
-    link: '/catalog?tags=astro',
+    link: '/experts?tags=astro',
     background: '#1e1d2b',
     titleColor: '#FCF9F7',
     subtitleColor: '#858493',
@@ -113,7 +113,7 @@ const ServicesSlider = ({ className = '' }) => {
     wrapperRef.current.ontouchstart = () => {
       scaling()
     }
-    if (window.innerWidth < 780) scaling()
+    scaling()
   }, [scaling])
 
   const settings = {
@@ -123,7 +123,7 @@ const ServicesSlider = ({ className = '' }) => {
     centerPadding: 0,
     slidesToShow: 1,
     //slidesToScroll: 1,
-    speed: 500,
+    speed: 300,
     initialSlide: 0,
     prevArrow: <SamplePrevArrow/>,
     nextArrow: <SampleNextArrow/>,

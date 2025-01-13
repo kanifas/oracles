@@ -86,11 +86,11 @@ const Timetable:FC<IProps> = ({
         <div className="flex justify-between gap-4 max-w-96">
           <div>
             Начало сеанса<br />
-            <Input onChange={() => {}} value="11:00" className="mt-1" />
+            <Input onChange={() => {}} defaultValue="11:00" className="mt-1" />
           </div>
           <div>
             Длительность<br />
-            <Input onChange={() => {}} value="00:30" className="mt-1"/>
+            <Input onChange={() => {}} defaultValue="00:30" className="mt-1"/>
           </div>
         </div>
         <div className="mt-[10px] mb-6 text-sm text-[#B59F7F]">Прекрасный выбор! Это время доступно.</div>
