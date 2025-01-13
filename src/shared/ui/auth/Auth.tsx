@@ -1,10 +1,10 @@
 'use client'
 
-import axios from 'axios'
+import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { useRef, useState, KeyboardEvent, useCallback } from 'react'
+import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 
 enum EUserType {
   Client = 'client',
@@ -16,7 +16,13 @@ enum EStep {
   Code,
 }
 
-const Auth = () => {
+interface IProps {
+  onComplete: () => void
+}
+
+const Auth:FC<IProps> = ({
+  onComplete = () => {}
+}) => {
   const RESEND_CODE_SECONDS = 60
   const [key, setKey] = useState(Math.random())
   const [userType, setUserType] = useState<EUserType>(EUserType.Client)
@@ -51,10 +57,12 @@ const Auth = () => {
     }
   }
 
-  const onGetCodeClick = () => {
+  const onGetCodeClick = async () => {
     if (buttonDisabled) {
       return
     }
+
+    window.clearInterval(timerRef.current)
 
     setStep(EStep.Code)
     setButtonDisabled(true)
@@ -62,73 +70,81 @@ const Auth = () => {
     setErrorText(null)
     setIsCodeComplete(false)
 
-    axios.post('/api/login', {
-      phone,
-      role: userType
-    })
-    .then(function (response) {
-      const { message } = response.data
-      setHelpText(message)
-    })
-    .catch(function (error) {
-      setErrorText(error.response.data.message);
-      setButtonDisabled(false)
-      setHelpText(null)
-      setIsCodeComplete(false)
-    });
-
-    window.clearInterval(timerRef.current)
-    timerRef.current = window.setInterval(() => {
-      setSeconds(seconds => {
-        if (seconds-1 < 0) {
-          window.clearInterval(timerRef.current)
-          setCodeStepText(`Запросите повторную отправку кода, если до текущего момента не получили СМС.`)
-          setButtonDisabled(false)
-          setSmsCodeKey(Math.random())
-          setIsCodeComplete(false)
-          setHelpText(null)
-          return RESEND_CODE_SECONDS
+    try {
+      const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/login`, { phone },
+        {
+          // headers: { withCredentials: true },
+          withCredentials: true,
         }
-        setCodeStepText(`Код отправлен. Повторная отправка возможна через ${seconds-1} секунд.`)
-        return seconds-1
-      })
-    }, 1000)
+      )
+      if (!response.data.success) {
+        throw new Error('Ошибка')
+      }
+      /********** TEMP **********/
+      const getCodeResult = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/get-code`, { phone },
+        {
+          // headers: { withCredentials: true },
+          withCredentials: true,
+        }
+      )
+      console.log(getCodeResult);
+      /********** /TEMP **********/
+      
+      //const { message } = response.data
+      setHelpText(getCodeResult.data)
+
+      timerRef.current = window.setInterval(() => {
+        setSeconds(seconds => {
+          if (seconds-1 < 0) {
+            window.clearInterval(timerRef.current)
+            setCodeStepText(`Запросите повторную отправку кода, если до текущего момента не получили СМС.`)
+            setButtonDisabled(false)
+            setSmsCodeKey(Math.random())
+            setIsCodeComplete(false)
+            setHelpText(null)
+            return RESEND_CODE_SECONDS
+          }
+          setCodeStepText(`Код отправлен. Повторная отправка возможна через ${seconds-1} секунд.`)
+          return seconds-1
+        })
+      }, 1000)
+    } catch (error) {
+      const e = error as AxiosError
+      setErrorText(e.message)
+      setHelpText(null)
+      setButtonDisabled(false)
+      setIsCodeComplete(false)
+    }
   }
 
-  const onSmsCodeComplete = useCallback((code: string) => {
+  const onSmsCodeComplete = useCallback(async (code: string) => {
     setIsCodeComplete(true)
-    axios.post('/api/login', {
-      phone,
-      code,
-      role: userType
-    })
-    .then(function (response) {
+    try {
+      const loginResult = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/login`, { phone, code },
+        {
+          // headers: { withCredentials: true },
+          withCredentials: true,
+        }
+      )
+      console.log(loginResult);
       const {
         data,
         status,
-      } = response
+      } = loginResult
 
-      if (status === 200 && data.user) {
-        router.push(`/lk/${data.user.id}`)
+      if (status === 200 && data.success) {
+        router.push('/account')
+        onComplete()
       }
-      // data
-      //   accessToken
-      //   refreshToken
-      //   user
-      //     id
-      //     phone
-      //     role
-
-      // status 200
-      setHelpText(null)
-    })
-    .catch(function (error) {
-      setErrorText(error.response.data.message);
-      setButtonDisabled(false)
+    } catch (error) {
+      const e = error as AxiosError
+      setErrorText(e.message);
+    } finally {
       setHelpText(null)
       setIsCodeComplete(false)
+      setButtonDisabled(false)
       setSmsCodeKey(Math.random())
-    })
+    }
   }, [phone, userType])
 
   const onKeyDownPhone = (event: KeyboardEvent) => {

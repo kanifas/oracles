@@ -9,9 +9,15 @@ const NotFound = () => {
       items-center
       justify-center
     ">
-        <Image src={img} alt="alt" width={233} height={200} />
+        <Image
+          className="animate-spin-loading"
+          src={img}
+          alt="alt"
+          width={233}
+          height={200}
+        />
 
-        <h1 className="text-center font-serif text-lg leading-[22px]">
+        <h1 className="text-center font-serif text-lg leading-[22px] mt-8">
           {`Прислушиваемся
           к вселенной...`}
         </h1>
