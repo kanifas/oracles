@@ -14,9 +14,7 @@ import { Modal, Auth } from '@/shared/ui'
 
 import CONSTANTS from '@/shared/const'
 
-const getAvatar = async () => {
-  console.log(CONSTANTS.API.GET_CLIENT_AVATAR);
-  
+const getAvatar = async () => {  
   const result = await axios.get(CONSTANTS.API.GET_CLIENT_AVATAR,  {
     // headers: { withCredentials: true },
     withCredentials: true,
@@ -29,26 +27,28 @@ const getAvatar = async () => {
   console.log(result2);
   
 }
-
 getAvatar()
 
 
 const getUser = async () => {
   const result2 = await axios.get(CONSTANTS.API.GET_CLIENT,  {
-    // headers: { withCredentials: true },
     withCredentials: true,
   })
   console.log(result2);
 }
-
 getUser()
+
+
 
 const Header: FC = () => {
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [avatar, setAvatar] = useState(defaultAvatar)
 
-  //const { data } = useSWR(CONSTANTS.API.GET_CLIENT_AVATAR, getAvatar)
+  const { data /*, error, isLoading, isValidating*/ } = useSWR('/mock/client.json', async () => {
+    return axios.get('/mock/client.json')
+  })
+
+  const user = data?.data
 
   return (
     <>
@@ -96,8 +96,10 @@ const Header: FC = () => {
         </nav>
 
         <Image
-          className="cursor-pointer"
-          src={avatar}
+          className="cursor-pointer rounded-[32px]"
+          src={user ? user.avatar : defaultAvatar}
+          width={32}
+          height={32}
           alt="Avatar"
           priority
           onClick={() => setIsModalOpen(true)}

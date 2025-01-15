@@ -1,5 +1,5 @@
 import useSwr from 'swr'
-import axios, { AxiosError } from 'axios'
+import axios /*, { AxiosError }*/ from 'axios'
 import CONSTS from '@/shared/const'
 
 export function useUser () {
