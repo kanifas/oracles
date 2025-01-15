@@ -1,36 +1,54 @@
-import { FC } from 'react'
-import {
-  Chips,
-  Button,
-} from '@/shared/ui'
+'use client'
 
-const UserAside: FC = () => {
+import { FC, useEffect, useState } from 'react'
+import { Chips } from '@/shared/ui'
+
+interface IProps {
+  onChoice?: (div: string) => void
+}
+
+import { USER_NAV_LINKS } from '@/shared/const'
+
+const data = [
+  {
+    key: USER_NAV_LINKS.BALANCE,
+    name: 'Баланс',
+  },
+  {
+    key: USER_NAV_LINKS.SESSIONS,
+    name: 'Консультации',
+  },
+  {
+    key: USER_NAV_LINKS.PROFILE,
+    name: 'Профиль',
+  },
+]
+
+const UserAside:FC<IProps> = ({
+  onChoice = () => {}
+}) => {
+  const [currentKey, setCurrentKey] = useState(USER_NAV_LINKS.PROFILE)
+
+  useEffect(() => {
+    onChoice(currentKey)
+  }, [currentKey])
+
   return (
-    <aside>
-      <h1 className="
-          text-[28px]
-          leading-none
-          font-serif
-          mb-8
-        ">
-        Лили Иванова
-      </h1>
-
-      <nav className="text-brand-white flex flex-col gap-5">
-        <Chips color="#eeecea">
-          <div>Баланс</div>
-        </Chips>
-        <Chips color="#eeecea">
-          <div>Консультация</div>
-        </Chips>
-        <Chips color="#1e1d2b">
-          <div className="text-brand-white">Профиль</div>
-        </Chips>
-      </nav>
-
-      <br /><br /><br />
-      <Button compact inline secondary>Выйти</Button>
-    </aside>
+    <nav className="text-brand-white flex md:flex-col gap-5">
+      {data.map(({ key, name }) => (
+        <div
+          key={key}
+          className="inline-block"
+          onClick={() => setCurrentKey(key)}
+        >
+          <Chips color={currentKey === key ? '#1e1d2b' : '#eeecea'}>
+            <div style={{color: currentKey === key ? '#fcf9f7' : '#1e1d2b'}}>
+              {name}
+            </div>
+          </Chips>
+        </div>
+      ))}
+    </nav>
   )
 }
 
