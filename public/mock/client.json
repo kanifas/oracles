@@ -1,0 +1,19 @@
+{
+  "phone": "79999999999",
+  "name": "Мария Лунная",
+  "email": "mary@yandex.ru",
+  "sex": "femail",
+  "birthday": "1995-12-20T00:00:00.000Z",
+  "notificationMethod": ["phone"],
+  "avatar": "/mock/avatar.jpeg",
+  "isCommentAnonymously": false,
+  "balance": 0,
+  "rememberCard": false,
+  "experts": [1, 2],
+  "futureSessions": [
+      
+  ],
+  "lastSessions": [
+      
+  ]
+}

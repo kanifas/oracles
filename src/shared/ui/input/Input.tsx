@@ -6,7 +6,7 @@ import { ChangeEvent, FC, useEffect, useRef, useState } from 'react'
 interface IProps {
   focus?: boolean,
   className?: string
-  defaultValue?: string
+  defaultValue?: string | null | undefined
   type?: string
   onChange: (value: string) => void
 }
@@ -17,9 +17,9 @@ const Input:FC<IProps> = ({
   defaultValue = '',
   type = 'text',
   onChange = () => {}
-}) => {
+}) => {  
   const inputRef = useRef<HTMLInputElement>(null)
-  const [value, setValue] = useState('')
+  const [value, setValue] = useState(defaultValue || '') 
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value)
@@ -60,7 +60,7 @@ const Input:FC<IProps> = ({
         "
         ref={inputRef}
         value={value}
-        defaultValue={defaultValue}
+        defaultValue={defaultValue || ''}
         onChange={handleInputChange}
         type={type}
       />

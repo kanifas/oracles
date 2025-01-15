@@ -27,7 +27,6 @@ export default function RootLayout({
           font-[family-name:var(--font-proxima-nova-sans)]
         ">
           <Header />
-
           <main className="
             row-start-2
             px-4 md:px-0
@@ -38,7 +37,6 @@ export default function RootLayout({
           ">
             {children}
           </main>
-
           <Footer />
         </div>
 

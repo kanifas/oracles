@@ -15,3 +15,9 @@ export default {
     GET_EXPERTS: `${process.env.NEXT_PUBLIC_API_URL}/experts/list`,
   }
 } as const
+
+export const USER_NAV_LINKS = {
+  BALANCE: 'balance',
+  SESSIONS: 'sessions',
+  PROFILE: 'profile',
+}

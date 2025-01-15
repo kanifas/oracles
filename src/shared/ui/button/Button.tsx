@@ -1,6 +1,6 @@
 "use client"
 import clsx from 'clsx'
-import { FC, MouseEventHandler, ReactNode } from 'react'
+import { FC, MouseEventHandler, ReactNode, CSSProperties } from 'react'
 import Link from 'next/link'
 
 interface IProps {
@@ -13,6 +13,7 @@ interface IProps {
   inline?: boolean
   href?: string
   onClick?: MouseEventHandler
+  style?: CSSProperties
 }
 
 const Button: FC<IProps> = ({
@@ -25,6 +26,7 @@ const Button: FC<IProps> = ({
   inline,
   href = '',
   onClick = () => {},
+  style = {}
 }) => {
   const button = <div
     onClick={onClick}
@@ -44,7 +46,9 @@ const Button: FC<IProps> = ({
     inline && 'inline-block align-middle px-5',
 
     className,
-  )}>
+  )}
+  style={style}
+  >
     {children}
 </div>
 
