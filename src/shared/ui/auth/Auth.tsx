@@ -3,8 +3,9 @@
 import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { InputPhone, Button, SmsCode } from '@/shared/ui'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
+import { InputPhone, Button, SmsCode } from '@/shared/ui'
+import { API, ROUTS } from '@/shared/const'
 
 enum EUserType {
   Client = 'client',
@@ -71,23 +72,13 @@ const Auth:FC<IProps> = ({
     setIsCodeComplete(false)
 
     try {
-      const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/login`, { phone },
-        {
-          // headers: { withCredentials: true },
-          withCredentials: true,
-        }
-      )
+      const response = await axios.post(API.LOGIN, { phone }, { withCredentials: true })
       if (!response.data.success) {
         throw new Error('Ошибка')
       }
       /********** TEMP **********/
-      const getCodeResult = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/get-code`, { phone },
-        {
-          // headers: { withCredentials: true },
-          withCredentials: true,
-        }
-      )
-      console.log(getCodeResult);
+      const getCodeResult = await axios.post(API.GET_CODE, { phone }, { withCredentials: true })
+      console.log(getCodeResult)
       /********** /TEMP **********/
       
       //const { message } = response.data
@@ -120,12 +111,7 @@ const Auth:FC<IProps> = ({
   const onSmsCodeComplete = useCallback(async (code: string) => {
     setIsCodeComplete(true)
     try {
-      const loginResult = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/login`, { phone, code },
-        {
-          // headers: { withCredentials: true },
-          withCredentials: true,
-        }
-      )
+      const loginResult = await axios.post(API.LOGIN, { phone, code }, { withCredentials: true })
       console.log(loginResult);
       const {
         data,
@@ -133,7 +119,7 @@ const Auth:FC<IProps> = ({
       } = loginResult
 
       if (status === 200 && data.success) {
-        router.push('/account')
+        router.push(ROUTS.ACCOUNT)
         onComplete()
       }
     } catch (error) {

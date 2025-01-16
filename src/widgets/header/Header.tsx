@@ -12,14 +12,14 @@ import { usePathname } from 'next/navigation'
 
 import { Modal, Auth } from '@/shared/ui'
 
-import CONSTANTS from '@/shared/const'
+import { API } from '@/shared/const'
 
 const getAvatar = async () => {  
-  const result = await axios.get(CONSTANTS.API.GET_CLIENT_AVATAR,  {
+  const result = await axios.get(API.GET_CLIENT_AVATAR,  {
     // headers: { withCredentials: true },
     withCredentials: true,
   })
-  const result2 = await axios.get(CONSTANTS.API.GET_CLIENT,  {
+  const result2 = await axios.get(API.GET_CLIENT,  {
     // headers: { withCredentials: true },
     withCredentials: true,
   })
@@ -31,7 +31,7 @@ getAvatar()
 
 
 const getUser = async () => {
-  const result2 = await axios.get(CONSTANTS.API.GET_CLIENT,  {
+  const result2 = await axios.get(API.GET_CLIENT,  {
     withCredentials: true,
   })
   console.log(result2);
