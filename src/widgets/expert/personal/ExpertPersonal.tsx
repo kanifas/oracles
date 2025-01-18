@@ -4,19 +4,35 @@ import { Button, Input } from '@/shared/ui'
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 import sexm from '@/shared/assets/images/sexm.svg'
 import sexf from '@/shared/assets/images/sexf.svg'
+import { IExpert } from '@/shared/types'
 
-import { IClient, IExpert } from '@/shared/types'
+type IProps = Pick<
+  IExpert,
+  'name' |
+  'avatar' |
+  'birthday' |
+  'sex' |
+  'categories' |
+  'specialty' |
+  'brief' |
+  'description' |
+  'slogan' |
+  'voice' |
+  'rating'  
+>
 
-interface IProps {
-  data: (IClient & IExpert)
-}
-
-const UserPersonal:FC<IProps> = ({
-  data: {
-    name = '',
-    avatar = accountDefaultAvatar,
-    birthday = '',
-  }
+const ExpertPersonal:FC<IProps> = ({
+  name = '',
+  avatar = accountDefaultAvatar,
+  birthday = '',
+  sex,
+  categories,
+  specialty,
+  brief,
+  description,
+  slogan,
+  voice,
+  rating,
 }) => {
   return (
     <div>
@@ -89,4 +105,4 @@ const UserPersonal:FC<IProps> = ({
   )
 }
 
-export default UserPersonal
+export default ExpertPersonal
