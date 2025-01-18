@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
-import "./globals.css";
+import './globals.css'
+import TanQueryProvider from '@/shared/providers/QueryProvider'
 
-import PrelineScript from '@/shared/lib/PrelineScript'
+// import PrelineScript from '@/shared/lib/PrelineScript'
 
 export const metadata: Metadata = {
   title: "Oracles",
@@ -20,13 +21,17 @@ export default function RootLayout({
       <body
         className={`${fontConfig.variables} antialiased`}
       >
+        
         <div className="
           grid
           grid-rows-[auto_1fr_auto]
           min-h-screen
           font-[family-name:var(--font-proxima-nova-sans)]
         ">
-          <Header />
+          <TanQueryProvider>
+            <Header />
+          </TanQueryProvider>
+
           <main className="
             row-start-2
             px-4 md:px-0
@@ -37,10 +42,11 @@ export default function RootLayout({
           ">
             {children}
           </main>
+          
           <Footer />
         </div>
 
-        <PrelineScript />
+        {/* <PrelineScript /> */}
       </body>
     </html>
   );

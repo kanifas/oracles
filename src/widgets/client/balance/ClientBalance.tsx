@@ -1,8 +1,13 @@
 'use client'
 import { FC } from 'react'
 import { Button, Input } from '@/shared/ui'
+import { IClient } from '@/shared/types'
 
-const Balance: FC = () => {
+type IProps = Pick<IClient, 'balance'>
+
+const ClientBalance: FC<IProps> = ({
+  balance,
+}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -35,4 +40,4 @@ const Balance: FC = () => {
   )
 }
 
-export default Balance
+export default ClientBalance

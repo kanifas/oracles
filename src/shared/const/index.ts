@@ -5,8 +5,10 @@ export const API = {
   GET_CATEGORIES: `${process.env.NEXT_PUBLIC_API_URL}/categories`,
   GET_SPECIALITIES: `${process.env.NEXT_PUBLIC_API_URL}/specialties`,
   GET_CLIENT: `${process.env.NEXT_PUBLIC_API_URL}/clients`,
-  GET_CLIENT_AVATAR: `${process.env.NEXT_PUBLIC_API_URL}/clients/avatar`,
   GET_EXPERT: `${process.env.NEXT_PUBLIC_API_URL}/experts`,
+  GET_CLIENT_AVATAR: `${process.env.NEXT_PUBLIC_API_URL}/clients/avatar`,
+  GET_EXPERT_AVATAR: `${process.env.NEXT_PUBLIC_API_URL}/experts/avatar`,
+  GET_EXPERT_VOICE: `${process.env.NEXT_PUBLIC_API_URL}/experts/voice`,
   GET_EXPERTS: `${process.env.NEXT_PUBLIC_API_URL}/experts/list`,
 }
 
@@ -18,4 +20,9 @@ export const USER_NAV_LINKS = {
   BALANCE: 'balance',
   SESSIONS: 'sessions',
   PROFILE: 'profile',
+}
+
+export const ROLE = {
+  CLIENT: 'CLIENT',
+  EXPERT: 'EXPERT'
 }

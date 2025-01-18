@@ -1,8 +1,13 @@
 'use client'
 
 import { FC } from 'react'
+import { IClient } from '@/shared/types'
 
-const FutureSessions: FC = () => {
+type IProps = Pick<IClient, 'futureSessions'>
+
+const ClientFutureSessions: FC<IProps> = ({
+  futureSessions,
+}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -16,4 +21,4 @@ const FutureSessions: FC = () => {
   )
 }
 
-export default FutureSessions
+export default ClientFutureSessions

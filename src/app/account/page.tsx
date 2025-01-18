@@ -1,32 +1,70 @@
 'use client'
 
-import axios from 'axios'
-import useSWR from 'swr'
+// import axios from 'axios'
+import { useCookies } from 'react-cookie'
+import { useState, useEffect } from 'react'
 import {
   UserAside,
-  UserPersonal,
-  UserContacts,
-  UserNotifies,
-  FutureSessions,
-  LastSessions,
-  Balance,
+  ClientPersonal,
+  ClientContacts,
+  ClientNotifies,
+  ClientFutureSessions,
+  ClientLastSessions,
+  ClientBalance,
   ClientExperts,
+  ExpertPersonal,
+  ExpertContacts,
+  ExpertNotifies,
+  ExpertCommingRequiests,
+  ExpertFutureSessions,
+  ExpertBalance,
+  ExpertPaymentHistory,
 } from '@/widgets'
 import { Button } from '@/shared/ui'
+import type { InferGetServerSidePropsType, GetServerSideProps } from 'next'
+import { USER_NAV_LINKS, API, ROLE, } from '@/shared/const'
+import { IClient, IExpert } from '@/shared/types'
 
-import { useState } from 'react'
-
-import { USER_NAV_LINKS } from '@/shared/const'
-
-const AccountPage = () => {
+const Page = () => {
+  const [cookies, setCookie, removeCookie] = useCookies(['role'])
   const [navKey, setNavKey] = useState(USER_NAV_LINKS.PROFILE)
+  const [clientData, setClientData] = useState<IClient | null>(null)
+  const [expertData, setExpertData] = useState<IExpert | null>(null)
+
+  useEffect(() => {
+    if (cookies.role === ROLE.CLIENT) {
+      const fetchClient = async () => {
+        try {
+          const res = await fetch(API.GET_CLIENT, /*{ cache: 'force-cache' }*/)
+          const data = await res.json()
+          console.log('=================== Client Data ======================');        
+          setClientData(data)
+        } catch(err) {
+          console.log('=================== Error client data ======================');        
+          console.log(err);
+        }
+      }
+      fetchClient()
+    }
+    
+    if (cookies.role === ROLE.EXPERT) {
+      const fetchExpert = async () => {
+        try {
+          const res = await fetch(API.GET_EXPERT, /*{ cache: 'force-cache' }*/)
+          const data = await res.json()
+          console.log('=================== Expert Data ======================');        
+          setExpertData(data)
+        } catch(err) {
+          console.log('=================== Error expert data ======================');        
+          console.log(err);
+        }
+      }
+      fetchExpert()
+    }    
+  }, [cookies])
   
-  const { data: userDataFetchResult /*, error, isLoading, isValidating*/ } = useSWR('/mock/client.json', async () => {
-    return axios.get('/mock/client.json')
-  })
-
-  const userData = userDataFetchResult?.data || {}
-
+  console.log(clientData, expertData)
+  
   return (
     <div className="
       flex
@@ -48,19 +86,52 @@ const AccountPage = () => {
       <div className="md:w-1/3">
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
-            <Balance />
+            {clientData && (
+                <ClientBalance balance={clientData.balance} />
+            )}
+            {expertData && (
+                <ExpertBalance balance={expertData.balance} />
+            )}
           </>
         )}
 
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
-            <FutureSessions />
+            {clientData && (
+              <ClientFutureSessions futureSessions={clientData.futureSessions} />
+            )}
+            {expertData && (
+              <ExpertCommingRequiests comingRequests={expertData.comingRequests} />
+            )}
           </>
         )}
 
         {navKey === USER_NAV_LINKS.PROFILE && (
           <>
-            <UserPersonal data={userData} />
+            {clientData && (
+              <ClientPersonal
+                name={clientData.name}
+                avatar={clientData.avatar}
+                birthday={clientData.birthday}
+                sex={clientData.sex}
+                isCommentAnonymously={clientData.isCommentAnonymously}
+              />
+            )}
+            {expertData && (
+              <ExpertPersonal
+                name={expertData.name}
+                avatar={expertData.avatar}
+                birthday={expertData.birthday}
+                sex={expertData.sex}
+                categories={expertData.categories}
+                specialty={expertData.specialty}
+                brief={expertData.brief}
+                description={expertData.description}
+                slogan={expertData.slogan}
+                voice={expertData.voice}
+                rating={expertData.rating}
+              />
+            )}
           </>
         )}
       </div>
@@ -68,20 +139,40 @@ const AccountPage = () => {
       <div className="md:w-1/3 flex flex-col justify-between">
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
-            <ClientExperts />
+            {clientData && (
+              <ClientExperts experts={clientData.experts} />
+            )}
+            {expertData && (
+              <ExpertPaymentHistory />
+            )}
           </>
         )}
 
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
-            <LastSessions />
+            {clientData && (
+              <ClientLastSessions lastSessions={clientData.lastSessions} />
+            )}
+            {expertData && (
+              <ExpertFutureSessions futureSessions={expertData.futureSessions} />
+            )}
           </>
         )}
 
         {navKey === USER_NAV_LINKS.PROFILE && (
           <>
-            <UserContacts phone={userData.phone} email={userData.email} />
-            <UserNotifies />
+            {clientData && (
+              <>
+                <ClientContacts phone={clientData.phone} email={clientData.email} />
+                <ClientNotifies />
+              </>
+            )}
+            {expertData && (
+              <>
+                <ExpertContacts phone={expertData.phone} email={expertData.email} />
+                <ExpertNotifies />
+              </>
+            )}
           </>
         )}
       </div>
@@ -89,4 +180,4 @@ const AccountPage = () => {
   )
 }
 
-export default AccountPage
+export default Page

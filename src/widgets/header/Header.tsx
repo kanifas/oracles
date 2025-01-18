@@ -1,54 +1,63 @@
 'use client'
 
 import clsx from 'clsx'
-import useSWR from 'swr'
-import axios from 'axios'
-import { FC, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useCookies } from 'react-cookie'
+import { FC, useState, useEffect } from 'react'
 import Image from "next/image"
 import Link from 'next/link'
 import logo from '@/shared/assets/images/logo.svg'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 import { usePathname } from 'next/navigation'
 
-import { Modal, Auth } from '@/shared/ui'
+import { Modal, Auth, Button } from '@/shared/ui'
 
-import { API } from '@/shared/const'
-
-const getAvatar = async () => {  
-  const result = await axios.get(API.GET_CLIENT_AVATAR,  {
-    // headers: { withCredentials: true },
-    withCredentials: true,
-  })
-  const result2 = await axios.get(API.GET_CLIENT,  {
-    // headers: { withCredentials: true },
-    withCredentials: true,
-  })
-  console.log(result);  
-  console.log(result2);
-  
-}
-getAvatar()
-
-
-const getUser = async () => {
-  const result2 = await axios.get(API.GET_CLIENT,  {
-    withCredentials: true,
-  })
-  console.log(result2);
-}
-getUser()
-
-
+import { API, ROLE, ROUTS } from '@/shared/const'
 
 const Header: FC = () => {
-  const pathname = usePathname();
+  const pathname = usePathname()
+  const router = useRouter()
+  const [cookies, setCookie, removeCookie] = useCookies(['role'])
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [avatar, setAvatar] = useState(defaultAvatar)
 
-  const { data /*, error, isLoading, isValidating*/ } = useSWR('/mock/client.json', async () => {
-    return axios.get('/mock/client.json')
-  })
-
-  const user = data?.data
+  useEffect(() => {
+    if (cookies.role === ROLE.CLIENT) {
+      const fetchClient = async () => {
+        //setAvatar(API.GET_CLIENT_AVATAR)
+        //setAvatar('http://84.201.168.142:8080/api/clients/avatar')
+        
+        try {
+          //const res = await fetch(API.GET_CLIENT_AVATAR, {credentials: 'include'})
+          const res = await fetch(API.GET_CLIENT_AVATAR)
+          console.log('=================== Client avatar ======================');  
+          console.log(res);
+          const blob = await res.blob()
+          const imageUrl = URL.createObjectURL(blob);
+          //setAvatar(imageUrl)
+        } catch(err) {
+          console.log('=================== Error client avatar ======================');
+          console.log(err);
+        }
+      }
+      fetchClient()
+    }
+    
+    if (cookies.role === ROLE.EXPERT) {
+      const fetchExpert = async () => {
+        try {
+          const res = await fetch(API.GET_EXPERT_AVATAR)
+          const data = await res.json()
+          console.log('=================== Expert Data ======================');        
+          console.log(res)
+        } catch(err) {
+          console.log('=================== Error expert data ======================');        
+          console.log(err);
+        }
+      }
+      fetchExpert()
+    }    
+  }, [cookies])
 
   return (
     <>
@@ -95,15 +104,40 @@ const Header: FC = () => {
           </Link>
         </nav>
 
-        <Image
-          className="cursor-pointer rounded-[32px]"
-          src={user ? user.avatar : defaultAvatar}
-          width={32}
-          height={32}
-          alt="Avatar"
-          priority
-          onClick={() => setIsModalOpen(true)}
-        />
+        <div className="flex gap-4">
+          {cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT && (
+            <Button
+              compact
+              inline
+              onClick={() => setIsModalOpen(true)}
+            >
+              Личный кабинет
+            </Button>
+          )}
+
+          {(cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT) && (
+            <>
+              <Button
+                compact
+                inline
+                onClick={() => router.push(ROUTS.ACCOUNT)}
+              >
+                Профиль
+              </Button>
+              <Image
+                className="cursor-pointer rounded-[32px]"
+                src={avatar}
+                width={32}
+                height={32}
+                alt="Avatar"
+                priority
+                onClick={() => router.push(ROUTS.ACCOUNT)}
+              />
+              <img src="http://local.testoracles.ru/api/clients/avatar" width={30} height={30} />
+              
+            </>
+          )}
+        </div>
       </header>
 
       <Modal

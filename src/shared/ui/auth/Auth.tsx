@@ -1,5 +1,6 @@
 'use client'
 
+import { useCookies } from 'react-cookie'
 import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -40,6 +41,8 @@ const Auth:FC<IProps> = ({
 
   const router = useRouter()
 
+  const [cookies, setCookie, removeCookie] = useCookies(['role']);
+
   const toggleUserType = () => {
     if (userType === EUserType.Client) {
       setUserType(EUserType.Expert)
@@ -50,7 +53,7 @@ const Auth:FC<IProps> = ({
   }
 
   const onChangePhone = (value: string) => {
-    setPhone(value)
+    setPhone(`+7${value}`)
     if (value.length === 10) {
       setButtonDisabled(false)
     } else {
@@ -78,7 +81,6 @@ const Auth:FC<IProps> = ({
       }
       /********** TEMP **********/
       const getCodeResult = await axios.post(API.GET_CODE, { phone }, { withCredentials: true })
-      console.log(getCodeResult)
       /********** /TEMP **********/
       
       //const { message } = response.data
@@ -119,6 +121,7 @@ const Auth:FC<IProps> = ({
       } = loginResult
 
       if (status === 200 && data.success) {
+        setCookie('role', data.role)
         router.push(ROUTS.ACCOUNT)
         onComplete()
       }
