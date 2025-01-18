@@ -2,15 +2,13 @@
 
 import { FC } from 'react'
 import { Input, Button } from '@/shared/ui'
+import { IClient } from '@/shared/types'
 
-interface IProps {
-  email: string
-  phone: string
-}
+type IProps = Pick<IClient, 'phone' | 'email'>
 
-const UserPersonal:FC<IProps> = ({
-  email = '',
-  phone = ''
+const ClientContacts:FC<IProps> = ({
+  phone,
+  email = ''
 }) => {
   return (
     <div>
@@ -43,4 +41,4 @@ const UserPersonal:FC<IProps> = ({
   )
 }
 
-export default UserPersonal
+export default ClientContacts

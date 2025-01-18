@@ -1,8 +1,12 @@
 'use client'
 
 import { FC } from 'react'
+import { IExpert } from '@/shared/types'
+type IProps = Pick<IExpert, 'futureSessions'>
 
-const LastSessions: FC = () => {
+const ExpertFutureSessions: FC<IProps> = ({
+  futureSessions,
+}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -16,4 +20,4 @@ const LastSessions: FC = () => {
   )
 }
 
-export default LastSessions
+export default ExpertFutureSessions

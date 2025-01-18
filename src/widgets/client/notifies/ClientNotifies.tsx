@@ -3,7 +3,7 @@
 import { FC } from 'react'
 import { Button } from '@/shared/ui'
 
-const UserNotifies: FC = () => {
+const ClientNotifies: FC = () => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -16,4 +16,4 @@ const UserNotifies: FC = () => {
   )
 }
 
-export default UserNotifies
+export default ClientNotifies

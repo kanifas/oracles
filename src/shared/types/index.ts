@@ -85,5 +85,11 @@ export interface IExpert {
       type: 'video' | 'audio'
       expertId: string
     }
+  ],
+  futureSessions: [
+    {
+      userId: string
+      dateTime: Date
+    }
   ]
 }

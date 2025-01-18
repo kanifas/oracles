@@ -1,8 +1,12 @@
 'use client'
 import { FC } from 'react'
-//import { Button, Input } from '@/shared/ui'
+import { IClient } from '@/shared/types'
 
-const Experts: FC = () => {
+type IProps = Pick<IClient, 'experts'>
+
+const ClientExperts: FC<IProps> = ({
+  experts,
+}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -16,4 +20,4 @@ const Experts: FC = () => {
   )
 }
 
-export default Experts
+export default ClientExperts
