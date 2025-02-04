@@ -1,16 +1,12 @@
 "use client"
 import clsx from 'clsx'
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import Image from 'next/image'
 import playIcon from '@/shared/assets/images/play.svg'
 
 export const Hello = () => {
   const player = useRef<HTMLAudioElement | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
-
-  useEffect(() => {
-    console.log(player.current);
-  }, [])
 
   const onPlayClick = () => {
     if (!player.current) {

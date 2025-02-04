@@ -48,10 +48,12 @@ export default {
         sienna: '#c36739',
         peach: '#f2e8e0',
         'brand-black': '#1e1d2b',
-        'footer': '#1e1d2b',
+        'brand-green': '#6d974c',
+        'brand-violet': '#6D5390',
+        'footer': '#493C5C',
         'brand-white': '#FCF9F7',
-        'footer-light': '#c1ae91',
-        'footer-dark': '#ab8d60',
+        'footer-light': '#9F9EC0',
+        'footer-dark': '#8D829D',
 
         'trusts1': '#5c5652',
         'trusts2': '#ead7c7',
@@ -67,7 +69,7 @@ export default {
         'types7': '#b59f7f',
         'types8': '#e1d1c5',
 
-        'filter-on': '##c36739',
+        'filter-on': '#c36739',
         'filter-off': '#eeecea',
       },
       spacing: {

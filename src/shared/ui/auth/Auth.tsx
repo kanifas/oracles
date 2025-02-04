@@ -5,6 +5,7 @@ import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
+import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
 import { API, ROUTS } from '@/shared/const'
 
@@ -75,22 +76,23 @@ const Auth:FC<IProps> = ({
     setIsCodeComplete(false)
 
     try {
-      const response = await axios.post(API.LOGIN, { phone }, { withCredentials: true })
-      if (!response.data.success) {
+      //const response = await axios.post(API.LOGIN, { phone }, { withCredentials: true })
+      const { data, status } = await AuthService.login(phone)
+
+      if (status !== 200 || !data.success) {
         throw new Error('Ошибка')
       }
+
       /********** TEMP **********/
-      const getCodeResult = await axios.post(API.GET_CODE, { phone }, { withCredentials: true })
-      /********** /TEMP **********/
-      
-      //const { message } = response.data
+      const getCodeResult = await axios.post(API.GET_CODE, {phone}, {withCredentials: true})
       setHelpText(getCodeResult.data)
+      /********** /TEMP **********/
 
       timerRef.current = window.setInterval(() => {
         setSeconds(seconds => {
           if (seconds-1 < 0) {
             window.clearInterval(timerRef.current)
-            setCodeStepText(`Запросите повторную отправку кода, если до текущего момента не получили СМС.`)
+            setCodeStepText('Запросите повторную отправку кода, если до текущего момента не получили СМС.')
             setButtonDisabled(false)
             setSmsCodeKey(Math.random())
             setIsCodeComplete(false)
@@ -113,12 +115,7 @@ const Auth:FC<IProps> = ({
   const onSmsCodeComplete = useCallback(async (code: string) => {
     setIsCodeComplete(true)
     try {
-      const loginResult = await axios.post(API.LOGIN, { phone, code }, { withCredentials: true })
-      console.log(loginResult);
-      const {
-        data,
-        status,
-      } = loginResult
+      const { data, status } = await AuthService.login(phone, code)
 
       if (status === 200 && data.success) {
         setCookie('role', data.role)
@@ -134,7 +131,7 @@ const Auth:FC<IProps> = ({
       setButtonDisabled(false)
       setSmsCodeKey(Math.random())
     }
-  }, [phone, userType])
+  }, [phone, onComplete, router, setCookie])
 
   const onKeyDownPhone = (event: KeyboardEvent) => {
     if (event.code === 'Enter' && !buttonDisabled) {

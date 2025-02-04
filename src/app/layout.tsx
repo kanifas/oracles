@@ -40,7 +40,9 @@ export default function RootLayout({
             mx-auto
             w-screen
           ">
-            {children}
+            <TanQueryProvider>
+              {children}
+            </TanQueryProvider>
           </main>
           
           <Footer />

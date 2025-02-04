@@ -32,11 +32,10 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
             leading-5
             md:text-xl
             md:leading-[22px]
-
+            
             col-start-1
             row-start-1 row-end-3
             md:row-end-2
-
             px-4
             py-4
             relative
@@ -45,10 +44,9 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
             flex
             flex-col
             whitespace-pre-line
-
             justify-end
           "
-          style={{background: '#5c5652'}}
+          style={{background: '#5F5273'}}
         >
           <h3 className="relative z-10" style={{color: '#FCF9F7'}}>
             {`Эксперты
@@ -59,7 +57,7 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
             alt=""
             className="
               w-[80%]
-              max-w-[200px] md:max-w-[130px]
+              max-w-[200px] md:max-w-[145px]
               absolute
               pointer-events-none
               z-0
@@ -88,7 +86,7 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
 
             justify-start
           "
-          style={{background: '#ead7c7'}}
+          style={{background: '#C3BBCC'}}
         >
           <h3 className="relative z-10">
             {`Нет прямых
@@ -135,7 +133,7 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
 
             justify-end
           "
-          style={{background: '#b59f7f'}}
+          style={{background: '#9F9EC0'}}
         >
           <h3 className="relative z-10 text-right md:text-left">
             {`Гарантия
@@ -146,14 +144,12 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
             src={img3}
             alt=""
             className="
-              rotate-90
-              scale-75 md:scale-100
-              md:w-[53%]
+              scale-[115%]
               absolute
               pointer-events-none
               z-0
-              -top-4
-              left-4
+              top-6
+              md:w-[68%]
               md:left-1/2
               md:-translate-x-1/2
             "
@@ -183,7 +179,7 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
 
             justify-end
           "
-          style={{background: '#f2e8e0'}}
+          style={{background: '#EBE6F1'}}
         >
           <h3 className="relative z-10 text-right md:text-left">
             {`Анонимность и
@@ -197,7 +193,7 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
               pointer-events-none
               z-0
               top-4
-              md:w-[60%]
+              md:w-[68%]
               md:left-1/2
               md:-translate-x-1/2
             "

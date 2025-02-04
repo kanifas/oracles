@@ -16,19 +16,21 @@ const Rating: FC<IProps> = ({
     <div className={clsx(`
       align-middle
       rounded-xl
-      bg-[#b59f7f]
+      bg-brand-green
+      text-white
       px-2 py-1
       leading-none
       text-sm
-      inline-flex
+      flex
       items-center
       gap-1
+      place-self-start
     `,
       className
     )}>
       {value}
       <Image
-        className="inline-block align-middle"
+        className="invert"
         width={14}
         height={14}
         src={star}

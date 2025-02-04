@@ -18,45 +18,44 @@ const Header: FC = () => {
   const pathname = usePathname()
   const router = useRouter()
   const [cookies, setCookie, removeCookie] = useCookies(['role'])
+  const [role, setRole] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [avatar, setAvatar] = useState(defaultAvatar)
 
   useEffect(() => {
     if (cookies.role === ROLE.CLIENT) {
       const fetchClient = async () => {
-        //setAvatar(API.GET_CLIENT_AVATAR)
-        //setAvatar('http://84.201.168.142:8080/api/clients/avatar')
-        
-        try {
-          //const res = await fetch(API.GET_CLIENT_AVATAR, {credentials: 'include'})
-          const res = await fetch(API.GET_CLIENT_AVATAR)
-          console.log('=================== Client avatar ======================');  
-          console.log(res);
-          const blob = await res.blob()
-          const imageUrl = URL.createObjectURL(blob);
-          //setAvatar(imageUrl)
-        } catch(err) {
-          console.log('=================== Error client avatar ======================');
-          console.log(err);
-        }
+        // try {
+        //   const res = await fetch(API.GET_CLIENT_AVATAR, {credentials: 'include'})
+        //   console.log('=================== Client avatar ======================');  
+        //   console.log(res);
+        //   const blob = await res.blob()
+        //   const imageUrl = window.URL.createObjectURL(blob);
+        //   //setAvatar(imageUrl)
+        // } catch(err) {
+        //   console.log('=================== Error client avatar ======================');
+        //   console.log(err);
+        // }
       }
       fetchClient()
     }
     
     if (cookies.role === ROLE.EXPERT) {
-      const fetchExpert = async () => {
-        try {
-          const res = await fetch(API.GET_EXPERT_AVATAR)
-          const data = await res.json()
-          console.log('=================== Expert Data ======================');        
-          console.log(res)
-        } catch(err) {
-          console.log('=================== Error expert data ======================');        
-          console.log(err);
-        }
-      }
-      fetchExpert()
-    }    
+      // const fetchExpert = async () => {
+      //   try {
+      //     const res = await fetch(API.GET_EXPERT_AVATAR)
+      //     const data = await res.json()
+      //     console.log('=================== Expert Data ======================');        
+      //     console.log(res)
+      //   } catch(err) {
+      //     console.log('=================== Error expert data ======================');        
+      //     console.log(err);
+      //   }
+      // }
+      // fetchExpert()
+    }
+
+    setRole(cookies.role)
   }, [cookies])
 
   return (
@@ -87,39 +86,41 @@ const Header: FC = () => {
           hidden
           md:flex
         ">
-          <Link  href="/experts" className={clsx(pathname === "/experts" && 'text-brand-black')}>
+          <Link  href="/experts" className={clsx(pathname === "/experts" ? 'text-brand-black' : 'text-[#858493]')}>
             Каталог экспертов
           </Link>
 
-          <Link href="/services"  className={clsx(pathname === "/services" && 'text-brand-black')}>
+          <Link href="/services"  className={clsx(pathname === "/services" ? 'text-brand-black' : 'text-[#858493]')}>
             Услуги экспертов
           </Link>
 
-          <Link href="/etic"  className={clsx(pathname === "/etic" && 'text-brand-black')}>
+          <Link href="/etic"  className={clsx(pathname === "/etic" ? 'text-brand-black' : 'text-[#858493]')}>
             Этика
           </Link>
 
-          <Link href="/lib"  className={clsx(pathname === "/lib" && 'text-brand-black')}>
+          <Link href="/lib"  className={clsx(pathname === "/lib" ? 'text-brand-black' : 'text-[#858493]')}>
             Знания
           </Link>
         </nav>
 
         <div className="flex gap-4">
-          {cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT && (
+          {role !== ROLE.CLIENT && role !== ROLE.EXPERT && (
             <Button
               compact
               inline
+              secondary
               onClick={() => setIsModalOpen(true)}
             >
               Личный кабинет
             </Button>
           )}
 
-          {(cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT) && (
+          {(role === ROLE.CLIENT || role === ROLE.EXPERT) && (
             <>
               <Button
                 compact
                 inline
+                secondary
                 onClick={() => router.push(ROUTS.ACCOUNT)}
               >
                 Профиль
@@ -133,8 +134,6 @@ const Header: FC = () => {
                 priority
                 onClick={() => router.push(ROUTS.ACCOUNT)}
               />
-              <img src="http://local.testoracles.ru/api/clients/avatar" width={30} height={30} />
-              
             </>
           )}
         </div>

@@ -84,7 +84,7 @@ const Filters:FC<IProps> = ({
             rounded-2xl
             text-[15px]
             font-medium
-            ${isSelected ? 'bg-sienna text-white' : 'bg-filter-off text-black'}
+            ${isSelected ? 'bg-brand-green text-white' : 'bg-filter-off text-black'}
           `}
           onClick={() => clickHandler(tag)}
         >

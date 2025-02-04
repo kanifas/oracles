@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import Image from 'next/image'
-import logo from '@/shared/assets/images/logo-invert.svg'
+import logo from '@/shared/assets/images/footer-logo.svg'
 import payMethods from '@/shared/assets/images/pay-methods.svg'
 import telegram from '@/shared/assets/images/telegram.svg'
 import mail from '@/shared/assets/images/mail.svg'
@@ -63,16 +63,21 @@ const Footer: FC = () => {
               <h2 className="text-brand-white font-serif text-base mb-3">Ищем экспертов в эзотерике</h2>
               <p className="font-bold">Напишите нам о себе и своем опыте работы на info@oracles.ru</p>
             </div>
-            {/* <h2 className="text-brand-white font-serif text-base">Способы оплаты</h2> */}
-            <Image
-              src={payMethods}
-              alt="Способы оплаты"
-              className="grayscale"
-            />
+            <div>
+              <h2 className="text-brand-white font-serif text-base mb-3">Способы оплаты</h2>
+              <Image
+                src={payMethods}
+                alt="Способы оплаты"
+                className="__saturate-0 __grayscale __opacity-60 "
+                style={{
+                  mixBlendMode: "luminosity"
+                }}
+              />
+            </div>
           </div>
         </div>
 
-        <div className="text-[#AB8D60] text-xs space-y-4 mt-4">
+        <div className="text-footer-dark text-xs space-y-4 mt-4">
           <p>Сервис Oracles.ru (18+) может использоваться в информационно-развлекательных целях. Используя сервис, вы принимаете Пользовательское соглашение, Политику конфиденциальности, Правила реферальной программы, Политику cookies и даете согласие на Получение рассылки.</p>
           <p>Эксперты сервиса Oracles.ru не являются членами команды сервиса или его представителями. Oracles.ru тщательно проверяет всех экспертов и дает допуск к работе через сервис, однако не несет ответственности за обещания и утверждения, указанные на страницах экспертов и в отхывах других пользователей об экспертах сервиса.</p>
           <p>© 2024, ООО «Оракулы.ру». При использовании материалов гиперссылка на «Оракулы.ру» обязательна. Юридическая информация: Общество с ограниченной ответственностью «Оракулы.ру», ОГРН 1247700212528, ИНН 7733440950, 125363, г. Москва, вн.тер.г. Муниципальный округ Южное Тушино, ул. Сходненская, дом 25. Все права защищены.</p>

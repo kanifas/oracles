@@ -216,7 +216,7 @@ const ServicesSlider = ({ className = '' }) => {
         </Slider>
       </div>
 
-      <Button secondary className="max-w-80 mx-auto mt-6">
+      <Button className="max-w-80 mx-auto mt-6">
         Получить консультацию
       </Button>
     </div>

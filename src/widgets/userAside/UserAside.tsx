@@ -31,7 +31,7 @@ const UserAside:FC<IProps> = ({
 
   useEffect(() => {
     onChoice(currentKey)
-  }, [currentKey])
+  }, [currentKey, onChoice])
 
   return (
     <nav className="text-brand-white flex md:flex-col gap-5">
