@@ -41,6 +41,7 @@ export default async function MainPage() {
         Смотреть всех
       </Button>
 
+      {/* Направления */}
       <Services className="mt-13" />
 
       {/* Как мы работаем */}

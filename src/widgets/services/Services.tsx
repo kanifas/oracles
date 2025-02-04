@@ -32,44 +32,44 @@ const Services: FC<IProps> = ({ className = '' }) => {
         <Card
           tag="taro"
           text="Таро"
-          imageWidth="72%"
-          color="#e1d1c5"
-          image={img5}
           textPosition="bottom"
+          color="#F2E8E0"
+          image={img5}
+          imageWidth="82%"
           imagePosition={['5px', '10px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
           tag="astrology"
           text="Астрология"
-          color="#f2e8e0"
+          color="#EBE6F1"
           image={img6}
-          imagePosition={['16px', '16px', 'auto', 'auto']}
+          imagePosition={['center', 'auto', 'auto', 'center']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
           tag="matrix"
           text="Матрица судьбы"
+          color="#897D9B"
           textColor="#FCF9F7"
-          color="#5c5652"
           image={img7}
           textPosition="bottom"
-          imagePosition={['auto', '20px', '-20px', 'auto']}
+          imagePosition={['20px', '20px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
           tag="numerology"
           text="Нумерология"
-          color="#c1ae91"
+          color="#BAB2A6"
           image={img8}
           textPosition="bottom"
-          imagePosition={['16px', 'auto', 'auto', '16px']}
+          imagePosition={['25px', '25px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
         <Card
           tag="runes"
           text="Руны"
-          color="#f2e8e0"
+          color="#EBE6F1"
           image={img9}
           imagePosition={['16px', '16px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
@@ -77,8 +77,8 @@ const Services: FC<IProps> = ({ className = '' }) => {
         <Card
           tag="psychosomatics"
           text="Психосоматика"
+          color="#AAA195"
           textColor="#FCF9F7"
-          color="#6f6964"
           image={img10}
           imagePosition={['auto', '16px', '12px', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
@@ -86,8 +86,8 @@ const Services: FC<IProps> = ({ className = '' }) => {
         <Card
           tag="natal"
           text="Натальная карта"
+          color="#9F9EC0"
           textColor="#FCF9F7"
-          color="#b59f7f"
           image={img11}
           textPosition="bottom"
           imagePosition={['10px', '10px', 'auto', 'auto']}
@@ -96,7 +96,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
         <Card
           tag="blocks"
           text="Диагностика и снятие блоков"
-          color="#e1d1c5"
+          color="#E1D1C5"
           image={img12}
           imagePosition={['auto', '16px', '-4px', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'

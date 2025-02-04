@@ -9,6 +9,7 @@ interface IProps {
   disabled?: boolean
   animated?: boolean
   secondary?: boolean
+  outlined?: boolean
   compact?: boolean
   inline?: boolean
   href?: string
@@ -20,6 +21,7 @@ const Button: FC<IProps> = ({
   children,
   className = '',
   disabled,
+  outlined,
   // animated,
   secondary,
   compact,
@@ -32,7 +34,6 @@ const Button: FC<IProps> = ({
     onClick={onClick}
     className={clsx(`
       rounded-3xl
-      text-white
       whitespace-nowrap
       text-center
       box-border
@@ -41,7 +42,10 @@ const Button: FC<IProps> = ({
     `,
     !disabled && 'cursor-pointer',
     disabled && 'opacity-30 cursor-not-allowed',
-    secondary ? 'bg-brand-black' : 'bg-sienna',
+    secondary
+      ? (outlined ? 'border border-solid border-brand-violet text-brand-black' : 'bg-brand-violet text-white')
+      : (outlined ? 'border border-solid border-brand-green text-brand-black' : 'bg-brand-green text-white')
+    ,
     compact ? 'p-3 text-sm' : 'p-4 text-base',
     inline && 'inline-block align-middle px-5',
 

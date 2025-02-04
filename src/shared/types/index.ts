@@ -24,19 +24,31 @@ export interface ICategory {
   name: string
 }
 
+export type TSex = 'MALE' | 'FEMALE'
+
+export type TClientProfileState = Pick<IClient, 'name' | 'email' | 'sex' | 'birthday' | 'notificationMethods' | 'commentAnonymously'>
+export type TClientProfileAction =
+  | {key: 'name', value: IClient['name']}
+  | {key: 'email', value: IClient['email']}
+  | {key: 'photo', value: IClient['photo']}
+  | {key: 'sex', value: IClient['sex']}
+  | {key: 'birthday', value: IClient['birthday']}
+  | {key: 'notificationMethods', value: IClient['notificationMethods']}
+  | {key: 'commentAnonymously', value: IClient['commentAnonymously']}
 export interface IClient {
   id: string
   phone: string
+  photo: string | null
   name: string | null
   email: string | null
-  sex: 'mail' | 'femail' | null
+  sex: TSex | null
   birthday: string | null
-  notificationMethod: ('phone' & 'email') | null
   avatar: string | null
-  isCommentAnonymously: boolean
+  commentAnonymously: boolean
   balance: number
   rememberCard: boolean
   experts: Array<IExpert['id']>
+  notificationMethods: string[]
   futureSessions: [
     {
       expertId: string
@@ -52,28 +64,30 @@ export interface IClient {
   ]
 }
 
+export type TExpertProfileState = Pick<IExpert, 'email' | 'notificationMethods'>
+export type TExpertProfileAction =
+  | {key: 'email', value: IExpert['email']}
+  | {key: 'notificationMethods', value: IExpert['notificationMethods']}
 export interface IExpert {
   id: string
   phone: string
+  photo: string | null
   name: string | null
   specialty: ISpecialty
   categories: [ICategory]
   email: string | null
-  sex: 'mail' | 'femail' | null
+  sex: TSex | null
   birthday: string | null
-  notificationMethod: ('phone' & 'email') | null
   avatar: string | null
   brief: string
   description: string
   slogan: string
   voice: string
   balance: number
-  transactions: [
-    // здесь история платежей 
-    // надо решить это будет список id транзакий или уже сформированные объект
-  ]
+  transactions: []
   rememberCard: boolean
   rating: number
+  notificationMethods: string[]
   comingRequests: [
     {
       isAccepted: boolean
@@ -82,7 +96,7 @@ export interface IExpert {
       year: number 
       comment: string
       duration: number
-      type: 'video' | 'audio'
+      type: 'VIDEO' | 'AUDIO'
       expertId: string
     }
   ],
@@ -93,3 +107,5 @@ export interface IExpert {
     }
   ]
 }
+
+export type TRole = 'CLIENT' | 'EXPERT'

@@ -31,7 +31,7 @@ const ExpertTeaser: FC<IProps> = ({
   return (
     <div
       className={clsx(`
-        bg-peach
+        bg-[#EBE6F1]
         p-4
         rounded-[10px]
         grid

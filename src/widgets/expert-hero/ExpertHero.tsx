@@ -33,17 +33,17 @@ export const ExpertHero = () => {
         <div className="flex gap-2 items-center">
           <Rating
             value={4.5}
-            className="px-3 pb-[5px] hidden md:inline-flex"
+            className="px-3 pt-[5px] pb-[6px] hidden md:inline-flex"
           />
           <span className="
             align-middle
             rounded-xl
-          bg-[#b59f7f]
-            px-3 pt-[4px] pb-[5px]
+            bg-white
+            px-3 pt-[5px] pb-[6px]
             leading-none
             text-[15px]
             inline-block
-            text-brand-white
+            text-brand-black
             font-semibold
             ml-auto md:ml-0
           ">
@@ -61,8 +61,8 @@ export const ExpertHero = () => {
           ">
             Мария Лунная
           </h1>
-          <div className="hidden md:flex gap-5">
-            <div className=''>
+          <div className="hidden md:flex gap-5 text-[#f2e8e0]">
+            <div>
               <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
                 <Image src={rune1} alt="" />
               </div>

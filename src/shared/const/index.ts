@@ -1,6 +1,6 @@
 export const API = {
   LOGIN: `${process.env.NEXT_PUBLIC_API_URL}/login`,
-  LOGOUT: '/logout',
+  LOGOUT: `${process.env.NEXT_PUBLIC_API_URL}/logout`,
   GET_CODE: `${process.env.NEXT_PUBLIC_API_URL}/get-code`,
   GET_CATEGORIES: `${process.env.NEXT_PUBLIC_API_URL}/categories`,
   GET_SPECIALITIES: `${process.env.NEXT_PUBLIC_API_URL}/specialties`,
@@ -25,4 +25,13 @@ export const USER_NAV_LINKS = {
 export const ROLE = {
   CLIENT: 'CLIENT',
   EXPERT: 'EXPERT'
+}
+
+export const NOTIFICTATION_METHOD = {
+  PHONE_SESSIONS: 'PHONE_SESSIONS',
+  EMAIL_SESSIONS: 'EMAIL_SESSIONS',
+  PHONE_SCHEDULED_SESSIONS: 'PHONE_SCHEDULED_SESSIONS',
+  EMAIL_SCHEDULED_SESSIONS: 'EMAIL_SCHEDULED_SESSIONS',
+  PHONE_BALANCE: 'PHONE_BALANCE',
+  EMAIL_BALANCE: 'EMAIL_BALANCE',
 }

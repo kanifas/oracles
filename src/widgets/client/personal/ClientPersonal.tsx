@@ -1,20 +1,47 @@
-import { FC } from 'react'
-import Image from 'next/image'
-import { Button, Input } from '@/shared/ui'
+'use client'
+
+import { FC, useState, ChangeEvent, useRef, memo } from 'react'
+// import Image from 'next/image'
+import {
+  Button,
+  Input,
+  Gender,
+  Toggle,
+  InputBirthday,
+} from '@/shared/ui'
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
-import sexm from '@/shared/assets/images/sexm.svg'
-import sexf from '@/shared/assets/images/sexf.svg'
 import { IClient } from '@/shared/types'
 
-type IProps = Pick<IClient, 'name' | 'avatar' | 'birthday' | 'sex' | 'isCommentAnonymously'>
+interface IProps extends Pick<IClient, 'name' | 'avatar' | 'birthday' | 'sex' | 'commentAnonymously'> {
+  onAvatarChange: (f: File) => void
+  onNameChange: (v: IClient['name']) => void
+  onBirthdayChange: (v: IClient['birthday']) => void
+  onSexChange: (v: IClient['sex']) => void
+  onAnonChange: (v: IClient['commentAnonymously']) => void
+}
 
 const ClientPersonal:FC<IProps> = ({
-  name = '',
-  avatar = accountDefaultAvatar,
-  birthday = '',
-  sex,
-  
+  name = null,
+  birthday = null,
+  sex = null,
+  avatar = accountDefaultAvatar.src,
+  commentAnonymously,
+  onAvatarChange = () => {},
+  onNameChange = () => {},
+  onBirthdayChange = () => {},
+  onSexChange = () => {},
+  onAnonChange = () => {}
 }) => {
+  const [file, setFile] = useState<File | null>(null)
+  const inputFileRef = useRef<HTMLInputElement | null>(null)
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      setFile(event.target.files[0])
+      onAvatarChange(event.target.files[0])
+    }
+  }
+
   return (
     <div>
       <h2 className="
@@ -28,9 +55,9 @@ const ClientPersonal:FC<IProps> = ({
 
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4">
-          <Image
+          <img
             src={avatar}
-            alt=""
+            alt="avatar"
             width={120}
             height={120}
             className="rounded-[10px] w-[120px] h-[120px]"
@@ -39,46 +66,47 @@ const ClientPersonal:FC<IProps> = ({
           <div className="flex flex-col justify-between">
             <h2 className="text-sm leading-none font-normal font-serif mb-2">Фотография профиля</h2>
             <span className="text-xs leading-[14px] text-[#858493] mb-3">Вы можете загрузить фото в форматах PNG, JPG или HEIC весом не более 50 Мб.</span>
-            <Button compact style={{ background: '#B59F7F', color: '#1E1D2B'}}>Загрузить фото</Button>
+            <Button
+              compact
+              onClick={() => inputFileRef?.current?.click()}
+              style={{ background: '#B59F7F', color: '#1E1D2B'}}
+            >
+              Загрузить фото
+            </Button>
+            <input
+              style={{display: 'none'}}
+              ref={inputFileRef}
+              type="file"
+              onChange={handleFileChange}
+            />
           </div>
         </div>
 
-        <div className="mt-5 mb-5">
+        <div className="mt-5 mb-[10px]">
           <span className="font-normal">Как вас зовут</span>
           <Input
             className="mt-[6px]"
             defaultValue={name}
-            onChange={() => {}}
+            onChange={onNameChange}
           />
+        </div>
+
+        <div className="mb-5 flex gap-[10px] items-center">
+          <Toggle onChange={onAnonChange} defaultValue={commentAnonymously} />
+          <div className="text-sm leading-none">Сохранять анонимность в отзывах</div>
         </div>
 
         <div className="flex">
           <div className="max-w-[120px]">
-            <span className="font-normal">Дата рождения</span>
-            <Input
-              className="mt-[6px]"
-              defaultValue={birthday}
-              onChange={() => {}}
+            <div className="font-normal mb-[6px]">Дата рождения</div>
+            <InputBirthday
+              placeholder='__.__.____'
+              defaultValue={birthday || ''}
+              onChange={onBirthdayChange}
             />
           </div>
           <div className="ml-auto">
-            <div className="font-normal text-center">Пол</div>
-            <div className="flex gap-4 mt-[6px]">
-              <Image
-                src={sexm}
-                alt=""
-                width={40}
-                height={40}
-                className="inline-block"
-              />
-              <Image
-                src={sexf}
-                alt=""
-                width={40}
-                height={40}
-                className="inline-block"
-              />
-            </div>
+            <Gender value={sex} onChange={onSexChange} />
           </div>
         </div>
       </div>
@@ -86,4 +114,4 @@ const ClientPersonal:FC<IProps> = ({
   )
 }
 
-export default ClientPersonal
+export default memo(ClientPersonal)

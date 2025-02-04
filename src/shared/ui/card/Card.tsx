@@ -13,6 +13,7 @@ interface IProps {
   textColor?: string,
   className?: string,
   imageWidth?: string
+  imageMaxWidth?: string
 }
 
 const Card: FC<IProps> = ({
@@ -24,10 +25,11 @@ const Card: FC<IProps> = ({
   textPosition = 'top',
   textColor,
   className = '',
-  // imageWidth = '',
+  imageWidth = '',
+  imageMaxWidth = '',
 }) => {
   const imageStyle: CSSProperties = {
-    // width: imageWidth,
+    width: imageWidth,
     pointerEvents: 'none',
     position: 'absolute',
     zIndex: 0,
@@ -36,17 +38,21 @@ const Card: FC<IProps> = ({
     bottom: bottom !== undefined ? bottom : 'auto',
     left: left !== undefined && left !== 'center' ? left : 'auto',
     transform: '',
-    width: '75%',
-    maxWidth: 150
+    maxWidth: imageMaxWidth,
   }
 
-  if (top === 'center') {
+  if (top === 'center' && left !== 'center') {
     imageStyle.top = '50%'
     imageStyle.transform = 'translateY(-50%)'
   }
-  if (left === 'center') {
+  if (left === 'center' && top !== 'center') {
     imageStyle.left = '50%'
     imageStyle.transform = 'translateX(-50%)'
+  }
+  if (left === 'center' && top === 'center') {
+    imageStyle.left = '50%'
+    imageStyle.top = '50%'
+    imageStyle.transform = 'translate(-50%, -50%)'
   }
 
   return (

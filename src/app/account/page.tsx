@@ -1,8 +1,12 @@
 'use client'
 
-// import axios from 'axios'
+import { AxiosError } from 'axios'
 import { useCookies } from 'react-cookie'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useReducer, useCallback } from 'react'
+import { useRouter, redirect } from 'next/navigation'
+import Image from 'next/image'
+import loadingImage from '@/shared/assets/images/loading.svg'
+import { /*useQuery, useMutation,*/ useQueries, useIsFetching, useQuery } from '@tanstack/react-query'
 import {
   UserAside,
   ClientPersonal,
@@ -21,65 +25,284 @@ import {
   ExpertPaymentHistory,
 } from '@/widgets'
 import { Button } from '@/shared/ui'
-import type { InferGetServerSidePropsType, GetServerSideProps } from 'next'
-import { USER_NAV_LINKS, API, ROLE, } from '@/shared/const'
-import { IClient, IExpert } from '@/shared/types'
+import { formateBirthday, unformateBirthday } from '@/shared/utils'
+import { ClientService, ExpertService } from '@/shared/services'
+import {
+  USER_NAV_LINKS,
+  API,
+  ROLE,
+} from '@/shared/const'
+import {
+  TClientProfileAction,
+  TClientProfileState,
+  TExpertProfileAction,
+  TExpertProfileState,
+  IClient,
+  IExpert,
+} from '@/shared/types'
+
+const initClientProfileState = {
+  name: null,
+  email: null,
+  //phone: '',
+  //photo: '',
+  sex: null,
+  birthday: '',
+  notificationMethods: [],
+  commentAnonymously: false
+}
+function clientProfileReducer(state: TClientProfileState, action: TClientProfileAction) {
+  const {key, value} = action
+  switch (key) {
+    case 'name': return {...state, name: value}
+    case 'email': return { ...state, email: value }
+    case 'sex': return { ...state, sex: value }
+    case 'birthday': return { ...state, birthday: unformateBirthday(value) }
+    case 'notificationMethods': return { ...state, notificationMethods: value }
+    case 'commentAnonymously': return { ...state, commentAnonymously: value }
+    default: return state
+  }
+}
+
+const initExpertProfileState = {
+  email: null,
+  notificationMethods: []
+}
+function expertProfileReducer(state: TExpertProfileState, action: TExpertProfileAction) {
+  const {key, value} = action
+  switch (key) {
+    case 'email': return { ...state, email: value }
+    case 'notificationMethods': return { ...state, notificationMethods: value }
+    default: return state
+  }
+}
 
 const Page = () => {
-  const [cookies, setCookie, removeCookie] = useCookies(['role'])
+  const router = useRouter()
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [cookies, setCookie, removeCookie] = useCookies(['role', 'JSESSIONID'])
   const [navKey, setNavKey] = useState(USER_NAV_LINKS.PROFILE)
-  const [clientData, setClientData] = useState<IClient | null>(null)
-  const [expertData, setExpertData] = useState<IExpert | null>(null)
+  const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState);
+  const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState);
 
   useEffect(() => {
-    if (cookies.role === ROLE.CLIENT) {
-      const fetchClient = async () => {
-        try {
-          const res = await fetch(API.GET_CLIENT, /*{ cache: 'force-cache' }*/)
-          const data = await res.json()
-          console.log('=================== Client Data ======================');        
-          setClientData(data)
-        } catch(err) {
-          console.log('=================== Error client data ======================');        
-          console.log(err);
-        }
-      }
-      fetchClient()
+    if (cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT) {
+      router.push('/')
     }
-    
-    if (cookies.role === ROLE.EXPERT) {
-      const fetchExpert = async () => {
-        try {
-          const res = await fetch(API.GET_EXPERT, /*{ cache: 'force-cache' }*/)
-          const data = await res.json()
-          console.log('=================== Expert Data ======================');        
-          setExpertData(data)
-        } catch(err) {
-          console.log('=================== Error expert data ======================');        
-          console.log(err);
-        }
+  }, [cookies, router])
+
+  const fetchClient = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ClientService.getClient()
+      if (status === 200) {
+        return data
       }
-      fetchExpert()
-    }    
-  }, [cookies])
+      // if (response.status === 404) throw new Error('404, Not found');
+      // if (response.status === 500) throw new Error('500, internal server error');
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      const e = error as AxiosError
+      if (e.status === 401 || e.status === 403) {
+        removeCookie('role')
+        router.push('/')
+      }
+      return Promise.reject(e)
+    }
+  }, [router, removeCookie])
   
-  console.log(clientData, expertData)
+  const fetchExpert = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ExpertService.getExpert()
+      if (status === 200) {
+        return data
+      }
+      // if (response.status === 404) throw new Error('404, Not found');
+      // if (response.status === 500) throw new Error('500, internal server error');
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      const e = error as AxiosError
+      if (e.status === 401 || e.status === 403) {
+        removeCookie('role')
+        router.push('/')
+      }
+      return Promise.reject(e)
+    }
+  }, [router, removeCookie])
+  
+/*
+  isError
+  error
+  isSuccess
+  isPending
+  data
+*/
+  const [clientQuery, expertQuery] = useQueries({
+    queries: [
+      {
+        queryKey: ['clientData'],
+        queryFn: fetchClient,
+        enabled: cookies.role === ROLE.CLIENT
+      },
+      {
+        queryKey: ['expertData'],
+        queryFn: fetchExpert,
+        enabled: cookies.role === ROLE.EXPERT
+      },
+    ],
+  });
+
+  const {
+    data: clientData,
+    isLoading: isClientDataLoading,
+    isError: isClientDataError,
+    isSuccess: isClientDataSuccess
+  } = useQuery({
+    queryKey: ['clientData'],
+    queryFn: fetchClient,
+    enabled: cookies.role === ROLE.CLIENT
+  })
+
+  const {
+    data: expertData,
+    isLoading: isExpertDataLoading,
+    isError: isExpertDataError,
+    isSuccess: isExpertDataSuccess
+  } = useQuery({
+    queryKey: ['expertData'],
+    queryFn: fetchExpert,
+    enabled: cookies.role === ROLE.EXPERT
+  })
+
+  useEffect(() => {
+    if (clientData) {
+      clientProfileDispatch({key: 'name', value: clientData.name})
+      clientProfileDispatch({key: 'email', value: clientData.email})
+      clientProfileDispatch({key: 'sex', value: clientData.sex})
+      clientProfileDispatch({key: 'birthday', value: clientData.birthday})
+      clientProfileDispatch({key: 'notificationMethods', value: clientData.notificationMethods})
+      clientProfileDispatch({key: 'commentAnonymously', value: clientData.commentAnonymously})
+    }
+  }, [clientData])
+
+  useEffect(() => {
+    if (expertData) {
+      expertProfileDispatch({key: 'email', value: expertData.email})
+      expertProfileDispatch({key: 'notificationMethods', value: expertData.notificationMethods})
+    }
+  }, [expertData])
+
+  const logout = async () => {
+    try {
+      await ClientService.logout()
+      removeCookie('role')
+      router.push('/')
+    } catch(err) {
+      console.log(err);
+    }
+  }
+
+  const handleAvatarChange = useCallback(async (file: File) => {
+    if (!file) {
+      return
+    }
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const result = await fetch('/api/clients/avatar', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await result.json();
+      console.log(data);
+    } catch (error) {
+      console.error(error);
+    }
+  }, [])                  
+  const onClientNameChange = useCallback((value: IClient['name']) => {
+    clientProfileDispatch({key: 'name', value})
+  }, [])
+  const onClientEmailChange = useCallback((value: IClient['email']) => {
+    clientProfileDispatch({key: 'email', value})
+  }, [])
+  const onClientBirthdayChange = useCallback((value: IClient['birthday']) => {
+    clientProfileDispatch({key: 'birthday', value})
+  }, [])
+  const onClientSexChange = useCallback((value: IClient['sex']) => {
+    clientProfileDispatch({key: 'sex', value})
+  }, [])
+  const onClientAnonChange = useCallback((value: IClient['commentAnonymously']) => {
+    clientProfileDispatch({key: 'commentAnonymously', value})
+  }, [])
+  const onClientNotifiesChange = useCallback((value: IClient['notificationMethods']) => {
+    clientProfileDispatch({key: 'notificationMethods', value})
+  }, [])
+
+  const saveChanges = async () => {
+    if (!clientData || !expertData) {
+      return
+    }
+    try {
+      const { data, status, statusText } = await ClientService.saveClient(clientData ? clientProfileState : expertProfileState)
+      if (status === 200) {
+        return data
+      }        
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }
+
+  if (
+    (cookies.role === ROLE.CLIENT && isClientDataLoading) ||
+    (cookies.role === ROLE.EXPERT && isExpertDataLoading)
+  ){
+    return (
+      <div className="
+        flex
+        flex-col
+        items-center
+        justify-center
+      ">
+        <Image
+          className="animate-spin-loading"
+          src={loadingImage}
+          alt="alt"
+          width={233}
+          height={200}
+        />
+      </div>
+    )
+  }
   
   return (
-    <div className="
-      flex
-      flex-col
-      justify-between
-      gap-4      
-      md:flex-row
-    ">
+    <div className="flex flex-col justify-between gap-4 md:flex-row">
       <aside className="md:w-1/3 flex flex-col justify-between">
         <div className="md:mb-28">
-          <h1 className="text-[28px] leading-none font-serif mb-8">Лили Иванова</h1>
+          <h1 className="text-[28px] leading-none font-serif mb-8">
+            {clientData && clientData.name}
+            {expertData && expertData.name}
+          </h1>
           <UserAside onChoice={k => setNavKey(k)} />
         </div>
         <div className="hidden md:block max-w-52">
-          <Button compact secondary>Выйти</Button>
+          <Button
+            compact
+            secondary
+            outlined
+            onClick={logout}
+          >
+            Выйти
+          </Button>
+          <br />
+          {navKey === USER_NAV_LINKS.PROFILE && (
+            <Button
+              compact
+              onClick={saveChanges}
+            >
+              Сохранить изменения
+            </Button>
+          )}
         </div>
       </aside>
 
@@ -87,10 +310,10 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
             {clientData && (
-                <ClientBalance balance={clientData.balance} />
+              <ClientBalance balance={clientData.balance} />
             )}
             {expertData && (
-                <ExpertBalance balance={expertData.balance} />
+              <ExpertBalance balance={expertData.balance} />
             )}
           </>
         )}
@@ -112,9 +335,14 @@ const Page = () => {
               <ClientPersonal
                 name={clientData.name}
                 avatar={clientData.avatar}
-                birthday={clientData.birthday}
+                birthday={formateBirthday(clientData.birthday)}
                 sex={clientData.sex}
-                isCommentAnonymously={clientData.isCommentAnonymously}
+                commentAnonymously={clientData.commentAnonymously}
+                onAvatarChange={handleAvatarChange}
+                onNameChange={onClientNameChange}
+                onBirthdayChange={onClientBirthdayChange}
+                onSexChange={onClientSexChange}
+                onAnonChange={onClientAnonChange}
               />
             )}
             {expertData && (
@@ -163,13 +391,23 @@ const Page = () => {
           <>
             {clientData && (
               <>
-                <ClientContacts phone={clientData.phone} email={clientData.email} />
-                <ClientNotifies />
+                <ClientContacts
+                  phone={clientData.phone}
+                  email={clientData.email}
+                  onEmailChange={onClientEmailChange}
+                />
+                <ClientNotifies
+                  defaultValues={clientData.notificationMethods}
+                  onChange={onClientNotifiesChange}
+                />
               </>
             )}
             {expertData && (
               <>
-                <ExpertContacts phone={expertData.phone} email={expertData.email} />
+                <ExpertContacts
+                  phone={expertData.phone}
+                  email={expertData.email}
+                />
                 <ExpertNotifies />
               </>
             )}
