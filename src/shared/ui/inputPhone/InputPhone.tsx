@@ -37,7 +37,7 @@ const PhoneInput:FC<IProps> = ({
     if (focus && inputRef.current) {
       inputRef.current.focus()
     }
-  }, [focus])
+  }, [focus, inputRef])
 
   return (
     <div className={clsx(`

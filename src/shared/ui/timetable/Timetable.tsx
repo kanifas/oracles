@@ -5,7 +5,7 @@ import { FC } from 'react'
 import Image from 'next/image'
 import al from '@/shared/assets/images/arrow-left.svg'
 import ar from '@/shared/assets/images/arrow-right.svg'
-import { Input, /*Chips*/ } from '@/shared/ui'
+import { Input, Button, /*Chips*/ } from '@/shared/ui'
 
 interface IProps {
   className?: string
@@ -42,7 +42,7 @@ const Timetable:FC<IProps> = ({
               8 авг, чт
             </div>
             <div className="flex flex-col gap-4 text-center">
-              <div className="bg-[#b59f7f] text-sm text-nowrap rounded-2xl py-2 px-3 font-semibold leading-none">Сейчас</div>
+              <div className="bg-brand-violet text-sm text-nowrap text-white rounded-2xl py-2 px-3 font-semibold leading-none">Сейчас</div>
               <div className="bg-[#f2e8e0] text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">16:00-18:00</div>
               <div className="bg-[#f2e8e0] text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">21:00-23:00</div>
             </div>
@@ -52,7 +52,7 @@ const Timetable:FC<IProps> = ({
               9 авг, пт
             </div>
             <div className="flex flex-col gap-4 text-center">
-              <div className="bg-[#c36739] text-white text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">11:00-15:00</div>
+              <div className="bg-brand-green text-white text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">11:00-15:00</div>
               <div className="bg-[#f2e8e0] text-sm text-nowrap rounded-2xl py-2 px-3 leading-none">21:00-23:00</div>
             </div>
           </div>
@@ -100,9 +100,13 @@ const Timetable:FC<IProps> = ({
           2 400, 00 ₽
         </div>
 
-        <div className="text-[#858493] text-sm leading-4">
+        <div className="text-[#858493] text-sm leading-4 mb-5">
           На следующем этапе вы вносите депозит на счет в личном кабинете для бронирования сеанса. В случае отмены или досрочного завершения сеанса, средства вернутся в ваш личный кабинет.
         </div>
+
+        <Button>
+          Забронировать
+        </Button>
       </div>
 
 
@@ -111,7 +115,7 @@ const Timetable:FC<IProps> = ({
       </h2>
       <div className="flex flex-wrap gap-4">
         <div className="
-          bg-[#c36739]
+          bg-brand-green
           text-white
           cursor-pointer
           align-middle
@@ -155,7 +159,7 @@ const Timetable:FC<IProps> = ({
         </div>
 
         <div className="
-          bg-[#c36739]
+          bg-brand-green
           text-white
           cursor-pointer
           align-middle

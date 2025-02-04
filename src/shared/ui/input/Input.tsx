@@ -1,23 +1,31 @@
 'use client'
 
 import clsx from 'clsx'
-import { ChangeEvent, FC, useEffect, useRef, useState } from 'react'
+import {
+  FC,
+  ChangeEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 
 interface IProps {
-  focus?: boolean,
+  focus?: boolean
+  disabled?: boolean
   className?: string
   defaultValue?: string | null | undefined
   type?: string
-  onChange: (value: string) => void
+  onChange?: (value: string) => void
 }
 
 const Input:FC<IProps> = ({
-  focus = false,
+  focus,
+  disabled,
   className = '',
   defaultValue = '',
   type = 'text',
   onChange = () => {}
-}) => {  
+}) => {
   const inputRef = useRef<HTMLInputElement>(null)
   const [value, setValue] = useState(defaultValue || '') 
 
@@ -58,6 +66,7 @@ const Input:FC<IProps> = ({
           leading-[18px]
           font-serif
         "
+        disabled={disabled}
         ref={inputRef}
         value={value}
         defaultValue={defaultValue || ''}
