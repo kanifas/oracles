@@ -19,17 +19,6 @@ const data = [
   },
 ]
 
-// const expertNotificationMethods = [
-//   {
-//     key: NOTIFICTATION_METHOD.PHONE_SESSIONS,
-//     val: 'На телефон'
-//   },
-//   {
-//     key: NOTIFICTATION_METHOD.EMAIL_ALL,
-//     val: 'На почту'
-//   },
-// ]
-
 const ClientNotifies: FC<IProps> = ({
   onChange = () => {},
   defaultValues = []
@@ -70,8 +59,8 @@ const ClientNotifies: FC<IProps> = ({
               font-semibold
             "
             style={{
-              background: keys.includes(key) ? '#c36739' : '#fcf9f7',
-              color: keys.includes(key) ? '#eeecea' : '#1e1d2b'
+              background: keys.includes(key) ? '#6d974c' : '#f0e7e1',
+              color: keys.includes(key) ? '#ffffff' : '#1e1d2b'
             }}
           >
             {val}

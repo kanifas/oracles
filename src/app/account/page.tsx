@@ -3,10 +3,10 @@
 import { AxiosError } from 'axios'
 import { useCookies } from 'react-cookie'
 import { useState, useEffect, useReducer, useCallback } from 'react'
-import { useRouter, redirect } from 'next/navigation'
+import { useRouter, /*redirect*/ } from 'next/navigation'
 import Image from 'next/image'
 import loadingImage from '@/shared/assets/images/loading.svg'
-import { /*useQuery, useMutation,*/ useQueries, useIsFetching, useQuery } from '@tanstack/react-query'
+import { /*useQuery, useMutation, useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
 import {
   UserAside,
   ClientPersonal,
@@ -29,7 +29,6 @@ import { formateBirthday, unformateBirthday } from '@/shared/utils'
 import { ClientService, ExpertService } from '@/shared/services'
 import {
   USER_NAV_LINKS,
-  API,
   ROLE,
 } from '@/shared/const'
 import {
@@ -38,13 +37,12 @@ import {
   TExpertProfileAction,
   TExpertProfileState,
   IClient,
-  IExpert,
+  //IExpert,
 } from '@/shared/types'
 
 const initClientProfileState = {
   name: null,
   email: null,
-  //phone: '',
   //photo: '',
   sex: null,
   birthday: '',
@@ -136,26 +134,26 @@ const Page = () => {
   isPending
   data
 */
-  const [clientQuery, expertQuery] = useQueries({
-    queries: [
-      {
-        queryKey: ['clientData'],
-        queryFn: fetchClient,
-        enabled: cookies.role === ROLE.CLIENT
-      },
-      {
-        queryKey: ['expertData'],
-        queryFn: fetchExpert,
-        enabled: cookies.role === ROLE.EXPERT
-      },
-    ],
-  });
+  // const [clientQuery, expertQuery] = useQueries({
+  //   queries: [
+  //     {
+  //       queryKey: ['clientData'],
+  //       queryFn: fetchClient,
+  //       enabled: cookies.role === ROLE.CLIENT
+  //     },
+  //     {
+  //       queryKey: ['expertData'],
+  //       queryFn: fetchExpert,
+  //       enabled: cookies.role === ROLE.EXPERT
+  //     },
+  //   ],
+  // });
 
   const {
     data: clientData,
     isLoading: isClientDataLoading,
-    isError: isClientDataError,
-    isSuccess: isClientDataSuccess
+    // isError: isClientDataError,
+    // isSuccess: isClientDataSuccess
   } = useQuery({
     queryKey: ['clientData'],
     queryFn: fetchClient,
@@ -165,8 +163,8 @@ const Page = () => {
   const {
     data: expertData,
     isLoading: isExpertDataLoading,
-    isError: isExpertDataError,
-    isSuccess: isExpertDataSuccess
+    // isError: isExpertDataError,
+    // isSuccess: isExpertDataSuccess
   } = useQuery({
     queryKey: ['expertData'],
     queryFn: fetchExpert,

@@ -5,9 +5,7 @@ import { IExpert } from '@/shared/types'
 
 type IProps = Pick<IExpert,  'balance'>
 
-const ExpertBalance: FC<IProps> = ({
-  balance,
-}) => {
+const ExpertBalance: FC<IProps> = ({ /*balance*/ }) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">

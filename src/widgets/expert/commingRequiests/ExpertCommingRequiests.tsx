@@ -5,9 +5,7 @@ import { IExpert } from '@/shared/types'
 
 type IProps = Pick<IExpert, 'comingRequests'>
 
-const ExpertCommingSessions: FC<IProps> = ({
-  comingRequests,
-}) => {
+const ExpertCommingSessions: FC<IProps> = ({/* comingRequests,*/}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">

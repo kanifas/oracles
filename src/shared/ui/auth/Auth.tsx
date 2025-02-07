@@ -42,7 +42,7 @@ const Auth:FC<IProps> = ({
 
   const router = useRouter()
 
-  const [cookies, setCookie, removeCookie] = useCookies(['role']);
+  const [/*cookies*/, setCookie, /*removeCookie*/] = useCookies(['role']);
 
   const toggleUserType = () => {
     if (userType === EUserType.Client) {

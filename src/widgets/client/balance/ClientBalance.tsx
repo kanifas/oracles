@@ -5,9 +5,7 @@ import { IClient } from '@/shared/types'
 
 type IProps = Pick<IClient, 'balance'>
 
-const ClientBalance: FC<IProps> = ({
-  balance,
-}) => {
+const ClientBalance: FC<IProps> = ({ /*balance,*/}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
