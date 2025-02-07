@@ -5,9 +5,7 @@ import { IClient } from '@/shared/types'
 
 type IProps = Pick<IClient, 'futureSessions'>
 
-const ClientFutureSessions: FC<IProps> = ({
-  futureSessions,
-}) => {
+const ClientFutureSessions: FC<IProps> = ({ /*futureSessions,*/}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">

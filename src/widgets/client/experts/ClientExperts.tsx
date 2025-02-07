@@ -4,9 +4,7 @@ import { IClient } from '@/shared/types'
 
 type IProps = Pick<IClient, 'experts'>
 
-const ClientExperts: FC<IProps> = ({
-  experts,
-}) => {
+const ClientExperts: FC<IProps> = ({ /*experts,*/}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">

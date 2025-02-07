@@ -25,6 +25,7 @@ const ExpertPersonal:FC<IProps> = ({
   name = '',
   avatar = accountDefaultAvatar,
   birthday = '',
+  /*
   sex,
   categories,
   specialty,
@@ -33,6 +34,7 @@ const ExpertPersonal:FC<IProps> = ({
   slogan,
   voice,
   rating,
+  */
 }) => {
   return (
     <div>

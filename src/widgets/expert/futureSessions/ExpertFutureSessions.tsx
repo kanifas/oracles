@@ -4,9 +4,7 @@ import { FC } from 'react'
 import { IExpert } from '@/shared/types'
 type IProps = Pick<IExpert, 'futureSessions'>
 
-const ExpertFutureSessions: FC<IProps> = ({
-  futureSessions,
-}) => {
+const ExpertFutureSessions: FC<IProps> = ({ /*futureSessions,*/ }) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
