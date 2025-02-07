@@ -49,7 +49,6 @@ export default function ExpertsPage() {
     setTags(tagsData)
   }, [])
 
-
   const onFilterChange = useCallback((selected: ITag[]) => {
     setSelectedTags(selected)
   }, [])

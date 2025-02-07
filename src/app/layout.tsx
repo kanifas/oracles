@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
-import './globals.css'
+// import { QueryClient, dehydrate } from '@tanstack/react-query'
 import TanQueryProvider from '@/shared/providers/QueryProvider'
+
+import './globals.css'
 
 // import PrelineScript from '@/shared/lib/PrelineScript'
 

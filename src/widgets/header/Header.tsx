@@ -1,5 +1,4 @@
 'use client'
-
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { useCookies } from 'react-cookie'
@@ -12,15 +11,15 @@ import { usePathname } from 'next/navigation'
 
 import { Modal, Auth, Button } from '@/shared/ui'
 
-import { API, ROLE, ROUTS } from '@/shared/const'
+import { /*API,*/ ROLE, ROUTS } from '@/shared/const'
 
 const Header: FC = () => {
   const pathname = usePathname()
   const router = useRouter()
-  const [cookies, setCookie, removeCookie] = useCookies(['role'])
+  const [cookies, /*setCookie, removeCookie*/] = useCookies(['role'])
   const [role, setRole] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [avatar, setAvatar] = useState(defaultAvatar)
+  const [avatar, /*setAvatar*/] = useState(defaultAvatar)
 
   useEffect(() => {
     if (cookies.role === ROLE.CLIENT) {

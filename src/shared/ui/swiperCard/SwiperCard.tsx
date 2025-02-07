@@ -12,7 +12,6 @@ interface IProps {
   href: string,
   titleColor: string
   subtitleColor: string,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   styleProps: {
     width: string | number,
     minWidth: string | number,

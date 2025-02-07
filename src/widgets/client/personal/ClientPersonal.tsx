@@ -41,7 +41,8 @@ const ClientPersonal:FC<IProps> = ({
       onAvatarChange(event.target.files[0])
     }
   }
-
+  console.log(file);
+  
   return (
     <div>
       <h2 className="
