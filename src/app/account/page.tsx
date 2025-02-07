@@ -237,11 +237,18 @@ const Page = () => {
   }, [])
 
   const saveChanges = async () => {
-    if (!clientData || !expertData) {
+    let payload;
+    if (clientData) {
+      payload = clientProfileState
+    }
+    if(expertData) {
+      payload = expertProfileState
+    }
+    if (!payload) {
       return
     }
     try {
-      const { data, status, statusText } = await ClientService.saveClient(clientData ? clientProfileState : expertProfileState)
+      const { data, status, statusText } = await ClientService.saveClient(payload)
       if (status === 200) {
         return data
       }        

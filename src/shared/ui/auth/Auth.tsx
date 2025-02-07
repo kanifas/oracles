@@ -1,13 +1,13 @@
 'use client'
 
 import { useCookies } from 'react-cookie'
-import axios, { AxiosError } from 'axios'
+import /*axios,*/ { AxiosError } from 'axios'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { API, ROUTS } from '@/shared/const'
+import { /*API,*/ ROUTS } from '@/shared/const'
 
 enum EUserType {
   Client = 'client',
@@ -84,8 +84,8 @@ const Auth:FC<IProps> = ({
       }
 
       /********** TEMP **********/
-      const getCodeResult = await axios.post(API.GET_CODE, {phone}, {withCredentials: true})
-      setHelpText(getCodeResult.data)
+      // const getCodeResult = await axios.post(API.GET_CODE, {phone}, {withCredentials: true})
+      // setHelpText(getCodeResult.data)
       /********** /TEMP **********/
 
       timerRef.current = window.setInterval(() => {
