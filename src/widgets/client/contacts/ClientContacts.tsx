@@ -1,22 +1,20 @@
 'use client'
 
-import { FC, useEffect, memo } from 'react'
+import { FC, memo } from 'react'
 import { Input, /*Button*/ } from '@/shared/ui'
 import { IClient } from '@/shared/types'
 
-interface IProps extends Pick<IClient, 'phone' | 'email'> {
+interface IProps {
+  phone: string
+  defaultEmailValue?: string | null
   onEmailChange: (v: IClient['email']) => void
 }
 
 const ClientContacts:FC<IProps> = ({
   phone,
-  email = null,
+  defaultEmailValue,
   onEmailChange = () => {},
 }) => {
-  useEffect(() => {
-    onEmailChange(email)
-  }, [email, onEmailChange])
-
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -42,9 +40,12 @@ const ClientContacts:FC<IProps> = ({
           Электронная почта
         </h3>
 
-        <Input defaultValue={email} onChange={value => {
-          onEmailChange(value.length > 0 ? value : null)
-        }} />
+        <Input
+          defaultValue={defaultEmailValue || ''}
+          onChange={value => {
+            onEmailChange(value.length > 0 ? value : null)
+          }}
+        />
       </div>
     </div>
   )

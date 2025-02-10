@@ -13,7 +13,7 @@ export const API = {
 }
 
 export const ROUTS = {
-  ACCOUNT: '/account',
+  PROFILE: '/profile',
 }
 
 export const USER_NAV_LINKS = {

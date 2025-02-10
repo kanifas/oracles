@@ -1,6 +1,9 @@
+'use client'
+
 import clsx from 'clsx'
-import { FC, memo } from 'react'
+import { FC, memo, useEffect } from 'react'
 import { ExpertTeaser } from '@/shared/ui'
+import { ExpertService } from '@/shared/services'
 //import { ITag } from '@/shared/types'
 
 import {data} from './data'
@@ -17,6 +20,20 @@ const Experts: FC<IProps> = ({
   compact = false,
   tags = [],
 }) => {
+  useEffect(() => {
+    const fetchExperts = async () => {
+      try {
+        const { data, status, statusText } = await ExpertService.getExperts()
+        console.log(data)
+      } catch (e){
+        console.log('=============')
+        console.log(e)
+        
+      }
+    }
+    fetchExperts()
+  }, [])
+
   return (
     <div className={clsx(`
       grid
