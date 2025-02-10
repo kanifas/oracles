@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, useState, memo, useEffect } from 'react'
+import { FC, useState, memo } from 'react'
 import { NOTIFICTATION_METHOD } from '@/shared/const'
 
 interface IProps {
@@ -20,22 +20,22 @@ const data = [
 ]
 
 const ClientNotifies: FC<IProps> = ({
+  defaultValues = [],
   onChange = () => {},
-  defaultValues = []
 }) => {
   const [keys, setKeys] = useState<string[]>(defaultValues)
 
   const onClick = (key: string) => {
     if (!keys?.includes(key)) {
-      setKeys([...keys, key])
+      const newState = [...keys, key]
+      setKeys(newState)
+      onChange(newState)
     } else {
-      setKeys(keys.filter(item => item !== key))
+      const newState = keys.filter(item => item !== key)
+      setKeys(newState)
+      onChange(newState)
     }
   }
-
-  useEffect(() => {
-    onChange(keys)
-  }, [keys, onChange])
 
   return (
     <div>

@@ -30,7 +30,7 @@ const ClientPersonal:FC<IProps> = ({
   onNameChange = () => {},
   onBirthdayChange = () => {},
   onSexChange = () => {},
-  onAnonChange = () => {}
+  onAnonChange = () => {},
 }) => {
   const [file, setFile] = useState<File | null>(null)
   const inputFileRef = useRef<HTMLInputElement | null>(null)
@@ -87,7 +87,7 @@ const ClientPersonal:FC<IProps> = ({
           <span className="font-normal">Как вас зовут</span>
           <Input
             className="mt-[6px]"
-            defaultValue={name}
+            defaultValue={name || ''}
             onChange={onNameChange}
           />
         </div>

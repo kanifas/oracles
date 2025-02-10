@@ -3,10 +3,7 @@ import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
 // import { QueryClient, dehydrate } from '@tanstack/react-query'
 import TanQueryProvider from '@/shared/providers/QueryProvider'
-
 import './globals.css'
-
-// import PrelineScript from '@/shared/lib/PrelineScript'
 
 export const metadata: Metadata = {
   title: "Oracles",
@@ -49,8 +46,6 @@ export default function RootLayout({
           
           <Footer />
         </div>
-
-        {/* <PrelineScript /> */}
       </body>
     </html>
   );

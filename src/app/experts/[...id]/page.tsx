@@ -10,6 +10,7 @@ import Image from 'next/image'
 import rune1 from '@/shared/assets/images/rune-taro.svg'
 import rune2 from '@/shared/assets/images/rune-rune.svg'
 import rune3 from '@/shared/assets/images/rune-psyho.svg'
+// import Test from './Test'
 
 export default async function ExpertsPage({
   params,
@@ -29,6 +30,7 @@ export default async function ExpertsPage({
     ">
       <div>
         <ExpertHero />
+        {/* <Test /> */}
 
         <div className="flex md:hidden mt-8 gap-5 text-[#858493]">
           <div>

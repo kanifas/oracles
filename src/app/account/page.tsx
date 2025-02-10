@@ -4,8 +4,9 @@ import { AxiosError } from 'axios'
 import { useCookies } from 'react-cookie'
 import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter, /*redirect*/ } from 'next/navigation'
-import Image from 'next/image'
-import loadingImage from '@/shared/assets/images/loading.svg'
+// import Image from 'next/image'
+// import loadingImage from '@/shared/assets/images/loading.svg'
+// import Skeleton from '@/widgets/client/personal/ClientPersonalSkeleton'
 import { /*useQuery, useMutation, useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
 import {
   UserAside,
@@ -80,8 +81,9 @@ const Page = () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [cookies, setCookie, removeCookie] = useCookies(['role', 'JSESSIONID'])
   const [navKey, setNavKey] = useState(USER_NAV_LINKS.PROFILE)
-  const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState);
-  const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState);
+  const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState)
+  const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState)
+  const [isSaveButtonDisabled, setIsSaveButtonDisabled] = useState(true)
 
   useEffect(() => {
     if (cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT) {
@@ -134,21 +136,6 @@ const Page = () => {
   isPending
   data
 */
-  // const [clientQuery, expertQuery] = useQueries({
-  //   queries: [
-  //     {
-  //       queryKey: ['clientData'],
-  //       queryFn: fetchClient,
-  //       enabled: cookies.role === ROLE.CLIENT
-  //     },
-  //     {
-  //       queryKey: ['expertData'],
-  //       queryFn: fetchExpert,
-  //       enabled: cookies.role === ROLE.EXPERT
-  //     },
-  //   ],
-  // });
-
   const {
     data: clientData,
     isLoading: isClientDataLoading,
@@ -199,7 +186,7 @@ const Page = () => {
     }
   }
 
-  const handleAvatarChange = useCallback(async (file: File) => {
+  const handleClientAvatarChange = useCallback(async (file: File) => {
     if (!file) {
       return
     }
@@ -216,24 +203,31 @@ const Page = () => {
     } catch (error) {
       console.error(error);
     }
+    setIsSaveButtonDisabled(false)
   }, [])                  
   const onClientNameChange = useCallback((value: IClient['name']) => {
     clientProfileDispatch({key: 'name', value})
+    setIsSaveButtonDisabled(false)
   }, [])
   const onClientEmailChange = useCallback((value: IClient['email']) => {
     clientProfileDispatch({key: 'email', value})
+    setIsSaveButtonDisabled(false)
   }, [])
   const onClientBirthdayChange = useCallback((value: IClient['birthday']) => {
     clientProfileDispatch({key: 'birthday', value})
+    setIsSaveButtonDisabled(false)
   }, [])
   const onClientSexChange = useCallback((value: IClient['sex']) => {
     clientProfileDispatch({key: 'sex', value})
+    setIsSaveButtonDisabled(false)
   }, [])
   const onClientAnonChange = useCallback((value: IClient['commentAnonymously']) => {
     clientProfileDispatch({key: 'commentAnonymously', value})
+    setIsSaveButtonDisabled(false)
   }, [])
   const onClientNotifiesChange = useCallback((value: IClient['notificationMethods']) => {
     clientProfileDispatch({key: 'notificationMethods', value})
+    setIsSaveButtonDisabled(false)
   }, [])
 
   const saveChanges = async () => {
@@ -257,35 +251,13 @@ const Page = () => {
       return Promise.reject(error)
     }
   }
-
-  if (
-    (cookies.role === ROLE.CLIENT && isClientDataLoading) ||
-    (cookies.role === ROLE.EXPERT && isExpertDataLoading)
-  ){
-    return (
-      <div className="
-        flex
-        flex-col
-        items-center
-        justify-center
-      ">
-        <Image
-          className="animate-spin-loading"
-          src={loadingImage}
-          alt="alt"
-          width={233}
-          height={200}
-        />
-      </div>
-    )
-  }
   
   return (
     <div className="flex flex-col justify-between gap-4 md:flex-row">
       <aside className="md:w-1/3 flex flex-col justify-between">
         <div className="md:mb-28">
           <h1 className="text-[28px] leading-none font-serif mb-8">
-            {clientData && clientData.name}
+            {clientData && clientProfileState.name}
             {expertData && expertData.name}
           </h1>
           <UserAside onChoice={k => setNavKey(k)} />
@@ -303,6 +275,7 @@ const Page = () => {
           {navKey === USER_NAV_LINKS.PROFILE && (
             <Button
               compact
+              disabled={isSaveButtonDisabled}
               onClick={saveChanges}
             >
               Сохранить изменения
@@ -311,7 +284,7 @@ const Page = () => {
         </div>
       </aside>
 
-      <div className="md:w-1/3">
+      <div className="md:w-1/3">        
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
             {clientData && (
@@ -343,7 +316,7 @@ const Page = () => {
                 birthday={formateBirthday(clientData.birthday)}
                 sex={clientData.sex}
                 commentAnonymously={clientData.commentAnonymously}
-                onAvatarChange={handleAvatarChange}
+                onAvatarChange={handleClientAvatarChange}
                 onNameChange={onClientNameChange}
                 onBirthdayChange={onClientBirthdayChange}
                 onSexChange={onClientSexChange}
@@ -398,7 +371,7 @@ const Page = () => {
               <>
                 <ClientContacts
                   phone={clientData.phone}
-                  email={clientData.email}
+                  defaultEmailValue={clientData.email}
                   onEmailChange={onClientEmailChange}
                 />
                 <ClientNotifies

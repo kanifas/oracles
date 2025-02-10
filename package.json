@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "devs": "next dev --turbopack --experimental-https",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -18,11 +19,13 @@
     "npm": "^11.0.0",
     "preline": "^2.5.1",
     "react": "^19.0.0",
+    "react-content-loader": "^7.0.2",
     "react-cookie": "^7.2.2",
     "react-dom": "^19.0.0",
     "react-slick": "^0.30.2",
     "slick-carousel": "^1.8.1",
-    "swr": "^2.3.0"
+    "swr": "^2.3.0",
+    "voximplant-websdk": "^4.8.7-2871"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
