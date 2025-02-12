@@ -13,8 +13,8 @@ const NotFound = () => {
           className="animate-spin-loading"
           src={img}
           alt="alt"
-          width={233}
-          height={200}
+          width={120}
+          height={120}
         />
 
         <h1 className="text-center font-serif text-lg leading-[22px] mt-8">

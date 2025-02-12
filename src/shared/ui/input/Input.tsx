@@ -13,7 +13,7 @@ interface IProps {
   focus?: boolean
   disabled?: boolean
   className?: string
-  defaultValue?: string | null | undefined
+  defaultValue?: string
   type?: string
   onChange?: (value: string) => void
 }
@@ -21,13 +21,13 @@ interface IProps {
 const Input:FC<IProps> = ({
   focus,
   disabled,
-  className = '',
   defaultValue = '',
+  className = '',
   type = 'text',
   onChange = () => {}
 }) => {
   const inputRef = useRef<HTMLInputElement>(null)
-  const [value, setValue] = useState(defaultValue || '') 
+  const [value, setValue] = useState(defaultValue)
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value)
@@ -69,7 +69,6 @@ const Input:FC<IProps> = ({
         disabled={disabled}
         ref={inputRef}
         value={value}
-        defaultValue={defaultValue || ''}
         onChange={handleInputChange}
         type={type}
       />

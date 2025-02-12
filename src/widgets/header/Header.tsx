@@ -120,7 +120,7 @@ const Header: FC = () => {
                 compact
                 inline
                 secondary
-                onClick={() => router.push(ROUTS.ACCOUNT)}
+                onClick={() => router.push(ROUTS.PROFILE)}
               >
                 Профиль
               </Button>
@@ -131,7 +131,7 @@ const Header: FC = () => {
                 height={32}
                 alt="Avatar"
                 priority
-                onClick={() => router.push(ROUTS.ACCOUNT)}
+                onClick={() => router.push(ROUTS.PROFILE)}
               />
             </>
           )}

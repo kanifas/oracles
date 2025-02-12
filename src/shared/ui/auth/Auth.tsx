@@ -119,7 +119,7 @@ const Auth:FC<IProps> = ({
 
       if (status === 200 && data.success) {
         setCookie('role', data.role)
-        router.push(ROUTS.ACCOUNT)
+        router.push(ROUTS.PROFILE)
         onComplete()
       }
     } catch (error) {

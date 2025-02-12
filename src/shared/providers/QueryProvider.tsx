@@ -9,7 +9,14 @@ interface IProps {
 }
 
 const TanQueryProvider: FC<IProps> = ({ children }) => {
-  const [queryClient] = useState(() => new QueryClient())
+  const [queryClient] = useState(() => new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 15 * 60 * 1000,
+        refetchOnWindowFocus: false,
+      }
+    }
+  }))
 
   return (
     <QueryClientProvider client={queryClient}>

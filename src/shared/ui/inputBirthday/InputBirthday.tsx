@@ -3,13 +3,12 @@
 import clsx from 'clsx'
 import { ChangeEvent, FC, memo,/*KeyboardEvent*/ } from 'react'
 import { useMask, format, /*unformat*/ } from '@react-input/mask'
-import { IClient } from '@/shared/types'
 
 interface IProps {
   className?: string
   defaultValue?: string
   placeholder?: string
-  onChange: (v: IClient['birthday']) => void
+  onChange: (v: string) => void
 }
 
 const options = {
@@ -31,7 +30,7 @@ const Birthday:FC<IProps> = ({
     //   event.target.value,
     //   {mask: '__.__.____', replacement: {_: /\d/}}
     // )
-    onChange(event.target.value || null)
+    onChange(event.target.value || '')
   }
 
   return (
