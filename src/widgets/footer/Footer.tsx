@@ -1,5 +1,6 @@
 import { FC } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import logo from '@/shared/assets/images/footer-logo.svg'
 import payMethods from '@/shared/assets/images/pay-methods.svg'
 import telegram from '@/shared/assets/images/telegram.svg'
@@ -76,10 +77,29 @@ const Footer: FC = () => {
             </div>
           </div>
         </div>
-
-        <div className="text-footer-dark text-xs space-y-4 mt-4">
-          <p>Сервис Oracles.ru (18+) может использоваться в информационно-развлекательных целях. Используя сервис, вы принимаете Пользовательское соглашение, Политику конфиденциальности, Правила реферальной программы, Политику cookies и даете согласие на Получение рассылки.</p>
-          <p>Эксперты сервиса Oracles.ru не являются членами команды сервиса или его представителями. Oracles.ru тщательно проверяет всех экспертов и дает допуск к работе через сервис, однако не несет ответственности за обещания и утверждения, указанные на страницах экспертов и в отхывах других пользователей об экспертах сервиса.</p>
+        
+        <div className="text-footer-dark text-base space-y-4 mt-4">
+          <p>
+            Сервис Oracles.ru (18+) может использоваться в информационно-развлекательных целях.
+            Используя сервис, вы принимаете{' '}
+            <Link href="/user_agreement" className="font-bold text-nowrap text-white" target="_blank">
+              Пользовательское соглашение
+            </Link>,{' '}
+            <Link href="/privacy_policy" className="font-bold text-nowrap text-white" target="_blank">
+              Политику конфиденциальности
+            </Link>,       
+            Правила реферальной программы,
+            Политику cookies и даете согласие на{' '}
+            <Link href="/consent_mailing" className="font-bold text-nowrap text-white" target="_blank">
+              Получение рассылки
+            </Link>.
+          </p>
+          <p>
+            Эксперты сервиса Oracles.ru не являются членами команды сервиса или его представителями.
+            Oracles.ru тщательно проверяет всех экспертов и дает допуск к работе через сервис,
+            однако не несет ответственности за обещания и утверждения,
+            указанные на страницах экспертов и в отхывах других пользователей об экспертах сервиса.
+          </p>
           <p>
             ООО &quot;СНИЗИМ.РУ&quot; 7733440950
             ОГРН 1247700212528
