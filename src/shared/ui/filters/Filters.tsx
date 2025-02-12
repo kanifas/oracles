@@ -13,7 +13,7 @@ interface IProps {
 const Filters:FC<IProps> = ({
   tags = [],
   specialities = [],
-  categories = [],
+  //categories = [],
   onChange = () => {}
 }) => {
   const router = useRouter()
@@ -22,7 +22,7 @@ const Filters:FC<IProps> = ({
 
   const [selected, setSelected] = useState<ITag[]>([])
   const [selectedSpecialities, setSelectedSpecialities] = useState<ISpecialty[]>([])
-  const [selectedCategories, setSelectedCategories] = useState<ICategory[]>([])
+  //const [selectedCategories, setSelectedCategories] = useState<ICategory[]>([])
 
   const createQueryString = useCallback((name: string, value: string) => {
     const params = new URLSearchParams(searchParams?.toString())

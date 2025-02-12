@@ -138,7 +138,7 @@ const Page = () => {
 */
   const {
     data: clientData,
-    isLoading: isClientDataLoading,
+    // isLoading: isClientDataLoading,
     // isError: isClientDataError,
     // isSuccess: isClientDataSuccess
   } = useQuery({
@@ -149,7 +149,7 @@ const Page = () => {
 
   const {
     data: expertData,
-    isLoading: isExpertDataLoading,
+    //isLoading: isExpertDataLoading,
     // isError: isExpertDataError,
     // isSuccess: isExpertDataSuccess
   } = useQuery({
@@ -157,7 +157,7 @@ const Page = () => {
     queryFn: fetchExpert,
     enabled: cookies.role === ROLE.EXPERT
   })
-
+  
   useEffect(() => {
     if (clientData) {
       clientProfileDispatch({key: 'name', value: clientData.name})
@@ -326,7 +326,7 @@ const Page = () => {
             {expertData && (
               <ExpertPersonal
                 name={expertData.name}
-                avatar={expertData.avatar}
+                avatar={expertData.photo}
                 birthday={expertData.birthday}
                 sex={expertData.sex}
                 categories={expertData.categories}
