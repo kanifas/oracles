@@ -2,16 +2,16 @@
 import clsx from 'clsx'
 import { FC } from 'react'
 import { usePathname } from 'next/navigation'
-import Image, { StaticImageData } from 'next/image'
+import Image from 'next/image'
 import { Button, Rating, IsOnline } from '@/shared/ui'
+import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 
 interface IProps {
   id: string
-  avatar: StaticImageData
   name: string
-  sign: string
-  isOnline: boolean
-  achievements: string
+  photo: string | null
+  specialty: {id: string, name: string}
+  description: string
   compact: boolean
   withButton?: boolean
 }
@@ -19,13 +19,13 @@ interface IProps {
 const ExpertTeaser: FC<IProps> = ({
   id,
   name,
-  avatar,
-  sign,
-  isOnline,
-  achievements,
-  compact,
+  photo = defaultAvatar,
+  specialty,
+  description = '',
   withButton = true,
+  compact,
 }) => {
+
   const pathname = usePathname();
 
   return (
@@ -49,7 +49,7 @@ const ExpertTeaser: FC<IProps> = ({
         compact && 'md:row-start-1 md:row-end-3'
       )}>
         <Image
-          src={avatar}
+          src={photo}
           alt={name}
           className="rounded-[10px] w-full"
         />
@@ -76,7 +76,7 @@ const ExpertTeaser: FC<IProps> = ({
             {name}
           </h3>
           <h4 className="text-sm leading-none text-gray-500">
-            {sign}
+            {specialty?.name}
           </h4>
         </div>
 
@@ -86,7 +86,7 @@ const ExpertTeaser: FC<IProps> = ({
           md:flex
           md:justify-end
         `)}>
-          <IsOnline off={!isOnline} />
+          <IsOnline off={false} />
         </div>
       </div>
 
@@ -103,7 +103,7 @@ const ExpertTeaser: FC<IProps> = ({
       `,
         compact && 'md:col-start-2'
       )}>
-        {achievements}
+        {description?.slice(0, 50)}
 
         {withButton && (
           <div className="mt-3">

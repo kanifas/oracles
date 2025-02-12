@@ -74,11 +74,10 @@ export interface IExpert {
   photo: string | null
   name: string | null
   specialty: ISpecialty
-  categories: [ICategory]
+  categories: ICategory[]
   email: string | null
   sex: TSex | null
   birthday: string | null
-  avatar: string | null
   brief: string
   description: string
   slogan: string

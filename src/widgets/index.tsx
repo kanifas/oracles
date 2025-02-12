@@ -4,7 +4,7 @@ export { default as ServicesSliderMobile } from './servicesSlider/ServicesSlider
 export { default as ServicesSliderDesktop } from './servicesSlider/ServicesSliderDesktop'
 export { default as Trusts } from './trusts/Trusts'
 export { default as Services } from './services/Services'
-export { default as Experts } from './experts/Experts'
+export { default as ExpertsList } from './expertsList/ExpertsList'
 export { default as ExpertHero } from './expert-hero/ExpertHero'
 export { default as OurWork } from './ourWork/OurWork'
 export { default as Feedbacks } from './feedbacks/Feedbacks'

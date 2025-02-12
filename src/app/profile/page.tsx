@@ -7,7 +7,7 @@ import { useRouter, /*redirect*/ } from 'next/navigation'
 // import Image from 'next/image'
 // import loadingImage from '@/shared/assets/images/loading.svg'
 // import Skeleton from '@/widgets/client/personal/ClientPersonalSkeleton'
-import { /*useQuery, useMutation, useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
+import { /*useMutation, useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
 import {
   UserAside,
   ClientPersonal,
