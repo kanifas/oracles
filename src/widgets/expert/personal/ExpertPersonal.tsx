@@ -9,7 +9,7 @@ import { IExpert } from '@/shared/types'
 type IProps = Pick<
   IExpert,
   'name' |
-  'avatar' |
+  'photo' |
   'birthday' |
   'sex' |
   'categories' |
@@ -23,7 +23,7 @@ type IProps = Pick<
 
 const ExpertPersonal:FC<IProps> = ({
   name = '',
-  avatar = accountDefaultAvatar,
+  photo = accountDefaultAvatar,
   birthday = '',
   /*
   sex,
@@ -50,7 +50,7 @@ const ExpertPersonal:FC<IProps> = ({
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4">
           <Image
-            src={avatar}
+            src={photo}
             alt=""
             width={120}
             height={120}

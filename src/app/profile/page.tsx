@@ -7,7 +7,7 @@ import { useRouter, /*redirect*/ } from 'next/navigation'
 // import Image from 'next/image'
 // import loadingImage from '@/shared/assets/images/loading.svg'
 // import Skeleton from '@/widgets/client/personal/ClientPersonalSkeleton'
-import { /*useQuery, useMutation, useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
+import { /*useMutation, useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
 import {
   UserAside,
   ClientPersonal,
@@ -64,7 +64,7 @@ function clientProfileReducer(state: TClientProfileState, action: TClientProfile
 }
 
 const initExpertProfileState = {
-  email: null,
+  email: undefined,
   notificationMethods: []
 }
 function expertProfileReducer(state: TExpertProfileState, action: TExpertProfileAction) {
@@ -138,7 +138,7 @@ const Page = () => {
 */
   const {
     data: clientData,
-    isLoading: isClientDataLoading,
+    // isLoading: isClientDataLoading,
     // isError: isClientDataError,
     // isSuccess: isClientDataSuccess
   } = useQuery({
@@ -149,7 +149,7 @@ const Page = () => {
 
   const {
     data: expertData,
-    isLoading: isExpertDataLoading,
+    //isLoading: isExpertDataLoading,
     // isError: isExpertDataError,
     // isSuccess: isExpertDataSuccess
   } = useQuery({
@@ -157,7 +157,7 @@ const Page = () => {
     queryFn: fetchExpert,
     enabled: cookies.role === ROLE.EXPERT
   })
-
+  
   useEffect(() => {
     if (clientData) {
       clientProfileDispatch({key: 'name', value: clientData.name})
@@ -326,7 +326,7 @@ const Page = () => {
             {expertData && (
               <ExpertPersonal
                 name={expertData.name}
-                avatar={expertData.avatar}
+                photo={expertData.photo}
                 birthday={expertData.birthday}
                 sex={expertData.sex}
                 categories={expertData.categories}

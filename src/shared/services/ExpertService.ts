@@ -2,7 +2,7 @@ import { AxiosResponse } from 'axios'
 import { $api } from '../api'
 import { IExpert } from '../types'
 
-export type TExpertsResponse = Omit<IExpert, 'balance'>
+export type TExpertsResponse = Array<Omit<IExpert, 'balance'>>
 
 export class ExpertService {
   static async getExpert(): Promise<AxiosResponse<IExpert>>{

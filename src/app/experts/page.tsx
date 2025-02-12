@@ -1,7 +1,9 @@
 'use client'
-import { Experts } from '@/widgets'
-import { Filters } from "@/shared/ui";
-import { useCallback, useEffect, useState } from 'react';
+import { ExpertsList } from '@/widgets'
+import { Filters } from "@/shared/ui"
+import { useCallback, useEffect, useState } from 'react'
+import { DataService } from '@/shared/services'
+import { useQuery } from '@tanstack/react-query'
 
 import { ITag } from '@/shared/types'
 
@@ -40,6 +42,30 @@ const tagsData = [
   },
 ]
 
+const fetchSpecialities = async () => {
+  try {
+    const { data, status, statusText } = await DataService.getSpecialities()
+    if (status === 200) {
+      return data
+    }
+    throw new Error(`${status}: ${statusText}`)
+  } catch (error) {
+    return Promise.reject(error)
+  }
+}
+
+const fetchCategories = async () => {
+  try {
+    const { data, status, statusText } = await DataService.getCategories()
+    if (status === 200) {
+      return data
+    }
+    throw new Error(`${status}: ${statusText}`)
+  } catch (error) {
+    return Promise.reject(error)
+  }
+}
+
 export default function ExpertsPage() {
   const [isFilterVisible, setIsFilterVisible] = useState(false)
   const [tags, setTags] = useState<ITag[]>([])
@@ -52,6 +78,11 @@ export default function ExpertsPage() {
   const onFilterChange = useCallback((selected: ITag[]) => {
     setSelectedTags(selected)
   }, [])
+
+  const { data: specialities } = useQuery({ queryKey: ['specialities'], queryFn: fetchSpecialities })
+  const { data: categories } = useQuery({ queryKey: ['categories'], queryFn: fetchCategories })
+  console.log(specialities);
+  console.log(categories);  
 
   return (
     <div className="
@@ -83,13 +114,15 @@ export default function ExpertsPage() {
         <div className="md:hidden">
           {isFilterVisible && (
             <Filters
+              specialities={specialities || []}
+              categories={categories || []}
               tags={tags}
               onChange={onFilterChange}
             />
           )}
         </div>
 
-        <Experts
+        <ExpertsList
           className="mt-4"
           compact
           tags={selectedTags.map(item => item.tag)}
@@ -97,11 +130,10 @@ export default function ExpertsPage() {
       </div>
 
       <div className="hidden md:block">
-        <h2 className="text-lg leading-[22px] mb-5">
-          Фильтры
-        </h2>
         <Filters
           tags={tags}
+          specialities={specialities || []}
+          categories={categories || []}
           onChange={onFilterChange}
         />
       </div>

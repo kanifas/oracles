@@ -16,17 +16,17 @@ const login = async () => {
         await sdk.connect();
         console.log("Connected");
     } catch (e) {
-        console.log("Connection failed!");
+        console.log("Connection failed!", e);
     }
     try {
       //await sdk.login("username@app.account.voximplant.com","password");
         await sdk.login("user1@oracles.dmitry.n3.voximplant.com", "&aZDDuF8");
         console.log("Logged in!");
     } catch (e) {
-        console.log("Login failure!");
+        console.log("Login failure!", e);
     }
   } catch (e) {
-    console.log("SDK init failure!");
+    console.log("SDK init failure!", e);
   }
 };
 

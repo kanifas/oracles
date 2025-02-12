@@ -71,14 +71,13 @@ export type TExpertProfileAction =
 export interface IExpert {
   id: string
   phone: string
-  photo: string | null
-  name: string | null
+  photo?: string
+  name?: string
   specialty: ISpecialty
-  categories: [ICategory]
-  email: string | null
-  sex: TSex | null
-  birthday: string | null
-  avatar: string | null
+  categories: ICategory[]
+  email?: string
+  sex?: TSex
+  birthday?: string
   brief: string
   description: string
   slogan: string

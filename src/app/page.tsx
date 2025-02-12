@@ -4,7 +4,7 @@ import {
   ServicesSliderMobile,
   ServicesSliderDesktop,
   Trusts,
-  Experts,
+  ExpertsList,
   Services,
   OurWork
 } from '@/widgets'
@@ -35,7 +35,7 @@ export default async function RootPage() {
         </Link>
       </div>
 
-      <Experts className="md:grid-cols-[1fr_1fr_1fr]" />
+      <ExpertsList className="md:grid-cols-[1fr_1fr_1fr]" />
 
       <Button href="/experts" className="max-w-80 mx-auto mt-6 hidden md:block">
         Смотреть всех
