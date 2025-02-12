@@ -114,6 +114,8 @@ export default function ExpertsPage() {
         <div className="md:hidden">
           {isFilterVisible && (
             <Filters
+              specialities={specialities || []}
+              categories={categories || []}
               tags={tags}
               onChange={onFilterChange}
             />
