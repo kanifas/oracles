@@ -179,7 +179,7 @@ const Auth:FC<IProps> = ({
         {step === EStep.Phone && userType === EUserType.Client && (
           <>
             Создавая аккаунт, вы полностью соглашаетесь с{' '}
-            <Link href="/terms_of_use" className="font-bold" target="_blank">
+            <Link href="/user_agreement" className="font-bold" target="_blank">
               Условиями
             </Link> и{' '}
             <Link href="/privacy_policy" className="font-bold" target='_blank'>

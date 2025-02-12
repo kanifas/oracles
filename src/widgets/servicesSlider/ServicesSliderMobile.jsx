@@ -15,16 +15,16 @@ import slide3 from '@/shared/assets/images/slide3.svg'
 import slide4 from '@/shared/assets/images/slide4.svg'
 
 const data = [
-  {
-    id: 'd7s78f',
-    title: 'Расклады Таро',
-    subtitle: 'Онлайн-консультация',
-    image: slide1,
-    link: '/experts?tags=taro',
-    background: '#f2e8e0',
-    titleColor: '#1E1D2B',
-    subtitleColor: '#858493',
-  },
+  // {
+  //   id: 'd7s78f',
+  //   title: 'Расклады Таро',
+  //   subtitle: 'Онлайн-консультация',
+  //   image: slide1,
+  //   link: '/experts?tags=taro',
+  //   background: '#f2e8e0',
+  //   titleColor: '#1E1D2B',
+  //   subtitleColor: '#858493',
+  // },
   {
     id: 'dsf8f8',
     title: 'Матрица судьбы',
@@ -44,6 +44,16 @@ const data = [
     background: '#b59f7f',
     titleColor: '#1E1D2B',
     subtitleColor: '#FCF9F7',
+  },
+  {
+    id: 'dsf8f8',
+    title: 'Матрица судьбы',
+    subtitle: 'Онлайн-консультация',
+    image: slide2,
+    link: '/experts?tags=matrix',
+    background: '#e3d4c8',
+    titleColor: '#1E1D2B',
+    subtitleColor: '#858493',
   },
   {
     id: '4dadff',
