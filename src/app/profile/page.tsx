@@ -64,7 +64,7 @@ function clientProfileReducer(state: TClientProfileState, action: TClientProfile
 }
 
 const initExpertProfileState = {
-  email: null,
+  email: undefined,
   notificationMethods: []
 }
 function expertProfileReducer(state: TExpertProfileState, action: TExpertProfileAction) {
@@ -326,7 +326,7 @@ const Page = () => {
             {expertData && (
               <ExpertPersonal
                 name={expertData.name}
-                avatar={expertData.photo}
+                photo={expertData.photo}
                 birthday={expertData.birthday}
                 sex={expertData.sex}
                 categories={expertData.categories}

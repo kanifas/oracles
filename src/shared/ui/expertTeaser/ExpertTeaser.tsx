@@ -9,7 +9,7 @@ import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 interface IProps {
   id: string
   name: string
-  photo: string | null
+  photo?: string
   specialty: {id: string, name: string}
   description: string
   compact: boolean
