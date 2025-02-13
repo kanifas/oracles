@@ -64,6 +64,7 @@ const Header: FC = () => {
         max-w-5xl
         mx-auto
         w-full
+        px-4 md:px-0
         py-5
         flex
         items-center
