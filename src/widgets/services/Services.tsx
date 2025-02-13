@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { Button } from '@/shared/ui'
-import { Card } from '@/shared/ui'
+import { ServicesCard } from '@/shared/ui'
 import img5 from '@/shared/assets/images/img5.svg'
 import img6 from '@/shared/assets/images/img6.svg'
 import img7 from '@/shared/assets/images/img7.svg'
@@ -29,9 +29,9 @@ const Services: FC<IProps> = ({ className = '' }) => {
           font-bold text-brand-black
         "
       >
-        <Card
+        <ServicesCard
           tag="taro"
-          text="Таро"
+          text="Карты"
           textPosition="bottom"
           color="#F2E8E0"
           image={img5}
@@ -39,7 +39,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           imagePosition={['5px', '10px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
-        <Card
+        <ServicesCard
           tag="astrology"
           text="Астрология"
           color="#EBE6F1"
@@ -47,7 +47,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           imagePosition={['center', 'auto', 'auto', 'center']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
-        <Card
+        <ServicesCard
           tag="matrix"
           text="Матрица судьбы"
           color="#897D9B"
@@ -57,7 +57,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           imagePosition={['20px', '20px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
-        <Card
+        <ServicesCard
           tag="numerology"
           text="Нумерология"
           color="#BAB2A6"
@@ -66,7 +66,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           imagePosition={['25px', '25px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
-        <Card
+        <ServicesCard
           tag="runes"
           text="Руны"
           color="#EBE6F1"
@@ -74,7 +74,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           imagePosition={['16px', '16px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
-        <Card
+        <ServicesCard
           tag="psychosomatics"
           text="Психосоматика"
           color="#AAA195"
@@ -83,7 +83,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           imagePosition={['auto', '16px', '12px', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
-        <Card
+        <ServicesCard
           tag="natal"
           text="Натальная карта"
           color="#9F9EC0"
@@ -93,7 +93,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
           imagePosition={['10px', '10px', 'auto', 'auto']}
           className='aspect-square text-xl md:text-[28px] leading-5 md:leading-[30px] font-medium md:font-bold'
         />
-        <Card
+        <ServicesCard
           tag="blocks"
           text="Диагностика и снятие блоков"
           color="#E1D1C5"
