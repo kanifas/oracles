@@ -1,7 +1,7 @@
 export { default as Hero } from './hero/Hero'
 export { default as Divider } from './divider/Divider'
 export { default as Button } from './button/Button'
-export { default as Card } from './card/Card'
+export { default as ServicesCard } from './servicesCard/ServicesCard'
 export { default as ExpertTeaser } from './expertTeaser/ExpertTeaser'
 export { default as Rating } from './rating/Rating'
 export { default as IsOnline } from './isOnline/IsOnline'

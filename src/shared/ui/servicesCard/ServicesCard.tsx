@@ -16,7 +16,7 @@ interface IProps {
   imageMaxWidth?: string
 }
 
-const Card: FC<IProps> = ({
+const ServicesCard: FC<IProps> = ({
   tag,
   text,
   color,
@@ -83,4 +83,4 @@ const Card: FC<IProps> = ({
   )
 }
 
-export default Card
+export default ServicesCard
