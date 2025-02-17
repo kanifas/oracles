@@ -7,7 +7,7 @@ import {
   GetConsultMobile,
 } from '@/shared/ui'
 import Image from 'next/image'
-import rune1 from '@/shared/assets/images/rune-taro.svg'
+// import rune1 from '@/shared/assets/images/rune-taro.svg'
 import rune2 from '@/shared/assets/images/rune-rune.svg'
 import rune3 from '@/shared/assets/images/rune-psyho.svg'
 // import Test from './Test'
@@ -35,12 +35,6 @@ export default async function ExpertsPage({
         <div className="flex md:hidden mt-8 gap-5 text-[#858493]">
           <div>
             <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
-              <Image src={rune1} alt="" />
-            </div>
-            таролог
-          </div>
-          <div>
-            <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
               <Image src={rune2} alt="" />
             </div>
             рунолог
@@ -59,7 +53,7 @@ export default async function ExpertsPage({
           leading-5
           font-serif
         ">
-          “К таро я пришла в поисках ответов. Карты спасли меня!”
+          “К картам я пришла в поисках ответов. Карты спасли меня!”
         </h2>
 
         <Hello/>
@@ -73,8 +67,8 @@ export default async function ExpertsPage({
         ">
           О себе
         </h2>
-        <p className="text-base mb-3 leading-[19px]">Практический опыт более 10 лет. Имею классическое психологическое образование и в своей работе использую знания Таро, рун, магии, психологии и психотехник из НЛП.</p>
-        <p className="text-base mb-3 leading-[19px]">С удовольствием сделаю для Вас расклады на Таро, а также метафорических или коучинговых колодах. На консультации вы получите не только диагностику значения вопроса, но и наиболее благоприятные вариант решения.</p>
+        <p className="text-base mb-3 leading-[19px]">Практический опыт более 10 лет. Имею классическое психологическое образование и в своей работе использую знания Карт, рун, магии, психологии и психотехник из НЛП.</p>
+        <p className="text-base mb-3 leading-[19px]">С удовольствием сделаю для Вас расклады на Картах, а также метафорических или коучинговых колодах. На консультации вы получите не только диагностику значения вопроса, но и наиболее благоприятные вариант решения.</p>
 
         <h2 className="
           mt-8

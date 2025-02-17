@@ -1,62 +1,20 @@
 'use client'
 import { ExpertsList } from '@/widgets'
-import { Filters } from "@/shared/ui"
+import { ExpertsFilter } from "@/shared/ui"
 import { useCallback, useEffect, useState } from 'react'
 import { DataService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
+import {
+  ISpecialty,
+  ICategory,
+  EFilterDivsType,
+  TFilterData,
+  TFilterState,
+} from '@/shared/types'
 
-import { ITag } from '@/shared/types'
-
-const tagsData = [
-  {
-    tag: 'taro',
-    name: 'Таро'
-  },
-  {
-    tag: 'astrology',
-    name: 'Астрология'
-  },
-  {
-    tag: 'runes',
-    name: 'Руны'
-  },
-  {
-    tag: 'numerology',
-    name: 'Нумерология'
-  },
-  {
-    tag: 'matrix',
-    name: 'Матрица судьбы'
-  },
-  {
-    tag: 'psychosomatics',
-    name: 'Психосоматика'
-  },
-  {
-    tag: 'natal',
-    name: 'Натальная карта'
-  },
-  {
-    tag: 'blocks',
-    name: 'Диагностика и снятие блоков'
-  },
-]
-
-const fetchSpecialities = async () => {
+const fetchMeta = async () => {
   try {
-    const { data, status, statusText } = await DataService.getSpecialities()
-    if (status === 200) {
-      return data
-    }
-    throw new Error(`${status}: ${statusText}`)
-  } catch (error) {
-    return Promise.reject(error)
-  }
-}
-
-const fetchCategories = async () => {
-  try {
-    const { data, status, statusText } = await DataService.getCategories()
+    const { data, status, statusText } = await DataService.fetchMeta()
     if (status === 200) {
       return data
     }
@@ -68,21 +26,30 @@ const fetchCategories = async () => {
 
 export default function ExpertsPage() {
   const [isFilterVisible, setIsFilterVisible] = useState(false)
-  const [tags, setTags] = useState<ITag[]>([])
-  const [selectedTags, setSelectedTags] = useState<ITag[]>([])
+  const [initFilterData, setInitFilterData] = useState<TFilterData>([])
+  const [filterState, setFilterState] = useState<TFilterState>({
+    [EFilterDivsType.specialities]: [],
+    [EFilterDivsType.categories]: [],
+  })
+  const { data: meta } = useQuery({ queryKey: ['meta'], queryFn: fetchMeta })
 
   useEffect(() => {
-    setTags(tagsData)
-  }, [])
+    if (meta) {
+      const specialities = meta.specialities.map(({id, name}) => ({id, name}))
+      const categories = meta.specialities[0].categories.map(({id, name}) => ({id, name}))
+      setInitFilterData([
+        {title: 'Специальности', values: specialities, type: EFilterDivsType.specialities},
+        {title: 'Категории', values: categories, type: EFilterDivsType.categories},
+      ])
+    }
+  }, [meta])
 
-  const onFilterChange = useCallback((selected: ITag[]) => {
-    setSelectedTags(selected)
+  const onFilterChange = useCallback((newFilterState: {
+    [EFilterDivsType.specialities]: ISpecialty[],
+    [EFilterDivsType.categories]: ICategory[],
+  }) => {
+    setFilterState(newFilterState)
   }, [])
-
-  const { data: specialities } = useQuery({ queryKey: ['specialities'], queryFn: fetchSpecialities })
-  const { data: categories } = useQuery({ queryKey: ['categories'], queryFn: fetchCategories })
-  console.log(specialities);
-  console.log(categories);  
 
   return (
     <div className="
@@ -98,7 +65,7 @@ export default function ExpertsPage() {
           mb-4
         ">
           <h1 className="
-            text-xl
+            text-[28px]
             font-serif
           ">
             Каталог экспертов
@@ -113,10 +80,8 @@ export default function ExpertsPage() {
 
         <div className="md:hidden">
           {isFilterVisible && (
-            <Filters
-              specialities={specialities || []}
-              categories={categories || []}
-              tags={tags}
+            <ExpertsFilter
+              data={initFilterData}
               onChange={onFilterChange}
             />
           )}
@@ -125,15 +90,13 @@ export default function ExpertsPage() {
         <ExpertsList
           className="mt-4"
           compact
-          tags={selectedTags.map(item => item.tag)}
+          tags={[]}
         />
       </div>
 
       <div className="hidden md:block">
-        <Filters
-          tags={tags}
-          specialities={specialities || []}
-          categories={categories || []}
+        <ExpertsFilter
+          data={initFilterData}
           onChange={onFilterChange}
         />
       </div>
