@@ -217,7 +217,6 @@ const ServicesSlider = ({ className = '' }) => {
                     title={title}
                     subtitle={subtitle}
                     image={image}
-                    link={link}
                   />
                 </div>
               )

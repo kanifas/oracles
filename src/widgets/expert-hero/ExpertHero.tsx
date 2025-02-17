@@ -67,7 +67,7 @@ export const ExpertHero = () => {
                 <Image src={rune1} alt="" />
               </div>
               <span className="">
-                таролог
+                Астролог
               </span>
             </div>
             <div>

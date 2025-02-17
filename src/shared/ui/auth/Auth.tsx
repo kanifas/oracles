@@ -83,11 +83,6 @@ const Auth:FC<IProps> = ({
         throw new Error('Ошибка')
       }
 
-      /********** TEMP **********/
-      // const getCodeResult = await axios.post(API.GET_CODE, {phone}, {withCredentials: true})
-      // setHelpText(getCodeResult.data)
-      /********** /TEMP **********/
-
       timerRef.current = window.setInterval(() => {
         setSeconds(seconds => {
           if (seconds-1 < 0) {
@@ -134,7 +129,7 @@ const Auth:FC<IProps> = ({
   }, [phone, onComplete, router, setCookie])
 
   const onKeyDownPhone = (event: KeyboardEvent) => {
-    if (event.code === 'Enter' && !buttonDisabled) {
+    if ((event.code === 'Enter' || event.code === 'NumpadEnter') && !buttonDisabled) {
       onGetCodeClick()
     }
   }

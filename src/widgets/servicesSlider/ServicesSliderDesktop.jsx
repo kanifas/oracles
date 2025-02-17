@@ -33,7 +33,8 @@ const data = [
     title: 'Матрица судьбы',
     subtitle: 'Онлайн-консультация',
     image: slide2,
-    link: '/experts?tags=matrix',
+    // link: '/experts?tags=matrix',
+    link: '/profile',
     background: '#e3d4c8',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
@@ -43,7 +44,8 @@ const data = [
     title: 'Натальная карта',
     subtitle: 'Онлайн-консультация',
     image: slide3,
-    link: '/experts?tags=natal',
+    //link: '/experts?tags=natal',
+    link: '/profile',
     background: '#b59f7f',
     titleColor: '#1E1D2B',
     subtitleColor: '#FCF9F7',
@@ -53,7 +55,8 @@ const data = [
     title: 'Матрица судьбы',
     subtitle: 'Онлайн-консультация',
     image: slide2,
-    link: '/experts?tags=matrix',
+    //link: '/experts?tags=matrix',
+    link: '/profile',
     background: '#e3d4c8',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
@@ -63,7 +66,8 @@ const data = [
     title: 'Астрология',
     subtitle: 'Онлайн-консультация',
     image: slide4,
-    link: '/experts?tags=astro',
+    //link: '/experts?tags=astro',
+    link: '/profile',
     background: '#1e1d2b',
     titleColor: '#FCF9F7',
     subtitleColor: '#858493',
@@ -178,7 +182,6 @@ const ServicesSliderDesktop = ({ className = '' }) => {
                     title={title}
                     subtitle={subtitle}
                     image={image}
-                    link={link}
                   />
                 </div>
               )

@@ -4,11 +4,12 @@ import { FC, memo } from 'react'
 import { ExpertTeaser } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
+import { TFilterState } from '@/shared/types'
 
 interface IProps {
   className?: string
   compact?: boolean
-  tags?: string[]
+  filterState?: TFilterState
 }
 
 const fetchExpertsList = async () => {
@@ -23,10 +24,10 @@ const fetchExpertsList = async () => {
   }
 }
 
-const Experts: FC<IProps> = ({
+const ExpertsList: FC<IProps> = ({
   className = '',
   compact = false,
-  //tags = [],
+  filterState,
 }) => {
   const {
     data,
@@ -37,7 +38,9 @@ const Experts: FC<IProps> = ({
     queryKey: ['expertsList'],
     queryFn: fetchExpertsList,
   })
-
+  console.log(data)
+  console.log(filterState)
+  
   return (
     <div className={clsx(`
       grid
@@ -68,4 +71,4 @@ const Experts: FC<IProps> = ({
   )
 }
 
-export default memo(Experts)
+export default memo(ExpertsList)

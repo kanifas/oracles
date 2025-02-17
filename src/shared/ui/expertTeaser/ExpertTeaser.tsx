@@ -1,8 +1,9 @@
-"use client"
+'use client'
 import clsx from 'clsx'
 import { FC } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
+import { ISpecialty } from '@/shared/types'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 
@@ -10,7 +11,7 @@ interface IProps {
   id: string
   name: string
   photo?: string
-  specialty: {id: string, name: string}
+  specialty: ISpecialty
   description: string
   compact: boolean
   withButton?: boolean
@@ -25,7 +26,6 @@ const ExpertTeaser: FC<IProps> = ({
   withButton = true,
   compact,
 }) => {
-
   const pathname = usePathname();
 
   return (
@@ -86,7 +86,7 @@ const ExpertTeaser: FC<IProps> = ({
           md:flex
           md:justify-end
         `)}>
-          <IsOnline off={false} />
+          <IsOnline off={true} />
         </div>
       </div>
 

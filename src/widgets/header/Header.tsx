@@ -2,7 +2,7 @@
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { useCookies } from 'react-cookie'
-import { FC, useState, useEffect } from 'react'
+import { FC, useState, /*useEffect*/ } from 'react'
 import Image from "next/image"
 import Link from 'next/link'
 import logo from '@/shared/assets/images/logo.svg'
@@ -17,45 +17,11 @@ const Header: FC = () => {
   const pathname = usePathname()
   const router = useRouter()
   const [cookies, /*setCookie, removeCookie*/] = useCookies(['role'])
-  const [role, setRole] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [avatar, /*setAvatar*/] = useState(defaultAvatar)
 
-  useEffect(() => {
-    if (cookies.role === ROLE.CLIENT) {
-      const fetchClient = async () => {
-        // try {
-        //   const res = await fetch(API.GET_CLIENT_AVATAR, {credentials: 'include'})
-        //   console.log('=================== Client avatar ======================');  
-        //   console.log(res);
-        //   const blob = await res.blob()
-        //   const imageUrl = window.URL.createObjectURL(blob);
-        //   //setAvatar(imageUrl)
-        // } catch(err) {
-        //   console.log('=================== Error client avatar ======================');
-        //   console.log(err);
-        // }
-      }
-      fetchClient()
-    }
-    
-    if (cookies.role === ROLE.EXPERT) {
-      // const fetchExpert = async () => {
-      //   try {
-      //     const res = await fetch(API.GET_EXPERT_AVATAR)
-      //     const data = await res.json()
-      //     console.log('=================== Expert Data ======================');        
-      //     console.log(res)
-      //   } catch(err) {
-      //     console.log('=================== Error expert data ======================');        
-      //     console.log(err);
-      //   }
-      // }
-      // fetchExpert()
-    }
 
-    setRole(cookies.role)
-  }, [cookies])
+  const isAuthorized = cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT
 
   return (
     <>
@@ -104,24 +70,25 @@ const Header: FC = () => {
         </nav>
 
         <div className="flex gap-4">
-          {role !== ROLE.CLIENT && role !== ROLE.EXPERT && (
+          {!isAuthorized && (
             <Button
               compact
               inline
               secondary
-              onClick={() => setIsModalOpen(true)}
+              // onClick={() => setIsModalOpen(true)}
+              href='/login'
             >
               Личный кабинет
             </Button>
           )}
 
-          {(role === ROLE.CLIENT || role === ROLE.EXPERT) && (
+          {isAuthorized && (
             <>
               <Button
                 compact
                 inline
                 secondary
-                onClick={() => router.push(ROUTS.PROFILE)}
+                href={ROUTS.PROFILE}
               >
                 Профиль
               </Button>
