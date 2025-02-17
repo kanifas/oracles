@@ -68,7 +68,7 @@ const data = [
     image: slide4,
     //link: '/experts?tags=astro',
     link: '/profile',
-    background: '#1e1d2b',
+    background: '#5A596D',
     titleColor: '#FCF9F7',
     subtitleColor: '#858493',
   }
@@ -190,7 +190,7 @@ const ServicesSliderDesktop = ({ className = '' }) => {
         </Slider>
       </div>
 
-      <Button className="max-w-80 mx-auto mt-6">
+      <Button className="max-w-80 mx-auto mt-10" href="/profile">
         Получить консультацию
       </Button>
     </div>

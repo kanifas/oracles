@@ -38,8 +38,9 @@ const ExpertsList: FC<IProps> = ({
     queryKey: ['expertsList'],
     queryFn: fetchExpertsList,
   })
+
   console.log(data)
-  console.log(filterState)
+  
   
   return (
     <div className={clsx(`

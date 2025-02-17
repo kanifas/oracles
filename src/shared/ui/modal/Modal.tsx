@@ -37,8 +37,8 @@ const Modal:FC<IProps> = ({
         top-0
         w-screen
         h-screen
-        bg-black
-        bg-opacity-60
+        bg-[#433952]
+        bg-opacity-80
         z-50
       "
     >

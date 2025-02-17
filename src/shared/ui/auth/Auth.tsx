@@ -164,8 +164,11 @@ const Auth:FC<IProps> = ({
 
       <Button
         className="mt-4 mb-8"
+        secondary
+        compact
         disabled={buttonDisabled}
         onClick={onGetCodeClick}
+        
       >
         {step === EStep.Phone ? 'Получить код в СМС' : 'Запросить код снова'}
       </Button>
@@ -197,7 +200,7 @@ const Auth:FC<IProps> = ({
 
       {step === EStep.Phone && (
         <div
-          className="text-sienna cursor-pointer text-center font-semibold"
+          className="text-[#6D974C] cursor-pointer text-center font-semibold"
           onClick={toggleUserType}
         >
           {userType === EUserType.Client ? 'Войти как эксперт' : 'Войти как пользователь сервиса'}

@@ -36,7 +36,7 @@ const Services: FC<IProps> = ({ className = '' }) => {
 
   return (
     <div className={className}>
-      <h2 className="text-xl md:text-2xl font-serif mb-4">Выберите направление</h2>
+      <h2 className="text-xl md:text-[28px] font-serif mb-[25px]">Выберите направление</h2>
 
       <div
         className="

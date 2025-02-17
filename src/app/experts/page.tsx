@@ -62,11 +62,12 @@ export default function ExpertsPage() {
         <div className="
           flex
           justify-between
-          mb-4
+          mb-[18px]
         ">
           <h1 className="
             text-[28px]
             font-serif
+            leading-none
           ">
             Каталог экспертов
           </h1>
@@ -90,11 +91,11 @@ export default function ExpertsPage() {
         <ExpertsList
           className="mt-4"
           compact
-          tags={[]}
+          filterState={filterState}
         />
       </div>
 
-      <div className="hidden md:block">
+      <div className="hidden md:block pt-2">
         <ExpertsFilter
           data={initFilterData}
           onChange={onFilterChange}

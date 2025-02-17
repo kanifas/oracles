@@ -91,7 +91,7 @@ const ExpertsFilter:FC<IProps> = ({
       setSelected(selectedState => {
         return {
           ...selectedState,
-          [type]: [selectedState[type].filter(i => i.id !== item.id)]
+          [type]: selectedState[type].filter(i => i.id !== item.id)
         }
       })
     }
@@ -106,7 +106,7 @@ const ExpertsFilter:FC<IProps> = ({
       {data && (
         data.map(({ title, values, type }) => (
           <div key={type}>
-            <h2  className="text-lg leading-[22px] mb-5">
+            <h2  className="text-lg leading-none mb-[18px]">
               {title}
             </h2>
 
