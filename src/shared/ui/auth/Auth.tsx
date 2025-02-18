@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { /*API,*/ ROUTS } from '@/shared/const'
+import { /*API,*/ ROUTS } from '@/shared/constants/constants'
 
 enum EUserType {
   Client = 'client',
@@ -83,11 +83,6 @@ const Auth:FC<IProps> = ({
         throw new Error('Ошибка')
       }
 
-      /********** TEMP **********/
-      // const getCodeResult = await axios.post(API.GET_CODE, {phone}, {withCredentials: true})
-      // setHelpText(getCodeResult.data)
-      /********** /TEMP **********/
-
       timerRef.current = window.setInterval(() => {
         setSeconds(seconds => {
           if (seconds-1 < 0) {
@@ -134,7 +129,7 @@ const Auth:FC<IProps> = ({
   }, [phone, onComplete, router, setCookie])
 
   const onKeyDownPhone = (event: KeyboardEvent) => {
-    if (event.code === 'Enter' && !buttonDisabled) {
+    if ((event.code === 'Enter' || event.code === 'NumpadEnter') && !buttonDisabled) {
       onGetCodeClick()
     }
   }
@@ -169,8 +164,11 @@ const Auth:FC<IProps> = ({
 
       <Button
         className="mt-4 mb-8"
+        secondary
+        compact
         disabled={buttonDisabled}
         onClick={onGetCodeClick}
+        
       >
         {step === EStep.Phone ? 'Получить код в СМС' : 'Запросить код снова'}
       </Button>
@@ -202,7 +200,7 @@ const Auth:FC<IProps> = ({
 
       {step === EStep.Phone && (
         <div
-          className="text-sienna cursor-pointer text-center font-semibold"
+          className="text-[#6D974C] cursor-pointer text-center font-semibold"
           onClick={toggleUserType}
         >
           {userType === EUserType.Client ? 'Войти как эксперт' : 'Войти как пользователь сервиса'}

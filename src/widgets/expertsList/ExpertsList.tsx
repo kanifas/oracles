@@ -4,11 +4,12 @@ import { FC, memo } from 'react'
 import { ExpertTeaser } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
+import { TFilterState } from '@/shared/types'
 
 interface IProps {
   className?: string
   compact?: boolean
-  tags?: string[]
+  filterState?: TFilterState
 }
 
 const fetchExpertsList = async () => {
@@ -23,14 +24,17 @@ const fetchExpertsList = async () => {
   }
 }
 
-const Experts: FC<IProps> = ({
+const ExpertsList: FC<IProps> = ({
   className = '',
   compact = false,
-  //tags = [],
+  filterState = {
+    specialities: [],
+    categories: [],
+  },
 }) => {
   const {
-    data,
-    // isLoading,
+    data = [],
+    //isLoading,
     //isError: isExpertDataError,
     //isSuccess: isExpertDataSuccess
   } = useQuery({
@@ -38,6 +42,23 @@ const Experts: FC<IProps> = ({
     queryFn: fetchExpertsList,
   })
 
+  let filteredData = [...data]
+  
+  if (filterState.specialities.length > 0) {
+    filteredData = filteredData.filter(({ specialty }) => {
+      if (!specialty) return false;
+      return filterState.specialities.find(filterSpeciality => specialty.name === filterSpeciality.name)
+    })
+  }
+
+  if (filterState.categories.length > 0) {
+    const s1 = new Set(filterState.categories.map(item => item.name))
+    filteredData = filteredData.filter(({ categories }) => {
+      const s2 = new Set(categories.map(item => item.name))
+      return s1.intersection(s2).size > 0
+    })
+  }
+  
   return (
     <div className={clsx(`
       grid
@@ -45,7 +66,7 @@ const Experts: FC<IProps> = ({
     `,
       className
     )}>
-      {data?.map(({
+      {filteredData.map(({
         id,
         name,
         photo,
@@ -68,4 +89,4 @@ const Experts: FC<IProps> = ({
   )
 }
 
-export default memo(Experts)
+export default memo(ExpertsList)

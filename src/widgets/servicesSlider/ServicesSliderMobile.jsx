@@ -61,7 +61,7 @@ const data = [
     subtitle: 'Онлайн-консультация',
     image: slide4,
     link: '/experts?tags=astro',
-    background: '#1e1d2b',
+    background: '#5A596D',
     titleColor: '#FCF9F7',
     subtitleColor: '#858493',
   },
@@ -217,7 +217,6 @@ const ServicesSlider = ({ className = '' }) => {
                     title={title}
                     subtitle={subtitle}
                     image={image}
-                    link={link}
                   />
                 </div>
               )
@@ -226,7 +225,7 @@ const ServicesSlider = ({ className = '' }) => {
         </Slider>
       </div>
 
-      <Button className="max-w-80 mx-auto mt-6">
+      <Button className="max-w-80 mx-auto mt-6" href="/profile">
         Получить консультацию
       </Button>
     </div>

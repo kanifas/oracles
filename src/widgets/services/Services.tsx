@@ -1,4 +1,6 @@
-import { FC } from 'react'
+'use client'
+import { FC, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/shared/ui'
 import { ServicesCard } from '@/shared/ui'
 import img5 from '@/shared/assets/images/img5.svg'
@@ -14,10 +16,27 @@ interface IProps {
   className?: string
 }
 
+function getRandomInt(min: number, max: number) {
+  const minCeiled = Math.ceil(min)
+  const maxFloored = Math.floor(max)
+  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled)
+}
+
 const Services: FC<IProps> = ({ className = '' }) => {
+  const router = useRouter()
+  const [isButtonProcess, setIsButtonProcess] = useState(false)
+
+  const randomChoose = async () => {
+    setIsButtonProcess(true)
+    await new Promise((r) => {setTimeout(r, 500)})
+    const list = ['taro', 'astrology', 'matrix', 'numerology', 'runes', 'psychosomatics', 'natal', 'blocks']
+    const index = getRandomInt(0, list.length)
+    router.push(`/experts?tags=${list[index]}`)
+  }
+
   return (
     <div className={className}>
-      <h2 className="text-xl md:text-2xl font-serif mb-4">Выберите направление</h2>
+      <h2 className="text-xl md:text-[28px] font-serif mb-[25px]">Выберите направление</h2>
 
       <div
         className="
@@ -105,7 +124,12 @@ const Services: FC<IProps> = ({ className = '' }) => {
 
       <p className="text-gray-400 text-center mt-4">Не знаешь, что выбрать?</p>
 
-      <Button secondary className="max-w-80 mx-auto mt-6">
+      <Button
+        secondary
+        process={isButtonProcess}
+        className="max-w-80 mx-auto mt-6"
+        onClick={randomChoose}
+      >
         Доверься судьбе
       </Button>
     </div>

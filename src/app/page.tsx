@@ -9,22 +9,22 @@ import {
   OurWork
 } from '@/widgets'
 
-export default async function RootPage() {
+export default async function RootPage() { 
   return (
     <>
       <Divider />
 
       <Hero />
 
-      <ServicesSliderMobile className="mt-5 md:mt-9 md:hidden" />
-      <ServicesSliderDesktop className="mt-5 md:mt-9 hidden md:block" />
+      <ServicesSliderMobile className="mt-5 md:mt-[38px] md:hidden" />
+      <ServicesSliderDesktop className="mt-5 md:mt-[38px] hidden md:block" />
 
       {/* Нам доверяют потому что */}
-      <Trusts className="mt-13" />
+      <Trusts className="mt-10" />
 
       {/* Эксперты онлайн */}
-      <div className="flex justify-between mb-4 mt-13">
-        <h2 className="text-xl md:text-2xl font-serif">Эксперты онлайн</h2>
+      <div className="flex justify-between mb-[25px] mt-10">
+        <h2 className="text-xl md:text-[28px] font-serif">Эксперты онлайн</h2>
         <Link href="/experts" className="
           hover:underline
           text-sienna
@@ -34,18 +34,17 @@ export default async function RootPage() {
           Смотреть всех
         </Link>
       </div>
-
       <ExpertsList className="md:grid-cols-[1fr_1fr_1fr]" />
 
-      <Button href="/experts" className="max-w-80 mx-auto mt-6 hidden md:block">
+      <Button href="/experts" className="max-w-80 mx-auto mt-10 hidden md:block">
         Смотреть всех
       </Button>
 
       {/* Направления */}
-      <Services className="mt-13" />
+      <Services className="mt-10" />
 
       {/* Как мы работаем */}
-      <OurWork className="mt-13" />
+      <OurWork className="mt-10" />
     </>
   );
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { FC, useState, memo } from 'react'
-import { NOTIFICTATION_METHOD } from '@/shared/const'
+import { NOTIFICTATION_METHOD } from '@/shared/constants/constants'
 
 interface IProps {
   defaultValues: string[]

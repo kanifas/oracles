@@ -9,19 +9,31 @@ export interface IFeedback {
   avatar?: string | StaticImageData
 }
 
-export interface ITag {
-  tag: string
-  name: string
-}
-
 export interface ISpecialty {
-  id: string
+  id: number
   name: string
 }
 
 export interface ICategory {
-  id: string
+  id: number
   name: string
+}
+
+export interface ITag {
+  id: number
+  name: string
+}
+
+export interface IMeta {
+  specialities: Array<
+    ISpecialty & {
+      categories: Array<
+        ICategory & {
+          tags: ITag[]
+        }
+      >
+    }
+  >
 }
 
 export type TSex = 'MALE' | 'FEMALE'
@@ -75,6 +87,7 @@ export interface IExpert {
   name?: string
   specialty: ISpecialty
   categories: ICategory[]
+  //tags: ITag[]
   email?: string
   sex?: TSex
   birthday?: string
@@ -106,5 +119,24 @@ export interface IExpert {
     }
   ]
 }
+
+export enum EFilterDivsType {
+  specialities = 'specialities',
+  categories = 'categories',
+}
+
+export type TFilterData = Array<
+  {
+    title: string
+    values: (ISpecialty | ICategory)[]
+    type: EFilterDivsType.specialities | EFilterDivsType.categories
+  }
+>
+
+export type TFilterState = {
+  [EFilterDivsType.specialities]: ISpecialty[]
+  [EFilterDivsType.categories]: ICategory[]
+}
+
 
 export type TRole = 'CLIENT' | 'EXPERT'

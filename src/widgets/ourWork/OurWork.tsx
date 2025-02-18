@@ -27,7 +27,7 @@ const data = [
 const OurWork: FC<IProps> = ({ className = '' }) => {
   return (
     <div className={className}>
-      <h2 className="text-xl md:text-2xl font-serif mb-4">
+      <h2 className="text-xl md:text-[28px] font-serif mb-4">
         Как мы работаем
       </h2>
 
@@ -49,10 +49,10 @@ const OurWork: FC<IProps> = ({ className = '' }) => {
                 md:w-[241px]
               "
             >
-              <h3 className="text-lg leading-none font-serif font-bold mb-3">
+              <h3 className="text-[22px] leading-none font-serif font-bold mb-3">
                 {item.title}
               </h3>
-              <p className="text-gray-500 text-base leading-[18px]">
+              <p className="text-gray-500 text-base leading-[20px]">
                 {item.description}
               </p>
             </div>
@@ -62,7 +62,7 @@ const OurWork: FC<IProps> = ({ className = '' }) => {
       </div>
 
 
-      <Button className="max-w-80 mx-auto mt-6">
+      <Button className="max-w-80 mx-auto mt-10" href="/profile">
         Получить консультацию
       </Button>
     </div>
