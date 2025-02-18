@@ -27,11 +27,14 @@ const fetchExpertsList = async () => {
 const ExpertsList: FC<IProps> = ({
   className = '',
   compact = false,
-  filterState,
+  filterState = {
+    specialities: [],
+    categories: [],
+  },
 }) => {
   const {
-    data,
-    // isLoading,
+    data = [],
+    //isLoading,
     //isError: isExpertDataError,
     //isSuccess: isExpertDataSuccess
   } = useQuery({
@@ -39,8 +42,22 @@ const ExpertsList: FC<IProps> = ({
     queryFn: fetchExpertsList,
   })
 
-  console.log(data)
+  let filteredData = [...data]
   
+  if (filterState.specialities.length > 0) {
+    filteredData = filteredData.filter(({ specialty }) => {
+      if (!specialty) return false;
+      return filterState.specialities.find(filterSpeciality => specialty.name === filterSpeciality.name)
+    })
+  }
+
+  if (filterState.categories.length > 0) {
+    const s1 = new Set(filterState.categories.map(item => item.name))
+    filteredData = filteredData.filter(({ categories }) => {
+      const s2 = new Set(categories.map(item => item.name))
+      return s1.intersection(s2).size > 0
+    })
+  }
   
   return (
     <div className={clsx(`
@@ -49,7 +66,7 @@ const ExpertsList: FC<IProps> = ({
     `,
       className
     )}>
-      {data?.map(({
+      {filteredData.map(({
         id,
         name,
         photo,

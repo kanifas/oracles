@@ -1,6 +1,6 @@
 import Image from "next/image";
 import logoIcon from './logo-icon.svg'
-import logoWord from './logo-word.svg'
+// import logoWord from './logo-word.svg'
 
 const Hero = () => {
   return (

@@ -9,7 +9,7 @@ import {
   OurWork
 } from '@/widgets'
 
-export default async function RootPage() {  
+export default async function RootPage() { 
   return (
     <>
       <Divider />

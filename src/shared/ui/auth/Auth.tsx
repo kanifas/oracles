@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { /*API,*/ ROUTS } from '@/shared/const'
+import { /*API,*/ ROUTS } from '@/shared/constants/constants'
 
 enum EUserType {
   Client = 'client',
