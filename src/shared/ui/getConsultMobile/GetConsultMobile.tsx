@@ -47,7 +47,7 @@ const GetConsultMobile = () => {
             name="Марина Лунная"
             description=''
             compact
-            specialty={{id: '725472', name: 'Tarolog'}}
+            specialty={{id: 725472, name: 'Tarolog'}}
             withButton={false}
           />
         </div>
