@@ -11,7 +11,7 @@ import { usePathname } from 'next/navigation'
 
 import { Modal, Auth, Button } from '@/shared/ui'
 
-import { /*API,*/ ROLE, ROUTS } from '@/shared/const'
+import { /*API,*/ ROLE, ROUTS } from '@/shared/constants/constants'
 
 const Header: FC = () => {
   const pathname = usePathname()

@@ -13,7 +13,7 @@ interface IProps {
 const Trusts: FC<IProps> = ({ className = '' }) => {
   return (
     <div className={className}>
-      <h2 className="text-xl md:text-2xl font-serif mb-4">Нам доверяют потому что:</h2>
+      <h2 className="text-xl md:text-[28px] font-serif mb-[25px]">Нам доверяют потому что:</h2>
 
       <div
         className="
@@ -201,7 +201,7 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
         </div>
       </div>
 
-      <Button className="max-w-80 mx-auto mt-6">
+      <Button className="max-w-80 mx-auto mt-10" href="/profile">
         Получить консультацию
       </Button>
     </div>

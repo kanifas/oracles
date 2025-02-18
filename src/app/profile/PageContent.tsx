@@ -31,7 +31,7 @@ import { ClientService, ExpertService } from '@/shared/services'
 import {
   USER_NAV_LINKS,
   ROLE,
-} from '@/shared/const'
+} from '@/shared/constants/constants'
 import {
   TClientProfileAction,
   TClientProfileState,

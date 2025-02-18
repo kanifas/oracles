@@ -1,6 +1,6 @@
 import Image from "next/image";
 import logoIcon from './logo-icon.svg'
-import logoWord from './logo-word.svg'
+// import logoWord from './logo-word.svg'
 
 const Hero = () => {
   return (
@@ -13,31 +13,30 @@ const Hero = () => {
       rounded-[10px]
       hidden
     ">
-      <div className="text-center py-[8%]">
+      <div className="text-center pt-[43px] pb-[36px]">
         <Image
           src={logoIcon}
           alt="logotip"
-          width={61}
-          height={60}
+          width={169}
+          height={190}
           priority
           className="inline-block mb-[10px]"
         />
-        <br/>
-        <Image
+        {/* <Image
           src={logoWord}
           alt="logotip"
           width={134}
           height={21}
           priority
           className="inline-block"
-        />
+        /> */}
 
         <h1 className="
           text-[#1E1D2B]
           font-serif
           text-base
           leading-5
-          mt-8
+          mt-5
           max-w-96
           w-full
           mx-auto

@@ -1,18 +1,15 @@
 import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
 
-export function middleware(request: Request) {
-  const url = new URL(request.url)
-  const origin = url.origin
-  const pathname = url.pathname
-  const requestHeaders = new Headers(request.headers)
-
-  requestHeaders.set('x-url', request.url)
-  requestHeaders.set('x-origin', origin)
-  requestHeaders.set('x-pathname', pathname)
-
-  return NextResponse.next({
-      request: {
-          headers: requestHeaders,
-      }
-  })
+export function middleware(request: NextRequest) {  
+  const headers = new Headers(request.headers)
+  headers.set("x-current-path", request.nextUrl.pathname)
+  return NextResponse.next({ headers })
 }
+
+export const config = {
+  matcher: [
+    // match all routes except static files and APIs
+    "/((?!api|_next/static|_next/image|favicon.ico).*)",
+  ],
+};

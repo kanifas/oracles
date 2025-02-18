@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next'
 import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
 // import { QueryClient, dehydrate } from '@tanstack/react-query'
@@ -17,6 +17,7 @@ export default function RootLayout({
   children: React.ReactNode,
   auth: React.ReactNode,
 }>) {
+
   return (
     <html lang="en">
       <body
@@ -41,6 +42,8 @@ export default function RootLayout({
             mx-auto
             w-screen
           ">
+            {/* <Breadcrumbs key={Math.random()} pathname={pathname} /> */}
+
             <TanQueryProvider>
               {children}
             </TanQueryProvider>

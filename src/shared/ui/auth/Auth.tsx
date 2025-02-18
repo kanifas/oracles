@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { /*API,*/ ROUTS } from '@/shared/const'
+import { /*API,*/ ROUTS } from '@/shared/constants/constants'
 
 enum EUserType {
   Client = 'client',
@@ -164,8 +164,11 @@ const Auth:FC<IProps> = ({
 
       <Button
         className="mt-4 mb-8"
+        secondary
+        compact
         disabled={buttonDisabled}
         onClick={onGetCodeClick}
+        
       >
         {step === EStep.Phone ? 'Получить код в СМС' : 'Запросить код снова'}
       </Button>
@@ -197,7 +200,7 @@ const Auth:FC<IProps> = ({
 
       {step === EStep.Phone && (
         <div
-          className="text-sienna cursor-pointer text-center font-semibold"
+          className="text-[#6D974C] cursor-pointer text-center font-semibold"
           onClick={toggleUserType}
         >
           {userType === EUserType.Client ? 'Войти как эксперт' : 'Войти как пользователь сервиса'}
