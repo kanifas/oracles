@@ -8,7 +8,7 @@ interface IProps {
   children: ReactNode
 }
 
-const TanQueryProvider: FC<IProps> = ({ children }) => {
+export const TanQueryProvider: FC<IProps> = ({ children }) => {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
@@ -25,5 +25,3 @@ const TanQueryProvider: FC<IProps> = ({ children }) => {
     </QueryClientProvider>
   )
 }
-
-export default TanQueryProvider

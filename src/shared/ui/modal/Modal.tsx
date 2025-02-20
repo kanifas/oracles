@@ -28,9 +28,11 @@ const Modal:FC<IProps> = ({
   return (
     <div
       onClick={onClose}
-      onKeyDown={
-        (event: KeyboardEvent) => event.code === 'Escape' && closeModal()
-      }
+      onKeyDown={(event: KeyboardEvent) => {
+        if (event.code === 'Escape') {
+          closeModal()
+        }
+      }}
       className="
         fixed
         left-0
@@ -44,7 +46,9 @@ const Modal:FC<IProps> = ({
     >
       <div
         onClick={(event) => {
-          event.stopPropagation()
+          if (event.type === 'click') {
+            event.stopPropagation()
+          }
         }}
         style={{transform: 'translate(-50%, -50%)'}}
         className="

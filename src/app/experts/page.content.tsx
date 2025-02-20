@@ -1,53 +1,53 @@
 'use client'
 import { ExpertsList } from '@/widgets'
 import { ExpertsFilter } from "@/shared/ui"
-import { useCallback, useEffect, useState } from 'react'
-import { DataService } from '@/shared/services'
-import { useQuery } from '@tanstack/react-query'
+import { useCallback, useContext, useEffect, useState } from 'react'
+// import { DataService } from '@/shared/services'
+// import { useQuery } from '@tanstack/react-query'
+import { ExpertsMetaDataContext } from '@/shared/providers/MetaDataProvider'
 import {
-  ISpecialty,
-  ICategory,
   EFilterDivsType,
   TFilterData,
   TFilterState,
 } from '@/shared/types'
 
-const fetchMeta = async () => {
-  try {
-    const { data, status, statusText } = await DataService.fetchMeta()
-    if (status === 200) {
-      return data
-    }
-    throw new Error(`${status}: ${statusText}`)
-  } catch (error) {
-    return Promise.reject(error)
-  }
-}
+// const fetchMeta = async () => {
+//   try {
+//     const { data, status, statusText } = await DataService.fetchMeta()
+//     if (status === 200) {
+//       return data
+//     }
+//     throw new Error(`${status}: ${statusText}`)
+//   } catch (error) {
+//     return Promise.reject(error)
+//   }
+// }
 
-export default function ClientExpertsPage() {
+export default function PageContent() {
   const [isFilterVisible, setIsFilterVisible] = useState(false)
   const [initFilterData, setInitFilterData] = useState<TFilterData>([])
   const [filterState, setFilterState] = useState<TFilterState>({
     [EFilterDivsType.specialities]: [],
     [EFilterDivsType.categories]: [],
   })
-  const { data: meta } = useQuery({ queryKey: ['meta'], queryFn: fetchMeta })
+  // const { data: meta } = useQuery({ queryKey: ['meta'], queryFn: fetchMeta })
 
+  const expertsMetaData = useContext(ExpertsMetaDataContext)
+  
   useEffect(() => {
-    if (meta) {
-      const specialities = meta.specialities.map(({id, name}) => ({id, name}))
-      const categories = meta.specialities[0].categories.map(({id, name}) => ({id, name}))
+    if (expertsMetaData && !expertsMetaData.error) {
+      console.log(expertsMetaData);
+      
+      const specialities = expertsMetaData.specialities.map(({id, name}) => ({id, name}))
+      const categories = expertsMetaData.specialities[0].categories.map(({id, name}) => ({id, name}))
       setInitFilterData([
         {title: 'Специальности', values: specialities, type: EFilterDivsType.specialities},
         {title: 'Категории', values: categories, type: EFilterDivsType.categories},
       ])
     }
-  }, [meta])
+  }, [expertsMetaData])
 
-  const onFilterChange = useCallback((newFilterState: {
-    [EFilterDivsType.specialities]: ISpecialty[],
-    [EFilterDivsType.categories]: ICategory[],
-  }) => {
+  const onFilterChange = useCallback((newFilterState: TFilterState) => {
     setFilterState(newFilterState)
   }, [])
 
