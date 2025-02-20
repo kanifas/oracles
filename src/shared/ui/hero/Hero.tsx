@@ -1,11 +1,9 @@
 import Image from "next/image";
 import logoIcon from './logo-icon.svg'
-// import logoWord from './logo-word.svg'
 
 const Hero = () => {
   return (
     <div className="
-      mt-8
       bg-[#E1E0EA]
       md:flex
       items-center
@@ -22,14 +20,6 @@ const Hero = () => {
           priority
           className="inline-block mb-[10px]"
         />
-        {/* <Image
-          src={logoWord}
-          alt="logotip"
-          width={134}
-          height={21}
-          priority
-          className="inline-block"
-        /> */}
 
         <h1 className="
           text-[#1E1D2B]

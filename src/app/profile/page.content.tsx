@@ -28,10 +28,7 @@ import {
 import { Button } from '@/shared/ui'
 import { formateBirthday, unformateBirthday } from '@/shared/utils'
 import { ClientService, ExpertService } from '@/shared/services'
-import {
-  USER_NAV_LINKS,
-  ROLE,
-} from '@/shared/constants/constants'
+import { USER_NAV_LINKS, ROLE } from '@/shared/constants'
 import {
   TClientProfileAction,
   TClientProfileState,
@@ -79,17 +76,17 @@ function expertProfileReducer(state: TExpertProfileState, action: TExpertProfile
 const PageContent = () => {
   const router = useRouter()
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [cookies, setCookie, removeCookie] = useCookies(['role', 'JSESSIONID'])
+  const [cookies, setCookie, removeCookie] = useCookies(['role'])
   const [navKey, setNavKey] = useState(USER_NAV_LINKS.PROFILE)
   const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState)
   const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState)
   const [isSaveButtonDisabled, setIsSaveButtonDisabled] = useState(true)
 
-  useEffect(() => {
-    if (cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT) {
-      router.push('/login')
-    }
-  }, [cookies, router])
+  // useEffect(() => {
+  //   if (cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT) {
+  //     router.push('/login')
+  //   }
+  // }, [cookies, router])
 
   const fetchClient = useCallback(async () => {
     try {
@@ -179,8 +176,8 @@ const PageContent = () => {
   const logout = async () => {
     try {
       await ClientService.logout()
-      router.replace('/')
-      setTimeout(() => removeCookie('role'), 100)
+      removeCookie('role')
+      router.push('/')
     } catch(err) {
       console.log(err);
     }

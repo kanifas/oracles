@@ -1,9 +1,18 @@
 'use client'
+
+import { useCookies } from 'react-cookie'
 import { useRouter } from 'next/navigation'
 import { Modal, Auth } from '@/shared/ui'
+import { ROLE } from '@/shared/constants'
 
-const LoginModal = () => {
+const LoginPage = () => {
   const router = useRouter()
+  const [cookies /*, setCookie, removeCookie*/] = useCookies(['role'])
+
+  if (cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT) {
+    router.push('/profile')
+    return null
+  }
 
   return (
     <Modal
@@ -12,16 +21,18 @@ const LoginModal = () => {
       onClose={() => {
         router.back()
         // Если закрываем форму логина и попадаем в профиль, то переброс на главную
-        setTimeout(() => {
-          if (location.pathname.includes('profile')) {
-            router.push('/')
-          }
-        }, 10)
+        // setTimeout(() => {
+        //   if (location.pathname.includes('profile')) {
+        //     router.push('/')
+        //   }
+        // }, 10)
       }}
     >
-      <Auth onComplete={() => router.back()} />
+      <Auth onComplete={() => {
+        router.push('/profile')
+      }} />
     </Modal>
   );
 };
 
-export default LoginModal;
+export default LoginPage

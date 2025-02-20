@@ -9,15 +9,15 @@ import logo from '@/shared/assets/images/logo.svg'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 import { usePathname } from 'next/navigation'
 
-import { Modal, Auth, Button } from '@/shared/ui'
+import { /* Modal, Auth,*/ Button } from '@/shared/ui'
 
-import { /*API,*/ ROLE, ROUTS } from '@/shared/constants/constants'
+import { /*API,*/ ROLE, ROUTS } from '@/shared/constants'
 
 const Header: FC = () => {
   const pathname = usePathname()
   const router = useRouter()
   const [cookies, /*setCookie, removeCookie*/] = useCookies(['role'])
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  // const [isModalOpen, setIsModalOpen] = useState(false)
   const [avatar, /*setAvatar*/] = useState(defaultAvatar)
 
 
@@ -26,12 +26,6 @@ const Header: FC = () => {
   return (
     <>
       <header className="
-        row-start-1
-        max-w-5xl
-        mx-auto
-        w-full
-        px-4 md:px-0
-        py-5
         flex
         items-center
         justify-between
@@ -106,13 +100,13 @@ const Header: FC = () => {
         </div>
       </header>
 
-      <Modal
+      {/* <Modal
         title="Вход или регистрация"
         open={isModalOpen}
         onClose={() => setIsModalOpen(false)}
       >
         <Auth onComplete={() => setIsModalOpen(false)} />
-      </Modal>
+      </Modal> */}
     </>
   )
 }
