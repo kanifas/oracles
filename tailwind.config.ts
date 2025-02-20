@@ -92,6 +92,7 @@ export default {
 
       animation: {
         'ping-slow': 'ping 1.2s linear infinite',
+        'pulse-fast': 'pulse 1s linear infinite',
         'spin-slow': 'spin 3s linear infinite',
         'spin-loading': 'spin 10s linear infinite',
       }

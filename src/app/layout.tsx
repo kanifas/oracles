@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
-// import { QueryClient, dehydrate } from '@tanstack/react-query'
-import TanQueryProvider from '@/shared/providers/QueryProvider'
+import { TanQueryProvider } from '@/shared/providers/TanQueryProvider'
+
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -26,31 +26,42 @@ export default function RootLayout({
         
         <div className="
           grid
-          grid-rows-[auto_1fr_auto]
+          grid-rows-[auto_auto_1fr_auto]
           min-h-screen
           font-[family-name:var(--font-proxima-nova-sans)]
         ">
-          <TanQueryProvider>
-            <Header />
-          </TanQueryProvider>
+          <div className="
+            max-w-5xl
+            mx-auto
+            w-full
+            px-4 md:px-0
+            py-5
+          ">
+            <TanQueryProvider>
+              <Header />
+            </TanQueryProvider>
+          </div>
+
+          {/* <Divider /> */}
+          {/* Это разделитель */}
+          <div className="h-[1px] bg-gray-300 w-full" />
 
           <main className="
-            row-start-2
             px-4 md:px-0
-            pb-8
+            py-8
             max-w-5xl
             mx-auto
             w-screen
           ">
-            {/* <Breadcrumbs key={Math.random()} pathname={pathname} /> */}
-
             <TanQueryProvider>
               {children}
             </TanQueryProvider>
+            {auth}
           </main>
 
-          <Footer />
-          {auth}
+          <div className="">
+            <Footer />
+          </div>
         </div>
       </body>
     </html>

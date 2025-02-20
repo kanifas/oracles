@@ -36,6 +36,10 @@ export interface IMeta {
   >
 }
 
+export interface IMetaError {
+  error: boolean
+}
+
 export type TSex = 'MALE' | 'FEMALE'
 
 export type TClientProfileState = Pick<IClient, 'name' | 'email' | 'sex' | 'birthday' | 'notificationMethods' | 'commentAnonymously'>
@@ -134,8 +138,8 @@ export type TFilterData = Array<
 >
 
 export type TFilterState = {
-  [EFilterDivsType.specialities]: ISpecialty[]
-  [EFilterDivsType.categories]: ICategory[]
+  [EFilterDivsType.specialities]: Array<ISpecialty['id']>
+  [EFilterDivsType.categories]: Array<ICategory['id']>
 }
 
 

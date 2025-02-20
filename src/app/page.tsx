@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Hero, Divider, Button } from '@/shared/ui'
+import { Hero, Button } from '@/shared/ui'
 import {
   ServicesSliderMobile,
   ServicesSliderDesktop,
@@ -12,8 +12,6 @@ import {
 export default async function RootPage() { 
   return (
     <>
-      <Divider />
-
       <Hero />
 
       <ServicesSliderMobile className="mt-5 md:mt-[38px] md:hidden" />

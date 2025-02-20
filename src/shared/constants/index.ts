@@ -10,10 +10,14 @@ export const API = {
   GET_EXPERT_AVATAR: `${process.env.NEXT_PUBLIC_API_URL}/experts/avatar`,
   GET_EXPERT_VOICE: `${process.env.NEXT_PUBLIC_API_URL}/experts/voice`,
   GET_EXPERTS: `${process.env.NEXT_PUBLIC_API_URL}/experts/list`,
+  GET_META: `${process.env.NEXT_PUBLIC_API_URL}/meta`,
 }
 
 export const ROUTS = {
+  LOGIN: '/login',
   PROFILE: '/profile',
+  EXPERTS: '/experts',
+  SERVICES: '/services'
 }
 
 export const USER_NAV_LINKS = {

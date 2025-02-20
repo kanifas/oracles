@@ -7,7 +7,7 @@ interface IProps {
   onChoice?: (div: string) => void
 }
 
-import { USER_NAV_LINKS } from '@/shared/constants/constants'
+import { USER_NAV_LINKS } from '@/shared/constants'
 
 const data = [
   {

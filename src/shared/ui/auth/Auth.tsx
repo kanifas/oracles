@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { /*API,*/ ROUTS } from '@/shared/constants/constants'
+import { /*API,*/ ROUTS } from '@/shared/constants'
 
 enum EUserType {
   Client = 'client',
@@ -177,10 +177,18 @@ const Auth:FC<IProps> = ({
         {step === EStep.Phone && userType === EUserType.Client && (
           <>
             Создавая аккаунт, вы полностью соглашаетесь с{' '}
-            <Link href="/user_agreement" className="font-bold" target="_blank">
+            <Link
+              href="/user_agreement"
+              className="font-bold"
+              target="_blank"
+            >
               Условиями
             </Link> и{' '}
-            <Link href="/privacy_policy" className="font-bold" target='_blank'>
+            <Link
+              href="/privacy_policy"
+              className="font-bold"
+              target='_blank'
+            >
               Политикой конфиденциальности
             </Link> сервиса Oracles.ru
           </>
@@ -189,7 +197,7 @@ const Auth:FC<IProps> = ({
         {step === EStep.Phone && userType === EUserType.Expert && (
           <>
             Для регистрации в качестве эксперта напишите нам на почту{' '}
-            <Link href=" mailto:info@oracles.ru" className="font-bold" target="_blank">
+            <Link href="mailto:info@oracles.ru" className="font-bold" target="_blank">
               info@oracles.ru
             </Link>
           </>

@@ -9,7 +9,7 @@ import mail from '@/shared/assets/images/mail.svg'
 
 const Footer: FC = () => {
   return (
-    <footer className="row-start-3 bg-footer text-footer-light">
+    <footer className="bg-footer text-footer-light">
       <div className="max-w-5xl mx-auto px-4 py-8">
         <div className="
           flex

@@ -4,16 +4,11 @@ import img from '@/shared/assets/images/not-found.svg'
 
 const NotFound = () => {
   return (
-    <div className="
-      flex
-      flex-col
-      items-center
-      justify-center
-    ">
       <div className="
         flex
         flex-col
         max-w-96
+        mx-auto
         items-center
         gap-16
       ">
@@ -31,7 +26,6 @@ const NotFound = () => {
           Перейти на главную страницу
         </Button>
       </div>
-    </div>
   )
 }
 
