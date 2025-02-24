@@ -2,9 +2,9 @@
 
 import { ExpertsList } from '@/widgets'
 import { ExpertsFilter } from "@/shared/ui"
-import { useCallback, useContext, useEffect, useState } from 'react'
+import { useCallback, /*useContext, useEffect,*/ useState } from 'react'
 import {
-  EExpertsFilterStateKeys,
+  // EExpertsFilterStateKeys,
   TExpertsFilterState,
 } from '@/shared/types'
 
