@@ -10,34 +10,18 @@ export interface IFeedback {
 }
 
 export interface ISpecialty {
-  id: number
+  id: string
   name: string
 }
 
 export interface ICategory {
-  id: number
+  id: string
   name: string
 }
 
 export interface ITag {
-  id: number
+  id: string
   name: string
-}
-
-export interface IMeta {
-  specialities: Array<
-    ISpecialty & {
-      categories: Array<
-        ICategory & {
-          tags: ITag[]
-        }
-      >
-    }
-  >
-}
-
-export interface IMetaError {
-  error: boolean
 }
 
 export type TSex = 'MALE' | 'FEMALE'
@@ -124,23 +108,33 @@ export interface IExpert {
   ]
 }
 
-export enum EFilterDivsType {
-  specialities = 'specialities',
-  categories = 'categories',
+export type TExpertsMetaData = {
+  specialities: Array<
+    ISpecialty & {
+      categories: Array<
+        ICategory & {
+          tags: ITag[]
+        }
+      >
+    }
+  >
+  error?: never
+}
+| { error: boolean, specialities?: never }
+| null
+
+
+
+export enum EExpertsFilterStateKeys {
+  speciality = 'speciality',
+  category = 'category',
+  tag = 'tag',
 }
 
-export type TFilterData = Array<
-  {
-    title: string
-    values: (ISpecialty | ICategory)[]
-    type: EFilterDivsType.specialities | EFilterDivsType.categories
-  }
->
-
-export type TFilterState = {
-  [EFilterDivsType.specialities]: Array<ISpecialty['id']>
-  [EFilterDivsType.categories]: Array<ICategory['id']>
+export type TExpertsFilterState = {
+  [EExpertsFilterStateKeys.speciality]: string | null
+  [EExpertsFilterStateKeys.category]: string | null
+  [EExpertsFilterStateKeys.tag]: string | null
 }
-
 
 export type TRole = 'CLIENT' | 'EXPERT'

@@ -44,11 +44,11 @@ export default function RootLayout({
 
           {/* <Divider /> */}
           {/* Это разделитель */}
-          <div className="h-[1px] bg-gray-300 w-full" />
+          <div className="md:h-[1px] md:bg-gray-300 w-full" />
 
           <main className="
             px-4 md:px-0
-            py-8
+            md:pt-8 pb-8
             max-w-5xl
             mx-auto
             w-screen

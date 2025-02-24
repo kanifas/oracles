@@ -12,6 +12,58 @@ body {
   font-family: "Proxima Nova", Arial, Helvetica, system-ui, sans-serif;
 }
 
+#landing-hero {
+  position: relative;
+  * {z-index: 10; position: relative;}
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 50%;
+    bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(270deg, rgba(198, 136, 209, 0) 0%, #C688D1 56.06%);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    left: 50%;
+    bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(198, 136, 209, 0) -0.42%, #C688D1 67.84%);
+  }
+}
+
+@media (max-width: 790px) {
+  #landing-hero {
+    margin-bottom: ;
+    background: #65348f;
+    border-radius: 10px;
+    &::before {
+      left: 0;
+      top: 50%;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      background: linear-gradient(0deg, #BD99C4 26.68%, rgba(189, 153, 196, 0) 100%);
+      border-bottom-right-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+    &::after {
+      display: none;
+    }
+    img[alt="logotip"] {
+      margin-top: 150px;
+    }
+  }
+}
+
+
 #privace_policy_table {
   border: 1px solid #000;
   text-align: center;

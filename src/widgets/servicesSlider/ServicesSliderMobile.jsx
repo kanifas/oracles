@@ -41,7 +41,7 @@ const data = [
     subtitle: 'Онлайн-консультация',
     image: slide3,
     link: '/experts?tags=natal',
-    background: '#b59f7f',
+    background: '#D7BD96',
     titleColor: '#1E1D2B',
     subtitleColor: '#FCF9F7',
   },
@@ -61,7 +61,7 @@ const data = [
     subtitle: 'Онлайн-консультация',
     image: slide4,
     link: '/experts?tags=astro',
-    background: '#5A596D',
+    background: '#856EA4',
     titleColor: '#FCF9F7',
     subtitleColor: '#858493',
   },
@@ -224,10 +224,6 @@ const ServicesSlider = ({ className = '' }) => {
           }
         </Slider>
       </div>
-
-      <Button className="max-w-80 mx-auto mt-6" href="/profile">
-        Получить консультацию
-      </Button>
     </div>
   )
 }
