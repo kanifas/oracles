@@ -1,14 +1,14 @@
 'use client'
 
-import { createContext, FC } from 'react'
-import { IMeta, IMetaError } from '@/shared/types'
+import { createContext, FC, ReactNode } from 'react'
+import { TExpertsMetaData } from '@/shared/types'
 
 interface IProps {
-  value: IMeta | IMetaError
-  children: React.ReactNode
+  children: ReactNode
+  value: TExpertsMetaData
 }
 
-export const ExpertsMetaDataContext = createContext<IMeta | IMetaError | null>(null)
+export const ExpertsMetaDataContext = createContext<TExpertsMetaData>(null)
 
 export const ExpertsMetaDataProvider: FC<IProps> = ({ value, children }) => {
   return (

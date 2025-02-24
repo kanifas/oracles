@@ -33,6 +33,7 @@ const Header: FC = () => {
         <Link href="/">
           <Image
             src={logo}
+            height={40}
             alt="Oracles"
             priority
           />
@@ -83,6 +84,7 @@ const Header: FC = () => {
                 inline
                 secondary
                 href={ROUTS.PROFILE}
+                className="hidden md:inline-block"
               >
                 Профиль
               </Button>

@@ -1,30 +1,47 @@
 import PageContent from './page.content'
 import { Breadcrumbs } from '@/shared/ui'
 import { ExpertsMetaDataProvider } from '@/shared/providers/MetaDataProvider'
-import { IMeta, IMetaError } from '@/shared/types'
+import { TExpertsMetaData } from '@/shared/types'
 
-async function fetchExpertsMeta(): Promise<IMeta | IMetaError> {
+async function fetchExpertsMeta(): Promise<TExpertsMetaData> {
   try {
     const res = await fetch(`${process.env.NEXT_SERVER_API_URL}/meta`, {
       cache: 'force-cache',
     })
-    const expertsMeta = await res.json()
 
-    if (!expertsMeta) {
+    const data = await res.json()
+    if (!data) {
       return { error: true }
     }
-    return expertsMeta
+
+    const convertNumberToStringIds = (data: TExpertsMetaData) => {
+      data?.specialities?.forEach(spec => {
+        spec.id = spec.id.toString()
+        
+        spec.categories.forEach(cat => {
+          cat.id = cat.id.toString()
+
+          cat.tags.forEach(tag => {
+            tag.id = tag.id.toString()
+          })
+        })
+      })
+
+      return data
+    }
+
+    return convertNumberToStringIds(data)
   } catch {
     return { error: true }
   }
 }
 
 export default async function ExpertsPage() {
-  const expertsMeta = await fetchExpertsMeta()
+  const expertsMetaData = await fetchExpertsMeta()
 
   return (
     <>
-      <ExpertsMetaDataProvider value={expertsMeta}>
+      <ExpertsMetaDataProvider value={expertsMetaData}>
         <PageContent />
       </ExpertsMetaDataProvider>
       <br />

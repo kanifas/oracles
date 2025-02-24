@@ -4,12 +4,12 @@ import { FC, memo } from 'react'
 import { ExpertTeaser } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
-import { TFilterState } from '@/shared/types'
+import { TExpertsFilterState } from '@/shared/types'
 
 interface IProps {
+  filterState?: TExpertsFilterState
   className?: string
   compact?: boolean
-  filterState?: TFilterState
 }
 
 const fetchExpertsList = async () => {
@@ -28,12 +28,13 @@ const ExpertsList: FC<IProps> = ({
   className = '',
   compact = false,
   filterState = {
-    specialities: [],
-    categories: [],
+    speciality: null,
+    category: null,
+    tag: null
   },
 }) => {
   const {
-    data = [],
+    data: expertsList = [],
     //isLoading,
     //isError: isExpertDataError,
     //isSuccess: isExpertDataSuccess
@@ -41,22 +42,18 @@ const ExpertsList: FC<IProps> = ({
     queryKey: ['expertsList'],
     queryFn: fetchExpertsList,
   })
-console.log(data)
 
-  let filteredData = [...data]
+  let filteredExpertsList = [...expertsList]
+  console.log(filteredExpertsList);
   
-  if (filterState.specialities.length > 0) {
-    filteredData = filteredData.filter(({ specialty }) => {
-      if (!specialty) return false;
-      return filterState.specialities.find(filterSpeciality => specialty.name === filterSpeciality.name)
-    })
+  
+  if (filterState.speciality) {
+    filteredExpertsList = filteredExpertsList.filter(({ specialty }) => specialty.id.toString() === filterState.speciality)
   }
 
-  if (filterState.categories.length > 0) {
-    const s1 = new Set(filterState.categories.map(item => item.name))
-    filteredData = filteredData.filter(({ categories }) => {
-      const s2 = new Set(categories.map(item => item.name))
-      return s1.intersection(s2).size > 0
+  if (filterState.category) {
+    filteredExpertsList = filteredExpertsList.filter(({ categories }) => {
+      return categories.some(({ id }) => id.toString() === filterState.category)
     })
   }
   
@@ -67,7 +64,7 @@ console.log(data)
     `,
       className
     )}>
-      {filteredData.map(({
+      {filteredExpertsList.map(({
         id,
         name,
         photo,
