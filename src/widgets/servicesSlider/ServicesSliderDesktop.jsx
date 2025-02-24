@@ -46,7 +46,7 @@ const data = [
     image: slide3,
     //link: '/experts?tags=natal',
     link: '/profile',
-    background: '#b59f7f',
+    background: '#D7BD96',
     titleColor: '#1E1D2B',
     subtitleColor: '#FCF9F7',
   },
@@ -68,7 +68,7 @@ const data = [
     image: slide4,
     //link: '/experts?tags=astro',
     link: '/profile',
-    background: '#5A596D',
+    background: '#856EA4',
     titleColor: '#FCF9F7',
     subtitleColor: '#858493',
   }
@@ -135,16 +135,16 @@ const ServicesSliderDesktop = ({ className = '' }) => {
     )}>
       <Image
         alt=""
-        className="absolute -left-[60px] top-40 cursor-pointer"
+        className="absolute -left-[70px] top-40 cursor-pointer"
         src={arrowLeft}
+        width={50} height={50}
         onClick={previous}
-        width={20} height={20}
       />
       <Image
         alt=""
-        className="absolute -right-[40px] top-40 cursor-pointer"
+        className="absolute -right-[70px] top-40 cursor-pointer"
         src={arrowRight}
-        width={20} height={20}
+        width={50} height={50}
         onClick={next}
       />
 
@@ -189,10 +189,6 @@ const ServicesSliderDesktop = ({ className = '' }) => {
           }
         </Slider>
       </div>
-
-      <Button className="max-w-80 mx-auto mt-10" href="/profile">
-        Получить консультацию
-      </Button>
     </div>
   )
 }

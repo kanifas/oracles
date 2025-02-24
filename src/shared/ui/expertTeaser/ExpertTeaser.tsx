@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import { ISpecialty } from '@/shared/types'
 import { Button, Rating, IsOnline } from '@/shared/ui'
-import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
+import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 
 interface IProps {
   id: string

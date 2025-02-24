@@ -1,10 +1,7 @@
 import { FC } from 'react'
 import Image from "next/image";
 import { Button } from '@/shared/ui'
-import img1 from '@/shared/assets/images/img1.svg'
-import img2 from '@/shared/assets/images/img2.svg'
-import img3 from '@/shared/assets/images/img3.svg'
-import img4 from '@/shared/assets/images/img4.svg'
+import completedIcon from '@/shared/assets/images/completed.svg'
 
 interface IProps {
   className?: string
@@ -13,196 +10,114 @@ interface IProps {
 const Trusts: FC<IProps> = ({ className = '' }) => {
   return (
     <div className={className}>
-      <h2 className="text-xl md:text-[28px] font-serif mb-[25px]">Нам доверяют потому что:</h2>
-
-      <div
-        className="
-          grid
-          gap-4
-          grid-cols-[repeat(2,minmax(156px,1fr))]
-          grid-rows-[repeat(3,minmax(156px,1fr))]
-          md:grid-cols-4
-          md:grid-rows-1
-          font-bold text-brand-black
-        "
-      >
-        <div
-          className="
-            text-lg
-            leading-5
-            md:text-xl
-            md:leading-[22px]
-            
-            col-start-1
-            row-start-1 row-end-3
-            md:row-end-2
-            px-4
-            py-4
-            relative
-            overflow-hidden
-            rounded-[10px]
-            flex
-            flex-col
-            whitespace-pre-line
-            justify-end
-          "
-          style={{background: '#5F5273'}}
-        >
-          <h3 className="relative z-10" style={{color: '#FCF9F7'}}>
-            {`Эксперты
-            проходят проверку компетенций`}
+      <div className="flex flex-col md:flex-row gap-5">
+        <div className="
+          rounded-[10px]
+          bg-[#F3EEEA]
+          relative
+          overflow-hidden
+          px-[13px]
+          pt-[14px]
+          pb-[16px]
+          md:pt-[25px]
+          md:pb-[40px]
+        ">
+          <h3 className="text-[#1E1D2B] text-xl leading-6 font-serif mb-[13px]">
+            Высококлассные эксперты
           </h3>
+          <div className="text-[#858493] text-base leading-5">
+            Все эксперты проходят тщательную проверку компетенций
+          </div>
           <Image
-            src={img1}
+            className="-right-[10px] -bottom-[10px] absolute"
+            src={completedIcon}
             alt=""
-            className="
-              w-[80%]
-              max-w-[200px] md:max-w-[145px]
-              absolute
-              pointer-events-none
-              z-0
-              top-6 md:top-4
-              left-1/2 md:left-auto md:right-4
-              -translate-x-1/2 md:-translate-x-0
-            "
+            width={52}
+            height={52}
           />
         </div>
 
-        <div
-          className="
-            text-lg
-            leading-5
-            md:text-xl
-            md:leading-[22px]
-
-            px-4
-            py-4
-            relative
-            overflow-hidden
-            rounded-[10px]
-            flex
-            flex-col
-            whitespace-pre-line
-
-            justify-start
-          "
-          style={{background: '#C3BBCC'}}
-        >
-          <h3 className="relative z-10">
-            {`Нет прямых
-            переводов
-            “на карту”`}
+        <div className="
+          rounded-[10px]
+          bg-[#F3EEEA]
+          relative
+          overflow-hidden
+          px-[13px]
+          pt-[14px]
+          pb-[16px]
+          md:pt-[25px]
+          md:pb-[40px]
+        ">
+          <h3 className="text-[#1E1D2B] text-xl leading-6 font-serif mb-[13px]">
+            Безопасная оплата
           </h3>
+          <div className="text-[#858493] text-base leading-5">
+            Оплата только внутри сервиса, без прямых переводов “на карту” 
+          </div>
           <Image
-            src={img2}
+            className="-right-[10px] -bottom-[10px] absolute"
+            src={completedIcon}
             alt=""
-            className="
-              rotate-45 md:rotate-[5deg]
-              scale-90 md:scale-110
-              md:w-2/3
-              md:right-2
-              absolute
-              pointer-events-none
-              z-0
-              right-4
-              -bottom-12
-              md:-bottom-2
-            "
+            width={52}
+            height={52}
           />
         </div>
 
-        <div
-          className="
-            text-lg
-            leading-5
-            md:text-xl
-            md:leading-[22px]
-            row-start-2
-            col-start-2  col-end-3
-            md:row-start-1
-            md:col-start-3  md:col-end-4
-
-            px-4
-            py-4
-            relative
-            overflow-hidden
-            rounded-[10px]
-            flex
-            flex-col
-            whitespace-pre-line
-
-            justify-end
-          "
-          style={{background: '#9F9EC0'}}
-        >
-          <h3 className="relative z-10 text-right md:text-left">
-            {`Гарантия
-            качественной
-            консультации`}
+        <div className="
+          rounded-[10px]
+          bg-[#F3EEEA]
+          relative
+          overflow-hidden
+          px-[13px]
+          pt-[14px]
+          pb-[16px]
+          md:pt-[25px]
+          md:pb-[40px]
+        ">
+          <h3 className="text-[#1E1D2B] text-xl leading-6 font-serif mb-[13px]">
+            Качественные консультации
           </h3>
+          <div className="text-[#858493] text-base leading-5">
+            Мы гарантируем качество консультации и вернем деньги в противном случае
+          </div>
           <Image
-            src={img3}
+            className="-right-[10px] -bottom-[10px] absolute"
+            src={completedIcon}
             alt=""
-            className="
-              scale-[115%]
-              absolute
-              pointer-events-none
-              z-0
-              top-6
-              md:w-[68%]
-              md:left-1/2
-              md:-translate-x-1/2
-            "
+            width={52}
+            height={52}
           />
         </div>
 
-        <div
-          className="
-            text-base
-            leading-[18px]
-            md:text-xl
-            md:leading-[22px]
-            row-start-3
-            col-start-1 col-end-3
-            md:row-start-1
-            md:col-start-4  md:col-end-5
-            md:aspect-square
-
-            px-4
-            py-4
-            relative
-            overflow-hidden
-            rounded-[10px]
-            flex
-            flex-col
-            whitespace-pre-line
-
-            justify-end
-          "
-          style={{background: '#EBE6F1'}}
-        >
-          <h3 className="relative z-10 text-right md:text-left">
-            {`Анонимность и
-            конфиденциальность`}
+        <div className="
+          rounded-[10px]
+          bg-[#F3EEEA]
+          relative
+          overflow-hidden
+          px-[13px]
+          pt-[14px]
+          pb-[16px]
+          md:pt-[25px]
+          md:pb-[40px]
+        ">
+          <h3 className="text-[#1E1D2B] text-xl leading-6 font-serif mb-[13px]">
+            Анонимность и конфиденциальность
           </h3>
+          <div className="text-[#858493] text-base leading-5">
+            Даем возможность общаться анонимно и не записываем консультации
+          </div>
           <Image
-            src={img4}
+            className="-right-[10px] -bottom-[10px] absolute"
+            src={completedIcon}
             alt=""
-            className="
-              absolute
-              pointer-events-none
-              z-0
-              top-4
-              md:w-[68%]
-              md:left-1/2
-              md:-translate-x-1/2
-            "
+            width={52}
+            height={52}
           />
         </div>
-      </div>
+      </div>        
 
-      <Button className="max-w-80 mx-auto mt-10" href="/profile">
-        Получить консультацию
+      <Button className="md:max-w-80 mx-auto mt-[25px] md:mt-10" href="/profile">
+        Забронировать консультацию
       </Button>
     </div>
   )

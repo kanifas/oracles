@@ -173,16 +173,6 @@ const PageContent = () => {
     }
   }, [expertData])
 
-  const logout = async () => {
-    try {
-      await ClientService.logout()
-      removeCookie('role')
-      router.push('/')
-    } catch(err) {
-      console.log(err);
-    }
-  }
-
   const handleClientAvatarChange = useCallback(async (file: File) => {
     if (!file) {
       return
@@ -264,7 +254,7 @@ const PageContent = () => {
             compact
             secondary
             outlined
-            onClick={logout}
+            href='/logout'
           >
             Выйти
           </Button>

@@ -27,7 +27,7 @@ const data = [
 const OurWork: FC<IProps> = ({ className = '' }) => {
   return (
     <div className={className}>
-      <h2 className="text-xl md:text-[28px] font-serif mb-4">
+      <h2 className="text-xl md:text-[28px] font-serif mb-4 md:mb-9 md:text-center">
         Как мы работаем
       </h2>
 
@@ -62,7 +62,7 @@ const OurWork: FC<IProps> = ({ className = '' }) => {
       </div>
 
 
-      <Button className="max-w-80 mx-auto mt-10" href="/profile">
+      <Button className="md:max-w-80 mx-auto mt-10" href="/profile">
         Получить консультацию
       </Button>
     </div>
