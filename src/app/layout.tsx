@@ -8,6 +8,9 @@ import './globals.css'
 export const metadata: Metadata = {
   title: "Oracles",
   description: "Онлайн консультации с экспертами в области эзотерики",
+  other: {
+    "google-site-verification": "3AQn_mUCQ21V2Tn3d-jNxodoWshTnxMSc4XroNbB7Zo"
+  }
 };
 
 export default function RootLayout({
@@ -23,6 +26,11 @@ export default function RootLayout({
       <body
         className={`${fontConfig.variables} antialiased`}
       >
+        {/* Yandex.Metrika counter */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script type="text/javascript" src="/scripts/yandex.metrics.js"></script>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <noscript><div><img src="https://mc.yandex.ru/watch/100045421" style={{position:'absolute', left:-9999}} alt="" /></div></noscript>
         
         <div className="
           grid
