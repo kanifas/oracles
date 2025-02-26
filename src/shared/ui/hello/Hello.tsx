@@ -42,7 +42,8 @@ export const Hello = () => {
         Слушать приветствие эксперта
       </figcaption>
       <audio className="hidden" ref={player} controls src="/hello.wav"></audio>
-  </figure>  )
+    </figure>
+  )
 }
 
 export default Hello

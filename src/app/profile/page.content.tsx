@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 // import Image from 'next/image'
 // import loadingImage from '@/shared/assets/images/loading.svg'
 // import Skeleton from '@/widgets/client/personal/ClientPersonalSkeleton'
-import { /*useMutation, useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
+import { /*useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
 import {
   UserAside,
   ClientPersonal,
@@ -47,6 +47,7 @@ const initClientProfileState = {
   notificationMethods: [],
   commentAnonymously: false
 }
+
 function clientProfileReducer(state: TClientProfileState, action: TClientProfileAction) {
   const {key, value} = action
   switch (key) {
@@ -80,8 +81,7 @@ const PageContent = () => {
   const [navKey, setNavKey] = useState(USER_NAV_LINKS.PROFILE)
   const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState)
   const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState)
-  const [isSaveButtonDisabled, setIsSaveButtonDisabled] = useState(true)
-
+  const [isSaveProcess, setIsSaveProcess] = useState(false)
   // useEffect(() => {
   //   if (cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT) {
   //     router.push('/login')
@@ -92,6 +92,34 @@ const PageContent = () => {
     try {
       const { data, status, statusText } = await ClientService.getClient()
       if (status === 200) {
+        return data
+      }
+      // if (response.status === 404) throw new Error('404, Not found');
+      // if (response.status === 500) throw new Error('500, internal server error');
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      const e = error as AxiosError
+      if (e.status === 401 || e.status === 403) {
+        removeCookie('role')
+        router.replace('/login')
+      }
+      return Promise.reject(e)
+    }
+  }, [router, removeCookie])
+
+  const fetchClientAvatar = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ClientService.getAvatar()
+      if (status === 200) {
+        const url = URL.createObjectURL(data)
+        
+        // let img = new Image()
+        // img.onload = () => {
+        //   URL.revokeObjectURL(url)
+        //   resolve(img)
+        // }
+        // img.src = url
+        return url;
         return data
       }
       // if (response.status === 404) throw new Error('404, Not found');
@@ -145,6 +173,17 @@ const PageContent = () => {
   })
 
   const {
+    data: clientAvatar,
+    // isLoading: isClientDataLoading,
+    // isError: isClientDataError,
+    // isSuccess: isClientDataSuccess
+  } = useQuery({
+    queryKey: ['clientAvatar'],
+    queryFn: fetchClientAvatar,
+    enabled: cookies.role === ROLE.CLIENT
+  })
+
+  const {
     data: expertData,
     //isLoading: isExpertDataLoading,
     // isError: isExpertDataError,
@@ -177,44 +216,35 @@ const PageContent = () => {
     if (!file) {
       return
     }
-    const formData = new FormData();
-    formData.append('file', file);
+    const formData = new FormData()
+    formData.append('file', file)
 
     try {
-      const result = await fetch('/api/clients/avatar', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await result.json();
-      console.log(data);
+      const { data, status } = await ClientService.saveAvatar(formData)
+      if (status === 200) {
+        return data
+      }
     } catch (error) {
-      console.error(error);
+      console.error(error)
     }
-    setIsSaveButtonDisabled(false)
-  }, [])                  
+  }, [])            
   const onClientNameChange = useCallback((value: IClient['name']) => {
     clientProfileDispatch({key: 'name', value})
-    setIsSaveButtonDisabled(false)
   }, [])
   const onClientEmailChange = useCallback((value: IClient['email']) => {
     clientProfileDispatch({key: 'email', value})
-    setIsSaveButtonDisabled(false)
   }, [])
   const onClientBirthdayChange = useCallback((value: IClient['birthday']) => {
     clientProfileDispatch({key: 'birthday', value})
-    setIsSaveButtonDisabled(false)
   }, [])
   const onClientSexChange = useCallback((value: IClient['sex']) => {
     clientProfileDispatch({key: 'sex', value})
-    setIsSaveButtonDisabled(false)
   }, [])
   const onClientAnonChange = useCallback((value: IClient['commentAnonymously']) => {
     clientProfileDispatch({key: 'commentAnonymously', value})
-    setIsSaveButtonDisabled(false)
   }, [])
   const onClientNotifiesChange = useCallback((value: IClient['notificationMethods']) => {
     clientProfileDispatch({key: 'notificationMethods', value})
-    setIsSaveButtonDisabled(false)
   }, [])
 
   const saveChanges = async () => {
@@ -229,6 +259,7 @@ const PageContent = () => {
       return
     }
     try {
+      setIsSaveProcess(true)
       const { data, status, statusText } = await ClientService.saveClient(payload)
       if (status === 200) {
         return data
@@ -236,6 +267,8 @@ const PageContent = () => {
       throw new Error(`${status}: ${statusText}`)
     } catch (error) {
       return Promise.reject(error)
+    } finally {
+      setIsSaveProcess(false)
     }
   }
   
@@ -262,7 +295,7 @@ const PageContent = () => {
           {navKey === USER_NAV_LINKS.PROFILE && (
             <Button
               compact
-              disabled={isSaveButtonDisabled}
+              process={isSaveProcess}
               onClick={saveChanges}
             >
               Сохранить изменения
@@ -299,7 +332,7 @@ const PageContent = () => {
             {clientData && (
               <ClientPersonal
                 name={clientData.name}
-                avatar={clientData.avatar}
+                avatar={clientAvatar}
                 birthday={formateBirthday(clientData.birthday)}
                 sex={clientData.sex}
                 commentAnonymously={clientData.commentAnonymously}

@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, useState, ChangeEvent, useRef, memo } from 'react'
+import { FC, useState, ChangeEvent, useRef, memo, useEffect } from 'react'
 // import Image from 'next/image'
 import {
   Button,
@@ -12,7 +12,8 @@ import {
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 import { IClient } from '@/shared/types'
 
-interface IProps extends Pick<IClient, 'name' | 'avatar' | 'birthday' | 'sex' | 'commentAnonymously'> {
+interface IProps extends Pick<IClient, 'name' | 'birthday' | 'sex' | 'commentAnonymously'> {
+  avatar?: File
   onAvatarChange: (f: File) => void
   onNameChange: (v: IClient['name']) => void
   onBirthdayChange: (v: IClient['birthday']) => void
@@ -32,16 +33,29 @@ const ClientPersonal:FC<IProps> = ({
   onSexChange = () => {},
   onAnonChange = () => {},
 }) => {
-  const [file, setFile] = useState<File | null>(null)
+  const [image, setImage] = useState<string | ArrayBuffer | null>(null)
   const inputFileRef = useRef<HTMLInputElement | null>(null)
-
+  
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) {
-      setFile(event.target.files[0])
-      onAvatarChange(event.target.files[0])
+    if (event.target.files && event.target.files[0]) {
+      const reader = new FileReader()
+      reader.onload = function (e) {
+        if (e.target) {
+          setImage(e.target.result)
+          if (event.target.files && event.target.files[0]) {
+            onAvatarChange(event.target.files[0])
+          }
+        }
+      }
+      reader.readAsDataURL(event.target.files[0])      
     }
   }
-  console.log(file);
+
+  useEffect(() => {
+    if (avatar) {
+
+    }
+  }, [avatar])
   
   return (
     <div>
@@ -57,7 +71,7 @@ const ClientPersonal:FC<IProps> = ({
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4">
           <img
-            src={avatar}
+            src={image || avatar}
             alt="avatar"
             width={120}
             height={120}

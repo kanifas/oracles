@@ -14,4 +14,22 @@ export class ClientService {
   static async saveClient(body: Partial<IClient>): Promise<AxiosResponse>{
     return $api.post('/clients', body)
   }
+
+  static async saveAvatar(formData: FormData): Promise<AxiosResponse>{
+    return $api.post(
+      '/clients/avatar',
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }
+    )
+  }
+
+  static async getAvatar(): Promise<AxiosResponse>{
+    return $api.get('/clients/avatar',
+      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
+    ) 
+  }
 }
