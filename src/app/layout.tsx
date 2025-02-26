@@ -23,6 +23,12 @@ export default function RootLayout({
       <body
         className={`${fontConfig.variables} antialiased`}
       >
+        {/* Yandex.Metrika counter */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script type="text/javascript" src="/yandex.metrix.js"></script>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <noscript><div><img src="https://mc.yandex.ru/watch/100045421" style={{position:'absolute', left:-9999}} alt="" /></div></noscript>
+        
         
         <div className="
           grid
