@@ -1,3 +1,4 @@
+import Head from 'next/head'
 import type { Metadata } from 'next'
 import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
@@ -20,6 +21,9 @@ export default function RootLayout({
 
   return (
     <html lang="en">
+      <Head>
+        <meta name="google-site-verification" content="3AQn_mUCQ21V2Tn3d-jNxodoWshTnxMSc4XroNbB7Zo" />
+      </Head>
       <body
         className={`${fontConfig.variables} antialiased`}
       >
@@ -28,7 +32,6 @@ export default function RootLayout({
         <script type="text/javascript" src="/yandex.metrix.js"></script>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <noscript><div><img src="https://mc.yandex.ru/watch/100045421" style={{position:'absolute', left:-9999}} alt="" /></div></noscript>
-        
         
         <div className="
           grid
