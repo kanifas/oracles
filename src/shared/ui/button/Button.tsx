@@ -1,9 +1,11 @@
-"use client"
+'use client'
+
+import { HTMLAttributes } from 'react'
 import clsx from 'clsx'
-import { FC, MouseEventHandler, ReactNode, CSSProperties } from 'react'
+import { FC, ReactNode, CSSProperties } from 'react'
 import Link from 'next/link'
 
-interface IProps {
+interface IProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode
   className?: string
   disabled?: boolean
@@ -14,7 +16,6 @@ interface IProps {
   inline?: boolean
   href?: string
   process?: boolean
-  onClick?: MouseEventHandler
   style?: CSSProperties
 }
 
@@ -29,8 +30,8 @@ const Button: FC<IProps> = ({
   inline,
   href = '',
   process = false,
+  style = {},
   onClick = () => {},
-  style = {}
 }) => {
   const button = <div
     onClick={onClick}

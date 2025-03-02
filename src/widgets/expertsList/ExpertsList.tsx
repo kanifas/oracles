@@ -48,7 +48,7 @@ const ExpertsList: FC<IProps> = ({
   
   
   if (filterState.speciality) {
-    filteredExpertsList = filteredExpertsList.filter(({ specialty }) => specialty.id.toString() === filterState.speciality)
+    filteredExpertsList = filteredExpertsList.filter(({ specialty }) => specialty?.id.toString() === filterState.speciality)
   }
 
   if (filterState.category) {
