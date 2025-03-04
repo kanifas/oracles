@@ -3,7 +3,7 @@ import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
 import { TanQueryProvider } from '@/shared/providers/TanQueryProvider'
 
-import './globals.css'
+import './globals.css?v=4'
 
 export const metadata: Metadata = {
   title: "Oracles",
@@ -56,7 +56,7 @@ export default function RootLayout({
 
           <main className="
             px-4 md:px-0
-            md:pt-8 pb-8
+            pb-8 md:pt-8 
             max-w-5xl
             mx-auto
             w-screen
