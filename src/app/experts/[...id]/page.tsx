@@ -1,4 +1,4 @@
-import { ExpertHero, Feedbacks } from '@/widgets'
+import { ExpertHero, ExpertSchedule, Feedbacks } from '@/widgets'
 import {
   Chips,
   Hello,
@@ -102,6 +102,7 @@ export default async function ExpertsPage({
         </div>
 
         <aside className="hidden md:block">
+          <ExpertSchedule />
           <Timetable/>
           <ConsultDetails />
         </aside>
