@@ -17,6 +17,7 @@ interface IProps {
   direction?: 'row' | 'col'
   expertButtonText?: string
   cardType?: 'horizontal' | 'vertical'
+  interactive?: boolean
 }
 
 const fetchExpertsList = async () => {
@@ -40,12 +41,12 @@ const ExpertsList: FC<IProps> = ({
     tag: null
   },
   expertButtonText,
-  cardType = 'horizontal'
+  cardType = 'horizontal',
+  interactive = false
 }) => {
   const [maxItemsCount, setMaxItemsCount] = useState(3)
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
   const step = useRef(0)
-  const shift = useRef(0)
   const {
     data: expertsList = [],
     //isLoading,
@@ -107,7 +108,7 @@ const ExpertsList: FC<IProps> = ({
       <Image
         alt=""
         style={{top:-70}}
-        className="absolute left-0 cursor-pointer"
+        className={clsx('absolute left-0 cursor-pointer', !interactive && 'hidden')}
         src={arrowLeft}
         width={50} height={50}
         onClick={onLeftClick}
@@ -115,7 +116,7 @@ const ExpertsList: FC<IProps> = ({
       <Image
         alt=""
         style={{top:-70}}
-        className="absolute right-0 cursor-pointer"
+        className={clsx('absolute right-0 cursor-pointer', !interactive && 'hidden')}
         src={arrowRight}
         width={50} height={50}
         onClick={onRightClick}
