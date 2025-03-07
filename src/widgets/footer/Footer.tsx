@@ -36,7 +36,7 @@ const Footer: FC = () => {
           </div>
 
           <div className="pb-4 flex-[1_1_150px]">
-            <h2 className="text-brand-white font-serif text-base mb-3">О нас</h2>
+            {/* <h2 className="text-brand-white font-serif text-base mb-3">О нас</h2>
             <ul className="space-y-2 font-bold">
               <li>О сервисе</li>
               <li>Гарантии</li>
@@ -44,11 +44,11 @@ const Footer: FC = () => {
               <li>Отзывы</li>
               <li>Мы и СМИ</li>
               <li>Сотрудничество</li>
-            </ul>
+            </ul> */}
           </div>
 
           <div className="pb-4 flex-[1_1_150px]">
-            <h2 className="text-brand-white font-serif text-base mb-3">Знания</h2>
+            {/* <h2 className="text-brand-white font-serif text-base mb-3">Знания</h2>
             <ul className="space-y-2 font-bold">
               <li>Курсы Карт</li>
               <li>Гид по картам</li>
@@ -56,7 +56,7 @@ const Footer: FC = () => {
               <li>Гид по знакам зодиака</li>
               <li>Гороскопы</li>
               <li>Сонник</li>
-            </ul>
+            </ul> */}
           </div>
 
           <div className="pb-4 flex-[1_1_150px] flex flex-col justify-between">
