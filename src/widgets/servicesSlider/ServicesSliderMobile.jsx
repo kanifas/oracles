@@ -179,7 +179,7 @@ const ServicesSlider = ({ className = '' }) => {
       `,
       className
     )}>
-      <h2 className="text-xl font-serif mb-4 text-center md:hidden">
+      <h2 className="text-2xl font-serif mb-4 text-center md:hidden">
         Наши направления
       </h2>
 

@@ -11,11 +11,20 @@ const Hero = () => {
         md:flex
         items-center
         justify-center
-        rounded-[10px]
-        _hidden
     "
     >
-      <div className="text-center pt-[43px] pb-[36px]">
+      <div className="absolute z-10 left-5 top-[18px] text-[#DDD0DF]">
+        <div className="text-xs">Эксперт Oracles</div>
+        <div className="font-serif text-sm">Марина Лунная</div>
+      </div>
+      <div className="absolute z-10 right-5 top-[18px] text-[#DDD0DF] text-right hidden md:block">
+        <div className="text-xs">Эксперт Oracles</div>
+        <div className="font-serif text-sm">Елена Винс</div>
+      </div>
+
+      <div className="gradient" />
+
+      <div className="text-center pt-[43px] md:pb-[36px] relative z-10 top-[23px] md:top-0">
         <Image
           src={logoIcon}
           alt="logotip"
@@ -30,7 +39,7 @@ const Hero = () => {
           font-serif
           text-base
           leading-5
-          mt-5
+          md:mt-5
           max-w-96
           w-full
           mx-auto
@@ -51,7 +60,8 @@ const Hero = () => {
           text-[#FCF9F7]
           rounded-[25px]
           bg-[#6D5390CC]
-          mt-[27px]
+          mt-[17px]
+          md:mt-[27px]
           font-semibold
         ">
           Подобрать эксперта

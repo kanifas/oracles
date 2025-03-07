@@ -346,7 +346,7 @@ const PageContent = () => {
             {expertData && (
               <ExpertPersonal
                 name={expertData.name}
-                photo={expertData.photo}
+                avatar={expertData.avatar}
                 birthday={expertData.birthday}
                 sex={expertData.sex}
                 categories={expertData.categories}

@@ -1,122 +1,123 @@
 'use client'
+
 import clsx from 'clsx'
-import { FC } from 'react'
-import { usePathname } from 'next/navigation'
+import { FC, useCallback } from 'react'
 import Image from 'next/image'
 import { ISpecialty } from '@/shared/types'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
+import { useQuery } from '@tanstack/react-query'
+import { ExpertService } from '@/shared/services'
 
 interface IProps {
   id: string
   name: string
-  photo?: string
+  avatar?: string | null
   specialty: ISpecialty
   description: string
-  compact: boolean
-  withButton?: boolean
+  className?: string
+  inlineButton?: boolean
+  buttonText?: string
+  type?: 'horizontal' | 'vertical'
 }
 
 const ExpertTeaser: FC<IProps> = ({
   id,
   name,
-  photo = defaultAvatar,
   specialty,
-  description = '',
-  withButton = true,
-  compact,
+  // description = '',
+  className = '',
+  inlineButton = false,
+  buttonText = 'Перейти в профиль',
+  type = 'horizontal'
 }) => {
-  const pathname = usePathname();
+
+  const fetchAvatar = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ExpertService.getAvatar(id)
+      if (status === 200) {
+        const url = URL.createObjectURL(data)
+        return url;
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (err) {
+      return Promise.reject(err)
+    }
+  }, [id])
+
+  const {
+      data: avatar,
+      // isLoading: isClientDataLoading,
+      // isError: isClientDataError,
+      // isSuccess: isClientDataSuccess
+    } = useQuery({
+      queryKey: ['expertAvatar', id],
+      queryFn: fetchAvatar
+    })
 
   return (
     <div
       className={clsx(`
+        relative
         bg-[#EBE6F1]
-        p-4
         rounded-[10px]
-        grid
-        gap-3
-        grid-cols-[100px_1fr]
-        grid-rows-[1fr_auto]
-      `,
-      compact && 'md:grid-cols-[182px_1fr] md:gap-y-0'
-    )}
+        flex
+        gap-4
+        `,
+        type === 'vertical' ? 'p-0' : 'p-4',
+        className
+      )}
     >
-      <div className={clsx(`
-        col-start-1
-        col-end-2
-      `,
-        compact && 'md:row-start-1 md:row-end-3'
-      )}>
+      <div
+        style={{
+          position: 'relative',
+          minWidth: 182,
+          minHeight: type === 'vertical' ? 250 : 182
+        }}
+      >
         <Image
-          src={photo}
+          src={avatar || defaultAvatar}
           alt={name}
-          className="rounded-[10px] w-full"
+          layout='fill'
+          className="rounded-[10px] object-cover"
         />
       </div>
 
-      <div className="
-        col-start-2
-        grid
-        grid-cols-1
-        grid-rows-[auto_1fr_auto]
-        content-between
-        justify-between
+      <div className={clsx(`
+        flex
+        flex-col
         gap-3
-      ">
-        <div className="
-          col-start-1 col-end-2
-          row-start-1 row-end-2
-        ">
-          <Rating value={4.5} />
+        `,
+        type === 'vertical' ? 'mx-4 mb-4' : ''
+      )}>
+        <Rating value={4.5} className="absolute right-4 top-4" />
+        <div>
+          <IsOnline off={true} />
         </div>
-
-        <div className="content-center place-content-center">
+        <div className="text-[#1E1D2B]">
           <h3 className="text-lg leading-none font-serif">
             {name}
           </h3>
           <h4 className="text-sm leading-none text-gray-500">
-            {specialty?.name}
+            {specialty?.name || '-'}
           </h4>
         </div>
-
-        <div className={clsx(compact && `
-          md:col-start-1
-          md:row-start-1
-          md:flex
-          md:justify-end
-        `)}>
-          <IsOnline off={true} />
+        
+        <div className="leading-5">
+          Дипломированный психолог, ведущая трансформационной игры “Дерево Жизни”. Люблю работать на стыке науки и эзотерики.
+          {/* {description?.slice(0, 50)} */}
         </div>
-      </div>
-
-
-      <div className={clsx(`
-        col-start-1 col-end-3
-        row-start-2 row-end-3
-
-        text-[15px]
-        leading-[18px]
-        text-gray-700
-
-        place-content-end
-      `,
-        compact && 'md:col-start-2'
-      )}>
-        {description?.slice(0, 50)}
-
-        {withButton && (
-          <div className="mt-3">
-            <Button
-              secondary
-              compact
-              inline={pathname !== "/"}
-              href={`/experts/${id}`}
-            >
-              Перейти в профиль
-            </Button>
-          </div>
-        )}
+        
+        <div className="mt-auto">
+          <Button
+            secondary
+            compact
+            inline={inlineButton}
+            href={`/experts/${id}`}
+          >
+            {buttonText}
+          </Button>
+        </div>
       </div>
     </div>
   )

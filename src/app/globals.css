@@ -14,7 +14,36 @@ body {
 
 #landing-hero {
   position: relative;
-  * {z-index: 10; position: relative;}
+  border-radius: 10px;
+
+  .gradient {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom:0;
+    left: 50%;
+    width: 420px;
+    margin-left: -210px;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 50%;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.0), rgba(198, 136, 209, 1.0));
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(270deg, rgba(255, 255, 255, 0.0), rgba(198, 136, 209, 1.0));
+    }
+  }
+
   &::before {
     content: "";
     position: absolute;
@@ -24,7 +53,8 @@ body {
     bottom: 0;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(270deg, rgba(198, 136, 209, 0) 0%, #C688D1 56.06%);
+    background: url("/images/landing-hero-left.jpeg") no-repeat 90% top;
+    background-size: auto 150%;
   }
   &::after {
     content: "";
@@ -35,22 +65,26 @@ body {
     bottom: 0;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(90deg, rgba(198, 136, 209, 0) -0.42%, #C688D1 67.84%);
+    background: url("/images/landing-hero-right.jpeg") no-repeat 84% top;
+    background-size: auto 150%;
   }
 }
 
 @media (max-width: 790px) {
   #landing-hero {
-    margin-bottom: ;
-    background: #65348f;
+    background: url("/images/landing-hero-left.jpeg") no-repeat 78% top;
+    background-size: auto 100%;
     border-radius: 10px;
+    .gradient {
+      display: none;
+    }
     &::before {
+      background: linear-gradient(0deg, rgb(198, 136, 209) 50%, rgba(255, 255, 255, 0));
       left: 0;
       top: 50%;
       right: 0;
       bottom: 0;
       z-index: 0;
-      background: linear-gradient(0deg, #BD99C4 26.68%, rgba(189, 153, 196, 0) 100%);
       border-bottom-right-radius: 10px;
       border-bottom-left-radius: 10px;
     }
@@ -58,11 +92,10 @@ body {
       display: none;
     }
     img[alt="logotip"] {
-      margin-top: 150px;
+      margin-top: 270px;
     }
   }
 }
-
 
 #privace_policy_table {
   border: 1px solid #000;
