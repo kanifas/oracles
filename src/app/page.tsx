@@ -33,7 +33,7 @@ export default async function RootPage() {
 
       {/* Эксперты онлайн */}
       <div className="flex md:block justify-between items-center mb-[25px] mt-[60px] md:mt-[70px]">
-        <h2 className="text-xl md:text-[28px] font-serif text-center">Эксперты онлайн</h2>
+        <h2 className="text-2xl md:text-[28px] font-serif text-center">Эксперты онлайн</h2>
         <Link href="/experts" className="
           hover:underline
           text-brand-green
@@ -44,7 +44,6 @@ export default async function RootPage() {
         </Link>
       </div>
       <ExpertsList
-        className="hidden md:flex"
         direction="row"
         expertButtonText='Получить консультацию сейчас'
         cardType='vertical'

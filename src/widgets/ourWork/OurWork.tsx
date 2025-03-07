@@ -27,7 +27,7 @@ const data = [
 const OurWork: FC<IProps> = ({ className = '' }) => {
   return (
     <div className={className}>
-      <h2 className="text-xl md:text-[28px] font-serif mb-4 md:mb-9 md:text-center">
+      <h2 className="text-2xl md:text-[28px] font-serif mb-4 md:mb-9 md:text-center">
         Как мы работаем
       </h2>
 
