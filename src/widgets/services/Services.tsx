@@ -47,7 +47,9 @@ const Services: FC<IProps> = ({ className = '' }) => {
 
   return (
     <div className={className}>
-      <h2 className="text-xl md:text-[28px] font-serif md:mb-[25px] mb-[17px] leading-none md:text-center">Специализация экспертов</h2>
+      <h2 className="text-2xl md:text-[28px] font-serif md:mb-[25px] mb-[17px] leading-none md:text-center">
+        Специализация экспертов
+      </h2>
 
       <div className="md:grid md:grid-cols-3 md:gap-5">
         <div className="flex flex-col justify-between bg-[#F2E8E0] mb-4 md:mb-0 px-4 pb-4 pt-[22px] md:pt-[30px] rounded-[10px]">
