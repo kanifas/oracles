@@ -5,7 +5,7 @@ import clsx from 'clsx'
 import { FC, ReactNode, CSSProperties } from 'react'
 import Link from 'next/link'
 
-interface IProps extends HTMLAttributes<HTMLDivElement> {
+interface IProps extends HTMLAttributes<HTMLAnchorElement> {
   children: ReactNode
   className?: string
   disabled?: boolean
@@ -32,8 +32,9 @@ const Button: FC<IProps> = ({
   process = false,
   style = {},
   onClick = () => {},
-}) => {
-  const button = <div
+}) => (
+  <Link
+    href={href ? href : 'javascript: void'}
     onClick={onClick}
     className={clsx(`
       rounded-3xl
@@ -43,18 +44,19 @@ const Button: FC<IProps> = ({
       leading-none
       font-semibold
     `,
-    !disabled && 'cursor-pointer',
-    disabled && 'opacity-30 cursor-not-allowed',
-    secondary
-      ? (outlined ? 'border border-solid border-brand-violet text-brand-black' : 'bg-brand-violet text-white')
-      : (outlined ? 'border border-solid border-brand-green text-brand-black' : 'bg-brand-green text-white')
-    ,
-    compact ? 'p-3 text-sm' : 'p-4 text-base',
-    inline && 'inline-block align-middle px-5',
+      !disabled && 'cursor-pointer',
+      disabled && 'opacity-30 cursor-not-allowed',
+      secondary
+        ? (outlined ? 'border border-solid border-brand-violet text-brand-black' : 'bg-brand-violet text-white')
+        : (outlined ? 'border border-solid border-brand-green text-brand-black' : 'bg-brand-green text-white')
+      ,
+      compact ? 'p-3 text-sm' : 'p-4 text-base',
+      inline && 'inline-block align-middle px-5',
+      !inline && 'block',
 
-    className,
-  )}
-  style={style}
+      className,
+    )}
+    style={style}
   >
     {process && (
       <>
@@ -65,11 +67,7 @@ const Button: FC<IProps> = ({
       </>
     )}
     {children}
-</div>
-
-  return (
-    href ? <Link href={href}>{button}</Link> : button
-  )
-}
+  </Link>
+)
 
 export default Button

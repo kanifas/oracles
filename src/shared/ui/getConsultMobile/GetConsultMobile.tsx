@@ -43,12 +43,10 @@ const GetConsultMobile = () => {
         <div className="mb-7">
           <ExpertTeaser
             id="gf98dfg9fd"
-            photo={ava}
+            avatar={ava}
             name="Марина Лунная"
             description=''
-            compact
             specialty={{id: '725472', name: 'Tarolog'}}
-            withButton={false}
           />
         </div>
 

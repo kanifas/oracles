@@ -1,7 +1,8 @@
 'use client'
+
 import clsx from 'clsx'
-import { FC, memo } from 'react'
-import { ExpertTeaser } from '@/shared/ui'
+import { FC, memo, useEffect, useState } from 'react'
+import { ExpertTeaser, ExpertTeaserMobile } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
 import { TExpertsFilterState } from '@/shared/types'
@@ -10,6 +11,9 @@ interface IProps {
   filterState?: TExpertsFilterState
   className?: string
   compact?: boolean
+  direction?: 'row' | 'col'
+  expertButtonText?: string
+  cardType?: 'horizontal' | 'vertical'
 }
 
 const fetchExpertsList = async () => {
@@ -26,13 +30,16 @@ const fetchExpertsList = async () => {
 
 const ExpertsList: FC<IProps> = ({
   className = '',
-  compact = false,
+  direction = 'col',
   filterState = {
     speciality: null,
     category: null,
     tag: null
   },
+  expertButtonText,
+  cardType = 'horizontal'
 }) => {
+  const [maxItemsCount, setMaxItemsCount] = useState(3)
   const {
     data: expertsList = [],
     //isLoading,
@@ -43,9 +50,15 @@ const ExpertsList: FC<IProps> = ({
     queryFn: fetchExpertsList,
   })
 
+  useEffect(() => {
+    if (window.innerWidth > 790) {
+      setMaxItemsCount(Infinity)
+    }
+  }, [])
+
   let filteredExpertsList = [...expertsList]
-  console.log(filteredExpertsList);
-  
+
+  console.log(filteredExpertsList)
   
   if (filterState.speciality) {
     filteredExpertsList = filteredExpertsList.filter(({ specialty }) => specialty?.id.toString() === filterState.speciality)
@@ -56,34 +69,65 @@ const ExpertsList: FC<IProps> = ({
       return categories.some(({ id }) => id.toString() === filterState.category)
     })
   }
-  
+
   return (
-    <div className={clsx(`
-      grid
-      gap-4
-    `,
-      className
-    )}>
-      {filteredExpertsList.map(({
-        id,
-        name,
-        photo,
-        specialty,
-        description,
-      }) => {
-        return (
-          <ExpertTeaser
-            key={id}
-            id={id}
-            name={name || ''}
-            photo={photo}
-            specialty={specialty}
-            description={description}
-            compact={compact}
-          />
-        )
-      })}
-    </div>
+    <>
+      <div className={clsx(`md:flex gap-5 hidden`,
+        direction === 'row' ? 'flex-row flex-nowrap' : 'flex-col',
+        className
+      )}>
+        {filteredExpertsList.slice(0, maxItemsCount).map(({
+          id,
+          name,
+          specialty,
+          description,
+          avatar,
+        }) => {
+          return (
+            <ExpertTeaser
+              key={id}
+              id={id}
+              name={name || ''}
+              avatar={avatar ? `data:image/jpg;base64,${avatar}` : null}
+              specialty={specialty}
+              description={description}
+              className={clsx(
+                direction === 'row' && 'md:flex-col',
+                direction === 'row' && 'md:min-w-[328px]'
+              )}
+              inlineButton={direction !== 'row'}
+              buttonText={expertButtonText}
+              type={cardType}
+            />
+          )
+        })}
+      </div>
+      
+      <div className={clsx(`flex flex-col gap-5 md:hidden`,
+        className
+      )}>
+        {filteredExpertsList.slice(0, 3).map(({
+          id,
+          name,
+          specialty,
+          description,
+          avatar,
+        }) => {
+          return (
+            <ExpertTeaserMobile
+              key={id}
+              id={id}
+              name={name || ''}
+              avatar={avatar ? `data:image/jpg;base64,${avatar}` : null}
+              specialty={specialty}
+              description={description}
+              inlineButton={direction !== 'row'}
+              buttonText={expertButtonText}
+            />
+          )
+        })}
+      </div>
+    </>
   )
 }
 

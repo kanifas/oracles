@@ -116,7 +116,7 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
         </div>
       </div>        
 
-      <Button className="md:max-w-80 mx-auto mt-[25px] md:mt-10" href="/profile">
+      <Button className="md:max-w-80 mx-auto mt-[25px] md:mt-10 md:hidden" href="/profile">
         Забронировать консультацию
       </Button>
     </div>

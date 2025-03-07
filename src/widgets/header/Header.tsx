@@ -51,13 +51,13 @@ const Header: FC = () => {
             Каталог экспертов
           </Link>
 
-          <Link href="/services"  className={clsx(pathname === "/services" ? 'text-brand-black' : 'text-[#858493]')}>
+          {/* <Link href="/services"  className={clsx(pathname === "/services" ? 'text-brand-black' : 'text-[#858493]')}>
             Услуги экспертов
           </Link>
 
           <Link href="/etic"  className={clsx(pathname === "/etic" ? 'text-brand-black' : 'text-[#858493]')}>
             Этика
-          </Link>
+          </Link> */}
 
           <Link href="/lib"  className={clsx(pathname === "/lib" ? 'text-brand-black' : 'text-[#858493]')}>
             Знания
