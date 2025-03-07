@@ -47,6 +47,7 @@ export default async function RootPage() {
         direction="row"
         expertButtonText='Получить консультацию сейчас'
         cardType='vertical'
+        interactive
       />
       
       <Button href="/experts" className="max-w-80 mx-auto mt-10 hidden md:block">
