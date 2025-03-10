@@ -6,23 +6,13 @@ import sexm from '@/shared/assets/images/sexm.svg'
 import sexf from '@/shared/assets/images/sexf.svg'
 import { IExpert } from '@/shared/types'
 
-type IProps = Pick<
-  IExpert,
-  'name' |
-  'photo' |
-  'birthday' |
-  'sex' |
-  'categories' |
-  'specialty' |
-  'brief' |
-  'description' |
-  'slogan' |
-  'voice' |
-  'rating'  
->
+interface IProps extends Pick<IExpert, 'name' | 'avatar' | 'photo' | 'birthday' | 'sex' | 'categories' | 'specialty' | 'brief' | 'description' | 'slogan' | 'voice' | 'rating'> {
+  onAvatarChange?: (f: File) => void
+}
 
 const ExpertPersonal:FC<IProps> = ({
   name = '',
+  avatar = accountDefaultAvatar.src,
   photo = accountDefaultAvatar,
   birthday = '',
   /*
@@ -50,7 +40,7 @@ const ExpertPersonal:FC<IProps> = ({
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4">
           <Image
-            src={photo}
+            src={avatar}
             alt=""
             width={120}
             height={120}

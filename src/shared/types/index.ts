@@ -71,6 +71,7 @@ export type TExpertProfileAction =
 export interface IExpert {
   id: string
   phone: string
+  avatar?: string
   photo?: string
   name?: string
   specialty: ISpecialty

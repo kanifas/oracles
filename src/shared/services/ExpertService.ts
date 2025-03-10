@@ -16,4 +16,16 @@ export class ExpertService {
   static async saveExpert(body: Partial<IExpert>): Promise<AxiosResponse>{
     return $api.post('/experts', body)
   }
+
+  static async getCover(id: number | string): Promise<AxiosResponse>{
+    return $api.get(`/experts/photo/${id}`,
+      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
+    ) 
+  }
+
+  static async getAvatar(id: number | string): Promise<AxiosResponse>{
+    return $api.get(`/experts/avatar/${id}`,
+      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
+    ) 
+  }
 }
