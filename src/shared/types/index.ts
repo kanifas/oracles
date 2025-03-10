@@ -76,7 +76,6 @@ export interface IExpert {
   name?: string
   specialty: ISpecialty
   categories: ICategory[]
-  //tags: ITag[]
   email?: string
   sex?: TSex
   birthday?: string
@@ -86,7 +85,6 @@ export interface IExpert {
   voice: string
   balance: number
   transactions: []
-  rememberCard: boolean
   rating: number
   notificationMethods: string[]
   comingRequests: [

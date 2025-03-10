@@ -91,7 +91,7 @@ const PageContent = () => {
   const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState)
   const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState)
   const [isSaveProcess, setIsSaveProcess] = useState(false)
-  const [scheduleDate, setScheduleDate] = useState<Date | null>(new Date())
+  // const [scheduleDate, setScheduleDate] = useState<Date | null>(new Date())
   // useEffect(() => {
   //   if (cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT) {
   //     router.push('/login')
@@ -305,6 +305,7 @@ const PageContent = () => {
       setIsSaveProcess(false)
     }
   }
+  console.log(DatePicker)
   
   return (
     <div className="flex flex-col justify-between gap-4 md:flex-row">

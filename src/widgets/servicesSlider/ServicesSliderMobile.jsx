@@ -30,7 +30,7 @@ const data = [
     title: 'Матрица судьбы',
     subtitle: 'Онлайн-консультация',
     image: slide2,
-    link: '/experts?tags=matrix',
+    link: '/experts?speciality=654',
     background: '#e3d4c8',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
@@ -40,7 +40,7 @@ const data = [
     title: 'Натальная карта',
     subtitle: 'Онлайн-консультация',
     image: slide3,
-    link: '/experts?tags=natal',
+    link: '/experts?speciality=452',
     background: '#D7BD96',
     titleColor: '#1E1D2B',
     subtitleColor: '#FCF9F7',
@@ -50,7 +50,7 @@ const data = [
     title: 'Матрица судьбы',
     subtitle: 'Онлайн-консультация',
     image: slide2,
-    link: '/experts?tags=matrix',
+    link: '/experts?speciality=654',
     background: '#e3d4c8',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
@@ -60,7 +60,7 @@ const data = [
     title: 'Астрология',
     subtitle: 'Онлайн-консультация',
     image: slide4,
-    link: '/experts?tags=astro',
+    link: '/experts?speciality=550',
     background: '#856EA4',
     titleColor: '#FCF9F7',
     subtitleColor: '#858493',
@@ -179,7 +179,7 @@ const ServicesSlider = ({ className = '' }) => {
       `,
       className
     )}>
-      <h2 className="text-xl font-serif mb-4 text-center md:hidden">
+      <h2 className="text-2xl font-serif mb-4 text-center md:hidden">
         Наши направления
       </h2>
 

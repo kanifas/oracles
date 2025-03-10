@@ -12,8 +12,8 @@ interface IProps extends Pick<IExpert, 'name' | 'avatar' | 'photo' | 'birthday' 
 
 const ExpertPersonal:FC<IProps> = ({
   name = '',
-  avatar = accountDefaultAvatar.src,
-  photo = accountDefaultAvatar,
+  avatar = accountDefaultAvatar,
+  // photo = '',
   birthday = '',
   /*
   sex,
