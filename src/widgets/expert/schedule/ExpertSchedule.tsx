@@ -9,7 +9,7 @@ import { ru } from 'date-fns/locale/ru'
 registerLocale('ru', ru)
 import "react-datepicker/dist/react-datepicker.css"
 
-import { useQuery } from '@tanstack/react-query'
+// import { useQuery } from '@tanstack/react-query'
 
 const ExpertSchedule: FC = () => {
   const [startDate, setStartDate] = useState<Date | null>(new Date())

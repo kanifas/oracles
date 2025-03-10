@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import { FC, useCallback } from 'react'
 import Image from 'next/image'
 import { ISpecialty } from '@/shared/types'
-import { Button, Rating, IsOnline } from '@/shared/ui'
+import { /*Button,*/ Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 import { useQuery } from '@tanstack/react-query'
 import { ExpertService } from '@/shared/services'
@@ -27,8 +27,8 @@ const ExpertTeaser: FC<IProps> = ({
   specialty,
   // description = '',
   className = '',
-  inlineButton = false,
-  buttonText = 'Перейти в профиль',
+  // inlineButton = false,
+  // buttonText = 'Перейти в профиль',
   type = 'horizontal'
 }) => {
 
