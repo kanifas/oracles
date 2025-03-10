@@ -14,7 +14,7 @@ import { IClient } from '@/shared/types'
 
 interface IProps extends Pick<IClient, 'name' | 'birthday' | 'sex' | 'commentAnonymously'> {
   avatar?: File
-  onAvatarChange: (f: File) => void
+  onAvatarChange?: (f: File) => void
   onNameChange: (v: IClient['name']) => void
   onBirthdayChange: (v: IClient['birthday']) => void
   onSexChange: (v: IClient['sex']) => void

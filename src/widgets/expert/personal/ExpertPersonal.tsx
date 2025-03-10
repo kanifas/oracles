@@ -6,24 +6,14 @@ import sexm from '@/shared/assets/images/sexm.svg'
 import sexf from '@/shared/assets/images/sexf.svg'
 import { IExpert } from '@/shared/types'
 
-type IProps = Pick<
-  IExpert,
-  'name' |
-  'avatar' |
-  'birthday' |
-  'sex' |
-  'categories' |
-  'specialty' |
-  'brief' |
-  'description' |
-  'slogan' |
-  'voice' |
-  'rating'  
->
+interface IProps extends Pick<IExpert, 'name' | 'avatar' | 'photo' | 'birthday' | 'sex' | 'categories' | 'specialty' | 'brief' | 'description' | 'slogan' | 'voice' | 'rating'> {
+  onAvatarChange?: (f: File) => void
+}
 
 const ExpertPersonal:FC<IProps> = ({
   name = '',
   avatar = accountDefaultAvatar,
+  // photo = '',
   birthday = '',
   /*
   sex,

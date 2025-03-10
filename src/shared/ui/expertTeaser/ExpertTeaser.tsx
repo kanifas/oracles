@@ -109,14 +109,14 @@ const ExpertTeaser: FC<IProps> = ({
         </div>
         
         <div className="mt-auto">
-          <Button
+          {/* <Button
             secondary
             compact
             inline={inlineButton}
             href={`/experts/${id}`}
           >
             {buttonText}
-          </Button>
+          </Button> */}
         </div>
       </div>
     </div>

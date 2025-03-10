@@ -4,6 +4,15 @@ import { AxiosError } from 'axios'
 import { useCookies } from 'react-cookie'
 import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
+
+import DatePicker, {
+  registerLocale,
+  /*, setDefaultLocale*/
+} from "react-datepicker"
+import { ru } from 'date-fns/locale/ru'
+registerLocale('ru', ru)
+import "react-datepicker/dist/react-datepicker.css"
+
 // import Image from 'next/image'
 // import loadingImage from '@/shared/assets/images/loading.svg'
 // import Skeleton from '@/widgets/client/personal/ClientPersonalSkeleton'
@@ -82,6 +91,7 @@ const PageContent = () => {
   const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState)
   const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState)
   const [isSaveProcess, setIsSaveProcess] = useState(false)
+  // const [scheduleDate, setScheduleDate] = useState<Date | null>(new Date())
   // useEffect(() => {
   //   if (cookies.role !== ROLE.CLIENT && cookies.role !== ROLE.EXPERT) {
   //     router.push('/login')
@@ -153,6 +163,22 @@ const PageContent = () => {
       return Promise.reject(e)
     }
   }, [router, removeCookie])
+
+  const fetchExpertAvatar = useCallback(async (id: string | undefined) => {
+    if (!id) {
+      return
+    }
+    try {
+      const { data, status, statusText } = await ExpertService.getAvatar(id)
+      if (status === 200) {
+        const url = URL.createObjectURL(data)
+        return url;
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (err) {
+      return Promise.reject(err)
+    }
+  }, [])
   
 /*
   isError
@@ -192,6 +218,14 @@ const PageContent = () => {
     queryKey: ['expertData'],
     queryFn: fetchExpert,
     enabled: cookies.role === ROLE.EXPERT
+  })
+
+  const {
+    data: expertAvatar,
+  } = useQuery({
+    queryKey: ['expertAvatar', expertData?.id],
+    queryFn: () => fetchExpertAvatar(expertData?.id),
+    enabled: cookies.role === ROLE.EXPERT && expertData?.hasOwnProperty('id')
   })
   
   useEffect(() => {
@@ -271,6 +305,7 @@ const PageContent = () => {
       setIsSaveProcess(false)
     }
   }
+  console.log(DatePicker)
   
   return (
     <div className="flex flex-col justify-between gap-4 md:flex-row">
@@ -346,7 +381,8 @@ const PageContent = () => {
             {expertData && (
               <ExpertPersonal
                 name={expertData.name}
-                avatar={expertData.avatar}
+                avatar={expertAvatar}
+                photo={expertData.photo}
                 birthday={expertData.birthday}
                 sex={expertData.sex}
                 categories={expertData.categories}
