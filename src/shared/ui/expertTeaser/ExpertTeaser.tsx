@@ -46,14 +46,14 @@ const ExpertTeaser: FC<IProps> = ({
   }, [id])
 
   const {
-      data: avatar,
-      // isLoading: isClientDataLoading,
-      // isError: isClientDataError,
-      // isSuccess: isClientDataSuccess
-    } = useQuery({
-      queryKey: ['expertAvatar', id],
-      queryFn: fetchAvatar
-    })
+    data: avatar,
+    // isLoading: isClientDataLoading,
+    // isError: isClientDataError,
+    // isSuccess: isClientDataSuccess
+  } = useQuery({
+    queryKey: ['expertAvatar', id],
+    queryFn: fetchAvatar,
+  })
 
   return (
     <div

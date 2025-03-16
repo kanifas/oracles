@@ -42,7 +42,10 @@ const ExpertTeaser: FC<IProps> = ({
     }
   }, [id])
 
-  const { data: avatar } = useQuery({ queryKey: ['expertAvatar', id], queryFn: fetchAvatar })
+  const { data: avatar } = useQuery({
+    queryKey: ['expertAvatar', id],
+    queryFn: fetchAvatar,
+  })
 
   return (
     <div className="bg-[#EBE6F1] flex flex-col p-4 gap-4 rounded-[10px]">

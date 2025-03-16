@@ -1,31 +1,381 @@
 'use client'
 
-import { FC, useState } from 'react'
-import DatePicker, {
-  registerLocale,
-  /*, setDefaultLocale*/
-} from "react-datepicker"
-import { ru } from 'date-fns/locale/ru'
-registerLocale('ru', ru)
-import "react-datepicker/dist/react-datepicker.css"
+import clsx from 'clsx'
+import { FC, useState, useCallback, useRef } from 'react'
+import { Modal, Button } from '@/shared/ui'
+import { DateCalendar } from '@mui/x-date-pickers/DateCalendar'
+import { DigitalClock, LocalizationProvider } from '@mui/x-date-pickers'
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
+// import { TimeView } from '@mui/x-date-pickers/models'
+import { IScheduleRecord } from '@/shared/types'
+
+import dayjs, { Dayjs } from 'dayjs'
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore'
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter'
+import isBetween from 'dayjs/plugin/isBetween'
+import 'dayjs/locale/ru'
+import { scheduleSlider } from '@/shared/utils'
+dayjs.extend(isSameOrAfter)
+dayjs.extend(isSameOrBefore)
+dayjs.extend(isBetween)
 
 // import { useQuery } from '@tanstack/react-query'
 
-const ExpertSchedule: FC = () => {
-  const [startDate, setStartDate] = useState<Date | null>(new Date())
-  console.log(startDate?.toDateString())
-  console.log(startDate?.toISOString())
-  console.log(startDate?.toLocaleDateString())
-  console.log(startDate?.toLocaleString())
+interface IProps {
+  data?: IScheduleRecord[]
+}
+
+// const sortSlots = (slots: IScheduleRecord[]) => {
+//   // Сортировка по возрастанию
+//   return slots hashClone[key].sort((recordA, recordB) => {
+//     if (dayjs(recordA.start).isBefore(recordB.start)) {
+//       return -1
+//     } 
+//     return 1
+//   })
+//   return hashClone
+// }
+
+const ExpertSchedule: FC<IProps> = ({
+  data = []
+}) => {
+  const prevRef = useRef<HTMLDivElement>(null)
+  const nextRef = useRef<HTMLDivElement>(null)
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  const trainRef = useRef<HTMLDivElement>(null)
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
+  const [isEditorModalOpan, setIsEditorModalOpen] = useState(false)
+  const [editingRecord, setEditingRecord] = useState<IScheduleRecord | null>(null)
+  const [date, setDate] = useState<Dayjs | null>(null)
+  const [startTime, setStartTime] = useState<Dayjs | null>(null)
+  const [endTime, setEndTime] = useState<Dayjs | null>(null)
+  const [hash, setHash] = useState<Record<string, IScheduleRecord[]>>(() => {
+    const initedHash = data.reduce((
+      acc: Record<string, IScheduleRecord[]>,
+      item: IScheduleRecord
+    ) => {
+      const key = dayjs(item.start).format('YYYY-MM-DD')
+      if (!acc[key]) {
+        acc[key] = []
+      }
+      acc[key].push(item)
+      return acc
+    }, {})
+
+    // Сортировка по возрастанию
+    Object.keys(initedHash).forEach(key => {
+      initedHash[key] = initedHash[key].sort((recordA, recordB) => {
+       if (dayjs(recordA.start).isBefore(recordB.start)) {
+         return -1
+       } 
+       return 1
+     })
+    })
+
+    return initedHash
+  })
+
+  const shouldDisableStartTime = useCallback((value: Dayjs, /*view: TimeView*/) => {
+    if (!date) {
+      return true
+    }
+    const now = dayjs()
+    if (value.isBefore(now)) {
+      //return true
+    }
+    
+    const key = dayjs(date).format('YYYY-MM-DD')
+    if (hash[key]) {
+      for (const record of hash[key]) {
+        if (
+          dayjs(record.start).hour() === value.hour()
+          ||
+          value.isBetween(dayjs(record.start), dayjs(record.end)))
+        {
+          return true
+        }
+      }
+    }
+    // const hour = value.hour();
+    // if (view === 'hours') {
+    //   return hour < 9 || hour > 13;
+    // }
+    // if (view === 'minutes') {
+    //   const minute = value.minute();
+    //   return minute > 20 && hour === 13;
+    // }
+    return false
+  }, [date, hash])
+  
+  const shouldDisableEndTime = useCallback((value: Dayjs, /*view: TimeView*/) => {
+    if (!date || !startTime) {
+      return true
+    }
+    
+    if (value.isBefore(startTime.add(1, 'm'))) {
+      return true
+    }
+
+    const key = dayjs(date).format('YYYY-MM-DD')
+
+    if (hash[key]) {
+      let nearestRecordForCompare: Dayjs | null = null
+      for (const record of hash[key]) {
+        if (dayjs(record.start).isAfter(startTime)) {
+          nearestRecordForCompare = dayjs(record.start)
+          break
+        }
+      }
+
+      if (nearestRecordForCompare !== null) {
+        if (value.isAfter(nearestRecordForCompare)) {
+          return true
+        }
+      }
+    }
+    return false
+  }, [date, startTime, hash])
+
+  const closeCalendarModal = () => {
+    setDate(null)
+    setStartTime(null)
+    setEndTime(null)
+    setIsCalendarOpen(false)
+  }
+  const closeEditorModal = () => {
+    setEditingRecord(null)
+    setIsEditorModalOpen(false)
+  }
+
+  const handleSaveClick = useCallback(async () => {
+    if (!date || !startTime || !endTime) {
+      return
+    }
+    const startDate = date.hour(startTime.hour()).minute(startTime.minute())
+    const endDate = date.hour(endTime.hour()).minute(endTime.minute())
+    setHash(currentHash => {
+      const hashClone = {...currentHash}
+      const key = date.format('YYYY-MM-DD')
+      const newRecord = {
+        id: Math.random(),
+        start: startDate.format('YYYY-MM-DDTHH:mm'),
+        end: endDate.format('YYYY-MM-DDTHH:mm'),
+        busy: false,
+        approved: false
+      }
+      if (hashClone[key]) {
+        hashClone[key] = [...hashClone[key], newRecord]
+      } else {
+        hashClone[key] = [newRecord]
+      }
+      // Сортировка по возрастанию
+      hashClone[key].sort((recordA, recordB) => {
+        if (dayjs(recordA.start).isBefore(recordB.start)) {
+          return -1
+        } 
+        return 1
+      })
+      return hashClone
+    })
+    setDate(null)
+    setStartTime(null)
+    setEndTime(null)
+    setIsCalendarOpen(false)
+  }, [date, startTime, endTime])
+
+  const handleRangeButtonClick = useCallback((range: IScheduleRecord) => {
+    setEditingRecord(range)
+    setIsEditorModalOpen(true)
+  }, [])
+
+  const deleteSlot = async (recordId: string | number | undefined) => {
+    if (typeof recordId === undefined) {
+      return
+    }    
+    const cloneHash = {...hash}
+    for (const key of Object.keys(cloneHash)) {
+      for (const { id } of cloneHash[key]) {
+        if (id === recordId) {
+          cloneHash[key] = cloneHash[key].filter(rec => rec.id !== id)
+          if (cloneHash[key].length === 0) {
+            delete cloneHash[key]
+          }
+          setHash(cloneHash)
+          setEditingRecord(null)
+          setIsEditorModalOpen(false)
+          return
+        }
+      }
+    }
+  }
+
+  const newTimeRangeClick = (dateString: string) => {
+    setDate(dayjs(dateString))
+    // setStartTime(null)
+    // setStartTime(null)
+    setIsCalendarOpen(true)
+  }
+
+  setTimeout(() => {
+    scheduleSlider.init({
+      prevButton: prevRef.current,
+      nextButton: nextRef.current,
+      wrapper: wrapperRef.current,
+      train: trainRef.current,
+    })
+  }, 100)
 
   return (
-    <div>
-      <DatePicker
-        locale="ru"
-        selected={startDate}
-        onChange={(date) => setStartDate(date)}
-      />
-    </div>
+    <LocalizationProvider
+      dateAdapter={AdapterDayjs}
+      adapterLocale="ru"
+    >
+      <div>
+        <h2 className="text-xl leading-none font-serif mb-4 flex justify-between">
+          Расписание эксперта
+          {Object.keys(hash).length > 2 && (
+            <div className="flex gap-3">
+              <div ref={prevRef} className='cursor-pointer'>
+                <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.293104 8.70711C-0.0974197 8.31658 -0.0974197 7.68342 0.293104 7.29289L6.65707 0.928932C7.04759 0.538408 7.68076 0.538408 8.07128 0.928932C8.4618 1.31946 8.4618 1.95262 8.07128 2.34315L2.41442 8L8.07128 13.6569C8.4618 14.0474 8.4618 14.6805 8.07128 15.0711C7.68076 15.4616 7.04759 15.4616 6.65707 15.0711L0.293104 8.70711ZM19.7266 9H1.00021V7H19.7266V9Z" fill="#1E1D2B"/>
+                </svg>
+              </div>
+              <div ref={nextRef} className='cursor-pointer'>
+                <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19.4335 8.70711C19.824 8.31658 19.824 7.68342 19.4335 7.29289L13.0695 0.928932C12.679 0.538408 12.0458 0.538408 11.6553 0.928932C11.2648 1.31946 11.2648 1.95262 11.6553 2.34315L17.3121 8L11.6553 13.6569C11.2648 14.0474 11.2648 14.6805 11.6553 15.0711C12.0458 15.4616 12.679 15.4616 13.0695 15.0711L19.4335 8.70711ZM0 9H18.7264V7H0V9Z" fill="#1E1D2B"/>
+                </svg>
+              </div>
+            </div>
+          )}
+        </h2>
+        <div ref={wrapperRef} className="overflow-hidden w-full">
+          <div ref={trainRef} className="flex flex-nowrap gap-4">
+            {Object.keys(hash).map(key => (
+              <div key={key} className="flex flex-col gap-4">
+                <div className="text-black font-semibold">
+                  {dayjs(key).locale('ru').format('DD MMM dd')}
+                </div>
+                {hash[key].map(({ id, start, end, busy, approved }) => (
+                  <Button
+                    key={id}
+                    compact
+                    className={clsx(
+                      "text-sm leading-none",
+                    )}
+                    style={{
+                      color: (busy && !approved) ? '#1E1D2B' : (busy ? '#FCF9F7' : '#1E1D2B'),
+                      background: (busy && !approved) ? '#B09DCC' : (busy ? '#6D974C' : '#F0E7E1')
+                    }}
+                    onClick={() => handleRangeButtonClick({id, start, end, busy, approved})}
+                  >
+                    {dayjs(start).format('HH:mm')}
+                    {'-'}
+                    {dayjs(end).format('HH:mm')}
+                  </Button>
+                ))}
+                <Button
+                  className="leading-none"
+                  outlined
+                  compact
+                  onClick={() => {
+                    console.log(key);
+                    newTimeRangeClick(key)
+                  }}
+                >
+                  +
+                </Button>
+              </div>
+            ))}
+
+            <div className="flex flex-col gap-4 schedule-slider-frame">
+              <div className="text-black font-semibold text-nowrap">
+                Новый день
+              </div>
+              <Button
+                secondary
+                compact
+                onClick={() => setIsCalendarOpen(true)}
+              >
+                +
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Modal
+        title={`Выбирите ${!date ? 'день' : 'время'}`}
+        open={isCalendarOpen}
+        onClose={closeCalendarModal}
+      >
+        {!date && (
+          <DateCalendar
+            views={['day']}
+            onChange={d => setDate(d)}
+            //disablePast
+            minDate={dayjs()}
+          />
+        )}
+        {date && (
+          <>
+            <div className="flex gap-4 p-4">
+              <DigitalClock
+                defaultValue={date}
+                timeStep={60}
+                shouldDisableTime={shouldDisableStartTime}
+                onChange={t => setStartTime(t)}
+              />
+              <DigitalClock
+                defaultValue={date}
+                timeStep={60}
+                shouldDisableTime={shouldDisableEndTime}
+                onChange={t => setEndTime(t)}
+              />
+            </div>
+            <Button
+              compact
+              disabled={!date || !startTime || !endTime}
+              style={{margin: '5px 16px 16px'}}
+              onClick={handleSaveClick}
+            >
+              Сохранить
+            </Button>
+          </>
+        )}
+      </Modal>
+
+      <Modal
+        title={
+          !editingRecord?.busy && !editingRecord?.approved
+          ? (dayjs(editingRecord?.start).locale('ru').format('DD MMM dd')) + '-' + dayjs(editingRecord?.start).format('HH:mm') + '-' + dayjs(editingRecord?.end).format('HH:mm')
+          : (
+            editingRecord?.busy && !editingRecord?.approved ? 'Заявка на консультацию' : 'Консультация'
+          )
+        }
+        open={isEditorModalOpan}
+        onClose={closeEditorModal}
+      >
+        {!editingRecord?.busy && !editingRecord?.approved && (
+          <div className="p-4 bg-[#F0E7E1]">
+            <div style={{padding: '48px 0 64px'}} className="text-center">
+              Этот слот пока свободен
+            </div>
+            <Button
+              compact
+              outlined
+              onClick={() => deleteSlot(editingRecord?.id)}
+            >
+              <svg style={{display: 'inline', marginRight:10, position: 'relative', top: -1}} width="17" height="20" viewBox="0 0 17 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.8333 3.33333H13.25C13.0566 2.39284 12.5449 1.54779 11.801 0.940598C11.0572 0.333408 10.1268 0.0012121 9.16667 0L7.5 0C6.53983 0.0012121 5.60943 0.333408 4.86562 0.940598C4.12182 1.54779 3.61008 2.39284 3.41667 3.33333H0.833333C0.61232 3.33333 0.400358 3.42113 0.244078 3.57741C0.0877973 3.73369 0 3.94565 0 4.16667C0 4.38768 0.0877973 4.59964 0.244078 4.75592C0.400358 4.9122 0.61232 5 0.833333 5H1.66667V15.8333C1.66799 16.938 2.1074 17.997 2.88852 18.7781C3.66963 19.5593 4.72867 19.9987 5.83333 20H10.8333C11.938 19.9987 12.997 19.5593 13.7782 18.7781C14.5593 17.997 14.9987 16.938 15 15.8333V5H15.8333C16.0543 5 16.2663 4.9122 16.4226 4.75592C16.5789 4.59964 16.6667 4.38768 16.6667 4.16667C16.6667 3.94565 16.5789 3.73369 16.4226 3.57741C16.2663 3.42113 16.0543 3.33333 15.8333 3.33333ZM7.5 1.66667H9.16667C9.68356 1.6673 10.1876 1.82781 10.6097 2.1262C11.0317 2.42459 11.3512 2.84624 11.5242 3.33333H5.1425C5.31549 2.84624 5.63492 2.42459 6.05699 2.1262C6.47906 1.82781 6.9831 1.6673 7.5 1.66667ZM13.3333 15.8333C13.3333 16.4964 13.0699 17.1323 12.6011 17.6011C12.1323 18.0699 11.4964 18.3333 10.8333 18.3333H5.83333C5.17029 18.3333 4.53441 18.0699 4.06557 17.6011C3.59673 17.1323 3.33333 16.4964 3.33333 15.8333V5H13.3333V15.8333Z" fill="black"/>
+                <path d="M6.66536 15.0007C6.88638 15.0007 7.09834 14.9129 7.25462 14.7566C7.4109 14.6003 7.4987 14.3883 7.4987 14.1673V9.16732C7.4987 8.9463 7.4109 8.73434 7.25462 8.57806C7.09834 8.42178 6.88638 8.33398 6.66536 8.33398C6.44435 8.33398 6.23239 8.42178 6.07611 8.57806C5.91983 8.73434 5.83203 8.9463 5.83203 9.16732V14.1673C5.83203 14.3883 5.91983 14.6003 6.07611 14.7566C6.23239 14.9129 6.44435 15.0007 6.66536 15.0007Z" fill="black"/>
+                <path d="M10.0013 15.0007C10.2223 15.0007 10.4343 14.9129 10.5906 14.7566C10.7468 14.6003 10.8346 14.3883 10.8346 14.1673V9.16732C10.8346 8.9463 10.7468 8.73434 10.5906 8.57806C10.4343 8.42178 10.2223 8.33398 10.0013 8.33398C9.78029 8.33398 9.56833 8.42178 9.41205 8.57806C9.25577 8.73434 9.16797 8.9463 9.16797 9.16732V14.1673C9.16797 14.3883 9.25577 14.6003 9.41205 14.7566C9.56833 14.9129 9.78029 15.0007 10.0013 15.0007Z" fill="black"/>
+              </svg>
+              Удалить слот
+            </Button>
+          </div>
+        )}
+      </Modal>
+    </LocalizationProvider>
   )
 }
 

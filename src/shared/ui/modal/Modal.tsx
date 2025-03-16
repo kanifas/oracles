@@ -1,10 +1,10 @@
 'use client'
 
-import { FC, ReactNode, KeyboardEvent } from 'react'
+import { FC, ReactNode, KeyboardEvent, HTMLAttributes } from 'react'
 import Image from 'next/image'
 import closeSVG from '@/shared/assets/images/close-modal.svg'
 
-interface IProps {
+interface IProps extends HTMLAttributes<HTMLDivElement> {
   open: boolean
   onClose: () => void
   children: ReactNode
