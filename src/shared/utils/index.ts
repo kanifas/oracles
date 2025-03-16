@@ -11,3 +11,5 @@ export const unformateBirthday = (date: string | null): string | null => {
   }
   return date
 }
+
+export { default as scheduleSlider } from './scheduleSlider'

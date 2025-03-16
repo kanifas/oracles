@@ -40,7 +40,7 @@ const ClientNotifies: FC<IProps> = ({
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
-        Уведомление о сеансах
+        Уведомления о сеансах
       </h2>
 
       <div className="flex flex-nowrap gap-4 items-center">

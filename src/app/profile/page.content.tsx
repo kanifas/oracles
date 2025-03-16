@@ -5,13 +5,6 @@ import { useCookies } from 'react-cookie'
 import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 
-import DatePicker, {
-  registerLocale,
-  /*, setDefaultLocale*/
-} from "react-datepicker"
-import { ru } from 'date-fns/locale/ru'
-registerLocale('ru', ru)
-import "react-datepicker/dist/react-datepicker.css"
 
 // import Image from 'next/image'
 // import loadingImage from '@/shared/assets/images/loading.svg'
@@ -33,6 +26,7 @@ import {
   ExpertFutureSessions,
   ExpertBalance,
   ExpertPaymentHistory,
+  ExpertSchedule,
 } from '@/widgets'
 import { Button } from '@/shared/ui'
 import { formateBirthday, unformateBirthday } from '@/shared/utils'
@@ -44,6 +38,7 @@ import {
   TExpertProfileAction,
   TExpertProfileState,
   IClient,
+  IExpert,
   //IExpert,
 } from '@/shared/types'
 
@@ -223,7 +218,7 @@ const PageContent = () => {
   const {
     data: expertAvatar,
   } = useQuery({
-    queryKey: ['expertAvatar', expertData?.id],
+    queryKey: ['expertAvatar', expertData?.id || '123'],
     queryFn: () => fetchExpertAvatar(expertData?.id),
     enabled: cookies.role === ROLE.EXPERT && expertData?.hasOwnProperty('id')
   })
@@ -281,6 +276,10 @@ const PageContent = () => {
     clientProfileDispatch({key: 'notificationMethods', value})
   }, [])
 
+  const onExpertNotifiesChange = useCallback((value: IExpert['notificationMethods']) => {
+    clientProfileDispatch({key: 'notificationMethods', value})
+  }, [])
+
   const saveChanges = async () => {
     let payload;
     if (clientData) {
@@ -305,10 +304,9 @@ const PageContent = () => {
       setIsSaveProcess(false)
     }
   }
-  console.log(DatePicker)
   
   return (
-    <div className="flex flex-col justify-between gap-4 md:flex-row">
+    <div className="flex flex-col justify-between gap-5 md:flex-row">
       <aside className="md:w-1/3 flex flex-col justify-between">
         <div className="md:mb-28">
           <h1 className="text-[28px] leading-none font-serif mb-8">
@@ -383,8 +381,6 @@ const PageContent = () => {
                 name={expertData.name}
                 avatar={expertAvatar}
                 photo={expertData.photo}
-                birthday={expertData.birthday}
-                sex={expertData.sex}
                 categories={expertData.categories}
                 specialty={expertData.specialty}
                 brief={expertData.brief}
@@ -437,13 +433,34 @@ const PageContent = () => {
               </>
             )}
             {expertData && (
-              <>
+              <div>
                 <ExpertContacts
                   phone={expertData.phone}
                   email={expertData.email}
                 />
-                <ExpertNotifies />
-              </>
+                <br /><br />
+                <ExpertSchedule data={[
+                  {id:'1', start: '2025-03-15T11:00', end: '2025-03-15T12:00', busy: false, approved: false},
+                  {id:'2', start: '2025-03-15T12:00', end: '2025-03-15T13:00', busy: true, approved: true},
+                  {id:'3', start: '2025-03-15T14:00', end: '2025-03-15T15:00', busy: true, approved: false},
+                  {id:'4', start: '2025-03-15T21:00', end: '2025-03-15T22:00', busy: false, approved: false},
+                  {id:'5', start: '2025-03-15T22:00', end: '2025-03-15T23:00', busy: false, approved: false},
+
+                  {id:'6', start: '2025-03-16T10:00', end: '2025-03-16T11:00', busy: true, approved: true},
+                  {id:'7', start: '2025-03-16T11:00', end: '2025-03-16T12:00', busy: true, approved: true},
+                  {id:'8', start: '2025-03-16T12:00', end: '2025-03-16T13:00', busy: false, approved: false},
+                  {id:'9', start: '2025-03-16T13:00', end: '2025-03-16T14:00', busy: false, approved: false},
+                  {id:'10', start: '2025-03-16T16:00', end: '2025-03-16T17:00', busy: false, approved: false},
+                  {id:'11', start: '2025-03-16T17:00', end: '2025-03-16T18:00', busy: false, approved: false},
+                  {id:'12', start: '2025-03-16T21:00', end: '2025-03-16T22:00', busy: true, approved: true},
+                  {id:'13', start: '2025-03-16T22:00', end: '2025-03-16T23:00', busy: true, approved: true},
+                ]} />
+                <br /><br />
+                <ExpertNotifies
+                  defaultValues={expertData.notificationMethods}
+                  onChange={onExpertNotifiesChange}
+                />
+              </div>
             )}
           </>
         )}
