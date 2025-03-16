@@ -5,7 +5,7 @@ import clsx from 'clsx'
 import { FC, ReactNode, CSSProperties } from 'react'
 import Link from 'next/link'
 
-interface IProps extends HTMLAttributes<HTMLAnchorElement> {
+interface IProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode
   className?: string
   disabled?: boolean

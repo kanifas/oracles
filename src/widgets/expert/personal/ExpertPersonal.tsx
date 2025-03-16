@@ -1,20 +1,17 @@
 import { FC } from 'react'
 import Image from 'next/image'
-import { Button, Input } from '@/shared/ui'
-import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
-import sexm from '@/shared/assets/images/sexm.svg'
-import sexf from '@/shared/assets/images/sexf.svg'
+import { Rating } from '@/shared/ui'
 import { IExpert } from '@/shared/types'
+import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 
-interface IProps extends Pick<IExpert, 'name' | 'avatar' | 'photo' | 'birthday' | 'sex' | 'categories' | 'specialty' | 'brief' | 'description' | 'slogan' | 'voice' | 'rating'> {
+interface IProps extends Pick<IExpert, 'name' | 'avatar' | 'photo' | 'categories' | 'specialty' | 'brief' | 'description' | 'slogan' | 'voice' | 'rating'> {
   onAvatarChange?: (f: File) => void
 }
 
 const ExpertPersonal:FC<IProps> = ({
-  name = '',
+  // name = '',
   avatar = accountDefaultAvatar,
   // photo = '',
-  birthday = '',
   /*
   sex,
   categories,
@@ -28,17 +25,12 @@ const ExpertPersonal:FC<IProps> = ({
 }) => {
   return (
     <div>
-      <h2 className="
-        text-xl
-        leading-none
-        font-serif
-        mb-4
-      ">
-        Персональные данные
+      <h2 className="text-xl leading-none font-serif mb-4">
+        Информация о профиле
       </h2>
 
       <div className="bg-peach rounded-[10px] p-4">
-        <div className="flex gap-4">
+        <div className="flex gap-4 mb-[26px]">
           <Image
             src={avatar}
             alt=""
@@ -47,50 +39,38 @@ const ExpertPersonal:FC<IProps> = ({
             className="rounded-[10px] w-[120px] h-[120px]"
           />
 
-          <div className="flex flex-col justify-between">
-            <h2 className="text-sm leading-none font-normal font-serif mb-2">Фотография профиля</h2>
-            <span className="text-xs leading-[14px] text-[#858493] mb-3">Вы можете загрузить фото в форматах PNG, JPG или HEIC весом не более 50 Мб.</span>
-            <Button compact style={{ background: '#B59F7F', color: '#1E1D2B'}}>Загрузить фото</Button>
+          <div>
+            <Rating value={4.5} className="" />
+            <h3 className="text-lg leading-none mt-4">Марина Лунная</h3>
+            <div className="text-sm leading-none text-[#858493]">Психолог</div>
           </div>
         </div>
 
-        <div className="mt-5 mb-5">
-          <span className="font-normal">Как вас зовут</span>
-          <Input
-            className="mt-[6px]"
-            defaultValue={name}
-            onChange={() => {}}
-          />
+        <h4 className="text-[#1E1D2B] mt-5 mb-2 font-serif">Описание краткое</h4>
+        <div className="text-[15px] text-[#858493] leading-[19px]">
+          Имею классическое психологическое образование и в своей работе использую знания Таро, рун, магии, психологии и психотехник из НЛП.
         </div>
 
-        <div className="flex">
-          <div className="max-w-[120px]">
-            <span className="font-normal">Дата рождения</span>
-            <Input
-              className="mt-[6px]"
-              defaultValue={birthday}
-              onChange={() => {}}
-            />
-          </div>
-          <div className="ml-auto">
-            <div className="font-normal text-center">Пол</div>
-            <div className="flex gap-4 mt-[6px]">
-              <Image
-                src={sexm}
-                alt=""
-                width={40}
-                height={40}
-                className="inline-block"
-              />
-              <Image
-                src={sexf}
-                alt=""
-                width={40}
-                height={40}
-                className="inline-block"
-              />
-            </div>
-          </div>
+        <h4 className="text-[#1E1D2B] mt-5 mb-2 font-serif">Описание полное</h4>
+        <div className="text-[15px] text-[#858493] leading-[19px]">
+          Практический опыт более 10 лет. Имею классическое психологическое образование и в своей работе использую знания Таро, рун, магии, психологии и психотехник из НЛП.
+          <br/><br/>С удовольствием сделаю для Вас расклады на Таро, а также метафорических или коучинговых колодах. На консультации вы получите не только диагностику значения вопроса, но и наиболее благоприятные вариант решения.
+        </div>
+
+        <h4 className="text-[#1E1D2B] mt-5 mb-2 font-serif">Девиз</h4>
+        <div className="text-[15px] text-[#858493] leading-[19px]">
+          К таро я пришла в поисках ответов. Карты спасли меня!
+        </div>
+
+        <h4 className="text-[#1E1D2B] mt-5 mb-2 font-serif">Работа со сферами жизни</h4>
+        <div className="text-[15px] text-[#858493] leading-[19px]">
+          Личная жизнь и семья, саморазвитие, деньги и бизнес, совместимость, путешествия и переезды.
+        </div>
+
+        <div className="w-full h-px bg-[#858493] my-5" />
+
+        <div className="text-[#1E1D2B] text-sm leading-[19px]">
+          Для внесения изменений в регистрационные данные и экспертную информацию напишите нам на почту: info@oracles.com
         </div>
       </div>
     </div>
