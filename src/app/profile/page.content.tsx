@@ -394,7 +394,7 @@ const PageContent = () => {
         )}
       </div>
 
-      <div className="md:w-1/3 flex flex-col justify-between">
+      <div className="md:w-1/3 flex flex-col">
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
             {clientData && (

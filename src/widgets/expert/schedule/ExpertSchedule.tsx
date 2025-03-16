@@ -25,16 +25,15 @@ interface IProps {
   data?: IScheduleRecord[]
 }
 
-// const sortSlots = (slots: IScheduleRecord[]) => {
-//   // Сортировка по возрастанию
-//   return slots hashClone[key].sort((recordA, recordB) => {
-//     if (dayjs(recordA.start).isBefore(recordB.start)) {
-//       return -1
-//     } 
-//     return 1
-//   })
-//   return hashClone
-// }
+// Сортировка записей в столбце
+const sortRecords = (records: IScheduleRecord[]) => {
+  return records.toSorted((recordA, recordB) => {
+    if (dayjs(recordA.start).isBefore(recordB.start)) {
+      return -1
+    } 
+    return 1
+  })
+}
 
 const ExpertSchedule: FC<IProps> = ({
   data = []
@@ -64,12 +63,7 @@ const ExpertSchedule: FC<IProps> = ({
 
     // Сортировка по возрастанию
     Object.keys(initedHash).forEach(key => {
-      initedHash[key] = initedHash[key].sort((recordA, recordB) => {
-       if (dayjs(recordA.start).isBefore(recordB.start)) {
-         return -1
-       } 
-       return 1
-     })
+      initedHash[key] = sortRecords(initedHash[key])
     })
 
     return initedHash
@@ -169,12 +163,8 @@ const ExpertSchedule: FC<IProps> = ({
         hashClone[key] = [newRecord]
       }
       // Сортировка по возрастанию
-      hashClone[key].sort((recordA, recordB) => {
-        if (dayjs(recordA.start).isBefore(recordB.start)) {
-          return -1
-        } 
-        return 1
-      })
+      hashClone[key] = sortRecords(hashClone[key])
+
       return hashClone
     })
     setDate(null)
@@ -250,7 +240,11 @@ const ExpertSchedule: FC<IProps> = ({
         </h2>
         <div ref={wrapperRef} className="overflow-hidden w-full">
           <div ref={trainRef} className="flex flex-nowrap gap-4">
-            {Object.keys(hash).map(key => (
+            {Object.keys(hash)
+            .toSorted((a, b) => {
+              if (dayjs(a).isBefore(b)) return -1; 
+              return 1
+            }).map(key => (
               <div key={key} className="flex flex-col gap-4">
                 <div className="text-black font-semibold">
                   {dayjs(key).locale('ru').format('DD MMM dd')}
