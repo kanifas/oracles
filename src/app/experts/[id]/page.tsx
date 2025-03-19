@@ -5,7 +5,6 @@ import { useParams } from 'next/navigation'
 import { useQuery } from '@tanstack/react-query';
 import { ExpertHero, ExpertCardSchedule, Feedbacks } from '@/widgets';
 import {
-  Chips,
   Hello,
   ConsultDetails,
   GetConsultMobile,
