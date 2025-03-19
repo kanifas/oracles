@@ -35,7 +35,7 @@ const Chips:FC<IProps> = ({
             cursor-pointer
             align-middle
             rounded-[50px]
-            px-3 pt-[8px] pb-[10px]
+            px-4 pt-[8px] pb-[10px]
             leading-none
             text-[15px]
             inline-block

@@ -24,7 +24,7 @@ const ExpertTeaser: FC<IProps> = ({
   id,
   name,
   specialty,
-  // description = '',
+  description = '',
   className = '',
   buttonText = 'Перейти в профиль',
 }) => {
@@ -81,7 +81,7 @@ const ExpertTeaser: FC<IProps> = ({
 
       <div className="leading-5">
         Дипломированный психолог, ведущая трансформационной игры “Дерево Жизни”. Люблю работать на стыке науки и эзотерики.
-        {/* {description?.slice(0, 50)} */}
+        {description?.slice(0, 150) + '...'}
       </div>
           
       <div className="mt-auto">

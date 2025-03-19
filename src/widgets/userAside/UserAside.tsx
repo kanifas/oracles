@@ -41,7 +41,7 @@ const UserAside:FC<IProps> = ({
           className="inline-block"
           onClick={() => setCurrentKey(key)}
         >
-          <Chips color={currentKey === key ? '#1e1d2b' : '#eeecea'}>
+          <Chips color={currentKey === key ? '#6D5390' : '#eeecea'}>
             <div style={{color: currentKey === key ? '#fcf9f7' : '#1e1d2b'}}>
               {name}
             </div>

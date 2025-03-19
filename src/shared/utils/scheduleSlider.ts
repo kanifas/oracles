@@ -81,7 +81,7 @@ const scheduleSlider: TSlider = {
     frames = train.children
 
     wrapper.style.overflow = 'hidden'
-    train.style.transition = 'margin-left 0.2s ease-in'
+    train.style.transition = 'margin-left 0.15s ease-in'
     train.style.gap = `${GAP}px`
 
     FRAME_WIDTH = (wrapper.offsetWidth - ((VISIBLE_FRAMES_COUNT-1) * GAP) ) / VISIBLE_FRAMES_COUNT

@@ -1,20 +1,35 @@
 import Image from 'next/image'
-import img from '@/shared/assets/images/sample-expert-hero.jpg'
 import rune1 from '@/shared/assets/images/rune-taro.svg'
-import rune2 from '@/shared/assets/images/rune-rune.svg'
-import rune3 from '@/shared/assets/images/rune-psyho.svg'
 import { Button, Rating } from '@/shared/ui'
+import { ISpecialty } from '@/shared/types'
+import { FC } from 'react'
 
-export const ExpertHero = () => {
+type TProps = {
+  name: string | null | undefined
+  cover: string | null | undefined
+  rating: number | null | undefined
+  isOnline: boolean | null | undefined
+  speciality: ISpecialty | null | undefined
+}
+
+export const ExpertHero: FC<TProps> = ({
+  name,
+  cover,
+  rating,
+  isOnline,
+  speciality,
+}) => {
   return (
-    <div className="rounded-[10px] overflow-hidden h-80 relative">
-      <Image
-        src={img}
-        alt=""
-        layout='fill'
-        objectFit='cover'
-        className="z-0"
-      />
+    <div
+      className="rounded-[10px] overflow-hidden h-80 relative"
+      style={{
+        backgroundColor: '#3a2260',
+        backgroundImage: `url("${cover}")`,
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'right top',
+        backgroundSize: '100% 100%',
+      }}
+    >
       <div style={{
         position: 'absolute',
         zIndex: 1,
@@ -31,10 +46,12 @@ export const ExpertHero = () => {
         p-5
       ">
         <div className="flex gap-2 items-center">
-          <Rating
-            value={4.5}
-            className="px-3 pt-[5px] pb-[6px] hidden md:inline-flex"
-          />
+          {rating && (
+            <Rating
+              value={rating}
+              className="px-3 pt-[5px] pb-[6px] hidden md:inline-flex"
+            />
+          )}
           <span className="
             align-middle
             rounded-xl
@@ -47,7 +64,7 @@ export const ExpertHero = () => {
             font-semibold
             ml-auto md:ml-0
           ">
-            Сейчас онлайн
+            {isOnline ? 'Сейчас онлайн' : 'Сейчас офлайн'}
           </span>
         </div>
 
@@ -59,7 +76,7 @@ export const ExpertHero = () => {
             md:mb-5
             md:leading-none
           ">
-            Мария Лунная
+            {name}
           </h1>
           <div className="hidden md:flex gap-5 text-[#f2e8e0]">
             <div>
@@ -67,22 +84,8 @@ export const ExpertHero = () => {
                 <Image src={rune1} alt="" />
               </div>
               <span className="">
-                Астролог
+                {speciality?.name}
               </span>
-            </div>
-            <div>
-              <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
-                <Image src={rune2} alt="" />
-              </div>
-              <span className="">
-                рунолог
-              </span>
-            </div>
-            <div>
-              <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
-                <Image src={rune3} alt="" />
-              </div>
-              психолог
             </div>
           </div>
         </div>
