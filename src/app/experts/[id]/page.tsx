@@ -9,6 +9,7 @@ import {
   Hello,
   ConsultDetails,
   GetConsultMobile,
+  Button,
   // Breadcrumbs,
 } from '@/shared/ui';
 import rune2 from '@/shared/assets/images/rune-rune.svg';
@@ -125,9 +126,19 @@ const ExpertPage = () => {
           ">
             Работаю со сферами жизни
           </h2>
-          <Chips color='#f2e8e0'>
-            {expert.categories.map(({ name }) => name)}
-          </Chips>
+          <div className="flex flex-wrap gap-4">
+            {expert.categories.map(({ id, name }) => (
+              <Button
+                key={id}
+                compact
+                inline
+                href={`/experts?category=${id}`}
+                style={{ background: '#F0E7E1', color: '#000' }}
+              >
+                {name}
+              </Button>
+            ))}
+          </div>
 
           <Feedbacks />
 

@@ -67,14 +67,12 @@ const ExpertsListMobile: FC<IProps> = ({
         name,
         specialty,
         description,
-        avatar,
       }) => {
         return (
           <ExpertTeaserMobile
             key={id}
             id={id}
             name={name || ''}
-            avatar={avatar ? `data:image/jpg;base64,${avatar}` : null}
             specialty={specialty}
             description={description}
             buttonText={expertButtonText}
