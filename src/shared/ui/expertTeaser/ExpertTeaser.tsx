@@ -88,7 +88,7 @@ const ExpertTeaser: FC<IProps> = ({
         flex-col
         gap-3
         `,
-        type === 'vertical' ? 'mx-4 mb-4' : ''
+        type === 'vertical' ? 'mx-4 mb-4 min-h-[221px] h-[221px]' : ''
       )}>
         <Rating value={4.5} className="absolute right-4 top-4" />
         <div>
