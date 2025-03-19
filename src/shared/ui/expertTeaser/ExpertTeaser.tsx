@@ -26,10 +26,10 @@ const ExpertTeaser: FC<IProps> = ({
   name,
   specialty,
   description = '',
-  className = '',
   inlineButton = false,
   buttonText = 'Перейти в профиль',
-  type = 'horizontal'
+  type = 'horizontal',
+  className = '',
 }) => {
 
   const fetchAvatar = useCallback(async () => {

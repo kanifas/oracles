@@ -1,7 +1,9 @@
+'use client'
+
 import clsx from 'clsx'
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import Image from 'next/image'
-import anonym from '@/shared/assets/images/anonym-avatar.svg'
+import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 import { FeedbackRating } from '@/shared/ui'
 import { IFeedback } from '@/shared/types'
 
@@ -10,13 +12,13 @@ interface IProps extends Omit<IFeedback, 'id'> {
 }
 
 const Feedback:FC<IProps> = ({
-  name = 'Anonym',
-  rating,
-  time,
-  comment,
-  avatar,
+  // clientId,
+  date,
+  text,
+  estimate = 4.5,
   className = '',
 }) => {
+  const [name, /*setName*/] = useState('Аноним')
   return (
     <div className={clsx(`
       bg-peach
@@ -33,16 +35,16 @@ const Feedback:FC<IProps> = ({
         flex
         gap-[10px]
       ">
-        <Image src={avatar || anonym} alt="4" width={40} height={40} />
+        <Image src={defaultAvatar} alt="4" width={40} height={40} />
         <div className="self-center">
           <h2 className="font-semibold text-base text-brand-black leading-none">{name}</h2>
-          <time className="font-semibold text-xs text-[#858493] leading-none">{time}</time>
+          <time className="font-semibold text-xs text-[#858493] leading-none">{date}</time>
         </div>
-        <FeedbackRating value={rating} className="ml-auto self-start" />
+        <FeedbackRating value={estimate} className="ml-auto self-start" />
       </div>
 
       <div className="mt-4">
-        {comment}
+        {text}
       </div>
     </div>
   )
