@@ -91,8 +91,6 @@ const ExpertsList: FC<IProps> = ({
 
   let filteredExpertsList = [...expertsList]
 
-  console.log(filteredExpertsList)
-  
   if (filterState.speciality) {
     filteredExpertsList = filteredExpertsList.filter(({ specialty }) => specialty?.id.toString() === filterState.speciality)
   }
@@ -135,14 +133,12 @@ const ExpertsList: FC<IProps> = ({
             name,
             specialty,
             description,
-            avatar,
           }) => {
             return (
               <ExpertTeaser
                 key={id}
                 id={id}
                 name={name || ''}
-                avatar={avatar ? `data:image/jpg;base64,${avatar}` : null}
                 specialty={specialty}
                 description={description}
                 className={clsx(
@@ -167,14 +163,12 @@ const ExpertsList: FC<IProps> = ({
           name,
           specialty,
           description,
-          avatar,
         }) => {
           return (
             <ExpertTeaserMobile
               key={id}
               id={id}
               name={name || ''}
-              avatar={avatar ? `data:image/jpg;base64,${avatar}` : null}
               specialty={specialty}
               description={description}
               inlineButton={direction !== 'row'}

@@ -24,5 +24,6 @@ export { default as ExpertCommingRequiests } from './expert/commingRequiests/Exp
 export { default as ExpertFutureSessions } from './expert/futureSessions/ExpertFutureSessions'
 export { default as ExpertBalance } from './expert/balance/ExpertBalance'
 export { default as ExpertPaymentHistory } from './expert/paymentHistory/ExpertPaymentHistory'
-export { default as ExpertSchedule } from './expert/schedule/ExpertSchedule'
+export { default as ExpertProfileSchedule } from './expert/schedule/ExpertProfileSchedule'
+export { default as ExpertCardSchedule } from './expert/schedule/ExpertCardSchedule'
 

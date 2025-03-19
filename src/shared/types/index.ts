@@ -1,12 +1,10 @@
-import { StaticImageData } from 'next/image'
-
 export interface IFeedback {
   id: string
-  rating: number
-  name: string
-  time: string | number
-  comment: string
-  avatar?: string | StaticImageData
+  date: string
+  estimate: number
+  name: string | null
+  text: string | null
+  avatar: Blob | null
 }
 
 export interface ISpecialty {
@@ -66,29 +64,22 @@ export interface IClient {
   ]
 }
 
-export type TExpertProfileState = Pick<IExpert, 'email' | 'notificationMethods'>
+export type TExpertProfileState = Pick<IExpert, 'notificationMethods'>
 export type TExpertProfileAction =
-  | {key: 'email', value: IExpert['email']}
-  | {key: 'notificationMethods', value: IExpert['notificationMethods']}
+  {key: 'notificationMethods', value: IExpert['notificationMethods']}
 export interface IExpert {
   id: string
   phone: string
-  avatar?: string
-  photo?: string
-  name?: string
+  name: string
   specialty: ISpecialty
   categories: ICategory[]
-  email?: string
-  sex?: TSex
-  birthday?: string
+  email: string
   brief: string
   description: string
   slogan: string
-  voice: string
   balance: number
-  transactions: []
-  rating: number
   notificationMethods: string[]
+  transactions: []
   comingRequests: Array<{
     id: string | number
     clientId: string | number
@@ -100,13 +91,14 @@ export interface IExpert {
     birthday: string | null 
     comment: string | null
     type: TSessionType
-  }>,
+  }>
   futureSessions: [
     {
       userId: string
       dateTime: Date
     }
   ]
+  feedbacks: IFeedback[]
 }
 
 export type TExpertsMetaData = {

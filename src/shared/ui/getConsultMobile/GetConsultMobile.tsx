@@ -3,10 +3,10 @@ import clsx from 'clsx'
 import { useState } from "react"
 import Image from "next/image";
 import Link from 'next/link'
-import { Button, Timetable, ExpertTeaser } from '@/shared/ui'
+import { Button, ExpertTeaser } from '@/shared/ui'
 import logo from '@/shared/assets/images/logo.svg'
 import close from '@/shared/assets/images/close-modal.svg'
-import ava from '@/shared/assets/images/ava1.svg'
+// import ava from '@/shared/assets/images/ava1.svg'
 
 const GetConsultMobile = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -43,14 +43,12 @@ const GetConsultMobile = () => {
         <div className="mb-7">
           <ExpertTeaser
             id="gf98dfg9fd"
-            avatar={ava}
+            avatar={''}
             name="Марина Лунная"
             description=''
             specialty={{id: '725472', name: 'Tarolog'}}
           />
         </div>
-
-        <Timetable />
 
         <Button secondary>
           Забронировать

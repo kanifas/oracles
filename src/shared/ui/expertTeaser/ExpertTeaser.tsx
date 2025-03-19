@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import { FC, useCallback } from 'react'
 import Image from 'next/image'
 import { ISpecialty } from '@/shared/types'
-import { /*Button,*/ Rating, IsOnline } from '@/shared/ui'
+import { Button, Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 import { useQuery } from '@tanstack/react-query'
 import { ExpertService } from '@/shared/services'
@@ -25,10 +25,10 @@ const ExpertTeaser: FC<IProps> = ({
   id,
   name,
   specialty,
-  // description = '',
+  description = '',
   className = '',
-  // inlineButton = false,
-  // buttonText = 'Перейти в профиль',
+  inlineButton = false,
+  buttonText = 'Перейти в профиль',
   type = 'horizontal'
 }) => {
 
@@ -104,19 +104,18 @@ const ExpertTeaser: FC<IProps> = ({
         </div>
         
         <div className="leading-5">
-          Дипломированный психолог, ведущая трансформационной игры “Дерево Жизни”. Люблю работать на стыке науки и эзотерики.
-          {/* {description?.slice(0, 50)} */}
+          {description?.slice(0, 150) + '...'}
         </div>
         
         <div className="mt-auto">
-          {/* <Button
+          <Button
             secondary
             compact
             inline={inlineButton}
             href={`/experts/${id}`}
           >
             {buttonText}
-          </Button> */}
+          </Button>
         </div>
       </div>
     </div>

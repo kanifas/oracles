@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 import { $api } from '../api'
-import { IExpert } from '../types'
+import { IExpert, IScheduleRecord } from '../types'
 
 export type TExpertsResponse = Array<Omit<IExpert, 'balance'>>
 
@@ -17,7 +17,19 @@ export class ExpertService {
     return $api.post('/experts', body)
   }
 
-  static async getCover(id: number | string): Promise<AxiosResponse>{
+  static async createScheduleRecord(body: Omit<IScheduleRecord, 'id'>): Promise<AxiosResponse>{
+    return $api.post('/experts/schedule', body)
+  }
+
+  static async updateScheduleRecord(id: IScheduleRecord['id']): Promise<AxiosResponse>{
+    return $api.patch(`/experts/schedule${id}`)
+  }
+
+  static async deleteScheduleRecord(id: IScheduleRecord['id']): Promise<AxiosResponse>{
+    return $api.delete(`/experts/schedule${id}`)
+  }
+
+  static async getCover(id: string): Promise<AxiosResponse>{
     return $api.get(`/experts/photo/${id}`,
       { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
     ) 
