@@ -20,13 +20,13 @@ interface IProps {
   buttonText?: string
 }
 
-const ExpertTeaser: FC<IProps> = ({
+const ExpertTeaserMobile: FC<IProps> = ({
   id,
   name,
   specialty,
   description = '',
-  className = '',
   buttonText = 'Перейти в профиль',
+  className = '',
 }) => {
 
   const fetchAvatar = useCallback(async () => {
@@ -97,4 +97,4 @@ const ExpertTeaser: FC<IProps> = ({
   )
 }
 
-export default ExpertTeaser
+export default ExpertTeaserMobile

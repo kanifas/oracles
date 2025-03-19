@@ -7,24 +7,21 @@ import star from '@/shared/assets/images/feedback-star.svg'
 const data: IFeedback[] = [
   {
     id: 'ds3e2',
-    name: 'Екатерина',
-    time: '14 августа 2024',
-    rating: 4.5,
-    avatar: '',
-    comment: 'Большое спасибо за четкие ответы на вопросы за минимальное время, без воды и лирики - для меня, как логика, это важно. Время лучше брать не менее 20 минут.',
+    date: '14 августа 2024',
+    clientId: 'd78fyd8sf',
+    estimate: 4.5,
+    text: 'Большое спасибо за четкие ответы на вопросы за минимальное время, без воды и лирики - для меня, как логика, это важно. Время лучше брать не менее 20 минут.',
   },
   {
     id: '34r3',
-    name: 'Сабрина',
-    time: '16 декабря 2023',
-    rating: 4.5,
-    avatar: '',
-    comment: 'Деньги получила быстро, хотя читала, что на одобрение тратится много времени. Сам договор читала очень внимательно, никаких подозрительных пунктов не заметила.',
+    clientId: 'gfgd8f',
+    date: '16 декабря 2023',
+    estimate: 4.5,
+    text: 'Деньги получила быстро, хотя читала, что на одобрение тратится много времени. Сам договор читала очень внимательно, никаких подозрительных пунктов не заметила.',
   },
 ]
 
 const Feedbacks: FC = () => {
-  return null;
   return (
     <div className="mt-10">
       <div className="
@@ -59,21 +56,13 @@ const Feedbacks: FC = () => {
       </div>
 
       <div>
-        {data.map(({
-          id,
-          name,
-          rating,
-          time,
-          comment,
-          avatar
-        }, index) => (
+        {data.map(({ id, clientId, estimate, date, text }, index) => (
           <Feedback
             key={id}
-            name={name}
-            rating={rating}
-            time={time}
-            avatar={avatar}
-            comment={comment}
+            estimate={estimate}
+            date={date}
+            clientId={clientId}
+            text={text}
             className={index === 0 ? '' : 'mt-4'}
           />
         ))}

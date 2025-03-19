@@ -1,10 +1,9 @@
 export interface IFeedback {
   id: string
   date: string
+  clientId: string
   estimate: number
-  name: string | null
   text: string | null
-  avatar: Blob | null
 }
 
 export interface ISpecialty {
