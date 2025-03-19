@@ -13,3 +13,4 @@ export const unformateBirthday = (date: string | null): string | null => {
 }
 
 export { default as scheduleSlider } from './scheduleSlider'
+export { default as createPromiseManipulator } from './promiseManipulator'

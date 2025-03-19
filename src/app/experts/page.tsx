@@ -1,6 +1,7 @@
 import PageContent from './page.content'
 import { Breadcrumbs } from '@/shared/ui'
 import { ExpertsMetaDataProvider } from '@/shared/providers/MetaDataProvider'
+//import { ExpertsProvider } from '@/shared/providers/ExpertsProvider'
 import { TExpertsMetaData } from '@/shared/types'
 
 async function fetchExpertsMeta(): Promise<TExpertsMetaData> {
@@ -38,7 +39,6 @@ async function fetchExpertsMeta(): Promise<TExpertsMetaData> {
 
 export default async function ExpertsPage() {
   const expertsMetaData = await fetchExpertsMeta()
-
   return (
     <>
       <ExpertsMetaDataProvider value={expertsMetaData}>

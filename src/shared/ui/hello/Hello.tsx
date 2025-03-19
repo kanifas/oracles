@@ -38,7 +38,7 @@ export const Hello = () => {
         width={32}
         height={32}
       />
-      <figcaption className="text-base leading-5 font-serif">
+      <figcaption className="text-base leading-5 font-sans">
         Слушать приветствие эксперта
       </figcaption>
       <audio className="hidden" ref={player} controls src="/hello.wav"></audio>

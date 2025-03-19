@@ -4,7 +4,7 @@ import { AxiosError } from 'axios'
 import { useCookies } from 'react-cookie'
 import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-
+import toast, { Toaster } from 'react-hot-toast';
 
 // import Image from 'next/image'
 // import loadingImage from '@/shared/assets/images/loading.svg'
@@ -26,10 +26,10 @@ import {
   ExpertFutureSessions,
   ExpertBalance,
   ExpertPaymentHistory,
-  ExpertSchedule,
+  ExpertProfileSchedule,
 } from '@/widgets'
 import { Button } from '@/shared/ui'
-import { formateBirthday, unformateBirthday } from '@/shared/utils'
+import { formateBirthday, unformateBirthday, createPromiseManipulator } from '@/shared/utils'
 import { ClientService, ExpertService } from '@/shared/services'
 import { USER_NAV_LINKS, ROLE } from '@/shared/constants'
 import {
@@ -39,19 +39,16 @@ import {
   TExpertProfileState,
   IClient,
   IExpert,
-  //IExpert,
 } from '@/shared/types'
 
 const initClientProfileState = {
   name: null,
   email: null,
-  //photo: '',
   sex: null,
   birthday: '',
   notificationMethods: [],
   commentAnonymously: false
 }
-
 function clientProfileReducer(state: TClientProfileState, action: TClientProfileAction) {
   const {key, value} = action
   switch (key) {
@@ -66,13 +63,11 @@ function clientProfileReducer(state: TClientProfileState, action: TClientProfile
 }
 
 const initExpertProfileState = {
-  email: undefined,
   notificationMethods: []
 }
 function expertProfileReducer(state: TExpertProfileState, action: TExpertProfileAction) {
   const {key, value} = action
   switch (key) {
-    case 'email': return { ...state, email: value }
     case 'notificationMethods': return { ...state, notificationMethods: value }
     default: return state
   }
@@ -218,25 +213,24 @@ const PageContent = () => {
   const {
     data: expertAvatar,
   } = useQuery({
-    queryKey: ['expertAvatar', expertData?.id || '123'],
+    queryKey: ['expertAvatar', expertData?.id],
     queryFn: () => fetchExpertAvatar(expertData?.id),
     enabled: cookies.role === ROLE.EXPERT && expertData?.hasOwnProperty('id')
   })
   
   useEffect(() => {
     if (clientData) {
-      clientProfileDispatch({key: 'name', value: clientData.name})
-      clientProfileDispatch({key: 'email', value: clientData.email})
-      clientProfileDispatch({key: 'sex', value: clientData.sex})
-      clientProfileDispatch({key: 'birthday', value: clientData.birthday})
-      clientProfileDispatch({key: 'notificationMethods', value: clientData.notificationMethods})
-      clientProfileDispatch({key: 'commentAnonymously', value: clientData.commentAnonymously})
+      clientProfileDispatch({key: 'name', value: clientData.name});
+      clientProfileDispatch({key: 'email', value: clientData.email});
+      clientProfileDispatch({key: 'sex', value: clientData.sex});
+      clientProfileDispatch({key: 'birthday', value: clientData.birthday});
+      clientProfileDispatch({key: 'notificationMethods', value: clientData.notificationMethods});
+      clientProfileDispatch({key: 'commentAnonymously', value: clientData.commentAnonymously});
     }
   }, [clientData])
 
   useEffect(() => {
     if (expertData) {
-      expertProfileDispatch({key: 'email', value: expertData.email})
       expertProfileDispatch({key: 'notificationMethods', value: expertData.notificationMethods})
     }
   }, [expertData])
@@ -245,16 +239,24 @@ const PageContent = () => {
     if (!file) {
       return
     }
-    const formData = new FormData()
-    formData.append('file', file)
 
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const { promise, reject, resolve } = createPromiseManipulator();
+    toast.promise(promise, {
+      loading: 'Сохранение аватара...',
+      success: <b>Аватар сохранен</b>,
+      error: <b>Не получилось сохранить аватар</b>,
+    });
     try {
-      const { data, status } = await ClientService.saveAvatar(formData)
+      const { data, status } = await ClientService.saveAvatar(formData);
       if (status === 200) {
+        resolve();
         return data
       }
-    } catch (error) {
-      console.error(error)
+    } catch {
+      reject()
     }
   }, [])            
   const onClientNameChange = useCallback((value: IClient['name']) => {
@@ -277,7 +279,7 @@ const PageContent = () => {
   }, [])
 
   const onExpertNotifiesChange = useCallback((value: IExpert['notificationMethods']) => {
-    clientProfileDispatch({key: 'notificationMethods', value})
+    expertProfileDispatch({key: 'notificationMethods', value})
   }, [])
 
   const saveChanges = async () => {
@@ -291,14 +293,31 @@ const PageContent = () => {
     if (!payload) {
       return
     }
+    const { promise, reject, resolve } = createPromiseManipulator()
+    toast.promise(promise, {
+      loading: 'Сохранение данных...',
+      success: <b>Новые данные сохранены</b>,
+      error: <b>Не получилось сохранить данные</b>,
+    });
     try {
       setIsSaveProcess(true)
-      const { data, status, statusText } = await ClientService.saveClient(payload)
-      if (status === 200) {
-        return data
-      }        
-      throw new Error(`${status}: ${statusText}`)
+      if (cookies.role === ROLE.CLIENT) {
+        const { data, status, statusText } = await ClientService.saveClient(payload)
+        if (status === 200) {
+          resolve()
+          return data
+        }        
+        throw new Error(`${status}: ${statusText}`)
+      } else if (cookies.role === ROLE.EXPERT) {
+        const { data, status, statusText } = await ExpertService.saveExpert(payload)
+        if (status === 200) {
+          resolve()
+          return data
+        }        
+        throw new Error(`${status}: ${statusText}`)
+      }
     } catch (error) {
+      reject()
       return Promise.reject(error)
     } finally {
       setIsSaveProcess(false)
@@ -313,7 +332,7 @@ const PageContent = () => {
             {clientData && clientProfileState.name}
             {expertData && expertData.name}
           </h1>
-          <UserAside onChoice={k => setNavKey(k)} />
+          <UserAside onChoice={key => setNavKey(key)} />
         </div>
         <div className="hidden md:block max-w-52">
           <Button
@@ -380,14 +399,11 @@ const PageContent = () => {
               <ExpertPersonal
                 name={expertData.name}
                 avatar={expertAvatar}
-                photo={expertData.photo}
                 categories={expertData.categories}
                 specialty={expertData.specialty}
                 brief={expertData.brief}
                 description={expertData.description}
                 slogan={expertData.slogan}
-                voice={expertData.voice}
-                rating={expertData.rating}
               />
             )}
           </>
@@ -439,7 +455,7 @@ const PageContent = () => {
                   email={expertData.email}
                 />
                 <br /><br />
-                <ExpertSchedule data={[
+                <ExpertProfileSchedule data={[
                   {id:'1', start: '2025-03-15T11:00', end: '2025-03-15T12:00', busy: false, approved: false},
                   {id:'2', start: '2025-03-15T12:00', end: '2025-03-15T13:00', busy: true, approved: true},
                   {id:'3', start: '2025-03-15T14:00', end: '2025-03-15T15:00', busy: true, approved: false},
@@ -465,6 +481,7 @@ const PageContent = () => {
           </>
         )}
       </div>
+      <Toaster/>
     </div>
   )
 }

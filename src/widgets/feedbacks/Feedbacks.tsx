@@ -24,6 +24,7 @@ const data: IFeedback[] = [
 ]
 
 const Feedbacks: FC = () => {
+  return null;
   return (
     <div className="mt-10">
       <div className="
