@@ -1,4 +1,4 @@
-export default function KnowledgePage() {
+export default function Page() {
   return (
     <article>
       <h1 className="font-serif">
