@@ -45,7 +45,7 @@ const ExpertsListMobile: FC<IProps> = ({
   let filteredExpertsList = [...expertsList]
   
   if (filterState.speciality) {
-    filteredExpertsList = filteredExpertsList.filter(({ specialty }) => specialty?.id.toString() === filterState.speciality)
+    filteredExpertsList = filteredExpertsList.filter(({ speciality }) => speciality?.id.toString() === filterState.speciality)
   }
 
   if (filterState.category) {
@@ -65,7 +65,7 @@ const ExpertsListMobile: FC<IProps> = ({
       {filteredExpertsList.slice(0, 3).map(({
         id,
         name,
-        specialty,
+        speciality,
         description,
       }) => {
         return (
@@ -73,7 +73,7 @@ const ExpertsListMobile: FC<IProps> = ({
             key={id}
             id={id}
             name={name || ''}
-            specialty={specialty}
+            speciality={speciality}
             description={description}
             buttonText={expertButtonText}
           />

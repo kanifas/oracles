@@ -3,7 +3,7 @@
 import clsx from 'clsx'
 import { FC, useCallback } from 'react'
 import Image from 'next/image'
-import { ISpecialty } from '@/shared/types'
+import { ISpeciality } from '@/shared/types'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 import { useQuery } from '@tanstack/react-query'
@@ -13,7 +13,7 @@ interface IProps {
   id: string
   name: string
   avatar?: string | null
-  specialty: ISpecialty
+  speciality: ISpeciality
   description: string
   className?: string
   inlineButton?: boolean
@@ -24,7 +24,7 @@ interface IProps {
 const ExpertTeaser: FC<IProps> = ({
   id,
   name,
-  specialty,
+  speciality,
   description = '',
   inlineButton = false,
   buttonText = 'Перейти в профиль',
@@ -99,7 +99,7 @@ const ExpertTeaser: FC<IProps> = ({
             {name}
           </h3>
           <h4 className="text-sm leading-none text-gray-500">
-            {specialty?.name || '-'}
+            {speciality?.name || '-'}
           </h4>
         </div>
         
