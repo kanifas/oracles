@@ -1,3 +1,5 @@
+import { ExpertsList } from '@/widgets'
+
 export default function Page() {
   return (
     <article>
@@ -88,6 +90,14 @@ export default function Page() {
       </ul>
       <br />
       <p>Доверьте свой бизнес звездам! Закажите <b>астрологическое сопровождение бизнеса</b> на Oracles.ru и откройте новые горизонты для роста и процветания!</p>
+
+      <br /><br /><br /><br />
+      <ExpertsList
+        direction="row"
+        expertButtonText='Получить консультацию сейчас'
+        cardType='vertical'
+        interactive
+      />
     </article>
   );
 }

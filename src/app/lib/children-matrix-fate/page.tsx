@@ -1,3 +1,5 @@
+import { ExpertsList } from '@/widgets'
+
 export default function Page() {
   return (
     <article>
@@ -133,6 +135,14 @@ export default function Page() {
         своего ребенка. Воспользуйтесь возможностью <b>рассчитать детскую матрицу судьбы
         с расшифровкой</b> прямо сейчас и откройте двери к новым знаниям и возможностям
         для вашего ребенка.</p>
+
+      <br /><br /><br /><br />
+      <ExpertsList
+        direction="row"
+        expertButtonText='Получить консультацию сейчас'
+        cardType='vertical'
+        interactive
+      />
     </article>
   );
 }
