@@ -46,7 +46,7 @@ const GetConsultMobile = () => {
             avatar={''}
             name="Марина Лунная"
             description=''
-            specialty={{id: '725472', name: 'Tarolog'}}
+            speciality={{id: '725472', name: 'Tarolog'}}
           />
         </div>
 

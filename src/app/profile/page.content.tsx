@@ -400,7 +400,7 @@ const PageContent = () => {
                 name={expertData.name}
                 avatar={expertAvatar}
                 categories={expertData.categories}
-                specialty={expertData.specialty}
+                speciality={expertData.speciality}
                 brief={expertData.brief}
                 description={expertData.description}
                 slogan={expertData.slogan}

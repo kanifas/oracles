@@ -92,7 +92,7 @@ const ExpertsList: FC<IProps> = ({
   let filteredExpertsList = [...expertsList]
 
   if (filterState.speciality) {
-    filteredExpertsList = filteredExpertsList.filter(({ specialty }) => specialty?.id.toString() === filterState.speciality)
+    filteredExpertsList = filteredExpertsList.filter(({ speciality }) => speciality?.id.toString() === filterState.speciality)
   }
 
   if (filterState.category) {
@@ -131,7 +131,7 @@ const ExpertsList: FC<IProps> = ({
           {filteredExpertsList.slice(0, maxItemsCount).map(({
             id,
             name,
-            specialty,
+            speciality,
             description,
           }) => {
             return (
@@ -139,7 +139,7 @@ const ExpertsList: FC<IProps> = ({
                 key={id}
                 id={id}
                 name={name || ''}
-                specialty={specialty}
+                speciality={speciality}
                 description={description}
                 className={clsx(
                   direction === 'row' && 'md:flex-col',
@@ -161,7 +161,7 @@ const ExpertsList: FC<IProps> = ({
         {filteredExpertsList.slice(0, 3).map(({
           id,
           name,
-          specialty,
+          speciality,
           description,
         }) => {
           return (
@@ -169,7 +169,7 @@ const ExpertsList: FC<IProps> = ({
               key={id}
               id={id}
               name={name || ''}
-              specialty={specialty}
+              speciality={speciality}
               description={description}
               inlineButton={direction !== 'row'}
               buttonText={expertButtonText}

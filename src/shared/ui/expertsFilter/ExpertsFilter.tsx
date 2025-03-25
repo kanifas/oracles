@@ -11,7 +11,7 @@ import {
 import { ExpertsMetaDataContext } from '@/shared/providers/MetaDataProvider'
 import { useSearchParams, useRouter, usePathname } from 'next/navigation'
 import {
-  // ISpecialty,
+  // ISpeciality,
   ICategory,
   ITag,
   TExpertsMetaData,
