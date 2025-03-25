@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import logo from '@/shared/assets/images/footer-logo.svg'
 import payMethods from '@/shared/assets/images/pay-methods.svg'
-import telegram from '@/shared/assets/images/telegram.svg'
+// import telegram from '@/shared/assets/images/telegram.svg'
 import mail from '@/shared/assets/images/mail.svg'
 
 
@@ -22,16 +22,18 @@ const Footer: FC = () => {
             <Image src={logo} alt="Oracles" />
             <h1 className="font-serif leading-5 mt-4">Онлайн консультации с экспертами в области эзотерики</h1>
             <div className="items-end mt-auto pt-3">
-              <Image
+              {/* <Image
                 src={telegram}
                 alt="telegram"
                 className="mr-4 inline"
-              />
-              <Image
-                src={mail}
-                alt="mail"
-                className="inline"
-              />
+              /> */}
+              <Link href="mailto:support@oracles.ru">
+                <Image
+                  src={mail}
+                  alt="mail"
+                  className="inline"
+                />
+              </Link>
             </div>
           </div>
 
