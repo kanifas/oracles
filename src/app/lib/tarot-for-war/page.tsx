@@ -1,4 +1,6 @@
-export default function KnowledgePage() {
+import { ExpertsList } from '@/widgets'
+
+export default function Page() {
   return (
     <article>
       <h1 className="font-serif">
@@ -284,6 +286,14 @@ export default function KnowledgePage() {
         </li>
       </ul>
       <p>Не позволяйте страху и неопределенности управлять вашей жизнью. Обратитесь к мудрости Таро с Oracles.ru и обретите ясность и уверенность в завтрашнем дне!</p>
+
+      <br /><br /><br /><br />
+      <ExpertsList
+        direction="row"
+        expertButtonText='Получить консультацию сейчас'
+        cardType='vertical'
+        interactive
+      />
     </article>
   );
 }

@@ -6,7 +6,7 @@ export interface IFeedback {
   text: string | null
 }
 
-export interface ISpecialty {
+export interface ISpeciality {
   id: string
   name: string
 }
@@ -70,7 +70,7 @@ export interface IExpert {
   id: string
   phone: string
   name: string
-  specialty: ISpecialty
+  speciality: ISpeciality
   categories: ICategory[]
   email: string
   brief: string
@@ -102,7 +102,7 @@ export interface IExpert {
 
 export type TExpertsMetaData = {
   specialities: Array<
-    ISpecialty & {
+    ISpeciality & {
       categories: Array<
         ICategory & {
           tags: ITag[]

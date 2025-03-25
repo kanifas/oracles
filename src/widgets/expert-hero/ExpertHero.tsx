@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import rune1 from '@/shared/assets/images/rune-taro.svg'
 import { Button, Rating } from '@/shared/ui'
-import { ISpecialty } from '@/shared/types'
+import { ISpeciality } from '@/shared/types'
 import { FC } from 'react'
 
 type TProps = {
@@ -9,7 +9,7 @@ type TProps = {
   cover: string | null | undefined
   rating: number | null | undefined
   isOnline: boolean | null | undefined
-  speciality: ISpecialty | null | undefined
+  speciality: ISpeciality | null | undefined
 }
 
 export const ExpertHero: FC<TProps> = ({

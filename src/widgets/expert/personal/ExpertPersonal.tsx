@@ -4,7 +4,7 @@ import { Rating } from '@/shared/ui';
 import { IExpert } from '@/shared/types';
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
 
-interface IProps extends Pick<IExpert, 'name' | 'categories' | 'specialty' | 'brief' | 'description' | 'slogan'> {
+interface IProps extends Pick<IExpert, 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'> {
   avatar: string | undefined,
   onAvatarChange?: (f: File) => void
 }
@@ -16,7 +16,7 @@ const ExpertPersonal:FC<IProps> = ({
   description = '',
   slogan = '',
   categories = [],
-  specialty,
+  speciality,
 }) => {
   console.log(categories);
   return (
@@ -38,7 +38,7 @@ const ExpertPersonal:FC<IProps> = ({
           <div>
             <Rating value={4.5} className="" />
             <h3 className="text-lg leading-none mt-4">{name}</h3>
-            <div className="text-sm leading-none text-[#858493]">{specialty.name}</div>
+            <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>
           </div>
         </div>
         

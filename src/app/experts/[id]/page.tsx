@@ -76,7 +76,7 @@ const ExpertPage = () => {
             name={expert.name}
             isOnline={false}
             rating={5}
-            speciality={expert.specialty}
+            speciality={expert.speciality}
           />
           {/* <Test /> */}
 
