@@ -1,20 +1,24 @@
 'use client'
 
-import { ExpertsList } from '@/widgets'
-import { ExpertsFilter } from "@/shared/ui"
-import { useCallback, /*useContext, useEffect,*/ useState } from 'react'
+import { ExpertsList, ExpertsFilter } from '@/widgets'
+import { useCallback, useEffect, /*useContext, useEffect,*/ useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import {
-  // EExpertsFilterStateKeys,
+  EExpertsFilterStateKeys,
   TExpertsFilterState,
 } from '@/shared/types'
 
 export default function PageContent() {
   const [isFilterVisible, setIsFilterVisible] = useState(false)
   const [filterState, setFilterState] = useState<TExpertsFilterState>()
+  const searchParams = useSearchParams()
 
-  const onFilterChange = useCallback((newFilterState: TExpertsFilterState) => {
-    setFilterState(newFilterState)
-  }, [])
+  useEffect(() => {
+    setFilterState({
+      [EExpertsFilterStateKeys.speciality]: searchParams.get(EExpertsFilterStateKeys.speciality),
+      [EExpertsFilterStateKeys.category]: searchParams.get(EExpertsFilterStateKeys.category)
+    })
+  }, [searchParams])
 
   return (
     <div className="
@@ -46,9 +50,7 @@ export default function PageContent() {
 
         <div className="md:hidden">
           {isFilterVisible && (
-            <ExpertsFilter
-              onChange={onFilterChange}
-            />
+            <ExpertsFilter />
           )}
         </div>
 
@@ -60,9 +62,7 @@ export default function PageContent() {
       </div>
 
       <div className="hidden md:block pt-2">
-        <ExpertsFilter
-          onChange={onFilterChange}
-        />
+        <ExpertsFilter />
       </div>
     </div>
   );

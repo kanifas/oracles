@@ -7,7 +7,6 @@ export { default as ExpertTeaserMobile } from './expertTeaser/ExpertTeaserMobile
 export { default as Rating } from './rating/Rating'
 export { default as IsOnline } from './isOnline/IsOnline'
 export { default as SwiperCard } from './swiperCard/SwiperCard'
-export { default as ExpertsFilter } from './expertsFilter/ExpertsFilter'
 export { default as Chips } from './chips/Chips'
 export { default as Feedback } from './feedback/Feedback'
 export { default as FeedbackRating } from './feedbackRating/FeedbackRating'
