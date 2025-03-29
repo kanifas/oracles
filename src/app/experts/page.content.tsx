@@ -1,7 +1,7 @@
 'use client'
 
 import { ExpertsList, ExpertsFilter } from '@/widgets'
-import { useCallback, useEffect, /*useContext, useEffect,*/ useState } from 'react'
+import { useEffect, /*useContext, useEffect,*/ useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import {
   EExpertsFilterStateKeys,
