@@ -11,7 +11,7 @@ type TProps = {
   tag: string | string[] | undefined
 }
 
-const Breadcrumbs: FC<TProps> = async ({ speciality, category, tag }) => {  
+const Breadcrumbs: FC<TProps> = async ({ /*speciality, category, tag*/ }) => {  
   const headerList = await headers()
   const pathname = headerList.get("x-current-path") || ''
   let crumbs: Array<{ name: string, href: string }>
