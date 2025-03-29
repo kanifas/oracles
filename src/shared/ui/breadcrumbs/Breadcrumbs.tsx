@@ -3,8 +3,15 @@ import Link from 'next/link'
 import { headers } from 'next/headers'
 import Image from 'next/image'
 import arrow from '@/shared/assets/images/breadcumbs-arrow.svg'
+import { FC } from 'react'
 
-const Breadcrumbs = async () => {
+type TProps = {
+  speciality: string | string[] | undefined
+  category: string | string[] | undefined
+  tag: string | string[] | undefined
+}
+
+const Breadcrumbs: FC<TProps> = async ({ speciality, category, tag }) => {  
   const headerList = await headers()
   const pathname = headerList.get("x-current-path") || ''
   let crumbs: Array<{ name: string, href: string }>
