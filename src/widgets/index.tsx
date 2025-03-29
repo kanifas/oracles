@@ -5,6 +5,8 @@ export { default as ServicesSliderDesktop } from './servicesSlider/ServicesSlide
 export { default as Trusts } from './trusts/Trusts'
 export { default as Services } from './services/Services'
 export { default as ExpertsList } from './expertsList/ExpertsList'
+export { default as ExpertsFilter } from './expertsFilter/ExpertsFilter'
+export { default as ExpertsTags } from './expertsTags/ExpertsTags'
 export { default as ExpertsListMobile } from './expertsList/ExpertsListMobile'
 export { default as ExpertHero } from './expert-hero/ExpertHero'
 export { default as OurWork } from './ourWork/OurWork'

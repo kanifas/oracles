@@ -123,9 +123,9 @@ export enum EExpertsFilterStateKeys {
 }
 
 export type TExpertsFilterState = {
-  [EExpertsFilterStateKeys.speciality]: string | null
-  [EExpertsFilterStateKeys.category]: string | null
-  [EExpertsFilterStateKeys.tag]: string | null
+  [EExpertsFilterStateKeys.speciality]?: string | null | undefined
+  [EExpertsFilterStateKeys.category]?: string | null | undefined
+  [EExpertsFilterStateKeys.tag]?: string | null | undefined
 }
 
 export type TRole = 'CLIENT' | 'EXPERT'
