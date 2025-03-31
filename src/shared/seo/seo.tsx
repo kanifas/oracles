@@ -1,6 +1,6 @@
 import { ReactNode } from "react"
 
-export const getExpertsListSeo = (
+export const getExpertsPageSeo = (
   speciality: string,
   category: string,
   tag: string
@@ -9,7 +9,7 @@ export const getExpertsListSeo = (
     title: string | null
     description: string | null
     keywords: string[] | null
-    h1: ReactNode | null
+    h1: string | null
     article: ReactNode | null
     breadcrumbs: string | null
   } = {
@@ -53,7 +53,7 @@ type TSeo = {
     title: string | null
     description: string | null
     keywords: string[] | null
-    h1: ReactNode | null
+    h1: string | null
     article: ReactNode | null
     breadcrumbs: string | null
   }>
@@ -61,7 +61,7 @@ type TSeo = {
     title: string | null
     description: string | null
     keywords: string[] | null
-    h1: ReactNode | null
+    h1: string | null
     article: ReactNode | null
     breadcrumbs: string | null
   }>
@@ -69,7 +69,7 @@ type TSeo = {
     title: string | null
     description: string | null
     keywords: string[] | null
-    h1: ReactNode | null
+    h1: string | null
     article: ReactNode | null
     breadcrumbs: string | null
   }>

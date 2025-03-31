@@ -123,7 +123,7 @@ const ExpertsList: FC<IProps> = ({
         <div
           ref={animateFrameRef}
           style={{transition: 'all 0.2s ease-in'}}
-          className={clsx(`md:flex gap-5 hidden`,
+          className={clsx(`md:flex justify-between gap-5 hidden`,
             direction === 'row' ? 'flex-row flex-nowrap' : 'flex-col',
             className
           )}
