@@ -6,6 +6,8 @@ import {
   memo,
   useContext,
   useCallback,
+  FC,
+  HTMLAttributes,
 } from 'react';
 import { ExpertsMetaDataContext } from '@/shared/providers/MetaDataProvider';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
@@ -15,7 +17,13 @@ import {
   EExpertsFilterStateKeys,
 } from '@/shared/types';
 
-const ExpertsFilter = () => {
+interface IProps extends HTMLAttributes<HTMLDivElement> {
+  className: string
+}
+
+const ExpertsFilter:FC<IProps> = ({
+  className = ''
+}) => {
   const expertsMetaData = useContext<TExpertsMetaData>(ExpertsMetaDataContext);
   const router = useRouter();
   const pathname = usePathname();
@@ -62,10 +70,10 @@ const ExpertsFilter = () => {
   });
 
   return (
-    <>
+    <div className={className}>
       {/* Теги. Если выбрана и специальность и категория */}
       {tags.length > 0 && (
-        <div className="hidden md:block">
+        <div>
           <h2  className="text-lg font-semibold leading-none mb-[18px]">
             Теги
           </h2>
@@ -92,7 +100,7 @@ const ExpertsFilter = () => {
           </div>
         </div>
       )}
-    </>
+    </div>
   )
 }
 

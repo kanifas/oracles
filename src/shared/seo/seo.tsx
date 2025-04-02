@@ -1,6 +1,6 @@
 import { ReactNode } from "react"
 
-export const getExpertsListSeo = (
+export const getExpertsPageSeo = (
   speciality: string,
   category: string,
   tag: string
@@ -9,7 +9,7 @@ export const getExpertsListSeo = (
     title: string | null
     description: string | null
     keywords: string[] | null
-    h1: ReactNode | null
+    h1: string | null
     article: ReactNode | null
     breadcrumbs: string | null
   } = {
@@ -53,7 +53,7 @@ type TSeo = {
     title: string | null
     description: string | null
     keywords: string[] | null
-    h1: ReactNode | null
+    h1: string | null
     article: ReactNode | null
     breadcrumbs: string | null
   }>
@@ -61,7 +61,7 @@ type TSeo = {
     title: string | null
     description: string | null
     keywords: string[] | null
-    h1: ReactNode | null
+    h1: string | null
     article: ReactNode | null
     breadcrumbs: string | null
   }>
@@ -69,7 +69,7 @@ type TSeo = {
     title: string | null
     description: string | null
     keywords: string[] | null
-    h1: ReactNode | null
+    h1: string | null
     article: ReactNode | null
     breadcrumbs: string | null
   }>
@@ -106,6 +106,15 @@ const seo: TSeo = {
 информирование о товарах и услугах, оказываемых Оператором и его Партнерами, в том числе о возможности применения программ лояльности, скидок и иных льготных условий, в том числе через Операторов связи
 получение и последующая обработка Оператором и/или Партнерами кредитного отчета, сформированного на основании кредитной истории с целью проверки благонадежности, а также иной информации в рамках Федерального закона от 30.12.2004 № 218.-ФЗ «О кредитных историях».</p>
       </article>,
+      breadcrumbs: null
+    },
+
+    '974': {
+      title: "Астрологическое сопровождение",
+      description: null,
+      keywords: null,
+      h1: "Астрологическое сопровождение",
+      article: null,
       breadcrumbs: null
     }
   }

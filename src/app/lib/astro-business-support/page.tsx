@@ -91,8 +91,9 @@ export default function Page() {
       <br />
       <p>Доверьте свой бизнес звездам! Закажите <b>астрологическое сопровождение бизнеса</b> на Oracles.ru и откройте новые горизонты для роста и процветания!</p>
 
-      <br /><br /><br /><br />
       <ExpertsList
+        title='Эксперты в категории &ldquo;Прочие&rdquo;'
+        className='mt-5'
         direction="row"
         expertButtonText='Получить консультацию сейчас'
         cardType='vertical'

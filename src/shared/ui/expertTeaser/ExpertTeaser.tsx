@@ -103,7 +103,7 @@ const ExpertTeaser: FC<IProps> = ({
           </h4>
         </div>
         
-        <div className="leading-5">
+        <div className="leading-[18px] text-[15px]" >
           {description?.slice(0, 150) + '...'}
         </div>
         

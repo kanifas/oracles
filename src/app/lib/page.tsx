@@ -20,7 +20,7 @@ export default function Page() {
       </Link> */}
       
       <div id="masonry_layout" className="mt-8">
-        <div className="item" style={{background: '#EBE6F1 url("/images/pictogram_tarot.svg") no-repeat right 16px top 16px'}}>
+        {/* <div className="item" style={{background: '#EBE6F1 url("/images/pictogram_tarot.svg") no-repeat right 16px top 16px'}}>
           <h2>Таро</h2>
           <h3>Любовь и отношения</h3>
           <ul>
@@ -136,10 +136,10 @@ export default function Page() {
             <li><Link href="">На умершего</Link></li>
             <li><Link href="">На что меня ждет</Link></li>
           </ul>
-        </div>
+        </div> */}
 
 
-        <div className="item" style={{background: '#EBE6F1 url("/images/pictogram_psychics.svg") no-repeat right 16px top 16px'}}>
+        {/* <div className="item" style={{background: '#EBE6F1 url("/images/pictogram_psychics.svg") no-repeat right 16px top 16px'}}>
           <h2>Экстрасенсы</h2>
           <h3>Любовь и отношения</h3>
           <h3>Деньги и карьера</h3>
@@ -147,10 +147,10 @@ export default function Page() {
           <h3>Здоровье</h3>
           <h3>На семью</h3>
           <h3>Прочие</h3>
-          {/* <ul>
+          <ul>
             <li><Link href=""></Link></li>            
-          </ul> */}
-        </div>
+          </ul>
+        </div> */}
 
 
         <div className="item" style={{background: '#EBE6F1 url("/images/pictogram_astrologers.svg") no-repeat right 16px top 16px'}}>
@@ -158,29 +158,29 @@ export default function Page() {
           <h3>Любовь и отношения</h3>
           <ul>
             <li><Link href="">Гороскоп личной жизни</Link></li>
-            <li><Link href="">Гороскоп на встречу с мужем</Link></li>
-            <li><Link href="">Совместимость по гороскопу (синастрия)</Link></li>
+            {/* <li><Link href="">Гороскоп на встречу с мужем</Link></li>
+            <li><Link href="">Совместимость по гороскопу (синастрия)</Link></li> */}
           </ul>
           <h3>Деньги и карьера</h3>
           <ul>
             <li><Link href="">Карьерный гороскоп</Link></li>
-            <li><Link href="">Финансовый гороскоп</Link></li>
+            {/* <li><Link href="">Финансовый гороскоп</Link></li> */}
           </ul>
-          <h3>Саморазвитие</h3>
+          {/* <h3>Саморазвитие</h3>
           <ul>
             <li><Link href="">Личный (персональный) гороскоп</Link></li>
             <li><Link href="">Ректификация</Link></li>
             <li><Link href="">Соляр</Link></li>
-          </ul>
+          </ul> */}
           <h3>Здоровье</h3>
           <ul>
-            <li><Link href="">Гороскоп здоровья</Link></li>
+            <li><Link href="/lib/astro-health-horoscope">Гороскоп здоровья</Link></li>
           </ul>
           <h3>Прочие</h3>
           <ul>
             <li><Link href="/lib/astro-business-support">Сопровождение бизнеса</Link></li>
-            <li><Link href="">Ведический астролог</Link></li>
-            <li><Link href="">Хорарный астролог</Link></li>
+            {/* <li><Link href="">Ведический астролог</Link></li>
+            <li><Link href="">Хорарный астролог</Link></li> */}
           </ul>
         </div>
 
@@ -189,20 +189,20 @@ export default function Page() {
           <h2>Нумеролог</h2>
           <h3>Любовь и отношения</h3>
           <ul>
-            <li><Link href="">Дата свадьбы по нумерологии (когда выйду замуж)</Link></li>
+            {/* <li><Link href="">Дата свадьбы по нумерологии (когда выйду замуж)</Link></li>
             <li><Link href="">Нумерология брака</Link></li>
             <li><Link href="">Нумерология номера машины (автомобиля)</Link></li>
-            <li><Link href="">Нумерология пары</Link></li>
+            <li><Link href="">Нумерология пары</Link></li> */}
             <li><Link href="">Совместимость по дате рождения</Link></li>
           </ul>
           <h3>Деньги и карьера</h3>
           <ul>
-            <li><Link href="">Денежная нумерология (финансовая)</Link></li>
-            <li><Link href="">Нумерология фирмы </Link></li>            
+            {/* <li><Link href="">Денежная нумерология (финансовая)</Link></li> */}
+            <li><Link href="">Нумерология бизнеса</Link></li>
           </ul>
           <h3>Саморазвитие</h3>
           <ul>
-            <li><Link href="">Анализ личности</Link></li>
+            {/* <li><Link href="">Анализ личности</Link></li> */}
             <li><Link href="">Нумерология души</Link></li>            
           </ul>
           <h3>Здоровье</h3>
@@ -216,7 +216,7 @@ export default function Page() {
           <h3>Прочие</h3>
           <ul>
             <li><Link href="/lib/angelic-numerology">Ангельская нумерология</Link></li>
-            <li><Link href="">Ведическая нумерология</Link></li>
+            {/* <li><Link href="">Ведическая нумерология</Link></li>
             <li><Link href="">Квантовая нумерология</Link></li>
             <li><Link href="">Нумерологический прогноз на год</Link></li>
             <li><Link href="">Нумерологический прогноз на день</Link></li>
@@ -229,12 +229,12 @@ export default function Page() {
             <li><Link href="">Предназначение по нумерологии</Link></li>
             <li><Link href="">Пятиконечная звезда нумерология</Link></li>
             <li><Link href="">Рассчитать квадрат нумерологии</Link></li>
-            <li><Link href="">Треугольник нумерология</Link></li>
+            <li><Link href="">Треугольник нумерология</Link></li> */}
           </ul>
         </div>
 
 
-        <div className="item" style={{background: '#EBE6F1 url("/images/pictogram_runologists.svg") no-repeat right 16px top 16px'}}>
+        {/* <div className="item" style={{background: '#EBE6F1 url("/images/pictogram_runologists.svg") no-repeat right 16px top 16px'}}>
           <h2>Рунологи</h2>
           <h3>Любовь и отношения</h3>
           <ul>
@@ -256,9 +256,9 @@ export default function Page() {
             <li><Link href="">Гадание рунами на финансы (деньги)</Link></li>            
           </ul>
           <h3>Саморазвитие</h3>
-          {/* <ul>
+          <ul>
             <li><Link href=""></Link></li>
-          </ul> */}
+          </ul>
           <h3>Здоровье</h3>
           <ul>
             <li><Link href="">Гадание рунами на беременность (на ребенка)</Link></li>
@@ -266,9 +266,9 @@ export default function Page() {
             <li><Link href="">Гадание рунами на здоровье</Link></li>
           </ul>
           <h3>На семью</h3>
-          {/* <ul>
+          <ul>
             <li><Link href=""></Link></li>
-          </ul> */}
+          </ul>
           <h3>Прочие</h3>
           <ul>
             <li><Link href="">Гадание рунами да нет</Link></li>
@@ -283,22 +283,22 @@ export default function Page() {
             <li><Link href="">На славянских рунах</Link></li>
             <li><Link href="">На трех рунах</Link></li>
           </ul>
-        </div>
+        </div> */}
 
 
         <div className="item" style={{background: '#EBE6F1 url("/images/pictogram_divination.svg") no-repeat right 16px top 16px'}}>
           <h2>Гадания</h2>
           <h3>Любовь и отношения</h3>
           <ul>
-            <li><Link href="">На будут ли вместе</Link></li>
+            {/* <li><Link href="">На будут ли вместе</Link></li>
             <li><Link href="">На бывшего</Link></li>
             <li><Link href="">На бывшего мужа</Link></li>
             <li><Link href="">На бывшую</Link></li>
             <li><Link href="">На вернется ли</Link></li>
             <li><Link href="">На встречу</Link></li>
-            <li><Link href="">На девушку (женщину)</Link></li>
-            <li><Link href="">На женатого</Link></li>
-            <li><Link href="">На знакомство</Link></li>
+            <li><Link href="">На девушку (женщину)</Link></li> */}
+            <li><Link href="">На женатого</Link></li>            
+            {/* <li><Link href="">На знакомство</Link></li>
             <li><Link href="">На измену</Link></li>
             <li><Link href="">На измену жены</Link></li>
             <li><Link href="">На любима ли я им</Link></li>
@@ -311,23 +311,23 @@ export default function Page() {
             <li><Link href="">На соперницу</Link></li>
             <li><Link href="">На суженого</Link></li>
             <li><Link href="">На что думает обо мне</Link></li>
-            <li><Link href="">На чувства</Link></li>
+            <li><Link href="">На чувства</Link></li> */}
           </ul>
           <h3>Деньги и карьера</h3>
           <ul>
-            <li><Link href="">На бизнес</Link></li>
-            <li><Link href="">На деньги</Link></li>
+            {/* <li><Link href="">На бизнес</Link></li>
+            <li><Link href="">На деньги</Link></li> */}
             <li><Link href="">На карьеру</Link></li>
-            <li><Link href="">На повышение в должности</Link></li>
+            {/* <li><Link href="">На повышение в должности</Link></li>
             <li><Link href="">На покупку квартиры</Link></li>
             <li><Link href="">На работу</Link></li>
             <li><Link href="">На увольнение</Link></li>
-            <li><Link href="">На финансы</Link></li>
+            <li><Link href="">На финансы</Link></li> */}
           </ul>
           <h3>Саморазвитие</h3>
           <ul>
-            <li><Link href="">На талант</Link></li>
-            <li><Link href="">На учебу</Link></li>
+            {/* <li><Link href="">На талант</Link></li>
+            <li><Link href="">На учебу</Link></li> */}
             <li><Link href="">На экзамен</Link></li>            
           </ul>
           <h3>Здоровье</h3>
@@ -338,16 +338,16 @@ export default function Page() {
           </ul>
           <h3>На семью</h3>
           <ul>
-            <li><Link href="">На детей</Link></li>
+            {/* <li><Link href="">На детей</Link></li> */}
             <li><Link href="">На жену</Link></li>
-            <li><Link href="">На маму</Link></li>
+            {/* <li><Link href="">На маму</Link></li>
             <li><Link href="">На мужа</Link></li>
             <li><Link href="">На развод</Link></li>
-            <li><Link href="">На сына</Link></li>
+            <li><Link href="">На сына</Link></li> */}
           </ul>
           <h3>Прочие</h3>
           <ul>
-            <li><Link href="">На ближайшее будущее</Link></li>
+            {/* <li><Link href="">На ближайшее будущее</Link></li>
             <li><Link href="">На близнеца</Link></li>
             <li><Link href="">На будущее</Link></li>
             <li><Link href="">На весы</Link></li>
@@ -363,9 +363,9 @@ export default function Page() {
             <li><Link href="">На друзей</Link></li>
             <li><Link href="">На желание</Link></li>
             <li><Link href="">На жизнь</Link></li>
-            <li><Link href="">На имя и фамилию</Link></li>
+            <li><Link href="">На имя и фамилию</Link></li> */}
             <li><Link href="">На козерога</Link></li>
-            <li><Link href="">На льва</Link></li>
+            {/* <li><Link href="">На льва</Link></li>
             <li><Link href="">На мысли</Link></li>
             <li><Link href="">На новый год</Link></li>
             <li><Link href="">На овна</Link></li>
@@ -382,7 +382,7 @@ export default function Page() {
             <li><Link href="">На стрельца</Link></li>
             <li><Link href="">На судьбу</Link></li>
             <li><Link href="">На тельца</Link></li>
-            <li><Link href="">На точный ответ</Link></li>
+            <li><Link href="">На точный ответ</Link></li> */}
           </ul>
         </div>
 
@@ -390,23 +390,23 @@ export default function Page() {
           <h2>Матрица судьбы</h2>
           <h3>Любовь и отношения</h3>
           <ul>
-            <li><Link href="">Для пар</Link></li>
+            {/* <li><Link href="">Для пар</Link></li>
             <li><Link href="">На брак</Link></li>
-            <li><Link href="">На двоих</Link></li>
+            <li><Link href="">На двоих</Link></li> */}
             <li><Link href="">На отношения</Link></li>
-            <li><Link href="">На партнера</Link></li>
-            <li><Link href="">На совместимость</Link></li>
+            {/* <li><Link href="">На партнера</Link></li>
+            <li><Link href="">На совместимость</Link></li> */}
           </ul>
-          <h3>Деньги и карьера</h3>
+          {/* <h3>Деньги и карьера</h3>
           <ul>
             <li><Link href="">На профессию</Link></li>
             <li><Link href="">На работу</Link></li>
             <li><Link href="">На финансы</Link></li>
-          </ul>
+          </ul> */}
           <h3>Саморазвитие</h3>
           <ul>
             <li><Link href="">На предназначение</Link></li>
-            <li><Link href="">Персональная</Link></li>
+            {/* <li><Link href="">Персональная</Link></li> */}
           </ul>
           <h3>Здоровье</h3>
           <ul>
@@ -418,8 +418,8 @@ export default function Page() {
           </ul>
           <h3>Прочие</h3>
           <ul>
-            <li><Link href="">На будущее</Link></li>
-            <li><Link href="">На жизнь</Link></li>
+            {/* <li><Link href="">На будущее</Link></li>
+            <li><Link href="">На жизнь</Link></li> */}
             <li><Link href="">На смерть</Link></li>
           </ul>
         </div>
