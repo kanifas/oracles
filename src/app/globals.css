@@ -105,25 +105,35 @@ body {
     border: 1px solid #000;
     padding: 20px;
   }
+  td {
+    text-align: left;
+  }
 }
 
 article {
+  font-size: 15px;
+  line-height: 18px;
+  font-family: var(--proxima-sans), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
   h1 {
-    font-size: 1.5rem;
-    margin-bottom: 2rem;
-    line-height: 1;
-    text-align: center;
+    font-size: 28px;
+    line-height: 100%;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-family: var(--angelica-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
   h2 {
-    font-size: 1.2rem;
-    margin-top: 1.8rem;
-    margin-bottom: 1.1rem;
-    line-height: 1;
+    font-size: 18px;
+    margin-bottom: 12px;
+    margin-top: 30px;
+    line-height: 18px;
     font-weight: bold;
+    font-family: var(--angelica-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
-  p {
-    margin-bottom: 1.5rem;
+  h2 + h2 {
+    margin-top: 12px;
   }
+
   ul {
     list-style-type: disc;
     /* list-style-position: inside; */
@@ -215,3 +225,4 @@ article {
     }
   }
 }
+

@@ -3,7 +3,7 @@ import { Header, Footer } from '@/widgets'
 import { fontConfig } from '@/shared/config'
 import { TanQueryProvider } from '@/shared/providers/TanQueryProvider'
 
-import './globals.css?v=4'
+import './globals.css?v=5'
 
 export const metadata: Metadata = {
   title: "Oracles",
