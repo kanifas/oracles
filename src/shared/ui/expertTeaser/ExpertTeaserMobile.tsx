@@ -79,8 +79,7 @@ const ExpertTeaserMobile: FC<IProps> = ({
         </div>
       </div>
 
-      <div className="leading-5">
-        Дипломированный психолог, ведущая трансформационной игры “Дерево Жизни”. Люблю работать на стыке науки и эзотерики.
+      <div className="leading-[18px] text-[15px]" >
         {description?.slice(0, 150) + '...'}
       </div>
           

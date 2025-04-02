@@ -7,7 +7,6 @@ import {
   EExpertsFilterStateKeys,
   TExpertsFilterState,
 } from '@/shared/types'
-import clsx from 'clsx'
 
 const PageContent = () => {
   const [filterState, setFilterState] = useState<TExpertsFilterState>();

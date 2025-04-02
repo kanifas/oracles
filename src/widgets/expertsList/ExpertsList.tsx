@@ -18,6 +18,7 @@ interface IProps {
   expertButtonText?: string
   cardType?: 'horizontal' | 'vertical'
   interactive?: boolean
+  title?: string
 }
 
 const fetchExpertsList = async () => {
@@ -42,7 +43,8 @@ const ExpertsList: FC<IProps> = ({
   },
   expertButtonText,
   cardType = 'horizontal',
-  interactive = false
+  interactive = false,
+  title = 'Эксперты',
 }) => {
   const [maxItemsCount, setMaxItemsCount] = useState(3)
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
@@ -102,30 +104,46 @@ const ExpertsList: FC<IProps> = ({
   }
 
   return (
-    <div className="relative">
-      <Image
-        alt=""
-        style={{top:-70}}
-        className={clsx('absolute left-0 cursor-pointer', !interactive && 'hidden')}
-        src={arrowLeft}
-        width={50} height={50}
-        onClick={onLeftClick}
-      />
-      <Image
-        alt=""
-        style={{top:-70}}
-        className={clsx('absolute right-0 cursor-pointer', !interactive && 'hidden')}
-        src={arrowRight}
-        width={50} height={50}
-        onClick={onRightClick}
-      />
+    <div className={className}>
+      {interactive && (
+        <div className="flex justify-between items-center text-center w-full" style={{marginBottom: 22}}>
+          <div>
+            {filteredExpertsList.length > 3 && (
+              <Image
+                alt=""
+                className="cursor-pointer"
+                src={arrowLeft}
+                width={50} height={50}
+                onClick={onLeftClick}
+              />
+            )}
+          </div>
+          <h2
+            className="text-2xl md:text-[28px] font-serif"
+            style={{ marginTop: 0, marginBottom: 0 }}
+          >
+            {title}
+          </h2>
+          <div>
+            {filteredExpertsList.length > 3 && (
+              <Image
+                alt=""
+                className="cursor-pointer"
+                src={arrowRight}
+                width={50} height={50}
+                onClick={onRightClick}
+              />
+            )}
+          </div>
+        </div>
+      )}
+
       <div className="overflow-hidden">
         <div
           ref={animateFrameRef}
           style={{transition: 'all 0.2s ease-in'}}
           className={clsx(`md:flex justify-between gap-5 hidden`,
             direction === 'row' ? 'flex-row flex-nowrap' : 'flex-col',
-            className
           )}
         >
           {filteredExpertsList.slice(0, maxItemsCount).map(({
@@ -158,6 +176,9 @@ const ExpertsList: FC<IProps> = ({
       <div className={clsx(`flex flex-col gap-4 md:hidden`,
         className
       )}>
+        <h2 className="text-xl font-serif">
+          {title}
+        </h2>
         {filteredExpertsList.slice(0, 3).map(({
           id,
           name,
