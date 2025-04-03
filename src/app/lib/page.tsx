@@ -203,19 +203,19 @@ export default function Page() {
           <h3>Саморазвитие</h3>
           <ul>
             {/* <li><Link href="">Анализ личности</Link></li> */}
-            <li><Link href="">Нумерология души</Link></li>            
+            <li><Link href="/lib/numerology-soul">Нумерология души</Link></li>            
           </ul>
           <h3>Здоровье</h3>
           <ul>
-            <li><Link href="">Нумерология беременности</Link></li>
+            <li><Link href="/lib/numerology-pregnancy">Нумерология беременности</Link></li>
           </ul>
           <h3>На семью</h3>
           <ul>
-            <li><Link href="">Детская нумерология</Link></li>
+            <li><Link href="/lib/numerology-children">Детская нумерология</Link></li>
           </ul>
           <h3>Прочие</h3>
           <ul>
-            <li><Link href="/lib/angelic-numerology">Ангельская нумерология</Link></li>
+            <li><Link href="/lib/numerology-angelic">Ангельская нумерология</Link></li>
             {/* <li><Link href="">Ведическая нумерология</Link></li>
             <li><Link href="">Квантовая нумерология</Link></li>
             <li><Link href="">Нумерологический прогноз на год</Link></li>

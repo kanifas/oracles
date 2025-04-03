@@ -1,4 +1,5 @@
 import { ExpertsList } from '@/widgets'
+import { EExpertsFilterStateKeys } from '@/shared/types'
 
 export default function Page() {
   return (
@@ -78,7 +79,7 @@ export default function Page() {
       
       <p>С помощью Матрицы Судьбы вы сможете не только решить текущие проблемы, но и предотвратить их появление в будущем.</p>
 
-      <h2>3. Почему стоит заказать расчет матрицы на отношения у экспертов сервиса Oracles.ru?</h2>
+      <h2>4. Почему стоит заказать расчет матрицы на отношения у экспертов сервиса Oracles.ru?</h2>
 
       <p>Наш сервис Oracles.ru предлагает профессиональный онлайн расчет матрицы судьбы на отношения. Мы понимаем, что расшифровка Матрицы Судьбы – это сложный процесс, требующий знаний и опыта. Поэтому мы собрали команду квалифицированных экспертов, которые помогут вам:</p>
 
@@ -110,6 +111,10 @@ export default function Page() {
 
       <ExpertsList
         title='Эксперты в категории &ldquo;Любовь и отношения&rdquo;'
+        filterState={{
+          [EExpertsFilterStateKeys.category]: '453'
+        }}
+        className='mt-5'
         direction="row"
         expertButtonText='Получить консультацию сейчас'
         cardType='vertical'
