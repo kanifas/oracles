@@ -1,4 +1,5 @@
 import { ExpertsList } from '@/widgets'
+import { EExpertsFilterStateKeys } from '@/shared/types'
 
 export default function Page() {
   return (
@@ -87,7 +88,7 @@ export default function Page() {
         <li>Понять свое предназначение и реализовать свой потенциал.</li>
       </ul>
 
-      <h2>3. Почему стоит заказать расчет матрицы на смерть у экспертов сервиса Oracles.ru?</h2>
+      <h2>4. Почему стоит заказать расчет матрицы на смерть у экспертов сервиса Oracles.ru?</h2>
       <p>Хотите рассчитать матрицу судьбы на смерть с расшифровкой, но боитесь запутаться в сложных расчетах и интерпретациях? Тогда вам точно стоит обратиться к экспертам сервиса Oracles.ru!</p>
       <p>Почему именно мы?</p>
       <ul>
@@ -129,6 +130,10 @@ export default function Page() {
 
       <ExpertsList
         title='Эксперты в категории &ldquo;Прочие&rdquo;'
+        filterState={{
+          [EExpertsFilterStateKeys.category]: '514'
+        }}
+        className='mt-5'
         direction="row"
         expertButtonText='Получить консультацию сейчас'
         cardType='vertical'

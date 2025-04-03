@@ -1,4 +1,5 @@
 import { ExpertsList } from '@/widgets'
+import { EExpertsFilterStateKeys } from '@/shared/types'
 
 export default function Page() {
   return (
@@ -130,6 +131,9 @@ export default function Page() {
 
       <ExpertsList
         title='Эксперты в категории &ldquo;На семью&rdquo;'
+        filterState={{
+          [EExpertsFilterStateKeys.category]: '508'
+        }}
         className='mt-5'
         direction="row"
         expertButtonText='Получить консультацию сейчас'
