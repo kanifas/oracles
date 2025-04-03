@@ -1,4 +1,18 @@
-import { ExpertsList } from '@/widgets'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: 'Астрологическое сопровождение бизнеса',
+  description: 'Статья об астрологическом сопровождении бизнеса',
+  openGraph: {
+    type: 'article',
+    url: '/lib/astro-business-support',
+    title: 'Астрологическое сопровождение бизнеса',
+    description: 'Статья об астрологическом сопровождении бизнеса',
+    images: ['/images/article/art2.jpg']
+  }
+};
 
 export default function Page() {
   return (
@@ -93,6 +107,9 @@ export default function Page() {
 
       <ExpertsList
         title='Эксперты в категории &ldquo;Прочие&rdquo;'
+        filterState={{
+          [EExpertsFilterStateKeys.category]: '514'
+        }}
         className='mt-5'
         direction="row"
         expertButtonText='Получить консультацию сейчас'

@@ -1,5 +1,5 @@
-// import Image from 'next/image'
 import { ExpertsList } from '@/widgets'
+import { EExpertsFilterStateKeys } from '@/shared/types'
 
 export default function Page() {
   return (
@@ -35,6 +35,9 @@ export default function Page() {
 
       <ExpertsList
         title='Эксперты в категории &ldquo;Любовь и отношения&rdquo;'
+        filterState={{
+          [EExpertsFilterStateKeys.category]: '453'
+        }}
         className='mt-5'
         direction="row"
         expertButtonText='Получить консультацию сейчас'
