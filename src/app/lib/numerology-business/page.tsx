@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ExpertsList } from '@/widgets';
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import { EExpertsFilterStateKeys } from '@/shared/types';
 
 export const metadata: Metadata = {
   title: "Нумерология бизнеса",
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
     url: '/lib/numerology-business',
     title: 'Нумерология бизнеса',
     description: 'Статья о нумерологии бизнеса',
-  }
+    images: ['/images/og/category/opengraph-image.jpg']
+  },
 };
 
 export default function Page() {
