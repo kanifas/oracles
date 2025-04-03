@@ -157,13 +157,13 @@ export default function Page() {
           <h2>Астрология</h2>
           <h3>Любовь и отношения</h3>
           <ul>
-            <li><Link href="">Гороскоп личной жизни</Link></li>
+            <li><Link href="/lib/astro-selflife-horoscope">Гороскоп личной жизни</Link></li>
             {/* <li><Link href="">Гороскоп на встречу с мужем</Link></li>
             <li><Link href="">Совместимость по гороскопу (синастрия)</Link></li> */}
           </ul>
           <h3>Деньги и карьера</h3>
           <ul>
-            <li><Link href="">Карьерный гороскоп</Link></li>
+            <li><Link href="/lib/astro-career-horoscope">Карьерный гороскоп</Link></li>
             {/* <li><Link href="">Финансовый гороскоп</Link></li> */}
           </ul>
           {/* <h3>Саморазвитие</h3>
@@ -193,12 +193,12 @@ export default function Page() {
             <li><Link href="">Нумерология брака</Link></li>
             <li><Link href="">Нумерология номера машины (автомобиля)</Link></li>
             <li><Link href="">Нумерология пары</Link></li> */}
-            <li><Link href="">Совместимость по дате рождения</Link></li>
+            <li><Link href="/lib/numerology-birth-compatibility">Совместимость по дате рождения</Link></li>
           </ul>
           <h3>Деньги и карьера</h3>
           <ul>
             {/* <li><Link href="">Денежная нумерология (финансовая)</Link></li> */}
-            <li><Link href="">Нумерология бизнеса</Link></li>
+            <li><Link href="/lib/numerology-business">Нумерология бизнеса</Link></li>
           </ul>
           <h3>Саморазвитие</h3>
           <ul>
@@ -297,7 +297,7 @@ export default function Page() {
             <li><Link href="">На вернется ли</Link></li>
             <li><Link href="">На встречу</Link></li>
             <li><Link href="">На девушку (женщину)</Link></li> */}
-            <li><Link href="">На женатого</Link></li>            
+            <li><Link href="/lib/fortune-telling-for-married">На женатого</Link></li>            
             {/* <li><Link href="">На знакомство</Link></li>
             <li><Link href="">На измену</Link></li>
             <li><Link href="">На измену жены</Link></li>
@@ -317,7 +317,7 @@ export default function Page() {
           <ul>
             {/* <li><Link href="">На бизнес</Link></li>
             <li><Link href="">На деньги</Link></li> */}
-            <li><Link href="">На карьеру</Link></li>
+            <li><Link href="/lib/fortune-telling-for-career">На карьеру</Link></li>
             {/* <li><Link href="">На повышение в должности</Link></li>
             <li><Link href="">На покупку квартиры</Link></li>
             <li><Link href="">На работу</Link></li>
@@ -328,18 +328,18 @@ export default function Page() {
           <ul>
             {/* <li><Link href="">На талант</Link></li>
             <li><Link href="">На учебу</Link></li> */}
-            <li><Link href="">На экзамен</Link></li>            
+            <li><Link href="/lib/fortune-telling-for-exam">На экзамен</Link></li>            
           </ul>
-          <h3>Здоровье</h3>
+          {/* <h3>Здоровье</h3>
           <ul>
             <li><Link href="">На беременность</Link></li>
             <li><Link href="">На исход болезни</Link></li>
             <li><Link href="">На пол ребенка</Link></li>            
-          </ul>
+          </ul> */}
           <h3>На семью</h3>
           <ul>
             {/* <li><Link href="">На детей</Link></li> */}
-            <li><Link href="">На жену</Link></li>
+            <li><Link href="fortune-telling-for-wife">На жену</Link></li>
             {/* <li><Link href="">На маму</Link></li>
             <li><Link href="">На мужа</Link></li>
             <li><Link href="">На развод</Link></li>
@@ -364,7 +364,7 @@ export default function Page() {
             <li><Link href="">На желание</Link></li>
             <li><Link href="">На жизнь</Link></li>
             <li><Link href="">На имя и фамилию</Link></li> */}
-            <li><Link href="">На козерога</Link></li>
+            <li><Link href="/lib/fortune-telling-for-capricorn">На козерога</Link></li>
             {/* <li><Link href="">На льва</Link></li>
             <li><Link href="">На мысли</Link></li>
             <li><Link href="">На новый год</Link></li>
@@ -393,7 +393,7 @@ export default function Page() {
             {/* <li><Link href="">Для пар</Link></li>
             <li><Link href="">На брак</Link></li>
             <li><Link href="">На двоих</Link></li> */}
-            <li><Link href="">На отношения</Link></li>
+            <li><Link href="/lib/matrix-fate-relationship">На отношения</Link></li>
             {/* <li><Link href="">На партнера</Link></li>
             <li><Link href="">На совместимость</Link></li> */}
           </ul>
@@ -405,22 +405,22 @@ export default function Page() {
           </ul> */}
           <h3>Саморазвитие</h3>
           <ul>
-            <li><Link href="">На предназначение</Link></li>
+            <li><Link href="/lib/matrix-fate-mission">На предназначение</Link></li>
             {/* <li><Link href="">Персональная</Link></li> */}
           </ul>
           <h3>Здоровье</h3>
           <ul>
-            <li><Link href="">На беременность</Link></li>
+            <li><Link href="/lib/matrix-fate-pregnancy">На беременность</Link></li>
           </ul>
           <h3>На семью</h3>
           <ul>
-            <li><Link href="/lib/children-matrix-fate">Детская</Link></li>
+            <li><Link href="/lib/matrix-fate-children">Детская</Link></li>
           </ul>
           <h3>Прочие</h3>
           <ul>
             {/* <li><Link href="">На будущее</Link></li>
             <li><Link href="">На жизнь</Link></li> */}
-            <li><Link href="">На смерть</Link></li>
+            <li><Link href="/lib/matrix-fate-dead">На смерть</Link></li>
           </ul>
         </div>
       </div>
