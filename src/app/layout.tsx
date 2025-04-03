@@ -8,6 +8,7 @@ import './globals.css?v=5'
 export const metadata: Metadata = {
   title: "Oracles",
   description: "Онлайн консультации с экспертами в области эзотерики",
+  metadataBase: new URL('https://oracles.ru'),
   other: {
     "google-site-verification": "3AQn_mUCQ21V2Tn3d-jNxodoWshTnxMSc4XroNbB7Zo"
   }
