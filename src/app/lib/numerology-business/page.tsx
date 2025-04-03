@@ -4,6 +4,12 @@ import { ExpertsList } from '@/widgets';
 export const metadata: Metadata = {
   title: "Нумерология бизнеса",
   description: "Статья о нумерологии бизнеса",
+  openGraph: {
+    type: 'article',
+    url: '/lib/numerology-business',
+    title: 'Нумерология бизнеса',
+    description: 'Статья о нумерологии бизнеса',
+  }
 };
 
 export default function Page() {
