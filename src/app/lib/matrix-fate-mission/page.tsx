@@ -1,5 +1,18 @@
+import type { Metadata } from 'next';
 import { ExpertsList } from '@/widgets'
 import { EExpertsFilterStateKeys } from '@/shared/types'
+
+export const metadata: Metadata = {
+  title: "Матрица судьбы на предназначение",
+  description: 'Что такое матрица судьбы на предназначение. О чём может рассказать матрица на предназначение. Типы проблем, решаемых матрицей судьбы на предназначение.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/matrix-fate-mission',
+    title: 'Матрица судьбы на предназначение',
+    description: 'Что такое матрица судьбы на предназначение. О чём может рассказать матрица на предназначение. Типы проблем, решаемых матрицей судьбы на предназначение.',
+    images: ['/images/og/category/matrix-of-fate.png']
+  },
+};
 
 export default function Page() {
   return (

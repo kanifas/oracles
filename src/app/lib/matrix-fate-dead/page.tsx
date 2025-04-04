@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Матрица судьбы на смерть",
+  description: 'Что такое матрица судьбы на смерть. О чём может рассказать матрица на смерть. Типы проблем, решаемых матрицей судьбы на смерть.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/matrix-fate-dead',
+    title: 'Матрица судьбы на смерть',
+    description: 'Что такое матрица судьбы на смерть. О чём может рассказать матрица на смерть. Типы проблем, решаемых матрицей судьбы на смерть.',
+    images: ['/images/og/category/matrix-of-fate.png']
+  },
+};
 
 export default function Page() {
   return (

@@ -1,5 +1,19 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Гадание на женатого",
+  description: 'Особенности Гадания на Женатого Мужчину. Виды Гаданий на Женатого. Толкование Гаданий на Женатого.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/fortune-telling-for-married',
+    title: 'Гадание на женатого',
+    description: 'Особенности Гадания на Женатого Мужчину. Виды Гаданий на Женатого. Толкование Гаданий на Женатого.',
+    images: ['/images/og/category/fortune-telling.jpeg']
+  },
+};
+
 
 export default function Page() {
   return (

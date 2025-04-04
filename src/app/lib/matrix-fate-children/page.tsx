@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Детская матрица судьбы",
+  description: 'Что такое детская матрица судьбы. О чём может рассказать детская матрица судьбы. Типы проблем, решаемых детской матрицей судьбы',
+  openGraph: {
+    type: 'article',
+    url: '/lib/matrix-fate-children',
+    title: 'Детская матрица судьбы',
+    description: 'Что такое детская матрица судьбы. О чём может рассказать детская матрица судьбы. Типы проблем, решаемых детской матрицей судьбы',
+    images: ['/images/og/category/matrix-of-fate.png']
+  },
+};
 
 export default function Page() {
   return (
