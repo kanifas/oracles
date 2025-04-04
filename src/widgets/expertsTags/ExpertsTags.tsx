@@ -54,9 +54,12 @@ const ExpertsFilter:FC<IProps> = ({
 
 
   const onTagClick = useCallback((tagId: string) => {
+    if (searchParams.has(EExpertsFilterStateKeys.tag) && searchParams.get(EExpertsFilterStateKeys.tag) === tagId) {
+      return
+    }
     setSelected(tagId);
     router.push(pathname + '?' + createQueryString(tagId));
-  }, [pathname, router, createQueryString]);
+  }, [pathname, router, createQueryString, searchParams]);
 
   let tags: ITag[] = []
   expertsMetaData?.specialities?.forEach(speciality => {
