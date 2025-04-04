@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Гадание на экзамен",
+  description: 'Особенности гадания на экзамен. Виды гаданий на экзамен. Толкование гаданий на экзамен.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/fortune-telling-for-exam',
+    title: 'Гадание на экзамен',
+    description: 'Особенности гадания на экзамен. Виды гаданий на экзамен. Толкование гаданий на экзамен.',
+    images: ['/images/og/category/fortune-telling.jpeg']
+  },
+};
 
 export default function Page() {
   return (

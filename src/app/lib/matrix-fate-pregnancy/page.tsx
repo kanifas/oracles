@@ -1,5 +1,18 @@
+import type { Metadata } from 'next';
 import { ExpertsList } from '@/widgets'
 import { EExpertsFilterStateKeys } from '@/shared/types'
+
+export const metadata: Metadata = {
+  title: "Матрица судьбы на беременность",
+  description: 'Что такое матрица судьбы на беременность. О чём может рассказать матрица на беременность. Типы проблем, решаемых матрицей судьбы на беременность.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/matrix-fate-pregnancy',
+    title: 'Матрица судьбы на беременность',
+    description: 'Что такое матрица судьбы на беременность. О чём может рассказать матрица на беременность. Типы проблем, решаемых матрицей судьбы на беременность.',
+    images: ['/images/og/category/matrix-of-fate.png']
+  },
+};
 
 export default function Page() {
   return (

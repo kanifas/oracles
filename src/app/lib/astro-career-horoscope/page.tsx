@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Карьерный гороскоп",
+  description: 'Что представляет собой карьерный гороскоп. Каким образом составляется карьерный гороскоп.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/astro-career-horoscope',
+    title: 'Карьерный гороскоп',
+    description: 'Что представляет собой карьерный гороскоп. Каким образом составляется карьерный гороскоп.',
+    images: ['/images/og/category/astrology.jpg']
+  },
+};
 
 export default function Page() {
   return (
