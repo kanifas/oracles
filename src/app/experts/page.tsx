@@ -1,11 +1,11 @@
-import PageContent from './page.content'
 import { ExpertsTags } from '@/widgets'
 import { Breadcrumbs } from '@/shared/ui'
 import { ExpertsMetaDataProvider } from '@/shared/providers/MetaDataProvider'
 //import { ExpertsProvider } from '@/shared/providers/ExpertsProvider'
 import { TExpertsMetaData } from '@/shared/types'
 import type { Metadata } from 'next'
-import { getExpertsPageSeo } from '@/shared/seo/seo'
+import { getExpertsPageSeo } from '@/shared/utils/seo'
+import PageContent from './page.content'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -13,18 +13,18 @@ type Props = {
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { speciality = '', category = '', tag = '' } = await searchParams
-  const { title, description } = getExpertsPageSeo(speciality, category, tag)
+  const { speciality = '', category = '', tag = '' } = await searchParams;
+  const { title, description, images } = await getExpertsPageSeo(speciality, category, tag);
   // optionally access and extend (rather than replace) parent metadata
-  //const previousImages = (await parent).openGraph?.images || []
- 
-  return {
+
+  const meta: Metadata = {
     title: title || '',
     description: description || '',
-    // openGraph: {
-    //   images: ['/some-specific-page-image.jpg', ...previousImages],
-    // },
+  }; 
+  if (images) {
+    meta['openGraph'] =  { images };
   }
+  return meta
 }
 
 async function fetchExpertsMeta(): Promise<TExpertsMetaData> {
@@ -63,7 +63,7 @@ async function fetchExpertsMeta(): Promise<TExpertsMetaData> {
 export default async function ExpertsPage({ searchParams}: Props) {
   const expertsMetaData = await fetchExpertsMeta()
   const { speciality = '', category = '', tag = '' } = await searchParams
-  const { article, h1 } = getExpertsPageSeo(speciality, category, tag)
+  const { article, h1 } = await getExpertsPageSeo(speciality, category, tag)
 
   return (
     <>
