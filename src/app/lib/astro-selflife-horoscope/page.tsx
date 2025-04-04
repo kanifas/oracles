@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Гороскоп личной жизни",
+  description: 'Что представляет собой гороскоп личной жизни. Как составляется гороскоп личной жизни.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/astro-selflife-horoscope',
+    title: 'Гороскоп личной жизни',
+    description: 'Что представляет собой гороскоп личной жизни. Как составляется гороскоп личной жизни.',
+    images: ['/images/og/category/astrology.jpg']
+  },
+};
 
 export default function Page() {
   return (

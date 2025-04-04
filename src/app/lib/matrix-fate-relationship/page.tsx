@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Матрица судьбы на отношения",
+  description: 'Что такое ангельская нумерология. Какое значение имеют числа ангелов. Существующие методы расчета ангельской нумерологии.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/matrix-fate-relationship',
+    title: 'Матрица судьбы на отношения',
+    description: 'Что такое ангельская нумерология. Какое значение имеют числа ангелов. Существующие методы расчета ангельской нумерологии.',
+    images: ['/images/og/category/matrix-of-fate.png']
+  },
+};
 
 export default function Page() {
   return (

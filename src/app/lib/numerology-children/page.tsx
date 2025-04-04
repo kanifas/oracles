@@ -1,5 +1,18 @@
+import type { Metadata } from 'next';
 import { ExpertsList } from '@/widgets';
 import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Детская нумерология",
+  description: 'Что означает нумерология ребенка. Существующие методы расчета детской нумерологии по дате рождения',
+  openGraph: {
+    type: 'article',
+    url: '/lib/numerology-children',
+    title: 'Детская нумерология',
+    description: 'Что означает нумерология ребенка. Существующие методы расчета детской нумерологии по дате рождения',
+    images: ['/images/og/category/numerology.jpg']
+  },
+};
 
 export default function Page() {
   return (

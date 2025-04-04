@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Гадание на карьеру",
+  description: 'Особенности гадания на карьеру. Виды гаданий на карьеру. Толкование гаданий на карьеру',
+  openGraph: {
+    type: 'article',
+    url: '/lib/fortune-telling-for-career',
+    title: 'Гадание на карьеру',
+    description: 'Особенности гадания на карьеру. Виды гаданий на карьеру. Толкование гаданий на карьеру',
+    images: ['/images/og/category/fortune-telling.jpeg']
+  },
+};
 
 export default function Page() {
   return (

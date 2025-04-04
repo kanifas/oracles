@@ -4,13 +4,13 @@ import { EExpertsFilterStateKeys } from '@/shared/types';
 
 export const metadata: Metadata = {
   title: 'Астрологическое сопровождение бизнеса',
-  description: 'Статья об астрологическом сопровождении бизнеса',
+  description: 'Что такое Астрологическое Сопровождение Бизнеса. Какие Услуги Входят в Астрологическое Сопровождение Бизнеса.',
   openGraph: {
     type: 'article',
     url: '/lib/astro-business-support',
     title: 'Астрологическое сопровождение бизнеса',
-    description: 'Статья об астрологическом сопровождении бизнеса',
-    images: ['/images/article/art2.jpg']
+    description: 'Что такое Астрологическое Сопровождение Бизнеса. Какие Услуги Входят в Астрологическое Сопровождение Бизнеса.',
+    images: ['/images/og/category/astrology.jpg']
   }
 };
 

@@ -1,5 +1,19 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Гадание на жену",
+  description: 'Особенности гадания на жену. Виды гаданий на жену. Толкование гаданий на жену.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/fortune-telling-for-wife',
+    title: 'Гадание на жену',
+    description: 'Особенности гадания на жену. Виды гаданий на жену. Толкование гаданий на жену.',
+    images: ['/images/og/category/fortune-telling.jpeg']
+  },
+};
+
 
 export default function Page() {
   return (

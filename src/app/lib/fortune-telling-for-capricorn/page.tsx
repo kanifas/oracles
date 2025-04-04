@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Гадание на козерога",
+  description: 'Особенности гадания на Козерога. Виды гаданий на Козерога. Толкование гаданий на Козерога.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/fortune-telling-for-capricorn',
+    title: 'Гадание на козерога',
+    description: 'Особенности гадания на Козерога. Виды гаданий на Козерога. Толкование гаданий на Козерога.',
+    images: ['/images/og/category/fortune-telling.jpeg']
+  },
+};
 
 export default function Page() {
   return (

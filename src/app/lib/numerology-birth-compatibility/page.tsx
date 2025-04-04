@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Нумерология совместимости по дате рождения",
+  description: 'Что означает совместимость партнеров по дате рождения в нумерологии. Существующие методы расчета совместимости по дате рождения в нумерологии.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/numerology-birth-compatibility',
+    title: 'Нумерология совместимости по дате рождения',
+    description: 'Что означает совместимость партнеров по дате рождения в нумерологии. Существующие методы расчета совместимости по дате рождения в нумерологии.',
+    images: ['/images/og/category/numerology.jpg']
+  },
+};
 
 export default function Page() {
   return (

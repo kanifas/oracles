@@ -1,5 +1,18 @@
-import { ExpertsList } from '@/widgets'
-import { EExpertsFilterStateKeys } from '@/shared/types'
+import type { Metadata } from 'next';
+import { ExpertsList } from '@/widgets';
+import { EExpertsFilterStateKeys } from '@/shared/types';
+
+export const metadata: Metadata = {
+  title: "Гороскоп здоровья",
+  description: 'Что представляет собой гороскоп здоровья. Каким образом составляется гороскоп здоровья.',
+  openGraph: {
+    type: 'article',
+    url: '/lib/astro-health-horoscope',
+    title: 'Гороскоп здоровья',
+    description: 'Что представляет собой гороскоп здоровья. Каким образом составляется гороскоп здоровья.',
+    images: ['/images/og/category/astrology.jpg']
+  },
+};
 
 export default function Page() {
   return (
@@ -42,39 +55,6 @@ export default function Page() {
         <li>Рекомендации по профилактике и поддержанию здоровья.</li>
         <li>Советы по выбору оптимального образа жизни и питания.</li>
       </ul>
-
-      {/* <div className='
-        flex
-        gap-5
-        w-full
-        flex-nowrap
-      '
-      >
-        <div style={{flexGrow: 1, height: '60vh'}}>
-          <img src="/images/article/art1.jpg" alt="" style={{
-            maxHeight: '100%',
-            minWidth: '100%',
-            objectFit: 'cover',
-            verticalAlign: 'bottom'
-          }} />
-        </div>
-        <div style={{flexGrow: 1, height: '60vh', position:'relative'}}>
-          <img src="/images/article/art2.jpg" alt="" style={{
-            maxHeight: '100%',
-            minWidth: '100%',
-            objectFit: 'cover',
-            verticalAlign: 'bottom'
-          }} />
-        </div>
-        <div style={{flexGrow: 1, height: '60vh'}}>
-          <img src="/images/article/art3.jpg" alt="" style={{
-            maxHeight: '100%',
-            minWidth: '100%',
-            objectFit: 'cover',
-            verticalAlign: 'bottom'
-          }} />
-        </div>
-      </div> */}
 
       <h2>3. Почему стоит заказать гороскоп здоровья у экспертов сервиса Oracles.ru?</h2>
       <p>Oracles.ru – это ваш надежный онлайн помощник в мире астрологии! Мы предлагаем:</p>
