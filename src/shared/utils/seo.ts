@@ -32,7 +32,7 @@ export const getExpertsPageSeo = async (
     breadcrumbs: null,
     images: null
   };
-  
+
   if (seo.speciality[speciality]) {
     result.h1 = seo.speciality[speciality].h1 || null;
     result.title = seo.speciality[speciality].title || null;

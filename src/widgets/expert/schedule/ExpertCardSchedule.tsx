@@ -138,7 +138,7 @@ const ExpertCardSchedule: FC<IProps> = ({
             <div ref={trainRef} className="flex flex-nowrap gap-4">
               {Object.keys(hash)
               .toSorted((a, b) => {
-                if (dayjs(a).isBefore(b)) return -1; 
+                if (dayjs(a).isBefore(b)) return -1;
                 return 1
               }).map(key=> (
                 <div key={key} className="flex flex-col gap-4">

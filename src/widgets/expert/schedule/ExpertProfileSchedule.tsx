@@ -15,8 +15,8 @@ import dayjs, { Dayjs } from 'dayjs';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isBetween from 'dayjs/plugin/isBetween';
-import 'dayjs/locale/ru';
 import { scheduleSlider, createPromiseManipulator } from '@/shared/utils';
+import 'dayjs/locale/ru';
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isSameOrBefore);
 dayjs.extend(isBetween);
@@ -31,23 +31,23 @@ interface IProps extends HTMLAttributes<HTMLElement> {
 const sortRecords = (records: IScheduleRecord[]) => {
   return records.toSorted((recordA, recordB) => {
     if (dayjs(recordA.start).isBefore(recordB.start)) {
-      return -1
-    } 
-    return 1
+      return -1;
+    }
+    return 1;
   })
-}
+};
 
 const createRecordOnServer = async(schedule: Omit<IScheduleRecord, 'id'>) => {
-  return ExpertService.createScheduleRecord(schedule)    
-}
+  return ExpertService.createScheduleRecord(schedule);
+};
 
 // const updateRecordOnServer = async(id: IScheduleRecord['id']) => {
 //   return ExpertService.updateScheduleRecord(id)
 // }
 
 const deleteRecordOnServer = async(id: IScheduleRecord['id']) => {
-  return ExpertService.deleteScheduleRecord(id)
-}
+  return ExpertService.deleteScheduleRecord(id);
+};
 
 const ExpertProfileSchedule: FC<IProps> = ({
   data = [],
@@ -70,16 +70,16 @@ const ExpertProfileSchedule: FC<IProps> = ({
     ) => {
       const key = dayjs(item.start).format('YYYY-MM-DD');
       if (!acc[key]) {
-        acc[key] = []
+        acc[key] = [];
       }
       acc[key].push(item);
-      return acc
-    }, {})
+      return acc;
+    }, {});
 
     // Сортировка по возрастанию
     Object.keys(initedHash).forEach(key => {
-      initedHash[key] = sortRecords(initedHash[key])
-    })
+      initedHash[key] = sortRecords(initedHash[key]);
+    });
 
     return initedHash
   })
@@ -91,12 +91,12 @@ const ExpertProfileSchedule: FC<IProps> = ({
     if (!date) {
       return true
     }
-    const now = dayjs()
+    const now = dayjs();
     if (value.isBefore(now)) {
       //return true
     }
-    
-    const key = dayjs(date).format('YYYY-MM-DD')
+
+    const key = dayjs(date).format('YYYY-MM-DD');
     if (hash[key]) {
       for (const record of hash[key]) {
         if (
@@ -117,24 +117,24 @@ const ExpertProfileSchedule: FC<IProps> = ({
     //   return minute > 20 && hour === 13;
     // }
     return false
-  }, [date, hash])
-  
+  }, [date, hash]);
+
   const shouldDisableEndTime = useCallback((value: Dayjs, /*view: TimeView*/) => {
     if (!date || !startTime) {
       return true
     }
-    
+
     if (value.isBefore(startTime.add(1, 'm'))) {
       return true
     }
 
-    const key = dayjs(date).format('YYYY-MM-DD')
+    const key = dayjs(date).format('YYYY-MM-DD');
 
     if (hash[key]) {
-      let nearestRecordForCompare: Dayjs | null = null
+      let nearestRecordForCompare: Dayjs | null = null;
       for (const record of hash[key]) {
         if (dayjs(record.start).isAfter(startTime)) {
-          nearestRecordForCompare = dayjs(record.start)
+          nearestRecordForCompare = dayjs(record.start);
           break
         }
       }
@@ -146,18 +146,19 @@ const ExpertProfileSchedule: FC<IProps> = ({
       }
     }
     return false
-  }, [date, startTime, hash])
+  }, [date, startTime, hash]);
 
   const closeCalendarModal = () => {
     setDate(null);
     setStartTime(null);
     setEndTime(null);
     setIsCalendarOpen(false);
-  }
+  };
+
   const closeEditorModal = () => {
     setEditingRecord(null);
     setIsEditorModalOpen(false);
-  }
+  };
 
   const handleSaveClick = useCallback(async () => {
     if (!date || !startTime || !endTime) {
@@ -167,12 +168,12 @@ const ExpertProfileSchedule: FC<IProps> = ({
     const endDate = date.hour(endTime.hour()).minute(endTime.minute());
     const newRecord = {
       id: Math.random(),
-      start: startDate.format('YYYY-MM-DDTHH:mm'),
-      end: endDate.format('YYYY-MM-DDTHH:mm'),
+      start: startDate.format('YYYY-MM-DD HH:mm:ss'),
+      end: endDate.format('YYYY-MM-DD HH:mm:ss'),
       busy: false,
       approved: false
     };
-    const { promise, reject, resolve } = createPromiseManipulator()
+    const { promise, reject, resolve } = createPromiseManipulator();
     try {
       toast.promise(promise, {
         loading: 'Запись...',
@@ -185,81 +186,81 @@ const ExpertProfileSchedule: FC<IProps> = ({
         busy: false,
         approved: false,
       });
-      resolve()
+      resolve();
       setHash(currentHash => {
         const hashClone = {...currentHash};
         const key = date.format('YYYY-MM-DD');
-        
+
         if (hashClone[key]) {
           hashClone[key] = [...hashClone[key], newRecord]
         } else {
           hashClone[key] = [newRecord]
         }
         // Сортировка по возрастанию
-        hashClone[key] = sortRecords(hashClone[key])
+        hashClone[key] = sortRecords(hashClone[key]);
         return hashClone
       })
     } catch {
       reject()
     } finally {
-      setDate(null)
-      setStartTime(null)
-      setEndTime(null)
-      setIsCalendarOpen(false)
+      setDate(null);
+      setStartTime(null);
+      setEndTime(null);
+      setIsCalendarOpen(false);
     }
-  }, [date, startTime, endTime])
+  }, [date, startTime, endTime]);
 
   const handleRangeButtonClick = useCallback((range: IScheduleRecord) => {
-    setEditingRecord(range)
-    setIsEditorModalOpen(true)
-  }, [])
+    setEditingRecord(range);
+    setIsEditorModalOpen(true);
+  }, []);
 
   const deleteSlot = async (recordId: string | number | undefined) => {
     if (!recordId) {
       return
     }
-    const { promise, reject, resolve } = createPromiseManipulator()
+    const { promise, reject, resolve } = createPromiseManipulator();
     try {
       toast.promise(promise, {
         loading: 'Удаление...',
         success: <b>Запись удалена</b>,
         error: <b>Не получилось удалить</b>,
       });
-      await deleteRecordOnServer(recordId)
-      resolve()
-      const cloneHash = {...hash}
+      await deleteRecordOnServer(recordId);
+      resolve();
+      const cloneHash = {...hash};
       for (const key of Object.keys(cloneHash)) {
         for (const { id } of cloneHash[key]) {
           if (id === recordId) {
-            cloneHash[key] = cloneHash[key].filter(rec => rec.id !== id)
+            cloneHash[key] = cloneHash[key].filter(rec => rec.id !== id);
             if (cloneHash[key].length === 0) {
               delete cloneHash[key]
             }
-            setHash(cloneHash)
+            setHash(cloneHash);
             return
           }
         }
       }
     } catch {
-      reject()
+      reject();
     } finally {
-      setEditingRecord(null)
-      setIsEditorModalOpen(false)
+      setEditingRecord(null);
+      setIsEditorModalOpen(false);
     }
-  }
+  };
 
   const newTimeRangeClick = (dateString: string) => {
-    setDate(dayjs(dateString))
-    setIsCalendarOpen(true)
-  }
-  
+    setDate(dayjs(dateString));
+    setIsCalendarOpen(true);
+  };
+
   setTimeout(() => {
     scheduleSlider.init({
       prevButton: prevRef.current,
       nextButton: nextRef.current,
       wrapper: wrapperRef.current,
       train: trainRef.current,
-    })
+    });
   }, 100)
 
   return (

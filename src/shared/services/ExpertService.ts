@@ -22,11 +22,11 @@ export class ExpertService {
   }
 
   static async updateScheduleRecord(id: IScheduleRecord['id']): Promise<AxiosResponse>{
-    return $api.patch(`/experts/schedule${id}`)
+    return $api.patch(`/experts/schedule/${id}`)
   }
 
   static async deleteScheduleRecord(id: IScheduleRecord['id']): Promise<AxiosResponse>{
-    return $api.delete(`/experts/schedule${id}`)
+    return $api.delete(`/experts/schedule/${id}`)
   }
 
   static async getCover(id: string): Promise<AxiosResponse>{
