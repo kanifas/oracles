@@ -134,8 +134,8 @@ const PageContent = () => {
       return Promise.reject(e)
     }
   }, [router, removeCookie])
-  
-  const fetchExpert = useCallback(async () => {
+
+  const fetchExpert = useCallback(async (): Promise<IExpert> => {
     try {
       const { data, status, statusText } = await ExpertService.getExpert()
       if (status === 200) {
@@ -169,7 +169,7 @@ const PageContent = () => {
       return Promise.reject(err)
     }
   }, [])
-  
+
 /*
   isError
   error
@@ -306,14 +306,14 @@ const PageContent = () => {
         if (status === 200) {
           resolve()
           return data
-        }        
+        }
         throw new Error(`${status}: ${statusText}`)
       } else if (cookies.role === ROLE.EXPERT) {
         const { data, status, statusText } = await ExpertService.saveExpert(payload)
         if (status === 200) {
           resolve()
           return data
-        }        
+        }
         throw new Error(`${status}: ${statusText}`)
       }
     } catch (error) {
@@ -323,7 +323,7 @@ const PageContent = () => {
       setIsSaveProcess(false)
     }
   }
-  
+
   return (
     <div className="flex flex-col justify-between gap-5 md:flex-row">
       <aside className="md:w-1/3 flex flex-col justify-between">
@@ -455,22 +455,7 @@ const PageContent = () => {
                   email={expertData.email}
                 />
                 <br /><br />
-                <ExpertProfileSchedule data={[
-                  {id:'1', start: '2025-03-15T11:00', end: '2025-03-15T12:00', busy: false, approved: false},
-                  {id:'2', start: '2025-03-15T12:00', end: '2025-03-15T13:00', busy: true, approved: true},
-                  {id:'3', start: '2025-03-15T14:00', end: '2025-03-15T15:00', busy: true, approved: false},
-                  {id:'4', start: '2025-03-15T21:00', end: '2025-03-15T22:00', busy: false, approved: false},
-                  {id:'5', start: '2025-03-15T22:00', end: '2025-03-15T23:00', busy: false, approved: false},
-
-                  {id:'6', start: '2025-03-16T10:00', end: '2025-03-16T11:00', busy: true, approved: true},
-                  {id:'7', start: '2025-03-16T11:00', end: '2025-03-16T12:00', busy: true, approved: true},
-                  {id:'8', start: '2025-03-16T12:00', end: '2025-03-16T13:00', busy: false, approved: false},
-                  {id:'9', start: '2025-03-16T13:00', end: '2025-03-16T14:00', busy: false, approved: false},
-                  {id:'10', start: '2025-03-16T16:00', end: '2025-03-16T17:00', busy: false, approved: false},
-                  {id:'11', start: '2025-03-16T17:00', end: '2025-03-16T18:00', busy: false, approved: false},
-                  {id:'12', start: '2025-03-16T21:00', end: '2025-03-16T22:00', busy: true, approved: true},
-                  {id:'13', start: '2025-03-16T22:00', end: '2025-03-16T23:00', busy: true, approved: true},
-                ]} />
+                <ExpertProfileSchedule data={expertData.schedule} />
                 <br /><br />
                 <ExpertNotifies
                   defaultValues={expertData.notificationMethods}

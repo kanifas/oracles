@@ -79,6 +79,7 @@ export interface IExpert {
   balance: number
   notificationMethods: string[]
   transactions: []
+  schedule: IScheduleRecord[]
   comingRequests: Array<{
     id: string | number
     clientId: string | number
