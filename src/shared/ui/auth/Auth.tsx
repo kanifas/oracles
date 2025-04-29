@@ -30,7 +30,7 @@ const Auth:FC<IProps> = ({
   const [key, setKey] = useState(Math.random())
   const [userType, setUserType] = useState<EUserType>(EUserType.Client)
   const [step, setStep] = useState<EStep>(EStep.Phone)
-  const [buttonDisabled, setButtonDisabled] = useState(true)
+  const [isGetCodeButtonDisabled, setIsGetCodeButtonDisabled] = useState(true)
   const timerRef = useRef<number>(0)
   const [, setSeconds] = useState(RESEND_CODE_SECONDS)
   const [codeStepText, setCodeStepText] = useState('')
@@ -54,26 +54,26 @@ const Auth:FC<IProps> = ({
   }
 
   const onChangePhone = (value: string) => {
-    setPhone(`+7${value}`)
+    setPhone(`+7${value}`);
     if (value.length === 10) {
-      setButtonDisabled(false)
+      setIsGetCodeButtonDisabled(false)
     } else {
-      setButtonDisabled(true)
+      setIsGetCodeButtonDisabled(true)
     }
   }
 
   const onGetCodeClick = async () => {
-    if (buttonDisabled) {
+    if (isGetCodeButtonDisabled) {
       return
     }
 
-    window.clearInterval(timerRef.current)
+    window.clearInterval(timerRef.current);
 
-    setStep(EStep.Code)
-    setButtonDisabled(true)
-    setHelpText(null)
-    setErrorText(null)
-    setIsCodeComplete(false)
+    setStep(EStep.Code);
+    setIsGetCodeButtonDisabled(true);
+    setHelpText(null);
+    setErrorText(null);
+    setIsCodeComplete(false);
 
     try {
       //const response = await axios.post(API.LOGIN, { phone }, { withCredentials: true })
@@ -88,7 +88,7 @@ const Auth:FC<IProps> = ({
           if (seconds-1 < 0) {
             window.clearInterval(timerRef.current)
             setCodeStepText('Запросите повторную отправку кода, если до текущего момента не получили СМС.')
-            setButtonDisabled(false)
+            setIsGetCodeButtonDisabled(false)
             setSmsCodeKey(Math.random())
             setIsCodeComplete(false)
             setHelpText(null)
@@ -102,7 +102,7 @@ const Auth:FC<IProps> = ({
       const e = error as AxiosError
       setErrorText(e.message)
       setHelpText(null)
-      setButtonDisabled(false)
+      setIsGetCodeButtonDisabled(false)
       setIsCodeComplete(false)
     }
   }
@@ -123,13 +123,13 @@ const Auth:FC<IProps> = ({
     } finally {
       setHelpText(null)
       setIsCodeComplete(false)
-      setButtonDisabled(false)
+      setIsGetCodeButtonDisabled(false)
       setSmsCodeKey(Math.random())
     }
   }, [phone, onComplete, router, setCookie])
 
   const onKeyDownPhone = (event: KeyboardEvent) => {
-    if ((event.code === 'Enter' || event.code === 'NumpadEnter') && !buttonDisabled) {
+    if ((event.code === 'Enter' || event.code === 'NumpadEnter') && !isGetCodeButtonDisabled) {
       onGetCodeClick()
     }
   }
@@ -166,9 +166,8 @@ const Auth:FC<IProps> = ({
         className="mt-4 mb-8"
         secondary
         compact
-        disabled={buttonDisabled}
+        disabled={isGetCodeButtonDisabled}
         onClick={onGetCodeClick}
-        
       >
         {step === EStep.Phone ? 'Получить код в СМС' : 'Запросить код снова'}
       </Button>
