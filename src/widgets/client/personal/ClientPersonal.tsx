@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, useState, ChangeEvent, useRef, memo, useEffect } from 'react'
+import { FC, useState, ChangeEvent, useRef, memo } from 'react'
 // import Image from 'next/image'
 import {
   Button,
@@ -35,7 +35,7 @@ const ClientPersonal:FC<IProps> = ({
 }) => {
   const [image, setImage] = useState<string | ArrayBuffer | null>(null)
   const inputFileRef = useRef<HTMLInputElement | null>(null)
-  
+
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
       const reader = new FileReader()
@@ -47,16 +47,10 @@ const ClientPersonal:FC<IProps> = ({
           }
         }
       }
-      reader.readAsDataURL(event.target.files[0])      
+      reader.readAsDataURL(event.target.files[0])
     }
   }
 
-  useEffect(() => {
-    if (avatar) {
-
-    }
-  }, [avatar])
-  
   return (
     <div>
       <h2 className="
@@ -71,7 +65,7 @@ const ClientPersonal:FC<IProps> = ({
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4">
           <img
-            src={image || avatar}
+            src={image || avatar || accountDefaultAvatar.src}
             alt="avatar"
             width={120}
             height={120}
