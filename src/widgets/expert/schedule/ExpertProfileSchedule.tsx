@@ -25,6 +25,7 @@ import { ExpertService } from '@/shared/services';
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data?: IScheduleRecord[]
+  expertId?: string
 }
 
 // Сортировка записей в столбце
@@ -51,6 +52,7 @@ const deleteRecordOnServer = async(id: IScheduleRecord['id']) => {
 
 const ExpertProfileSchedule: FC<IProps> = ({
   data = [],
+  expertId = '',
   ...otherProps
 }) => {
   const prevRef = useRef<HTMLDivElement>(null);
@@ -321,7 +323,6 @@ const ExpertProfileSchedule: FC<IProps> = ({
                     outlined
                     compact
                     onClick={() => {
-                      console.log(key);
                       newTimeRangeClick(key)
                     }}
                   >
