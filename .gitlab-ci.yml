@@ -90,7 +90,8 @@ build:npm:
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
       EOF
     - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH 
-    - scp -r $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
+    #- scp -r $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
+    - rsync -avz --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
     - |
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
