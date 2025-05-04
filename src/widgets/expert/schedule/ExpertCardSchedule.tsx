@@ -85,7 +85,6 @@ const ExpertCardSchedule: FC<IProps> = ({
   }, [])
 
   // const bookSlot = async (recordId: string | number | undefined) => {
-  //   console.log(recordId);
     
     // if (typeof recordId === undefined) {
     //   return
