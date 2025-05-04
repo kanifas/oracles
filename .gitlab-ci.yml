@@ -90,7 +90,7 @@ build:npm:
       sudo mkdir -p $SERVICE_BASEPATH
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
       EOF
-    - scp -rv ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH # explicitly copy .env as it it is in .gitignore
+    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH # explicitly copy .env as it it is in .gitignore
     #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
     - rsync -rz --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
     - |
