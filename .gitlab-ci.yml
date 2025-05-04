@@ -69,6 +69,7 @@ build:npm:
     #- env | sort         # Check environment variables
     #- set -x             # Enable shell debugging for following commands %% %%
     - apk add -qU openssh # add openssh lib
+    - apk add -qU curl # add curl
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo $GITLAB_DEPLOYER_SSH_KEY | base64 -d > ~/.ssh/id_rsa
@@ -76,7 +77,7 @@ build:npm:
     - ssh-keyscan -H $SSH_SERVER > ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
   script:
-    - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
+    - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | sh
     - ls -lah
     #- cat .secure_files/.env
     - cp .secure_files/.env ./.env
