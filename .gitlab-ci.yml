@@ -1,0 +1,92 @@
+stages:
+  - verify
+  - build
+  - deploy
+
+variables:
+  SERVICE_NAME: "oracles_admin"
+  SERVICE_FILENAMES: "dist/*"
+  SERVICE_BASEPATH: "/opt/admin"
+  #SECURE_FILES_DOWNLOAD_PATH: './secure_files/'
+
+
+# Verify 
+# disabled in prod because of lint errors and compute time limits
+# .verify-npm:
+#   stage: verify
+#   script:
+#     - npm run lint 
+#     #- ls -al
+#   only:
+#     variables:
+#       - $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+# verify:npm:
+#   extends:
+#     - .verify-npm
+
+
+# Build 
+.npm-build:
+  stage: build
+  image: node:latest
+  script:
+    - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
+    #- ls -lah
+    #- cat .secure_files/.env
+    - cp .secure_files/.env ./.env
+    - npm install
+    - npm run build
+  # needs:
+  #   - verify:npm  # Explicit dependency (for DAG pipelines)
+  # rules:
+  # - if: $CI_COMMIT_TAG
+  artifacts:
+    name: "Vite artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
+    paths:
+      - $SERVICE_FILENAMES
+build:npm:
+  extends:
+    - .npm-build
+
+
+# Deploy 
+.npm-deploy:
+  stage: deploy
+  image: alpine:latest
+  needs:
+    - build:npm  # Explicit dependency (for DAG pipelines)
+  # rules:
+  # - if: $CI_COMMIT_TAG
+  variables:
+    #SSH_SERVER: "84.201.168.142" # back prod
+    #SSH_SERVER: "51.250.33.40" # front prod
+    SSH_SERVER: "158.160.131.34" # dev
+    SSH_USER: "gitlab"   
+    #CI_DEBUG_TRACE: "true"
+
+  before_script:
+    - echo "Debug info"  # Add debug statements
+    - env | sort         # Check environment variables
+    - set -x             # Enable shell debugging for following commands %% %%
+    - apk add -qU openssh # add openssh lib
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo $GITLAB_DEPLOYER_SSH_KEY | base64 -d > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H $SSH_SERVER > ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - |
+      ssh $SSH_USER@$SSH_SERVER bash <<EOF
+      set -ex
+      sudo rm -rf $SERVICE_BASEPATH
+      sudo mkdir -p $SERVICE_BASEPATH
+      sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
+      EOF
+    - scp -r $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
+    - ssh $SSH_USER@$SSH_SERVER "sudo systemctl restart $SERVICE_NAME"
+    - ssh $SSH_USER@$SSH_SERVER "sudo systemctl status $SERVICE_NAME"
+
+deploy:npm:
+  extends:
+    - .npm-deploy
