@@ -92,7 +92,7 @@ build:npm:
       EOF
     - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH # explicitly copy .env as it it is in .gitignore
     #- scp -r $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
-    - rsync -vz --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
+    - rsync -rvz --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
     - |
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
