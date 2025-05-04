@@ -70,6 +70,7 @@ build:npm:
     #- set -x             # Enable shell debugging for following commands %% %%
     - apk add -qU openssh # add openssh lib
     - apk add -qU curl # add curl
+    - apk add -qU rsync  # add rsync
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo $GITLAB_DEPLOYER_SSH_KEY | base64 -d > ~/.ssh/id_rsa
@@ -89,7 +90,7 @@ build:npm:
       sudo mkdir -p $SERVICE_BASEPATH
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
       EOF
-    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH 
+    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH # explicitly copy .env as it it is in .gitignore
     #- scp -r $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
     - rsync -vz --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
     - |
