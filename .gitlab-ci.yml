@@ -5,7 +5,7 @@ stages:
 
 variables:
   SERVICE_NAME: "oracles_frontend"
-  SERVICE_FILENAMES: ".next/*"
+  SERVICE_FILENAMES: "./*"
   SERVICE_BASEPATH: "/opt/frontend"
   #SECURE_FILES_DOWNLOAD_PATH: './secure_files/'
 
@@ -30,12 +30,12 @@ variables:
   stage: build
   image: node:latest
   script:
-    - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
-    #- ls -lah
+    #- curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
+    - ls -lah
     #- cat .secure_files/.env
-    - cp .secure_files/.env ./.env
-    - npm install
-    - npm run build
+    #- cp .secure_files/.env ./.env
+    #- npm install
+    #- npm run build
   # needs:
   #   - verify:npm  # Explicit dependency (for DAG pipelines)
   # rules:
@@ -76,6 +76,11 @@ build:npm:
     - ssh-keyscan -H $SSH_SERVER > ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
   script:
+    - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
+    - ls -lah
+    #- cat .secure_files/.env
+    - cp .secure_files/.env ./.env
+    - ls -lah
     - |
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
@@ -84,6 +89,12 @@ build:npm:
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
       EOF
     - scp -r $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
+    - |
+      ssh $SSH_USER@$SSH_SERVER bash <<EOF
+      set -ex
+      npm install
+      npm run build
+      EOF
     - ssh $SSH_USER@$SSH_SERVER "sudo systemctl restart $SERVICE_NAME"
     - ssh $SSH_USER@$SSH_SERVER "sudo systemctl status $SERVICE_NAME"
 
