@@ -5,7 +5,7 @@ stages:
 
 variables:
   SERVICE_NAME: "oracles_frontend"
-  SERVICE_FILENAMES: "./*"
+  SERVICE_FILENAMES: ".next/*"
   SERVICE_BASEPATH: "/opt/frontend"
   #SECURE_FILES_DOWNLOAD_PATH: './secure_files/'
 
