@@ -39,9 +39,9 @@ variables:
   image: node:latest
   script:
     - npm install
-    - npm run dev 
+    - npm run build 
     #- ls -al
-  only:
+  except:
     variables:
       - $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 verify:npm:
@@ -55,8 +55,8 @@ verify:npm:
   image: alpine:latest
   # needs:
   #   - verify:npm  # Explicit dependency (for DAG pipelines)
-  # rules:
-  # - if: $CI_COMMIT_TAG
+  rules:
+  - if: $CI_COMMIT_TAG
 
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | sh
@@ -98,8 +98,8 @@ transfer:
       npm install
       npm run build
       EOF
-  # rules:
-  # - if: $CI_COMMIT_TAG
+  rules:
+  - if: $CI_COMMIT_TAG
 
 build:npm:
   extends:
@@ -114,8 +114,8 @@ build:npm:
   image: alpine:latest
   needs:
     - build:npm  # Explicit dependency (for DAG pipelines)
-  # rules:
-  # - if: $CI_COMMIT_TAG
+  rules:
+  - if: $CI_COMMIT_TAG
 
   script:
     - |
