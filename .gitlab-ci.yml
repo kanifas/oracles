@@ -36,6 +36,7 @@ variables:
 # disabled in prod because of lint errors and compute time limits
 # .verify-npm:
 #   stage: verify
+#   image: node:latest
 #   script:
 #     - npm run lint 
 #     #- ls -al
@@ -85,7 +86,7 @@ transfer:
 # Build 
 .npm-build:
   stage: build
-  image: node:latest
+  image: alpine:latest
   needs:
     - transfer  # Explicit dependency (for DAG pipelines)
   script:
