@@ -1,0 +1,134 @@
+stages:
+  - verify
+  - transfer
+  - build
+  - deploy
+
+variables:
+  SERVICE_NAME: "oracles_frontend"
+  SERVICE_FILENAMES: "./*"
+  SERVICE_BASEPATH: "/opt/frontend"
+  SERVICE_BASEPATH_TEMP: "/opt/frontend_temp"
+  #SECURE_FILES_DOWNLOAD_PATH: './secure_files/'
+  #SSH_SERVER: "84.201.168.142" # back prod
+  SSH_SERVER: "51.250.33.40" # front prod
+  #SSH_SERVER: "158.160.131.34" # dev
+  SSH_USER: "gitlab"   
+  #CI_DEBUG_TRACE: "true"
+
+# Configure Runner for remote conection
+.ssh-config:
+  before_script:
+    #- echo "Debug info"  # Add debug statements
+    #- env | sort         # Check environment variables
+    #- set -x             # Enable shell debugging for following commands %% %%
+    - apk add -qU openssh # add openssh lib
+    - apk add -qU curl # add curl
+    - apk add -qU rsync  # add rsync
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo $GITLAB_DEPLOYER_SSH_KEY | base64 -d > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H $SSH_SERVER > ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+
+# Verify 
+# disabled in prod because of lint errors and compute time limits
+.verify-npm:
+  stage: verify
+  image: node:latest
+  script:
+    - npm install
+    - npm run build 
+    #- ls -al
+  except:
+    variables:
+      - $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+verify:npm:
+  extends:
+    - .verify-npm
+
+
+# Transfer 
+.npm-transfer:
+  stage: transfer
+  image: alpine:latest
+  # needs:
+  #   - verify:npm  # Explicit dependency (for DAG pipelines)
+  rules:
+  - if: $CI_COMMIT_TAG
+
+  script:
+    - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | sh
+    - ls -lah
+    #- cat .secure_files/.env
+    - cp .secure_files/.env ./.env
+    - ls -lah
+    - |
+      ssh $SSH_USER@$SSH_SERVER sh <<EOF
+      set -ex
+      sudo mkdir -p $SERVICE_BASEPATH
+      sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
+      sudo rm -rf $SERVICE_BASEPATH_TEMP
+      sudo mkdir -p $SERVICE_BASEPATH_TEMP
+      sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH_TEMP
+      EOF
+    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP # explicitly copy .env as it it is in .gitignore
+    #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
+    - rsync -rzh --info=progress2 --no-i-r	$SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
+      
+transfer:
+  extends:
+    - .ssh-config
+    - .npm-transfer
+
+
+
+# Build 
+.npm-build:
+  stage: build
+  image: alpine:latest
+  needs:
+    - transfer  # Explicit dependency (for DAG pipelines)
+  script:
+    - |
+      ssh $SSH_USER@$SSH_SERVER bash <<EOF
+      set -ex
+      cd $SERVICE_BASEPATH_TEMP
+      npm install
+      npm run build
+      EOF
+  rules:
+  - if: $CI_COMMIT_TAG
+
+build:npm:
+  extends:
+    - .ssh-config
+    - .npm-build
+
+
+
+# Deploy 
+.npm-deploy:
+  stage: deploy
+  image: alpine:latest
+  needs:
+    - build:npm  # Explicit dependency (for DAG pipelines)
+  rules:
+  - if: $CI_COMMIT_TAG
+
+  script:
+    - |
+      ssh $SSH_USER@$SSH_SERVER bash <<EOF
+      set -ex
+      cd $SERVICE_BASEPATH_TEMP
+      rsync -arh --delete --size-only --info=progress2 --no-i-r $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
+      sudo systemctl restart $SERVICE_NAME
+      sudo systemctl status $SERVICE_NAME
+      EOF
+
+  
+deploy:npm:
+  extends:
+    - .ssh-config
+    - .npm-deploy
