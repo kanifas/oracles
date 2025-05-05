@@ -63,7 +63,7 @@ variables:
     - cp .secure_files/.env ./.env
     - ls -lah
     - |
-      ssh $SSH_USER@$SSH_SERVER bash <<EOF
+      ssh $SSH_USER@$SSH_SERVER sh <<EOF
       set -ex
       sudo mkdir -p $SERVICE_BASEPATH
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
