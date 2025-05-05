@@ -85,7 +85,7 @@ transfer:
   stage: build
   image: node:latest
   needs:
-  - transfer  # Explicit dependency (for DAG pipelines)
+    - transfer  # Explicit dependency (for DAG pipelines)
   script:
     - |
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
