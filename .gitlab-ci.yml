@@ -8,7 +8,7 @@ variables:
   SERVICE_NAME: "oracles_frontend"
   SERVICE_FILENAMES: "./*"
   SERVICE_BASEPATH: "/opt/frontend"
-  SERVICE_BASEPATH_TEMP: $SERVICE_BASEPATH/temp_data
+  SERVICE_BASEPATH_TEMP: "/opt/frontend_temp"
   #SECURE_FILES_DOWNLOAD_PATH: './secure_files/'
   #SSH_SERVER: "84.201.168.142" # back prod
   SSH_SERVER: "51.250.33.40" # front prod
@@ -71,7 +71,7 @@ variables:
       EOF
     - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP # explicitly copy .env as it it is in .gitignore
     #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
-    - rsync -rz --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
+    - rsync -rzh --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
 transfer:
   extends:
     - .ssh-config
@@ -88,7 +88,6 @@ transfer:
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
       cd $SERVICE_BASEPATH_TEMP
-      npm install
       npm run build
       EOF
   rules:
@@ -110,10 +109,16 @@ build:npm:
   - if: $CI_COMMIT_TAG
 
   script:
-    - ssh $SSH_USER@$SSH_SERVER "cp -r $SERVICE_BASEPATH_TEMP/* $$SERVICE_BASEPATH" # need sync to delete old data
-    - ssh $SSH_USER@$SSH_SERVER "sudo systemctl restart $SERVICE_NAME"
-    - ssh $SSH_USER@$SSH_SERVER "sudo systemctl status $SERVICE_NAME"
-    - ssh $SSH_USER@$SSH_SERVER "rm -r $SERVICE_BASEPATH_TEMP" # delete temp data
+    - |
+      ssh $SSH_USER@$SSH_SERVER bash <<EOF
+      set -ex
+      cd $SERVICE_BASEPATH_TEMP
+      rsync -arh --delete --progress $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
+      sudo systemctl restart $SERVICE_NAME
+      sudo systemctl status $SERVICE_NAME
+      rm -r $SERVICE_BASEPATH_TEMP 
+      EOF
+
   
 deploy:npm:
   extends:
