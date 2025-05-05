@@ -66,6 +66,8 @@ variables:
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
       sudo rm -rf $SERVICE_BASEPATH_TEMP
+      sudo mkdir -p $SERVICE_BASEPATH
+      sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
       sudo mkdir -p $SERVICE_BASEPATH_TEMP
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH_TEMP
       EOF
