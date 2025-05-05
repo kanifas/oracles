@@ -8,7 +8,27 @@ variables:
   SERVICE_FILENAMES: "./*"
   SERVICE_BASEPATH: "/opt/frontend"
   #SECURE_FILES_DOWNLOAD_PATH: './secure_files/'
+  #SSH_SERVER: "84.201.168.142" # back prod
+  SSH_SERVER: "51.250.33.40" # front prod
+  #SSH_SERVER: "158.160.131.34" # dev
+  SSH_USER: "gitlab"   
+  #CI_DEBUG_TRACE: "true"
 
+# Configure Runner for remote conection
+.ssh-config
+  before_script:
+    #- echo "Debug info"  # Add debug statements
+    #- env | sort         # Check environment variables
+    #- set -x             # Enable shell debugging for following commands %% %%
+    - apk add -qU openssh # add openssh lib
+    - apk add -qU curl # add curl
+    - apk add -qU rsync  # add rsync
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo $GITLAB_DEPLOYER_SSH_KEY | base64 -d > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H $SSH_SERVER > ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
 
 # Verify 
 # disabled in prod because of lint errors and compute time limits
@@ -46,6 +66,7 @@ variables:
   #     - $SERVICE_FILENAMES
 build:npm:
   extends:
+    - .ssh-config
     - .npm-build
 
 
@@ -57,26 +78,7 @@ build:npm:
     - build:npm  # Explicit dependency (for DAG pipelines)
   rules:
   - if: $CI_COMMIT_TAG
-  variables:
-    #SSH_SERVER: "84.201.168.142" # back prod
-    SSH_SERVER: "51.250.33.40" # front prod
-    #SSH_SERVER: "158.160.131.34" # dev
-    SSH_USER: "gitlab"   
-    #CI_DEBUG_TRACE: "true"
 
-  before_script:
-    #- echo "Debug info"  # Add debug statements
-    #- env | sort         # Check environment variables
-    #- set -x             # Enable shell debugging for following commands %% %%
-    - apk add -qU openssh # add openssh lib
-    - apk add -qU curl # add curl
-    - apk add -qU rsync  # add rsync
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-    - echo $GITLAB_DEPLOYER_SSH_KEY | base64 -d > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - ssh-keyscan -H $SSH_SERVER > ~/.ssh/known_hosts
-    - chmod 644 ~/.ssh/known_hosts
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | sh
     - ls -lah
@@ -105,4 +107,5 @@ build:npm:
 
 deploy:npm:
   extends:
+    - .ssh-config
     - .npm-deploy
