@@ -68,10 +68,11 @@ variables:
       sudo rm -rf $SERVICE_BASEPATH_TEMP
       sudo mkdir -p $SERVICE_BASEPATH_TEMP
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
+      scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP # explicitly copy .env as it it is in .gitignore
+      #scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
+      rsync -rzh --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
       EOF
-    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP # explicitly copy .env as it it is in .gitignore
-    #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
-    - rsync -rzh --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
+
 transfer:
   extends:
     - .ssh-config
@@ -83,6 +84,8 @@ transfer:
 .npm-build:
   stage: build
   image: node:latest
+  needs:
+  - transfer  # Explicit dependency (for DAG pipelines)
   script:
     - |
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
@@ -90,13 +93,14 @@ transfer:
       cd $SERVICE_BASEPATH_TEMP
       npm run build
       EOF
-  rules:
-  - if: $CI_COMMIT_TAG
+  # rules:
+  # - if: $CI_COMMIT_TAG
 
 build:npm:
   extends:
     - .ssh-config
     - .npm-build
+
 
 
 # Deploy 
@@ -105,8 +109,8 @@ build:npm:
   image: alpine:latest
   needs:
     - build:npm  # Explicit dependency (for DAG pipelines)
-  rules:
-  - if: $CI_COMMIT_TAG
+  # rules:
+  # - if: $CI_COMMIT_TAG
 
   script:
     - |
