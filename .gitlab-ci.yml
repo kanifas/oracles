@@ -8,6 +8,7 @@ variables:
   SERVICE_NAME: "oracles_frontend"
   SERVICE_FILENAMES: "./*"
   SERVICE_BASEPATH: "/opt/frontend"
+  SERVICE_BASEPATH_TEMP: $SERVICE_BASEPATH/temp_data
   #SECURE_FILES_DOWNLOAD_PATH: './secure_files/'
   #SSH_SERVER: "84.201.168.142" # back prod
   SSH_SERVER: "51.250.33.40" # front prod
@@ -64,13 +65,13 @@ variables:
     - |
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
-      sudo rm -rf $SERVICE_BASEPATH
-      sudo mkdir -p $SERVICE_BASEPATH
+      sudo rm -rf $SERVICE_BASEPATH_TEMP
+      sudo mkdir -p $SERVICE_BASEPATH_TEMP
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH
       EOF
-    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH # explicitly copy .env as it it is in .gitignore
-    #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
-    - rsync -rz --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH
+    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP # explicitly copy .env as it it is in .gitignore
+    #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
+    - rsync -rz --progress $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
 transfer:
   extends:
     - .ssh-config
@@ -83,20 +84,16 @@ transfer:
   stage: build
   image: node:latest
   script:
-    #- curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
-    - ls -lah
-    #- cat .secure_files/.env
-    #- cp .secure_files/.env ./.env
-    #- npm install
-    #- npm run build
-  # needs:
-  #   - verify:npm  # Explicit dependency (for DAG pipelines)
+    - |
+      ssh $SSH_USER@$SSH_SERVER bash <<EOF
+      set -ex
+      cd $SERVICE_BASEPATH_TEMP
+      npm install
+      npm run build
+      EOF
   rules:
   - if: $CI_COMMIT_TAG
-  # artifacts:
-  #   name: "Next artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
-  #   paths:
-  #     - $SERVICE_FILENAMES
+
 build:npm:
   extends:
     - .ssh-config
@@ -113,16 +110,11 @@ build:npm:
   - if: $CI_COMMIT_TAG
 
   script:
-    - |
-      ssh $SSH_USER@$SSH_SERVER bash <<EOF
-      set -ex
-      cd $SERVICE_BASEPATH
-      npm install
-      npm run build
-      EOF
+    - ssh $SSH_USER@$SSH_SERVER "cp -r $SERVICE_BASEPATH_TEMP/* $$SERVICE_BASEPATH" # need sync to delete old data
     - ssh $SSH_USER@$SSH_SERVER "sudo systemctl restart $SERVICE_NAME"
     - ssh $SSH_USER@$SSH_SERVER "sudo systemctl status $SERVICE_NAME"
-
+    - ssh $SSH_USER@$SSH_SERVER "rm -r $SERVICE_BASEPATH_TEMP" # delete temp data
+  
 deploy:npm:
   extends:
     - .ssh-config
