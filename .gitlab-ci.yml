@@ -53,8 +53,8 @@ variables:
   image: alpine:latest
   # needs:
   #   - verify:npm  # Explicit dependency (for DAG pipelines)
-  rules:
-  - if: $CI_COMMIT_TAG
+  # rules:
+  # - if: $CI_COMMIT_TAG
 
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | sh
