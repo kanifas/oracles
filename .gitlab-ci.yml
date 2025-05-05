@@ -17,7 +17,7 @@ variables:
   #CI_DEBUG_TRACE: "true"
 
 # Configure Runner for remote conection
-.ssh-config
+.ssh-config:
   before_script:
     #- echo "Debug info"  # Add debug statements
     #- env | sort         # Check environment variables
