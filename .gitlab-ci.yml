@@ -94,6 +94,7 @@ transfer:
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
       cd $SERVICE_BASEPATH_TEMP
+      npm install
       npm run build
       EOF
   # rules:
