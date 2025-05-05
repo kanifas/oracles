@@ -121,10 +121,9 @@ build:npm:
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
       cd $SERVICE_BASEPATH_TEMP
-      rsync -arh --delete --progress $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
+      rsync -arh --delete --size-only --progress $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
       sudo systemctl restart $SERVICE_NAME
       sudo systemctl status $SERVICE_NAME
-      rm -r $SERVICE_BASEPATH_TEMP 
       EOF
 
   
