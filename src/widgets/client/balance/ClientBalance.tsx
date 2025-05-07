@@ -1,11 +1,87 @@
 'use client'
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import { Button, Input } from '@/shared/ui'
 import { IClient } from '@/shared/types'
+import { useRouter } from 'next/navigation'
+import { useMutation } from '@tanstack/react-query'
+import { ClientService } from '@/shared/services'
+import toast from 'react-hot-toast'
+import { createPromiseManipulator } from '@/shared/utils'
 
 type IProps = Pick<IClient, 'balance'>
 
-const ClientBalance: FC<IProps> = ({ /*balance,*/}) => {
+const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
+  const router = useRouter()
+  const [rawAmount, setRawAmount] = useState('1000') // Store raw numeric value
+  const [isProcessing, setIsProcessing] = useState(false)
+
+  const handleAmountChange = (value: string) => {
+    // Allow only numbers
+    const cleanValue = value.replace(/\D/g, '')
+    setRawAmount(cleanValue)
+  }
+
+  const handleQuickAmount = (value: number) => {
+    setRawAmount(String(value))
+  }
+
+  const { mutate: generatePaymentLink } = useMutation({
+    mutationFn: async () => {
+      const { promise, resolve, reject } = createPromiseManipulator()
+      
+      toast.promise(promise, {
+        loading: 'Подготовка платежа...',
+        success: 'Перенаправляем на страницу оплаты',
+        error: 'Ошибка при создании платежа'
+      })
+      
+      try {
+        const response = await ClientService.generatePaymentLink()
+        debugger
+        if (response.status === 200 && response.data?.url) {
+          resolve()
+          return response.data.url
+        }
+        
+        reject()
+        throw new Error('Не удалось получить ссылку для оплаты')
+      } catch (error) {
+        reject()
+        throw error
+      }
+    },
+    onSuccess: (paymentUrl) => {
+      if (paymentUrl) {
+        window.location.href = paymentUrl
+      }
+    },
+    onError: (error) => {
+      console.error('Payment error:', error)
+      toast.error('Произошла ошибка при попытке оплаты')
+    }
+  })
+
+  const handlePayment = () => {
+    const numericAmount = Number(rawAmount)
+    
+    if (isNaN(numericAmount) || numericAmount === 0) {
+      toast.error('Пожалуйста, укажите корректную сумму')
+      return
+    }
+    
+    if (numericAmount < 100) {
+      toast.error('Минимальная сумма пополнения 100 ₽')
+      return
+    }
+    
+    setIsProcessing(true)
+    generatePaymentLink()
+  }
+
+  // Format amount for display
+  const formattedBalance = new Intl.NumberFormat('ru-RU').format(balance)
+  const formattedInputValue = new Intl.NumberFormat('ru-RU').format(Number(rawAmount))
+
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -18,22 +94,64 @@ const ClientBalance: FC<IProps> = ({ /*balance,*/}) => {
         </div>
 
         <div className="text-[28px] font-normal font-serif mb-[18px]">
-          0,00 ₽
+          {formattedBalance} ₽
         </div>
 
         <div className="">
-          <div  className="text-base mb-2">Сумма пополнения</div>
-          <Input onChange={() => {}} defaultValue="1 000 ₽" />
+          <div className="text-base mb-2">Сумма пополнения</div>
+          <div className="relative">
+            <input
+              type="text"
+              onChange={(e) => handleAmountChange(e.target.value)}
+              value={formattedInputValue}
+              className="w-full p-2 border rounded-[8px] pr-10" // Match your Input component's styling
+              inputMode="numeric"
+            />
+            <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+              ₽
+            </span>
+          </div>
         </div>
       </div>
 
       <div className="flex justify-between">
-        <Button secondary compact inline style={{width: '30%'}}>700 ₽</Button>
-        <Button secondary compact inline style={{width: '30%'}}>1500 ₽</Button>
-        <Button secondary compact inline style={{width: '30%'}}>4000 ₽</Button>
+        <Button 
+          secondary 
+          compact 
+          inline 
+          style={{width: '30%'}}
+          onClick={() => handleQuickAmount(700)}
+        >
+          700 ₽
+        </Button>
+        <Button 
+          secondary 
+          compact 
+          inline 
+          style={{width: '30%'}}
+          onClick={() => handleQuickAmount(1500)}
+        >
+          1500 ₽
+        </Button>
+        <Button 
+          secondary 
+          compact 
+          inline 
+          style={{width: '30%'}}
+          onClick={() => handleQuickAmount(4000)}
+        >
+          4000 ₽
+        </Button>
       </div>
 
-      <Button className="mt-10" compact>Пополнить банковской картой</Button>
+      <Button 
+        className="mt-10" 
+        compact
+        onClick={handlePayment}
+        disabled={isProcessing}
+      >
+        {isProcessing ? 'Обработка...' : 'Пополнить банковской картой'}
+      </Button>
     </div>
   )
 }

@@ -267,76 +267,76 @@ const BookingModal = ({
     };
 
     const handlePayment = async () => {
-        if (!cardNumber || !cardExpiry || !cardHolder || !cardCVC) {
-        toast.error('Пожалуйста, заполните все поля платежной информации');
-        return;
-        }
-        
-        if (sendReceipt && !email) {
-        toast.error('Пожалуйста, укажите email для отправки квитанции');
-        return;
-        }
+      if (!cardNumber || !cardExpiry || !cardHolder || !cardCVC) {
+      toast.error('Пожалуйста, заполните все поля платежной информации');
+      return;
+      }
+      
+      if (sendReceipt && !email) {
+      toast.error('Пожалуйста, укажите email для отправки квитанции');
+      return;
+      }
 
-        try {
-        setIsProcessing(true);
-        
-        const clientId = clientData?.id;
-        
-        if (!clientId) {
+      try {
+      setIsProcessing(true);
+      
+      const clientId = clientData?.id;
+      
+      if (!clientId) {
+        router.push('/payment-result/error');
+        return;
+      }
+      
+      const bookingData = {
+          clientId: clientId,
+          expertId: expertId,
+          recordId: recordId,
+          price: price,
+          comment: comment,
+          paymentDetails: {
+          cardNumber: cardNumber.replace(/\s/g, ''),
+          cardExpiry: cardExpiry,
+          cardHolder: cardHolder,
+          cardCVC: cardCVC,
+          },
+          sendReceipt: sendReceipt,
+          email: email,
+      };
+      
+      const response = await ClientService.bookExpertSlot(bookingData);
+      
+      if (response.status === 200) {
+          router.push('/payment-result/success');
+      } else {
           router.push('/payment-result/error');
-          return;
-        }
-        
-        const bookingData = {
-            clientId: clientId,
-            expertId: expertId,
-            recordId: recordId,
-            price: price,
-            comment: comment,
-            paymentDetails: {
-            cardNumber: cardNumber.replace(/\s/g, ''),
-            cardExpiry: cardExpiry,
-            cardHolder: cardHolder,
-            cardCVC: cardCVC,
-            },
-            sendReceipt: sendReceipt,
-            email: email,
-        };
-        
-        const response = await ClientService.bookExpertSlot(bookingData);
-        
-        if (response.status === 200) {
-            router.push('/payment-result/success');
-        } else {
-            router.push('/payment-result/error');
-        }
-        } catch (error) {
-            router.push('/payment-result/error');
-        } finally {
-        setIsProcessing(false);
-        }
+      }
+      } catch (error) {
+          router.push('/payment-result/error');
+      } finally {
+      setIsProcessing(false);
+      }
     };  
     
     const handleSubmit = () => {
-        setCardNumberTouched(true);
-        setCardExpiryTouched(true);
-        setCardCVCTouched(true);
-        setCardHolderTouched(true);
-        
-        const numberError = validateCardNumber(cardNumber);
-        const expiryError = validateCardExpiry(cardExpiry);
-        const cvcError = validateCVC(cardCVC);
-        
-        setCardNumberError(numberError);
-        setCardExpiryError(expiryError);
-        setCardCVCError(cvcError);
-        
-        if (numberError || expiryError || cvcError) {
-          return;
-        }
-        
-        handlePayment();
-      };
+      setCardNumberTouched(true);
+      setCardExpiryTouched(true);
+      setCardCVCTouched(true);
+      setCardHolderTouched(true);
+      
+      const numberError = validateCardNumber(cardNumber);
+      const expiryError = validateCardExpiry(cardExpiry);
+      const cvcError = validateCVC(cardCVC);
+      
+      setCardNumberError(numberError);
+      setCardExpiryError(expiryError);
+      setCardCVCError(cvcError);
+      
+      if (numberError || expiryError || cvcError) {
+        return;
+      }
+      
+      handlePayment();
+    };
     
     return (
         <Dialog
