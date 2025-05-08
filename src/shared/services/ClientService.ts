@@ -53,7 +53,7 @@ export class ClientService {
     return $api.post('/client/book-slot', data);
   }
 
-  static async generatePaymentLink(): Promise<AxiosResponse<{ url: string }>> {
+  static async generatePaymentLink(): Promise<AxiosResponse<{ link: string }>> {
     return $api.get('/clients/generatePaymentLink')
   }
 }
