@@ -50,7 +50,7 @@ const ExpertCardSchedule: FC<IProps> = ({
   const [isEditorModalOpan, setIsEditorModalOpen] = useState(false)
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false)
   const [editingRecord, setEditingRecord] = useState<IScheduleRecord | null>(null)
-  const [bookingRecordId, setBookingRecordId] = useState<string | number>('');
+  const [, setBookingRecordId] = useState<string | number>('');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('')
 
   const [hash, ] = useState<Record<string, IScheduleRecord[]>>(() => {

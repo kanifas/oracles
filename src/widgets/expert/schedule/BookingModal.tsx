@@ -22,13 +22,11 @@ import {
   TextField,
   FormControlLabel,
   Checkbox,
-  InputAdornment
 } from '@mui/material';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ClientService } from '@/shared/services';
 import toast from 'react-hot-toast';
 import { createPromiseManipulator } from '@/shared/utils';
-
 
 interface BookingModalProps {
   open: boolean;
@@ -94,8 +92,7 @@ const BookingModal = ({
     
     const [sendReceipt, setSendReceipt] = useState(false);
     const [email, setEmail] = useState('');
-    const [isProcessing, setIsProcessing] = useState(false);
-
+    const [, setIsProcessing] = useState(false);
 
     // Валидация карты
     const validateCardNumber = (value: string) => {
@@ -279,7 +276,6 @@ const BookingModal = ({
 
       try {
       setIsProcessing(true);
-      
       const clientId = clientData?.id;
       
       if (!clientId) {
@@ -310,7 +306,7 @@ const BookingModal = ({
       } else {
           router.push('/payment-result/error');
       }
-      } catch (error) {
+      } catch {
           router.push('/payment-result/error');
       } finally {
       setIsProcessing(false);

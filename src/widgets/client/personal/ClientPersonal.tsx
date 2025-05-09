@@ -1,7 +1,7 @@
 'use client'
 
 import { FC, useState, ChangeEvent, useRef, memo, useEffect } from 'react'
-// import Image from 'next/image'
+import Image from 'next/image'
 import {
   Button,
   Input,
@@ -70,12 +70,17 @@ const ClientPersonal:FC<IProps> = ({
 
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4">
-          <img
+          <Image
             src={image || avatar}
             alt="avatar"
             width={120}
             height={120}
             className="rounded-[10px] w-[120px] h-[120px]"
+            // Add these props for better handling of external images if needed
+            unoptimized={true}
+            onError={(e) => {
+              e.currentTarget.src = accountDefaultAvatar.src
+            }}
           />
 
           <div className="flex flex-col justify-between">

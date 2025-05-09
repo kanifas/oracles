@@ -24,7 +24,7 @@ dayjs.extend(isBetween);
 import { ExpertService } from '@/shared/services';
 
 interface IProps extends HTMLAttributes<HTMLElement> {
-  data?: IScheduleRecord[]
+  data?: IScheduleRecord[],
   expertId?: string
 }
 
@@ -52,6 +52,7 @@ const deleteRecordOnServer = async(id: IScheduleRecord['id']) => {
 
 const ExpertProfileSchedule: FC<IProps> = ({
   data = [],
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   expertId = '',
   ...otherProps
 }) => {

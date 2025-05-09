@@ -1,8 +1,7 @@
 'use client'
 import { FC, useState } from 'react'
-import { Button, Input } from '@/shared/ui'
+import { Button } from '@/shared/ui'
 import { IClient } from '@/shared/types'
-import { useRouter } from 'next/navigation'
 import { useMutation } from '@tanstack/react-query'
 import { ClientService } from '@/shared/services'
 import toast from 'react-hot-toast'
@@ -11,7 +10,6 @@ import { createPromiseManipulator } from '@/shared/utils'
 type IProps = Pick<IClient, 'balance'>
 
 const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
-  const router = useRouter()
   const [rawAmount, setRawAmount] = useState('1000') // Store raw numeric value
   const [isProcessing, setIsProcessing] = useState(false)
 
