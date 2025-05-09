@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const meta: Metadata = {
     title: title || '',
     description: description || '',
-  }; 
+  };
   if (images) {
     meta['openGraph'] =  { images };
   }
@@ -41,7 +41,7 @@ async function fetchExpertsMeta(): Promise<TExpertsMetaData> {
     const convertNumberToStringIds = (data: TExpertsMetaData) => {
       data?.specialities?.forEach(spec => {
         spec.id = spec.id.toString()
-        
+
         spec.categories.forEach(cat => {
           cat.id = cat.id.toString()
 

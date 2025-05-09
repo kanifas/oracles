@@ -88,7 +88,7 @@ export interface IExpert {
     clientName: string | null
     clientAvatar: Blob | null
     approved: boolean
-    birthday: string | null 
+    birthday: string | null
     comment: string | null
     type: TSessionType
   }>
