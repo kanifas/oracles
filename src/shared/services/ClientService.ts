@@ -32,4 +32,28 @@ export class ClientService {
       { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
     ) 
   }
+
+  static async bookExpertSlot(data: {
+    expertId: string;
+    recordId: string | number;
+    price: number;
+    comment?: string;
+    paymentDetails: {
+      cardNumber: string;
+      cardExpiry: string;
+      cardHolder: string;
+      cardCVC: string;
+    };
+    sendReceipt?: boolean;
+    email?: string;
+  }): Promise<AxiosResponse> {
+  if (!data.recordId) {
+    throw new Error('Invalid booking data');
+  }
+    return $api.post('/client/book-slot', data);
+  }
+
+  static async generatePaymentLink(): Promise<AxiosResponse<{ link: string }>> {
+    return $api.get('/clients/generatePaymentLink')
+  }
 }

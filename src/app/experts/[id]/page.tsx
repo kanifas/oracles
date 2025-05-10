@@ -148,7 +148,7 @@ const ExpertPage = () => {
         </div>
 
         <aside className="hidden md:block">
-          <ExpertCardSchedule style={{marginBottom: 70}} data={[
+          <ExpertCardSchedule expertId={expert.id} style={{marginBottom: 70}} data={[
             {id:'1', start: '2025-03-15T11:00', end: '2025-03-15T12:00', busy: false, approved: false},
             {id:'2', start: '2025-03-15T12:00', end: '2025-03-15T13:00', busy: true, approved: true},
             {id:'3', start: '2025-03-15T14:00', end: '2025-03-15T15:00', busy: true, approved: false},
