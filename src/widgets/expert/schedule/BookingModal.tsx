@@ -11,7 +11,7 @@ import { ROLE } from '@/shared/constants';
 
 import {
   Dialog,
-  DialogTitle,
+  // DialogTitle,
   DialogContent,
   DialogActions,
   Button as MuiButton,
@@ -37,17 +37,17 @@ interface BookingModalProps {
   price: number;
 }
 
-const BookingModal = ({ 
-  open, 
-  onClose, 
-  timeSlot, 
-  expertId, 
+const BookingModal = ({
+  open,
+  onClose,
+  // timeSlot,
+  expertId,
   recordId,
-  price = 2400.00 
+  price = 2400.00
 }: BookingModalProps) => {
     const router = useRouter();
     const [cookies] = useCookies(['role']);
-    
+
     const fetchClient = useCallback(async () => {
       try {
         const { data, status, statusText } = await ClientService.getClient();
@@ -68,10 +68,10 @@ const BookingModal = ({
         queryKey: ['clientData'],
         queryFn: fetchClient,
         enabled: cookies.role === ROLE.CLIENT
-    });    
+    });
     const theme = useTheme();
     const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));
-    const [comment, setComment] = useState('');
+    const [comment, /*setComment*/] = useState('');
 
     const [cardNumber, setCardNumber] = useState('');
     const [cardExpiry, setCardExpiry] = useState('');
@@ -88,8 +88,8 @@ const BookingModal = ({
     const [cardExpiryTouched, setCardExpiryTouched] = useState(false);
     const [cardCVCTouched, setCardCVCTouched] = useState(false);
     const [cardHolderTouched, setCardHolderTouched] = useState(false);
-    
-    
+
+
     const [sendReceipt, setSendReceipt] = useState(false);
     const [email, setEmail] = useState('');
     const [, setIsProcessing] = useState(false);
@@ -111,24 +111,24 @@ const BookingModal = ({
     if (!value) {
       return 'Обязательное поле';
     }
-    
+
     // Проверка формата MM/YY
     if (!/^\d{2}\/\d{2}$/.test(value)) {
       return 'Неверно введенное значение';
     }
-    
+
     // Проверка срока действия карты
     const [month, year] = value.split('/');
     const expiryDate = new Date(2000 + parseInt(year), parseInt(month) - 1, 1);
     const today = new Date();
-    
+
     if (expiryDate < today) {
       return 'Неверно введенное значение';
     }
-    
+
     return '';
   };
-  
+
     // Проверка CVC
     const validateCVC = (value: string) => {
         if (!value) {
@@ -139,7 +139,7 @@ const BookingModal = ({
         }
         return '';
     };
-    
+
     // Валидация владельца карты
     const validateCardHolder = (value: string) => {
         if (!value) {
@@ -154,13 +154,13 @@ const BookingModal = ({
         setCardNumberError(validateCardNumber(cardNumber));
         }
     }, [cardNumber, cardNumberTouched]);
-    
+
     useEffect(() => {
         if (cardExpiryTouched) {
         setCardExpiryError(validateCardExpiry(cardExpiry));
         }
     }, [cardExpiry, cardExpiryTouched]);
-    
+
     useEffect(() => {
         if (cardCVCTouched) {
         setCardCVCError(validateCVC(cardCVC));
@@ -172,19 +172,19 @@ const BookingModal = ({
         setCardHolderError(validateCardHolder(cardHolder));
         }
     }, [cardHolder, cardHolderTouched]);
-  
+
     const queryClient = useQueryClient();
 
     const bookSlotMutation = useMutation({
         mutationFn: async () => {
         const { promise, resolve, reject } = createPromiseManipulator();
-        
+
         toast.promise(promise, {
             loading: 'Обработка платежа...',
             success: 'Слот успешно забронирован!',
             error: 'Ошибка при бронировании слота'
         });
-        
+
         try {
             const paymentData = {
             expertId,
@@ -201,12 +201,12 @@ const BookingModal = ({
             email: sendReceipt ? email : undefined
             };
             const response = await ClientService.bookExpertSlot(paymentData);
-            
+
             if (response.status === 200) {
             resolve();
             return response.data;
             }
-            
+
             reject();
             throw new Error(`${response.status}: ${response.statusText}`);
         } catch (error) {
@@ -224,14 +224,14 @@ const BookingModal = ({
     const formatCardNumber = (value: string) => {
         const cleanValue = value.replace(/\s/g, '');
         const groups = [];
-        
+
         for (let i = 0; i < cleanValue.length; i += 4) {
           groups.push(cleanValue.slice(i, i + 4));
         }
-        
+
         return groups.join(' ');
     };
-      
+
     // Проверка по событию input
     const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const input = e.target.value.replace(/[^\d]/g, '');
@@ -239,22 +239,22 @@ const BookingModal = ({
           setCardNumber(formatCardNumber(input));
         }
     };
-      
+
     // Проверка по событию  input
     const handleCardExpiryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         let input = e.target.value.replace(/[^\d]/g, '');
-        
+
         if (input.length > 4) {
           input = input.slice(0, 4);
         }
-        
+
         if (input.length > 2) {
           input = `${input.slice(0, 2)}/${input.slice(2)}`;
         }
-        
+
         setCardExpiry(input);
     };
-      
+
     // Проверка по событию  input
     const handleCVCChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const input = e.target.value.replace(/[^\d]/g, '');
@@ -268,7 +268,7 @@ const BookingModal = ({
       toast.error('Пожалуйста, заполните все поля платежной информации');
       return;
       }
-      
+
       if (sendReceipt && !email) {
       toast.error('Пожалуйста, укажите email для отправки квитанции');
       return;
@@ -277,12 +277,12 @@ const BookingModal = ({
       try {
       setIsProcessing(true);
       const clientId = clientData?.id;
-      
+
       if (!clientId) {
         router.push('/payment-result/error');
         return;
       }
-      
+
       const bookingData = {
           clientId: clientId,
           expertId: expertId,
@@ -298,9 +298,9 @@ const BookingModal = ({
           sendReceipt: sendReceipt,
           email: email,
       };
-      
+
       const response = await ClientService.bookExpertSlot(bookingData);
-      
+
       if (response.status === 200) {
           router.push('/payment-result/success');
       } else {
@@ -311,29 +311,29 @@ const BookingModal = ({
       } finally {
       setIsProcessing(false);
       }
-    };  
-    
+    };
+
     const handleSubmit = () => {
       setCardNumberTouched(true);
       setCardExpiryTouched(true);
       setCardCVCTouched(true);
       setCardHolderTouched(true);
-      
+
       const numberError = validateCardNumber(cardNumber);
       const expiryError = validateCardExpiry(cardExpiry);
       const cvcError = validateCVC(cardCVC);
-      
+
       setCardNumberError(numberError);
       setCardExpiryError(expiryError);
       setCardCVCError(cvcError);
-      
+
       if (numberError || expiryError || cvcError) {
         return;
       }
-      
+
       handlePayment();
     };
-    
+
     return (
         <Dialog
             open={open}
@@ -348,17 +348,17 @@ const BookingModal = ({
                 }
             }}
         >
-        <DialogTitle sx={{ padding: 0 }}>
+        {/* <DialogTitle sx={{ padding: 0 }}>
             <Typography variant="h6" fontWeight="bold">
             Подтверждение бронирования
             </Typography>
             <Typography variant="body2" color="text.secondary" mt={1}>
             {timeSlot}
             </Typography>
-        </DialogTitle>
+        </DialogTitle> */}
         <DialogContent sx={{ padding: 0, my: 3 }}>
             <Box mb={3}>
-            <TextField
+            {/* <TextField
                 fullWidth
                 label="Комментарий (необязательно)"
                 variant="outlined"
@@ -372,12 +372,12 @@ const BookingModal = ({
                 },
                 mb: 3
                 }}
-            />
-            
+            /> */}
+
             <Typography variant="h6" fontWeight="bold" mb={2}>
                 Платежная информация
             </Typography>
-            
+
             <TextField
                 label="Номер карты"
                 value={cardNumber}
@@ -391,7 +391,7 @@ const BookingModal = ({
                 placeholder="0000 0000 0000 0000"
                 required
             />
-            
+
             <Box display="flex" gap={2} mb={2}>
                 <TextField
                     label="Срок действия"
@@ -418,7 +418,7 @@ const BookingModal = ({
                     sx={{ width: '50%' }}
                 />
             </Box>
-            
+
             <TextField
                 label="Имя владельца"
                 value={cardHolder}
@@ -432,17 +432,17 @@ const BookingModal = ({
                 required
                 sx={{ mb: 3 }}
             />
-            
+
             <FormControlLabel
                 control={
-                <Checkbox 
-                    checked={sendReceipt} 
-                    onChange={(e) => setSendReceipt(e.target.checked)} 
+                <Checkbox
+                    checked={sendReceipt}
+                    onChange={(e) => setSendReceipt(e.target.checked)}
                 />
                 }
                 label="Отправить квитанцию на Email"
             />
-            
+
             {sendReceipt && (
                 <TextField
                 fullWidth
@@ -454,7 +454,7 @@ const BookingModal = ({
                 />
             )}
             </Box>
-            
+
             <Typography variant="body2" color="text.secondary">
             После подтверждения с вашего счета будет списана стоимость консультации.
             </Typography>
