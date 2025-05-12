@@ -1,7 +1,7 @@
 'use client'
 
-import { FC, useState, ChangeEvent, useRef, memo, useEffect } from 'react'
-import Image from 'next/image'
+
+import { FC, useState, ChangeEvent, useRef, memo } from 'react'
 import {
   Button,
   Input,
@@ -35,7 +35,7 @@ const ClientPersonal:FC<IProps> = ({
 }) => {
   const [image, setImage] = useState<string | ArrayBuffer | null>(null)
   const inputFileRef = useRef<HTMLInputElement | null>(null)
-  
+
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
       const reader = new FileReader()
@@ -47,16 +47,10 @@ const ClientPersonal:FC<IProps> = ({
           }
         }
       }
-      reader.readAsDataURL(event.target.files[0])      
+      reader.readAsDataURL(event.target.files[0])
     }
   }
 
-  useEffect(() => {
-    if (avatar) {
-
-    }
-  }, [avatar])
-  
   return (
     <div>
       <h2 className="
@@ -70,17 +64,12 @@ const ClientPersonal:FC<IProps> = ({
 
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4">
-          <Image
-            src={image || avatar}
+          <img
+            src={image || avatar || accountDefaultAvatar.src}
             alt="avatar"
             width={120}
             height={120}
             className="rounded-[10px] w-[120px] h-[120px]"
-            // Add these props for better handling of external images if needed
-            unoptimized={true}
-            onError={(e) => {
-              e.currentTarget.src = accountDefaultAvatar.src
-            }}
           />
 
           <div className="flex flex-col justify-between">
