@@ -10,11 +10,10 @@ import { createPromiseManipulator } from '@/shared/utils'
 type IProps = Pick<IClient, 'balance'>
 
 const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
-  const [rawAmount, setRawAmount] = useState('1000') // Store raw numeric value
+  const [rawAmount, setRawAmount] = useState('1000')
   const [isProcessing, setIsProcessing] = useState(false)
 
   const handleAmountChange = (value: string) => {
-    // Allow only numbers
     const cleanValue = value.replace(/\D/g, '')
     setRawAmount(cleanValue)
   }
@@ -26,6 +25,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
   const { mutate: generatePaymentLink } = useMutation({
     mutationFn: async () => {
       const { promise, resolve, reject } = createPromiseManipulator()
+      const numericAmount = Number(rawAmount)
       
       toast.promise(promise, {
         loading: 'Подготовка платежа...',
@@ -34,7 +34,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
       })
       
       try {
-        const response = await ClientService.generatePaymentLink(100.45)
+        const response = await ClientService.generatePaymentLink(numericAmount)
         if (response.status === 200 && response.data?.link) {
           resolve()
           return response.data.link
@@ -75,7 +75,6 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
     generatePaymentLink()
   }
 
-  // Format amount for display
   const formattedBalance = new Intl.NumberFormat('ru-RU').format(balance)
   const formattedInputValue = new Intl.NumberFormat('ru-RU').format(Number(rawAmount))
 
@@ -101,7 +100,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
               type="text"
               onChange={(e) => handleAmountChange(e.target.value)}
               value={formattedInputValue}
-              className="w-full p-2 border rounded-[8px] pr-10" // Match your Input component's styling
+              className="w-full p-2 border rounded-[8px] pr-10"
               inputMode="numeric"
             />
             <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500">

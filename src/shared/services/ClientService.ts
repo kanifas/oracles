@@ -54,6 +54,6 @@ export class ClientService {
   }
 
   static async generatePaymentLink(amount: number): Promise<AxiosResponse<{ link: string }>> {
-    return $api.post('/clients/generatePaymentLink', { amount })
-  }
+  return $api.post('/clients/generatePaymentLink', { amount })
+}
 }
