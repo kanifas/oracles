@@ -34,6 +34,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
       })
       
       try {
+        debugger
         const response = await ClientService.generatePaymentLink(numericAmount)
         if (response.status === 200 && response.data?.link) {
           resolve()

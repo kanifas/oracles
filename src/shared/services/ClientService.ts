@@ -29,7 +29,7 @@ export class ClientService {
 
   static async getAvatar(): Promise<AxiosResponse>{
     return $api.get('/clients/avatar',
-      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
+      { responseType: 'blob' }
     ) 
   }
 
@@ -54,6 +54,6 @@ export class ClientService {
   }
 
   static async generatePaymentLink(amount: number): Promise<AxiosResponse<{ link: string }>> {
-  return $api.post('/clients/generatePaymentLink', { amount })
-}
+    return $api.post('/clients/generatePaymentLink', { amount })
+  }
 }
