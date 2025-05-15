@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://oracles.ru'),
   other: {
     "google-site-verification": "3AQn_mUCQ21V2Tn3d-jNxodoWshTnxMSc4XroNbB7Zo"
-  }
+  },
+  robots: "noindex, nofollow",
 };
 
 export default function RootLayout({
@@ -32,7 +33,7 @@ export default function RootLayout({
         <script type="text/javascript" src="/scripts/yandex.metrics.js"></script>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <noscript><div><img src="https://mc.yandex.ru/watch/100045421" style={{position:'absolute', left:-9999}} alt="" /></div></noscript>
-        
+
         <div className="
           grid
           grid-rows-[auto_auto_1fr_auto]
@@ -57,7 +58,7 @@ export default function RootLayout({
 
           <main className="
             px-4 md:px-0
-            pb-8 md:pt-8 
+            pb-8 md:pt-8
             max-w-5xl
             mx-auto
             w-screen
