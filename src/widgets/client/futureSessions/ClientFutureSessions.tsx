@@ -35,8 +35,8 @@ const ClientFutureSessions: FC<IProps> = ({ /*futureSessions,*/}) => {
       <Button inline compact onClick={joinToConf}>Подключиться</Button>
       <br /><br />
       <div className='flex gap-4 justify-between'>
-        <div id="localvideo" style={{border:'1px solid', height: 200}}></div>
-        <div id="remotevideo" style={{border:'1px solid', height: 200}}></div>
+        <div id="localvideo" style={{border:'1px solid', height: 200, width: '45%'}}></div>
+        <div id="remotevideo" style={{border:'1px solid', height: 200, width: '45%'}}></div>
       </div>
     </div>
   )

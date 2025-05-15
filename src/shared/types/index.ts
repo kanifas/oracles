@@ -48,19 +48,16 @@ export interface IClient {
   rememberCard: boolean
   experts: Array<IExpert['id']>
   notificationMethods: string[]
-  futureSessions: [
-    {
-      expertId: string
-      dateTime: Date
-    }
-  ]
-  lastSessions: [
-    {
-      expertId: string
-      dateTime: string
-      duration: number
-    }
-  ]
+  futureSessions: Array<{
+    expertId: string
+    start: string
+    end: string
+  }>
+  lastSessions: Array<{
+    expertId: string
+    dateTime: string
+    duration: number
+  }>
 }
 
 export type TExpertProfileState = Pick<IExpert, 'notificationMethods'>
@@ -92,12 +89,11 @@ export interface IExpert {
     comment: string | null
     type: TSessionType
   }>
-  futureSessions: [
-    {
-      userId: string
-      dateTime: Date
-    }
-  ]
+  futureSessions: Array<{
+    userId: string
+    start: string
+    end: string
+  }>
   feedbacks: IFeedback[]
 }
 
