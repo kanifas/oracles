@@ -19,7 +19,14 @@ const ExpertFutureSessions: FC<IProps> = ({ /*futureSessions,*/ }) => {
       </div>
 
       <br /><br />
-      <Button inline compact onClick={() => 'test' in window && typeof window.test === 'function' && window.test()}>Начать</Button>
+      <Button inline compact onClick={
+        //() => voximplantStartCall({ clientId: 1388, expertId:1657 })
+        () => {
+          if ('voximplantStartCall' in window && typeof window.voximplantStartCall === 'function') {
+            window.voximplantStartCall({ clientId: 1388, expertId:1657 });
+          }
+        }
+      }>Начать</Button>
     </div>
   )
 }
