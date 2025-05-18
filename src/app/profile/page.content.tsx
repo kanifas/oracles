@@ -112,7 +112,7 @@ const PageContent = () => {
       const { data, status, statusText } = await ClientService.getAvatar()
       if (status === 200) {
         const url = URL.createObjectURL(data)
-        
+
         // let img = new Image()
         // img.onload = () => {
         //   URL.revokeObjectURL(url)
@@ -217,7 +217,7 @@ const PageContent = () => {
     queryFn: () => fetchExpertAvatar(expertData?.id),
     enabled: cookies.role === ROLE.EXPERT && expertData?.hasOwnProperty('id')
   })
-  
+
   useEffect(() => {
     if (clientData) {
       clientProfileDispatch({key: 'name', value: clientData.name});
@@ -258,7 +258,7 @@ const PageContent = () => {
     } catch {
       reject()
     }
-  }, [])            
+  }, [])
   const onClientNameChange = useCallback((value: IClient['name']) => {
     clientProfileDispatch({key: 'name', value})
   }, [])
@@ -356,7 +356,7 @@ const PageContent = () => {
         </div>
       </aside>
 
-      <div className="md:w-1/3">        
+      <div className="md:w-1/3">
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
             {clientData && (
@@ -371,10 +371,10 @@ const PageContent = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientFutureSessions futureSessions={clientData.futureSessions} />
+              <ClientFutureSessions sessions={clientData.sessions} />
             )}
             {expertData && (
-              <ExpertCommingRequiests comingRequests={expertData.comingRequests} />
+              <ExpertCommingRequiests schedule={expertData.schedule} />
             )}
           </>
         )}
@@ -425,10 +425,10 @@ const PageContent = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientLastSessions lastSessions={clientData.lastSessions} />
+              <ClientLastSessions sessions={clientData.sessions} />
             )}
             {expertData && (
-              <ExpertFutureSessions futureSessions={expertData.futureSessions} />
+              <ExpertFutureSessions schedule={expertData.schedule} />
             )}
           </>
         )}
