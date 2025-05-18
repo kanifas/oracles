@@ -22,8 +22,10 @@ export interface ITag {
 }
 
 export type TSex = 'MALE' | 'FEMALE'
-
-export type TSessionType = 'VIDEO' | 'AUDIO' | 'TEXT'
+export type TSessionType = 'VIDEO' | 'AUDIO' | 'CHAT'
+export type TRole = 'CLIENT' | 'EXPERT'
+export type TScheduleStatus = 'FREE' | 'SUSPENDED' | 'BOOKED'
+export type TClientSessionStatus = 'SUSPENDED' | 'BOOKED' | 'LAST' | 'REJECTED'
 
 export type TClientProfileState = Pick<IClient, 'name' | 'email' | 'sex' | 'birthday' | 'notificationMethods' | 'commentAnonymously'>
 export type TClientProfileAction =
@@ -46,21 +48,27 @@ export interface IClient {
   commentAnonymously: boolean
   balance: number
   rememberCard: boolean
-  experts: Array<IExpert['id']>
   notificationMethods: string[]
-  futureSessions: [
-    {
-      expertId: string
-      dateTime: Date
+  sessions: Array<{
+    id: number
+    start: string
+    end: string
+    status: TClientSessionStatus
+    duration: number | null
+    details: {
+      expertId: number
+      expertName: string
+      expertSpeciality: string
+      expertRating: number
+      expertMessage: string | null
     }
-  ]
-  lastSessions: [
-    {
-      expertId: string
-      dateTime: string
-      duration: number
-    }
-  ]
+  }>
+  experts: Array<{
+    id: number
+    name: string | null
+    rating: number
+    sessionsCount: number
+  }>
 }
 
 export type TExpertProfileState = Pick<IExpert, 'notificationMethods'>
@@ -80,26 +88,29 @@ export interface IExpert {
   notificationMethods: string[]
   transactions: []
   schedule: IScheduleRecord[]
-  comingRequests: Array<{
-    id: string | number
-    clientId: string | number
-    start: string
-    end: string
+  paymentHistory: Array<{
+    clientId: number
     clientName: string | null
-    clientAvatar: Blob | null
-    approved: boolean
-    birthday: string | null 
-    comment: string | null
-    type: TSessionType
+    date: string
+    amount: number
   }>
-  futureSessions: [
-    {
-      userId: string
-      dateTime: Date
-    }
-  ]
   feedbacks: IFeedback[]
 }
+
+export interface IScheduleRecord {
+  id: number
+  start: string
+  end: string
+  status: TScheduleStatus // 'FREE' | 'SUSPENDED' | 'BOOKED'
+  details: {
+    clientId: number
+    clientName: string | null
+    clientBirthday: string | null
+    clientMessage: string | null
+    sessionType: TSessionType // 'VIDEO' | 'AUDIO' | 'CHAT'
+  } | null
+}
+
 
 export type TExpertsMetaData = {
   specialities: Array<
@@ -129,20 +140,3 @@ export type TExpertsFilterState = {
   [EExpertsFilterStateKeys.tag]?: string | null | undefined
 }
 
-export type TRole = 'CLIENT' | 'EXPERT'
-
-export interface IScheduleRecord {
-  id: string | number
-  start: string
-  end: string
-  busy: boolean
-  approved: boolean
-  request?: {
-    id: string | number
-    clientId: string | number
-    clientName: string | null
-    clientAvatar: Blob | null
-    clientBirthday: string | null
-    type: TSessionType
-  } | null
-}

@@ -170,9 +170,9 @@ const ExpertProfileSchedule: FC<IProps> = ({
       id: Math.random(),
       start: startDate.format('YYYY-MM-DD HH:mm:ss'),
       end: endDate.format('YYYY-MM-DD HH:mm:ss'),
-      busy: false,
-      approved: false
-    };
+      status: 'FREE',
+      details: null,
+    } as IScheduleRecord;
     const { promise, reject, resolve } = createPromiseManipulator();
     try {
       toast.promise(promise, {
@@ -183,8 +183,8 @@ const ExpertProfileSchedule: FC<IProps> = ({
       await createRecordOnServer({
         start: newRecord.start,
         end: newRecord.end,
-        busy: false,
-        approved: false,
+        status: 'FREE',
+        details: null,
       });
       resolve();
       setHash(currentHash => {
@@ -215,7 +215,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
     setIsEditorModalOpen(true);
   }, []);
 
-  const deleteSlot = async (recordId: string | number | undefined) => {
+  const deleteSlot = async (recordId: number) => {
     if (!recordId) {
       return
     }
@@ -291,14 +291,14 @@ const ExpertProfileSchedule: FC<IProps> = ({
             <div ref={trainRef} className="flex flex-nowrap gap-4">
               {Object.keys(hash)
               .toSorted((a, b) => {
-                if (dayjs(a).isBefore(b)) return -1; 
+                if (dayjs(a).isBefore(b)) return -1;
                 return 1
               }).map(key=> (
                 <div key={key} className="flex flex-col gap-4">
                   <div className="text-black font-semibold">
                     {dayjs(key).locale('ru').format('DD MMM dd')}
                   </div>
-                  {hash[key].map(({ id, start, end, busy, approved }) => (
+                  {hash[key].map(({ id, start, end, status, details }) => (
                     <Button
                       key={id}
                       compact
@@ -306,10 +306,10 @@ const ExpertProfileSchedule: FC<IProps> = ({
                         "text-sm leading-none",
                       )}
                       style={{
-                        color: (busy && !approved) ? '#1E1D2B' : (busy ? '#FCF9F7' : '#1E1D2B'),
-                        background: (busy && !approved) ? '#B09DCC' : (busy ? '#6D974C' : '#F0E7E1')
+                        color: status === 'SUSPENDED' ? '#1E1D2B' : (status === 'BOOKED' ? '#FCF9F7' : '#1E1D2B'),
+                        background: status === 'SUSPENDED' ? '#B09DCC' : (status === 'BOOKED' ? '#6D974C' : '#F0E7E1')
                       }}
-                      onClick={() => handleRangeButtonClick({id, start, end, busy, approved})}
+                      onClick={() => handleRangeButtonClick({id, start, end, status, details})}
                     >
                       {dayjs(start).format('HH:mm')}
                       {'-'}
@@ -389,16 +389,16 @@ const ExpertProfileSchedule: FC<IProps> = ({
 
         <Modal
           title={
-            !editingRecord?.busy && !editingRecord?.approved
+            editingRecord?.status === 'FREE'
             ? (dayjs(editingRecord?.start).locale('ru').format('DD MMM dd')) + '-' + dayjs(editingRecord?.start).format('HH:mm') + '-' + dayjs(editingRecord?.end).format('HH:mm')
             : (
-              editingRecord?.busy && !editingRecord?.approved ? 'Заявка на консультацию' : 'Консультация'
+              editingRecord?.status === 'SUSPENDED' ? 'Заявка на консультацию' : 'Консультация'
             )
           }
           open={isEditorModalOpan}
           onClose={closeEditorModal}
         >
-          {!editingRecord?.busy && !editingRecord?.approved && (
+          {editingRecord?.status === 'FREE' && (
             <div className="p-4 bg-[#F0E7E1]">
               <div style={{padding: '48px 0 64px'}} className="text-center">
                 Этот слот пока свободен

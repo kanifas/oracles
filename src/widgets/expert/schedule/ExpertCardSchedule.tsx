@@ -30,7 +30,7 @@ const sortRecords = (records: IScheduleRecord[]) => {
   return records.toSorted((recordA, recordB) => {
     if (dayjs(recordA.start).isBefore(recordB.start)) {
       return -1
-    } 
+    }
     return 1
   })
 }
@@ -80,10 +80,10 @@ const ExpertCardSchedule: FC<IProps> = ({
 
   const bookSlot = async (recordId: string | number | undefined) => {
     console.log(recordId);
-    
+
     // if (typeof recordId === undefined) {
     //   return
-    // }    
+    // }
     // const cloneHash = {...hash}
     // for (const key of Object.keys(cloneHash)) {
     //   for (const { id } of cloneHash[key]) {
@@ -145,7 +145,7 @@ const ExpertCardSchedule: FC<IProps> = ({
                   <div className="text-black font-semibold">
                     {dayjs(key).locale('ru').format('DD MMM dd')}
                   </div>
-                  {hash[key].map(({ id, start, end, busy, approved }) => (
+                  {hash[key].map(({ id, start, end, status, details }) => (
                     <Button
                       key={id}
                       compact
@@ -153,10 +153,10 @@ const ExpertCardSchedule: FC<IProps> = ({
                         "text-sm leading-none",
                       )}
                       style={{
-                        color: (busy && !approved) ? '#1E1D2B' : (busy ? '#FCF9F7' : '#1E1D2B'),
-                        background: (busy && !approved) ? '#B09DCC' : (busy ? '#6D974C' : '#F0E7E1')
+                        color: status === 'SUSPENDED' ? '#1E1D2B' : (status === 'BOOKED' ? '#FCF9F7' : '#1E1D2B'),
+                        background: status === 'SUSPENDED' ? '#B09DCC' : (status === 'BOOKED' ? '#6D974C' : '#F0E7E1')
                       }}
-                      onClick={() => handleRangeButtonClick({id, start, end, busy, approved})}
+                      onClick={() => handleRangeButtonClick({id, start, end, status, details})}
                     >
                       {dayjs(start).format('HH:mm')}
                       {'-'}
@@ -171,16 +171,14 @@ const ExpertCardSchedule: FC<IProps> = ({
 
         <Modal
           title={
-            !editingRecord?.busy && !editingRecord?.approved
+            editingRecord?.status === 'FREE'
             ? (dayjs(editingRecord?.start).locale('ru').format('DD MMM dd')) + '-' + dayjs(editingRecord?.start).format('HH:mm') + '-' + dayjs(editingRecord?.end).format('HH:mm')
-            : (
-              editingRecord?.busy && !editingRecord?.approved ? 'Слот зарезервирован' : 'Забронировано'
-            )
+            : (editingRecord?.status === 'SUSPENDED' ? 'Слот зарезервирован' : 'Забронировано')
           }
           open={isEditorModalOpan}
           onClose={closeEditorModal}
         >
-          {!editingRecord?.busy && !editingRecord?.approved && (
+          {editingRecord?.status === 'FREE' && (
             <div className="p-4 bg-[#F0E7E1]">
               <div style={{padding: '48px 0 64px'}} className="text-center">
                 Этот слот пока свободен

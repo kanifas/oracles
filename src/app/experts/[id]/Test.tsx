@@ -11,7 +11,7 @@ const login = async () => {
       node: ACCOUNT_NODE
     });
     console.log("SDK is ready!");
-    
+
     try {
         await sdk.connect();
         console.log("Connected");

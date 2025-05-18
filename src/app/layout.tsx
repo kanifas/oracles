@@ -1,7 +1,8 @@
-import type { Metadata } from 'next'
-import { Header, Footer } from '@/widgets'
-import { fontConfig } from '@/shared/config'
-import { TanQueryProvider } from '@/shared/providers/TanQueryProvider'
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import { Header, Footer } from '@/widgets';
+import { fontConfig } from '@/shared/config';
+import { TanQueryProvider } from '@/shared/providers/TanQueryProvider';
 
 import './globals.css?v=5'
 
@@ -28,11 +29,8 @@ export default function RootLayout({
         className={`${fontConfig.variables} antialiased`}
       >
         {/* Yandex.Metrika counter */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script type="text/javascript" src="/scripts/yandex.metrics.js"></script>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <noscript><div><img src="https://mc.yandex.ru/watch/100045421" style={{position:'absolute', left:-9999}} alt="" /></div></noscript>
-        
+        <Script strategy="lazyOnload" src="/scripts/yandex.metrics.js" />
+
         <div className="
           grid
           grid-rows-[auto_auto_1fr_auto]
@@ -57,7 +55,7 @@ export default function RootLayout({
 
           <main className="
             px-4 md:px-0
-            pb-8 md:pt-8 
+            pb-8 md:pt-8
             max-w-5xl
             mx-auto
             w-screen
