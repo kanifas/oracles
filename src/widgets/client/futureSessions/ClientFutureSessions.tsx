@@ -3,23 +3,10 @@
 import { FC } from 'react';
 import { IClient } from '@/shared/types';
 import { Button } from '@/shared/ui';
-import VoxImplant, { sdk } from '@/shared/utils/voximplant';
 
-type IProps = Pick<IClient, 'futureSessions'>
+type IProps = Pick<IClient, 'sessions'>
 
 const ClientFutureSessions: FC<IProps> = ({ /*futureSessions,*/}) => {
-  const startCall = async () => {
-    await sdk.init({
-      localVideoContainerId: "localvideo",
-      remoteVideoContainerId: "remotevideo"
-    });
-
-  }
-
-  const joinToConf = () => {
-
-  }
-
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -31,13 +18,14 @@ const ClientFutureSessions: FC<IProps> = ({ /*futureSessions,*/}) => {
       </div>
 
       <br /><br />
-      <Button inline compact onClick={startCall}>Стартавать конфу</Button>
-      <Button inline compact onClick={joinToConf}>Подключиться</Button>
-      <br /><br />
-      <div className='flex gap-4 justify-between'>
-        <div id="localvideo" style={{border:'1px solid', height: 200, width: '45%'}}></div>
-        <div id="remotevideo" style={{border:'1px solid', height: 200, width: '45%'}}></div>
-      </div>
+      <Button inline compact onClick={
+        //() => voximplantStartCall({ clientId: 1388, expertId:1657 })
+        () => {
+          if ('voximplantStartCall' in window && typeof window.voximplantStartCall === 'function') {
+            window.voximplantStartCall({ clientId: 1388, expertId:1657 });
+          }
+        }
+      }>Начать</Button>
     </div>
   )
 }

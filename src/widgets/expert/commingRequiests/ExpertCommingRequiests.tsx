@@ -3,7 +3,7 @@
 import { FC } from 'react'
 import { IExpert } from '@/shared/types'
 
-type IProps = Pick<IExpert, 'comingRequests'>
+type IProps = Pick<IExpert, 'schedule'>
 
 const ExpertCommingSessions: FC<IProps> = ({/* comingRequests,*/}) => {
   return (

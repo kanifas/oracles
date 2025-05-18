@@ -3,7 +3,7 @@
 import { FC } from 'react'
 import { IClient } from '@/shared/types'
 
-type IProps = Pick<IClient, 'lastSessions'>
+type IProps = Pick<IClient, 'sessions'>
 
 const ClientLastSessions: FC<IProps> = ({ /*lastSessions,*/}) => {
   return (

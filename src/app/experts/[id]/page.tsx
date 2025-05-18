@@ -13,7 +13,6 @@ import {
 } from '@/shared/ui';
 import rune2 from '@/shared/assets/images/rune-rune.svg';
 import { ExpertService } from '@/shared/services';
-// import Test from './Test';
 
 const ExpertPage = () => {
   const params = useParams<{id: string}>()
@@ -62,7 +61,7 @@ const ExpertPage = () => {
   return (
     <>
       {/* <Breadcrumbs /> */}
-      
+
       <div className="
         mb-10
         grid
@@ -78,7 +77,6 @@ const ExpertPage = () => {
             rating={5}
             speciality={expert.speciality}
           />
-          {/* <Test /> */}
 
           <div className="flex md:hidden mt-8 gap-5 text-[#858493]">
             <div>
@@ -149,22 +147,22 @@ const ExpertPage = () => {
 
         <aside className="hidden md:block">
           <ExpertCardSchedule style={{marginBottom: 70}} data={[
-            {id:'1', start: '2025-03-15T11:00', end: '2025-03-15T12:00', busy: false, approved: false},
-            {id:'2', start: '2025-03-15T12:00', end: '2025-03-15T13:00', busy: true, approved: true},
-            {id:'3', start: '2025-03-15T14:00', end: '2025-03-15T15:00', busy: true, approved: false},
-            {id:'4', start: '2025-03-15T21:00', end: '2025-03-15T22:00', busy: false, approved: false},
-            {id:'5', start: '2025-03-15T22:00', end: '2025-03-15T23:00', busy: false, approved: false},
+            {id:1, start: '2025-03-15T11:00', end: '2025-03-15T12:00', status: 'FREE', details: null},
+            {id:2, start: '2025-03-15T12:00', end: '2025-03-15T13:00', status: 'BOOKED', details: null},
+            {id:3, start: '2025-03-15T14:00', end: '2025-03-15T15:00', status: 'SUSPENDED', details: null},
+            {id:4, start: '2025-03-15T21:00', end: '2025-03-15T22:00', status: 'FREE', details: null},
+            {id:5, start: '2025-03-15T22:00', end: '2025-03-15T23:00', status: 'FREE', details: null},
 
-            {id:'6', start: '2025-03-16T10:00', end: '2025-03-16T11:00', busy: true, approved: true},
-            {id:'7', start: '2025-03-16T11:00', end: '2025-03-16T12:00', busy: true, approved: true},
-            {id:'8', start: '2025-03-16T12:00', end: '2025-03-16T13:00', busy: false, approved: false},
-            {id:'9', start: '2025-03-16T13:00', end: '2025-03-16T14:00', busy: false, approved: false},
-            {id:'10', start: '2025-03-16T16:00', end: '2025-03-16T17:00', busy: false, approved: false},
-            {id:'11', start: '2025-03-16T17:00', end: '2025-03-16T18:00', busy: false, approved: false},
-            {id:'12', start: '2025-03-16T21:00', end: '2025-03-16T22:00', busy: true, approved: true},
-            {id:'13', start: '2025-03-16T22:00', end: '2025-03-16T23:00', busy: true, approved: true},
+            {id:6, start: '2025-03-16T10:00', end: '2025-03-16T11:00', status: 'BOOKED', details: null},
+            {id:7, start: '2025-03-16T11:00', end: '2025-03-16T12:00', status: 'BOOKED', details: null},
+            {id:8, start: '2025-03-16T12:00', end: '2025-03-16T13:00', status: 'FREE', details: null},
+            {id:9, start: '2025-03-16T13:00', end: '2025-03-16T14:00', status: 'FREE', details: null},
+            {id:10, start: '2025-03-16T16:00', end: '2025-03-16T17:00', status: 'FREE', details: null},
+            {id:11, start: '2025-03-16T17:00', end: '2025-03-16T18:00', status: 'FREE', details: null},
+            {id:12, start: '2025-03-16T21:00', end: '2025-03-16T22:00', status: 'BOOKED', details: null},
+            {id:13, start: '2025-03-16T22:00', end: '2025-03-16T23:00', status: 'BOOKED', details: null},
           ]} />
-          
+
           <ConsultDetails />
         </aside>
       </div>

@@ -1,8 +1,8 @@
-import type { Metadata } from 'next'
-import Script from 'next/script'
-import { Header, Footer } from '@/widgets'
-import { fontConfig } from '@/shared/config'
-import { TanQueryProvider } from '@/shared/providers/TanQueryProvider'
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import { Header, Footer } from '@/widgets';
+import { fontConfig } from '@/shared/config';
+import { TanQueryProvider } from '@/shared/providers/TanQueryProvider';
 
 import './globals.css?v=5'
 

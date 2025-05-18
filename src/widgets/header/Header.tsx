@@ -1,5 +1,7 @@
 'use client'
+
 import clsx from 'clsx'
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation'
 import { useCookies } from 'react-cookie'
 import { FC, useState, /*useEffect*/ } from 'react'
@@ -12,6 +14,11 @@ import { usePathname } from 'next/navigation'
 import { /* Modal, Auth,*/ Button } from '@/shared/ui'
 
 import { /*API,*/ ROLE, ROUTS } from '@/shared/constants'
+
+const VoximplantWidget = dynamic(() =>
+  import('@/widgets/voximplant/VoximplantWidget'),
+  { ssr: false }
+)
 
 const Header: FC = () => {
   const pathname = usePathname()
@@ -79,6 +86,7 @@ const Header: FC = () => {
 
           {isAuthorized && (
             <>
+              <VoximplantWidget />
               <Button
                 compact
                 inline
