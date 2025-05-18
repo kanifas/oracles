@@ -14,15 +14,16 @@ import isSameOrAfter from 'dayjs/plugin/isSameOrAfter'
 import isBetween from 'dayjs/plugin/isBetween'
 import 'dayjs/locale/ru'
 import { scheduleSlider } from '@/shared/utils'
+import BookingModal from './BookingModal'
+
+
 dayjs.extend(isSameOrAfter)
 dayjs.extend(isSameOrBefore)
 dayjs.extend(isBetween)
 
-// import { ROLE } from '@/shared/constants'
-// import { ExpertService } from '@/shared/services'
-
 interface IProps extends HTMLAttributes<HTMLElement> {
   data?: IScheduleRecord[]
+  expertId?: string
 }
 
 // Сортировка записей в столбце
@@ -38,14 +39,20 @@ const sortRecords = (records: IScheduleRecord[]) => {
 
 const ExpertCardSchedule: FC<IProps> = ({
   data = [],
+  expertId = '',
   ...otherProps
 }) => {
   const prevRef = useRef<HTMLDivElement>(null)
   const nextRef = useRef<HTMLDivElement>(null)
   const wrapperRef = useRef<HTMLDivElement>(null)
   const trainRef = useRef<HTMLDivElement>(null)
+
   const [isEditorModalOpan, setIsEditorModalOpen] = useState(false)
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false)
   const [editingRecord, setEditingRecord] = useState<IScheduleRecord | null>(null)
+  const [, setBookingRecordId] = useState<string | number>('');
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState('')
+
   const [hash, ] = useState<Record<string, IScheduleRecord[]>>(() => {
     const initedHash = data.reduce((
       acc: Record<string, IScheduleRecord[]>,
@@ -67,7 +74,6 @@ const ExpertCardSchedule: FC<IProps> = ({
     return initedHash
   })
 
-
   const closeEditorModal = () => {
     setEditingRecord(null)
     setIsEditorModalOpen(false)
@@ -78,9 +84,7 @@ const ExpertCardSchedule: FC<IProps> = ({
     setIsEditorModalOpen(true)
   }, [])
 
-  const bookSlot = async (recordId: string | number | undefined) => {
-    console.log(recordId);
-
+  // const bookSlot = async (recordId: string | number | undefined) => {
     // if (typeof recordId === undefined) {
     //   return
     // }
@@ -99,6 +103,19 @@ const ExpertCardSchedule: FC<IProps> = ({
     //     }
     //   }
     // }
+  // }
+
+  const openBookingModal = (recordId: string | number | undefined) => {
+    if (!recordId || !editingRecord) {
+      return;
+    }
+      
+    setBookingRecordId(recordId);
+    const formattedDate = dayjs(editingRecord.start).locale('ru').format('DD MMM YYYY');
+    const formattedTimeSlot = `${formattedDate}, ${dayjs(editingRecord.start).format('HH:mm')}-${dayjs(editingRecord.end).format('HH:mm')}`;
+    
+    setSelectedTimeSlot(formattedTimeSlot);
+    setIsBookingModalOpen(true);
   }
 
   setTimeout(() => {
@@ -118,7 +135,7 @@ const ExpertCardSchedule: FC<IProps> = ({
       >
         <div>
           <h2 className="text-xl leading-none font-serif mb-4 flex justify-between">
-            Расписание эксперта
+            Расписание эксперта {expertId}
             {Object.keys(hash).length > 2 && (
               <div className="flex gap-3">
                 <div ref={prevRef} className='cursor-pointer'>
@@ -186,13 +203,22 @@ const ExpertCardSchedule: FC<IProps> = ({
               <Button
                 compact
                 outlined
-                onClick={() => bookSlot(editingRecord?.id)}
+                onClick={() => openBookingModal(editingRecord?.id)}
               >
                 Забронировать
               </Button>
             </div>
           )}
         </Modal>
+
+        <BookingModal
+          open={isBookingModalOpen}
+          onClose={() => setIsBookingModalOpen(false)}
+          timeSlot={selectedTimeSlot}
+          expertId={expertId}
+          recordId={editingRecord?.id || ''}
+          price={2400.00}
+        />
       </LocalizationProvider>
     </div>
   )

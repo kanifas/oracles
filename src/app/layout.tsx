@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://oracles.ru'),
   other: {
     "google-site-verification": "3AQn_mUCQ21V2Tn3d-jNxodoWshTnxMSc4XroNbB7Zo"
-  }
+  },
+  robots: "noindex, nofollow",
 };
 
 export default function RootLayout({
