@@ -1,34 +1,12 @@
 'use client'
 
 import VoxImplant from 'voximplant-websdk';
+
 import { useEffect } from 'react';
 
 const sdk = VoxImplant.getInstance();
 
-const widget = document.createElement('div');
-widget.style.cssText = `
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
-  display: none;
-  background: rgba(255,255,255,0.8);
-`;
-widget.innerHTML = `
-  <div id="localvideo" style="border: 1px solid; height: 99%; width: 49%"></div>
-  <div id="remotevideo" style="border: 1px solid; height: 99%; width: 49%"></div>
-`;
-const closeButton = document.createElement('div');
-closeButton.style.cssText = `
-  text-decoration: underline; position: absolute; rigtht: 20px; top: 20px;
-`;
-closeButton.innerText = 'Закрыть';
-closeButton.addEventListener('click', () => {
-  widget.style.display = 'none';
-});
-widget.appendChild(closeButton);
-document.body.appendChild(widget);
+let widget: HTMLDivElement;
 
 const voximplantStartCall = async ({ clientId, expertId }: {clientId: number, expertId: number}) => {
   widget.style.display = 'flex';
@@ -50,10 +28,33 @@ const voximplantStartCall = async ({ clientId, expertId }: {clientId: number, ex
   console.log(call);
 };
 
-
 const VoximplantWidget = () => {
   useEffect(() => {
-    //document.body.appendChild(widget);
+    widget = document.createElement('div');
+    widget.style.cssText = `
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      background: rgba(255,255,255,0.8);
+    `;
+    widget.innerHTML = `
+      <div id="localvideo" style="border: 1px solid; height: 99%; width: 49%"></div>
+      <div id="remotevideo" style="border: 1px solid; height: 99%; width: 49%"></div>
+    `;
+    const closeButton = document.createElement('div');
+    closeButton.style.cssText = `
+      text-decoration: underline; position: absolute; rigtht: 20px; top: 20px;
+    `;
+    closeButton.innerText = 'Закрыть';
+    closeButton.addEventListener('click', () => {
+      widget.style.display = 'none';
+    });
+    widget.appendChild(closeButton);
+    document.body.appendChild(widget);
+
     async function init() {
       try {
         await sdk.init({
