@@ -1,24 +1,25 @@
 'use client'
 
 import clsx from 'clsx'
-import dynamic from 'next/dynamic';
+// import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation'
 import { useCookies } from 'react-cookie'
+import { usePathname } from 'next/navigation'
 import { FC, useState, /*useEffect*/ } from 'react'
 import Image from "next/image"
 import Link from 'next/link'
 import logo from '@/shared/assets/images/logo.svg'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
-import { usePathname } from 'next/navigation'
 
 import { /* Modal, Auth,*/ Button } from '@/shared/ui'
 
 import { /*API,*/ ROLE, ROUTS } from '@/shared/constants'
 
-const VoximplantWidget = dynamic(() =>
-  import('@/widgets/voximplant/VoximplantWidget'),
-  { ssr: false }
-)
+// const VoximplantWidget = dynamic(() =>
+//   import('@/widgets/voximplant/VoximplantWidget'),
+//   { ssr: false }
+// )
+//import VoximplantWidget from '@/widgets/voximplant/VoximplantWidget'
 
 const Header: FC = () => {
   const pathname = usePathname()
@@ -86,7 +87,7 @@ const Header: FC = () => {
 
           {isAuthorized && (
             <>
-              <VoximplantWidget />
+              {/* <VoximplantWidget /> */}
               <Button
                 compact
                 inline

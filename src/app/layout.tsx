@@ -70,6 +70,8 @@ export default function RootLayout({
             <Footer />
           </div>
         </div>
+        <Script strategy="beforeInteractive" src="/scripts/voximplant/voximplant.min.js" />
+        <Script strategy="lazyOnload" src="/scripts/voximplant/widget.js" />
       </body>
     </html>
   );
