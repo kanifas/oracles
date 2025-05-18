@@ -29,22 +29,21 @@ window.voximplantStartCall = async ({ clientId, expertId }) => {
   widget.style.display = 'flex';
   console.log(clientId, expertId);
 
+  const callSettings = {
+    number: '699122891',
+    simulcast: true,
+    video: {
+      sendVideo: true,
+      receiveVideo: true
+    },
+    customData: JSON.stringify({
+      clientId,
+      expertId,
+    })
+  };
 
-  // const callSettings = {
-  //   number: '699122891',
-  //   simulcast: true,
-  //   video: {
-  //     sendVideo: true,
-  //     receiveVideo: true
-  //   },
-  //   customData: JSON.stringify({
-  //     clientId,
-  //     expertId,
-  //   })
-  // };
-
-  // const call = sdk.callConference(callSettings);
-  // console.log(call);
+  const call = sdk.callConference(callSettings);
+  console.log(call);
 };
 
 async function init() {
