@@ -75,7 +75,7 @@ verify:npm:
       EOF
     - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP # explicitly copy .env as it it is in .gitignore
     #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
-    - rsync -rzh --info=progress2 --no-i-r	$SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
+    - sudo rsync -rzh --info=progress2 --no-i-r	$SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
       
 transfer:
   extends:
@@ -122,7 +122,7 @@ build:npm:
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
       cd $SERVICE_BASEPATH_TEMP
-      rsync -arh --delete --size-only --info=progress2 --no-i-r $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
+      sudo rsync -arh --delete --size-only --info=progress2 --no-i-r $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
       sudo systemctl restart $SERVICE_NAME
       sudo systemctl status $SERVICE_NAME
       EOF
