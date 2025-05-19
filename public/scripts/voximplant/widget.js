@@ -43,7 +43,66 @@ window.voximplantStartCall = async ({ clientId, expertId }) => {
   };
 
   const call = sdk.callConference(callSettings);
-  console.log(call);
+  // Запуск/остановка отправки видео на вызов.
+  // удаленный участник получит либо события конечной точки.RemoteMediaAdded,
+  // либо EndpointEvents.Событие RemoteMediaRemoved, соответственно.
+  call.sendVideo(true)
+
+  call.addEventListener(VoxImplant.CallEvents.Connected, () => {
+    console.log('[CALL_EVENT] Conneted');
+  });
+  call.addEventListener(VoxImplant.CallEvents.Disconnected, () => {
+    console.log('[CALL_EVENT] Disconnected');
+  });
+  call.addEventListener(VoxImplant.CallEvents.EndpointAdded, ({ call, endpoint }) => {
+    console.log('[CALL_EVENT] EndpointAdded (id=)' + endpoint.id, call, endpoint);
+
+    endpoint.addEventListener(VoxImplant.EndpointEvents.RemoteMediaAdded, ({ endpoint, mediaRenderer }) => {
+      console.log('[EndpointEvents] RemoteMediaAdded', endpoint);
+      // const mediaRendererKind = mediaRenderer.kind.replace('sharing', 'video');
+      mediaRenderer.render(document.getElementById('remotevideo'));
+      mediaRenderer.element.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.altKey) {
+          if (event.shiftKey) {
+            // Requests the specified video size for the video stream
+            // The stream resolution may be changed to the closest to the specified width and height
+            mediaRenderer.requestVideoSize(1920, 1080);
+          } else {
+            if (
+              mediaRenderer.videoSize &&
+              mediaRenderer.videoSize.width &&
+              mediaRenderer.videoSize.height
+            ) {
+              // request to the server to reduce the size of the received video stream size, which will cause simulcast layer to switch to the closest to the specified values
+              mediaRenderer.requestVideoSize(
+                mediaRenderer.videoSize.width / 2,
+                mediaRenderer.videoSize.height / 2
+              );
+            } else {
+              mediaRenderer.requestVideoSize(1920, 1080);
+            }
+          }
+        } else {
+          if (mediaRenderer.enabled) {
+            // enable/disable video stream reception from remote participants
+            mediaRenderer.disable();
+          } else {
+            mediaRenderer.enable();
+          }
+        }
+      });
+    });
+    endpoint.addEventListener(VoxImplant.EndpointEvents.RemoteMediaRemoved, () => {
+      console.log('[EndpointEvents] RemoteMediaRemoved');
+    });
+    endpoint.addEventListener(VoxImplant.EndpointEvents.Removed, () => {
+      console.log('[EndpointEvents] Removed');
+    });
+  });
+  call.addEventListener(VoxImplant.CallEvents.EndpointRemoved, ({ call, endpoint }) => {
+    // Когда покидает конфу или удален
+    console.log('[CALL_EVENT] EndpointRemoved', call, endpoint);
+  });
 };
 
 async function init() {
@@ -66,6 +125,7 @@ async function init() {
       // await sdk.login("username@app.account.voximplant.com","password");
       await sdk.login("user1@oracles.dmitry.n3.voximplant.com", "&aZDDuF8");
       console.log("VoxImplant sdk logged in!");
+      sdk.setLoggerCallback((...args) => console.log(...args));
     } catch (e) {
       console.log("VoxImplant sdk login failure!", e);
     }
