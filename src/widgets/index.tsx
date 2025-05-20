@@ -28,5 +28,3 @@ export { default as ExpertBalance } from './expert/balance/ExpertBalance'
 export { default as ExpertPaymentHistory } from './expert/paymentHistory/ExpertPaymentHistory'
 export { default as ExpertProfileSchedule } from './expert/schedule/ExpertProfileSchedule'
 export { default as ExpertCardSchedule } from './expert/schedule/ExpertCardSchedule'
-//export { default as VoximplantWidget, startCall as voximplantStartCall } from './voximplant/VoximplantWidget'
-
