@@ -154,7 +154,7 @@ const PageContent = () => {
     }
   }, [router, removeCookie])
 
-  const fetchExpertAvatar = useCallback(async (id: string | undefined) => {
+  const fetchExpertAvatar = useCallback(async (id: number) => {
     if (!id) {
       return
     }
@@ -214,7 +214,7 @@ const PageContent = () => {
     data: expertAvatar,
   } = useQuery({
     queryKey: ['expertAvatar', expertData?.id],
-    queryFn: () => fetchExpertAvatar(expertData?.id),
+    queryFn: expertData ? () => fetchExpertAvatar(expertData.id) : () => '',
     enabled: cookies.role === ROLE.EXPERT && expertData?.hasOwnProperty('id')
   })
 
@@ -324,6 +324,112 @@ const PageContent = () => {
     }
   }
 
+  if (clientData && clientData.id == 1695) {
+    clientData!.sessions = [
+      {
+        id: 845774,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        duration: 123,
+        details: {
+          expertId: 1743,
+          expertName: 'Эксперт 1743',
+          expertSpeciality: 'some',
+          expertRating: 5,
+          expertMessage: 'some'
+        }
+      }
+    ];
+  }
+
+  if (clientData && clientData.id == 1704) {
+    clientData!.sessions = [
+      {
+        id: 3675627,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        duration: 123,
+        details: {
+          expertId: 1708,
+          expertName: 'Эксперт 1708',
+          expertSpeciality: 'some',
+          expertRating: 5,
+          expertMessage: 'some'
+        }
+      }
+    ];
+  }
+
+  if (clientData && clientData.id == 1388) {
+    clientData!.sessions = [
+      {
+        id: 7346723,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        duration: 123,
+        details: {
+          expertId: 1657,
+          expertName: 'Мой Эксперт 1657',
+          expertSpeciality: 'some',
+          expertRating: 5,
+          expertMessage: 'some'
+        }
+      }
+    ];
+  }
+// -------------------------------------------------------------
+  if (expertData && expertData.id == 1743) {
+    expertData!.schedule.push({
+      id: 426733334,
+      start: 'some',
+      end: 'some',
+      status: 'BOOKED',
+      details: {
+        clientId: 1743,
+        clientName: 'Эксперт 1695',
+        clientBirthday: 'some',
+        clientMessage: 'some text',
+        sessionType: 'VIDEO',
+      }
+    })
+  }
+
+  if (expertData && expertData.id == 1708) {
+    expertData!.schedule.push({
+      id: 426733334,
+      start: 'some',
+      end: 'some',
+      status: 'BOOKED',
+      details: {
+        clientId: 1743,
+        clientName: 'Эксперт 1704',
+        clientBirthday: 'some',
+        clientMessage: 'some text',
+        sessionType: 'VIDEO',
+      }
+    })
+  }
+
+  if (expertData && expertData.id == 1657) {
+    expertData!.schedule.push({
+      id: 426733334,
+      start: 'some',
+      end: 'some',
+      status: 'BOOKED',
+      details: {
+        clientId: 1743,
+        clientName: 'Эксперт 1388',
+        clientBirthday: 'some',
+        clientMessage: 'some text',
+        sessionType: 'VIDEO',
+      }
+    })
+  }
+
+
   return (
     <div className="flex flex-col justify-between gap-5 md:flex-row">
       <aside className="md:w-1/3 flex flex-col justify-between">
@@ -371,7 +477,7 @@ const PageContent = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientFutureSessions sessions={clientData.sessions} />
+              <ClientFutureSessions sessions={clientData.sessions} clientId={clientData.id}  />
             )}
             {expertData && (
               <ExpertCommingRequiests schedule={expertData.schedule} />
@@ -428,7 +534,7 @@ const PageContent = () => {
               <ClientLastSessions sessions={clientData.sessions} />
             )}
             {expertData && (
-              <ExpertFutureSessions schedule={expertData.schedule} />
+              <ExpertFutureSessions sessions={expertData.schedule} expertId={expertData.id} />
             )}
           </>
         )}

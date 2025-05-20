@@ -42,7 +42,7 @@ const GetConsultMobile = () => {
 
         <div className="mb-7">
           <ExpertTeaser
-            id="gf98dfg9fd"
+            id={453636}
             avatar={''}
             name="Марина Лунная"
             description=''

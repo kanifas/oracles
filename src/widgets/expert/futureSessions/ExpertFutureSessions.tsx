@@ -2,31 +2,35 @@
 
 import { FC } from 'react'
 import { IExpert } from '@/shared/types';
-// import { voximplantStartCall } from '@/widgets';
-import { Button } from '@/shared/ui';
+import { ExpertFutureSessionCard } from '@/shared/ui';
 
-type IProps = Pick<IExpert, 'schedule'>
+interface IProps {
+  expertId: number
+  sessions: IExpert['schedule']
+}
 
-const ExpertFutureSessions: FC<IProps> = ({ /*futureSessions,*/ }) => {
+const ExpertFutureSessions: FC<IProps> = ({ expertId, sessions }) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
-        Предыдущие сеансы
+        Предстоящие консультации
       </h2>
 
-      <div className="text-[#858493] text-sm leading-4">
-        Здесь вы сможете найти всю историю ваших консультаций и дать собственную оценку работы экспертов.
-      </div>
-
-      <br /><br />
-      <Button inline compact onClick={
-        //() => voximplantStartCall({ clientId: 1388, expertId:1657 })
-        () => {
-          if ('voximplantStartCall' in window && typeof window.voximplantStartCall === 'function') {
-            window.voximplantStartCall({ clientId: 1388, expertId:1657 });
-          }
-        }
-      }>Начать</Button>
+      {
+        sessions.length === 0
+        ? (
+          <div className="text-[#858493] text-sm leading-4">
+            В данный момент у вас нет консультаций.
+          </div>
+        )
+        : (
+          <div className="flex flex-col gap-4">
+            {sessions.map(session => (
+              <ExpertFutureSessionCard key={session.id} expertId={expertId} session={session} />
+            ))}
+          </div>
+        )
+      }
     </div>
   )
 }
