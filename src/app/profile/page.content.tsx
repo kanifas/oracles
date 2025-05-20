@@ -283,6 +283,7 @@ const PageContent = () => {
   }, [])
 
   const saveChanges = async () => {
+    debugger
     let payload;
     if (clientData) {
       payload = clientProfileState
