@@ -325,7 +325,7 @@ const PageContent = () => {
   }
 
   if (clientData && clientData.id == 1695) {
-    clientData!.sessions = [
+    clientData.sessions = [
       {
         id: 845774,
         start: 'some',
@@ -344,7 +344,7 @@ const PageContent = () => {
   }
 
   if (clientData && clientData.id == 1704) {
-    clientData!.sessions = [
+    clientData.sessions = [
       {
         id: 3675627,
         start: 'some',
@@ -363,7 +363,7 @@ const PageContent = () => {
   }
 
   if (clientData && clientData.id == 1388) {
-    clientData!.sessions = [
+    clientData.sessions = [
       {
         id: 7346723,
         start: 'some',
@@ -380,55 +380,6 @@ const PageContent = () => {
       }
     ];
   }
-// -------------------------------------------------------------
-  if (expertData && expertData.id == 1743) {
-    expertData!.schedule.push({
-      id: 426733334,
-      start: 'some',
-      end: 'some',
-      status: 'BOOKED',
-      details: {
-        clientId: 1743,
-        clientName: 'Эксперт 1695',
-        clientBirthday: 'some',
-        clientMessage: 'some text',
-        sessionType: 'VIDEO',
-      }
-    })
-  }
-
-  if (expertData && expertData.id == 1708) {
-    expertData!.schedule.push({
-      id: 426733334,
-      start: 'some',
-      end: 'some',
-      status: 'BOOKED',
-      details: {
-        clientId: 1743,
-        clientName: 'Эксперт 1704',
-        clientBirthday: 'some',
-        clientMessage: 'some text',
-        sessionType: 'VIDEO',
-      }
-    })
-  }
-
-  if (expertData && expertData.id == 1657) {
-    expertData!.schedule.push({
-      id: 426733334,
-      start: 'some',
-      end: 'some',
-      status: 'BOOKED',
-      details: {
-        clientId: 1743,
-        clientName: 'Эксперт 1388',
-        clientBirthday: 'some',
-        clientMessage: 'some text',
-        sessionType: 'VIDEO',
-      }
-    })
-  }
-
 
   return (
     <div className="flex flex-col justify-between gap-5 md:flex-row">
@@ -534,7 +485,7 @@ const PageContent = () => {
               <ClientLastSessions sessions={clientData.sessions} />
             )}
             {expertData && (
-              <ExpertFutureSessions sessions={expertData.schedule} expertId={expertData.id} />
+              <ExpertFutureSessions expertId={expertData.id} />
             )}
           </>
         )}
