@@ -1,36 +1,44 @@
 'use client'
 
 import { FC } from 'react'
-import { IExpert } from '@/shared/types';
+// import { IExpert } from '@/shared/types';
 import { ExpertFutureSessionCard } from '@/shared/ui';
 
 interface IProps {
   expertId: number
-  sessions: IExpert['schedule']
+  // sessions: IExpert['schedule']
 }
 
-const ExpertFutureSessions: FC<IProps> = ({ expertId, sessions }) => {
+const ExpertFutureSessions: FC<IProps> = ({ expertId, /* sessions*/ }) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
         Предстоящие консультации
       </h2>
 
-      {
-        sessions.length === 0
-        ? (
-          <div className="text-[#858493] text-sm leading-4">
-            В данный момент у вас нет консультаций.
-          </div>
-        )
-        : (
-          <div className="flex flex-col gap-4">
-            {sessions.map(session => (
-              <ExpertFutureSessionCard key={session.id} expertId={expertId} session={session} />
-            ))}
-          </div>
-        )
-      }
+      {expertId === 1743 && (
+        <ExpertFutureSessionCard
+          expertId={expertId}
+          clientId={1695}
+          /*session={session}*/
+        />
+      )}
+
+      {expertId === 1708 && (
+        <ExpertFutureSessionCard
+          expertId={expertId}
+          clientId={1704}
+          /*session={session}*/
+        />
+      )}
+
+      {expertId === 1657 && (
+        <ExpertFutureSessionCard
+          expertId={expertId}
+          clientId={1388}
+          /*session={session}*/
+        />
+      )}
     </div>
   )
 }

@@ -1,21 +1,21 @@
 import Image from 'next/image';
 import React, { FC } from 'react';
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
-import { IScheduleRecord } from '@/shared/types';
+// import { IScheduleRecord } from '@/shared/types';
 
 interface IProps {
   expertId: number
-  session: IScheduleRecord
+  clientId: number
 }
 
 const ExpertFutureSessionCard: FC<IProps> = ({
   expertId,
-  session,
+  clientId,
 }) => {
   const startSession = () => {
     if ('voximplantStartCall' in window && typeof window.voximplantStartCall === 'function') {
-      console.log({ clientId: session.details!.clientId, expertId });
-      window.voximplantStartCall({ clientId: session.details!.clientId, expertId });
+      console.log({ clientId, expertId });
+      window.voximplantStartCall({ clientId, expertId });
     }
   }
   return (
@@ -36,7 +36,7 @@ const ExpertFutureSessionCard: FC<IProps> = ({
         </div>
 
         <div>
-          <div className='font-serif text-lg leading-none'>{session.details!.clientName}</div>
+          <div className='font-serif text-lg leading-none'>Клиент {clientId}</div>
           <div className='font-normal text-sm text-[#858493] leading-none'>28 лет</div>
         </div>
       </div>
