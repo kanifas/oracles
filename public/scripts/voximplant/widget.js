@@ -16,7 +16,20 @@ widget.style.cssText = `
 
 // <div id="localvideo"></div>
 widget.innerHTML = `
-  <div id="remotevideo" style="position: absolute; top: 20px; bottom: 70px; width: 100%; left: 0; overflow: hidden; border-radius: 20px;"></div>
+  <div
+    id="remotevideo"
+    style="
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      top: 20px;
+      bottom: 80px;
+      width: 100%;
+      left: 0;
+      overflow: hidden;
+      border-radius: 20px;
+    "
+  />
 `;
 
 const processTextElement = document.createElement('div');
