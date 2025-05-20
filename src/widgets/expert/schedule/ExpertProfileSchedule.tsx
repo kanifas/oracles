@@ -324,7 +324,6 @@ const ExpertProfileSchedule: FC<IProps> = ({
                     outlined
                     compact
                     onClick={() => {
-                      console.log(key);
                       newTimeRangeClick(key)
                     }}
                   >

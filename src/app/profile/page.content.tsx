@@ -561,7 +561,10 @@ const PageContent = () => {
                   email={expertData.email}
                 />
                 <br /><br />
-                <ExpertProfileSchedule data={expertData.schedule} />
+                <ExpertProfileSchedule 
+                  data={expertData.schedule} 
+                  expertId={expertData.id}
+                />
                 <br /><br />
                 <ExpertNotifies
                   defaultValues={expertData.notificationMethods}
