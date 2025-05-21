@@ -40,7 +40,8 @@ export const SwiperCard:FC<IProps> = ({
       md:max-w-[240px]
       md:min-h-[324px]
       justify-between
-    `,
+      h-full
+      `,
       className
     )}>
       <div className="flex justify-center" style={{flexGrow: 2}}>
@@ -51,7 +52,7 @@ export const SwiperCard:FC<IProps> = ({
         />
       </div>
 
-      <div className="">
+      <div className="" style={{alignContent: 'end'}}>
         <span
           style={{color: subtitleColor}}
           className="text-sm leading-[17px]"

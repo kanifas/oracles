@@ -1,3 +1,10 @@
 .slick-list {
   overflow: visible !important
 }
+
+.slick-slide.slick-active.slick-center.slick-current div {
+  height: 615px;
+}
+.slick-slide div {
+  height: 615px;
+}

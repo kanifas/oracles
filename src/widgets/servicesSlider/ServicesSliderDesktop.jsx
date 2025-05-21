@@ -16,9 +16,9 @@ import slide1 from '@/shared/assets/images/slide1.svg'
 import slide2 from '@/shared/assets/images/slide2.svg'
 import slide3 from '@/shared/assets/images/slide3.svg'
 import slide4 from '@/shared/assets/images/slide4.svg'
-import slide2 from '@/shared/assets/images/slide5.svg'
-import slide3 from '@/shared/assets/images/slide6.svg'
-import slide4 from '@/shared/assets/images/slide7.svg'
+import slide5 from '@/shared/assets/images/slide5.svg'
+import slide6 from '@/shared/assets/images/slide6.svg'
+import slide7 from '@/shared/assets/images/slide7.svg'
 
 const data = [
   // {

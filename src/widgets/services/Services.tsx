@@ -13,6 +13,7 @@ import img6 from '@/shared/assets/images/landing-category-blocks.svg'
 import img7 from '@/shared/assets/images/landing-category-notal.svg'
 import img8 from '@/shared/assets/images/landing-category-psyho.svg'
 import iconArrow from '@/shared/assets/images/external-arrow.svg'
+import { link } from 'fs'
 
 interface IProps {
   className?: string
@@ -32,23 +33,44 @@ const Services: FC<IProps> = ({ className = '' }) => {
     setIsButtonProcess(true)
     await new Promise((r) => {setTimeout(r, 500)})
     const list = [
-      '/experts?speciality=452',
-      '/experts?speciality=550',
-      '/experts?speciality=654',
-      '/experts?speciality=677',
-      '/experts?speciality=717',
-      '/experts',
-      '/experts?speciality=452',
-      '/experts',
+      {
+        link: '/experts?speciality=550',
+        name: 'Астрология',
+        // color:
+      },
+      {
+        link: '/experts?speciality=569',
+        name: 'Гадания',
+      },
+      {
+        link: '/experts?speciality=654',
+        name: 'Матрица судьбы',
+      },
+      {
+        link: '/experts?speciality=677',
+        name: 'Нумерология',
+      },
+      {
+        link: '/experts?speciality=710',
+        name: 'Экстрасенс',
+      },
+      {
+        link: '/experts?speciality=717',
+        name: 'Рунология',
+      },
+      {
+        link: '/experts?speciality=452',
+        name: 'Карты',
+      },
     ]
     const index = getRandomInt(0, list.length)
-    router.push(list[index])
+    router.push(list[index].link)
   }
 
   return (
     <div className={className}>
       <h2 className="text-2xl md:text-[28px] font-serif md:mb-[25px] mb-[17px] leading-none md:text-center">
-        Специализация экспертов
+        Категории
       </h2>
 
       <div className="md:grid md:grid-cols-3 md:gap-5">
