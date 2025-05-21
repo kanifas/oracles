@@ -2,9 +2,9 @@
   overflow: visible !important
 }
 
-.slick-slide.slick-active.slick-center.slick-current div {
+.mobile-slider .slick-slide.slick-active.slick-center.slick-current div {
   height: 615px;
 }
-.slick-slide div {
+.mobile-slider .slick-slide div {
   height: 615px;
 }

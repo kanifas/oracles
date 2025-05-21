@@ -17,6 +17,7 @@ interface IProps {
     minWidth: string | number,
     background: string,
   }
+  isMobile: boolean,
 }
 
 export const SwiperCard:FC<IProps> = ({
@@ -28,6 +29,7 @@ export const SwiperCard:FC<IProps> = ({
   titleColor,
   subtitleColor,
   styleProps,
+  isMobile,
 }) => {
   return (
     <div style={{...styleProps}} className={clsx(`
@@ -52,7 +54,7 @@ export const SwiperCard:FC<IProps> = ({
         />
       </div>
 
-      <div className="" style={{alignContent: 'end'}}>
+      <div className="" style={isMobile ? { alignContent: 'end' } : {}}>
         <span
           style={{color: subtitleColor}}
           className="text-sm leading-[17px]"

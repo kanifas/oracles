@@ -160,7 +160,7 @@ const ServicesSlider = ({ className = '' }) => {
   }, [scaling])
 
   const settings = {
-    className: "center",
+    className: "center mobile-slider",
     centerMode: true,
     infinite: true,
     centerPadding: 0,
@@ -251,6 +251,7 @@ const ServicesSlider = ({ className = '' }) => {
                     title={title}
                     subtitle={subtitle}
                     image={image}
+                    isMobile={true}
                   />
                 </div>
               )
