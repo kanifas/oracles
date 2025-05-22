@@ -7,9 +7,9 @@ widget.style.cssText = `
   position: fixed;
   display: none;
   left: 0;
+  right: 0;
   top: 0;
-  width: 100vw;
-  height: 100vh;
+  bottom: 0;
   display: none;
   background: rgba(0,0,0,0.9);
 `;
@@ -42,6 +42,8 @@ processTextElement.style.cssText = `
   margin-left: -180px;
   top: 35%;
   display: none;
+  font-size: 18px;
+  font-weight: bold;
 `;
 
 const hangupButton = document.createElement('div');
@@ -52,7 +54,7 @@ hangupButton.style.cssText = `
   position: absolute;
   z-index: 1000;
   left: 50%;
-  bottom: 20px;
+  bottom: 10px;
   margin-left: -25px;
   background: url('/images/conference/hangup.png') no-repeat center center;
   background-size: 100% 100%;
@@ -62,28 +64,23 @@ widget.appendChild(hangupButton);
 widget.appendChild(processTextElement);
 document.body.appendChild(widget);
 
-const loadVoximplantSdk = async () => {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.onload = resolve
-    script.onerror = reject
-    script.src = '/scripts/voximplant/voximplant.min.js'
-    document.body.appendChild(script);
-  })
-}
+// const loadVoximplantSdk = async () => {
+//   return new Promise((resolve, reject) => {
+//     const script = document.createElement('script');
+//     script.onload = resolve
+//     script.onerror = reject
+//     script.src = '/scripts/voximplant/voximplant.min.js'
+//     document.body.appendChild(script);
+//   })
+// }
 
 window.voximplantStartCall = async ({ clientId, expertId }) => {
-  if (!window.VoxImplant) {
-    console.log('START');
-    await loadVoximplantSdk();
-    sdk = VoxImplant.getInstance();
-    await init();
-    console.log('END');
-  }
-
   widget.style.display = 'block';
   processTextElement.innerText = 'Подготовка';
   processTextElement.style.display = 'block';
+
+  sdk = VoxImplant.getInstance();
+  await init();
 
   const callSettings = {
     number: '699122891',
@@ -100,11 +97,11 @@ window.voximplantStartCall = async ({ clientId, expertId }) => {
 
   processTextElement.innerText = 'Подключение к сеансу';
   const call = sdk.callConference(callSettings);
+
   // Запуск/остановка отправки видео на вызов.
   // удаленный участник получит либо события конечной точки.RemoteMediaAdded,
   // либо EndpointEvents.Событие RemoteMediaRemoved, соответственно.
   // call.sendVideo(true)
-
   call.addEventListener(VoxImplant.CallEvents.Connected, (/*call, headers ???*/) => {
     console.log('[CALL_EVENT] Conneted');
     processTextElement.innerText = 'Пока никого нет. Ожидайте';
@@ -172,11 +169,11 @@ window.voximplantStartCall = async ({ clientId, expertId }) => {
   });
 
   hangupButton.addEventListener('click', () => {
+    call.hangup();
     console.log('HANGUP!!');
     processTextElement.innerText = '';
     processTextElement.style.display = 'none';
-    call.hangup();
-    setTimeout(() => widget.style.display = 'none', 3000);
+    widget.style.display = 'none'
   });
 };
 
@@ -187,12 +184,12 @@ async function init() {
       // localVideoContainerId: "localvideo",
       remoteVideoContainerId: "remotevideo",
     });
-    //console.log("VoxImplant sdk is ready!");
+    console.log("VoxImplant sdk is ready!");
     //sdk.showLocalVideo(true);
 
     try {
       await sdk.connect();
-      // console.log("Connected");
+      console.log("Connected");
     } catch (e) {
       console.log("VoxImplant sdk vonnection failed!", e);
     }
