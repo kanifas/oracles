@@ -16,6 +16,9 @@ import slide1 from '@/shared/assets/images/slide1.svg'
 import slide2 from '@/shared/assets/images/slide2.svg'
 import slide3 from '@/shared/assets/images/slide3.svg'
 import slide4 from '@/shared/assets/images/slide4.svg'
+import slide5 from '@/shared/assets/images/slide5.svg'
+import slide6 from '@/shared/assets/images/slide6.svg'
+import slide7 from '@/shared/assets/images/slide7.svg'
 
 const data = [
   // {
@@ -29,45 +32,75 @@ const data = [
   //   subtitleColor: '#858493',
   // },
   {
-    id: 'dsf8f8',
-    title: 'Матрица судьбы',
+    id: '4dadff',
+    title: 'Астрология',
     subtitle: 'Онлайн-консультация',
-    image: slide2,
-    link: '/experts?speciality=654',
-    background: '#e3d4c8',
-    titleColor: '#1E1D2B',
-    subtitleColor: '#858493',
+    image: slide1,
+    link: '/experts?speciality=550',
+    background: '#493C5C',
+    titleColor: '#FFF',
+    subtitleColor: '#F0E7E1',
   },
   {
-    id: '8dsf8f',
-    title: 'Натальная карта',
+    id: '2darfy',
+    title: 'Гадания',
     subtitle: 'Онлайн-консультация',
-    image: slide3,
-    link: '/experts?speciality=452',
-    background: '#D7BD96',
-    titleColor: '#1E1D2B',
+    image: slide2,
+    link: '/experts?speciality=569',
+    background: '#9CAB93',
+    titleColor: '#FFF',
     subtitleColor: '#FCF9F7',
   },
   {
     id: 'dsf8f8',
     title: 'Матрица судьбы',
     subtitle: 'Онлайн-консультация',
-    image: slide2,
+    image: slide3,
     link: '/experts?speciality=654',
-    background: '#e3d4c8',
+    background: '#DBCEBE',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
   },
   {
-    id: '4dadff',
-    title: 'Астрология',
+    id: 'tyf6f5',
+    title: 'Нумерология',
     subtitle: 'Онлайн-консультация',
     image: slide4,
-    link: '/experts?speciality=550',
-    background: '#856EA4',
-    titleColor: '#FCF9F7',
+    link: '/experts?speciality=677',
+    background: '#DFCDD2',
+    titleColor: '#1E1D2B',
     subtitleColor: '#858493',
-  }
+  },
+  {
+    id: 'ugr6w9',
+    title: 'Экстрасенсы',
+    subtitle: 'Онлайн-консультация',
+    image: slide5,
+    link: '/experts?speciality=710',
+    background: '#E0E1F2',
+    titleColor: '#1E1D2B',
+    subtitleColor: '#858493',
+  },
+  {
+    id: 'wiy6w1',
+    title: 'Рунология',
+    subtitle: 'Онлайн-консультация',
+    image: slide6,
+    link: '/experts?speciality=717',
+    background: '#C8B1A0',
+    titleColor: '#1E1D2B',
+    subtitleColor: '#FFF',
+  },  
+  {
+    id: 'u8iuw1',
+    title: 'Карты',
+    subtitle: 'Онлайн-консультация',
+    image: slide7,
+    link: '/experts?speciality=452',
+    background: '#69606B',
+    titleColor: '#FFF',
+    subtitleColor: '#F0E7E1',
+  },
 ]
 
 function SamplePrevArrow() {
