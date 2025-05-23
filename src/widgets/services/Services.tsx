@@ -1,21 +1,8 @@
 'use client'
 import { FC, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Image from 'next/image'
-import Link from 'next/link'
 import { Button } from '@/shared/ui'
-import img1 from '@/shared/assets/images/landing-category-cards.svg'
-import img2 from '@/shared/assets/images/landing-category-astro.svg'
-import img3 from '@/shared/assets/images/landing-category-matrix.svg'
-import img4 from '@/shared/assets/images/landing-category-numeric.svg'
-import img5 from '@/shared/assets/images/landing-category-runes.svg'
-import img6 from '@/shared/assets/images/landing-category-blocks.svg'
-import img7 from '@/shared/assets/images/landing-category-notal.svg'
-import img8 from '@/shared/assets/images/landing-category-psyho.svg'
-import { link } from 'fs'
 import CategoryCard from './CategoryCard'
-import iconArrow from '@/shared/assets/images/Arrow_categ.svg'
-
 
 interface IProps {
   className?: string
