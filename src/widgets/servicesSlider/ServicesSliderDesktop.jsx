@@ -101,46 +101,6 @@ const data = [
     titleColor: '#FFF',
     subtitleColor: '#F0E7E1',
   },
-  // {
-  //   id: 'dsf8f8',
-  //   title: 'Матрица судьбы',
-  //   subtitle: 'Онлайн-консультация',
-  //   image: slide2,
-  //   link: '/experts?speciality=654',
-  //   background: '#e3d4c8',
-  //   titleColor: '#1E1D2B',
-  //   subtitleColor: '#858493',
-  // },
-  // {
-  //   id: '8dsf8f',
-  //   title: 'Натальная карта',
-  //   subtitle: 'Онлайн-консультация',
-  //   image: slide3,
-  //   link: '/experts?speciality=452',
-  //   background: '#D7BD96',
-  //   titleColor: '#1E1D2B',
-  //   subtitleColor: '#FCF9F7',
-  // },
-  // {
-  //   id: 'dsf8f8',
-  //   title: 'Матрица судьбы',
-  //   subtitle: 'Онлайн-консультация',
-  //   image: slide2,
-  //   link: '/experts?speciality=654',
-  //   background: '#e3d4c8',
-  //   titleColor: '#1E1D2B',
-  //   subtitleColor: '#858493',
-  // },
-  // {
-  //   id: '4dadff',
-  //   title: 'Астрология',
-  //   subtitle: 'Онлайн-консультация',
-  //   image: slide4,
-  //   link: '/experts?speciality=550',
-  //   background: '#856EA4',
-  //   titleColor: '#FCF9F7',
-  //   subtitleColor: '#858493',
-  // }
 ]
 
 function SamplePrevArrow() {
