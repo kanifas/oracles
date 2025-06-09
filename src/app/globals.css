@@ -162,7 +162,7 @@ article {
 
 .seo-article {
   margin: 40px 0;
-  
+
   h2 {
     font-family: var(--angelica-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     font-size: 18px;
@@ -230,3 +230,18 @@ article {
   }
 }
 
+/* Conference widget */
+.conference-widget {
+  position: fixed;
+  z-index: 10000;
+  display: none;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(48,47,50);
+
+  &.conference-widget_opened {
+    display: block;
+  }
+}

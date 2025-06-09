@@ -4,7 +4,9 @@ import { AxiosError } from 'axios'
 import { useCookies } from 'react-cookie'
 import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import toast, { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast'
+import { ConferenceWidget } from '@/widgets'
+
 
 // import Image from 'next/image'
 // import loadingImage from '@/shared/assets/images/loading.svg'
@@ -512,8 +514,8 @@ const PageContent = () => {
                   email={expertData.email}
                 />
                 <br /><br />
-                <ExpertProfileSchedule 
-                  data={expertData.schedule} 
+                <ExpertProfileSchedule
+                  data={expertData.schedule}
                   expertId={expertData.id}
                 />
                 <br /><br />
@@ -526,6 +528,10 @@ const PageContent = () => {
           </>
         )}
       </div>
+      {(cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT) && (
+        <ConferenceWidget />
+      )}
+
       <Toaster/>
     </div>
   )

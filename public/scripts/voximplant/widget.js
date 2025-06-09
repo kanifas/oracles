@@ -10,7 +10,6 @@ widget.style.cssText = `
   right: 0;
   top: 0;
   bottom: 0;
-  display: none;
   background: rgba(0,0,0,0.9);
 `;
 
