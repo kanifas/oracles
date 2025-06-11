@@ -22,6 +22,7 @@
     "dayjs": "^1.11.13",
     "html-react-parser": "^5.2.3",
     "i": "^0.3.7",
+    "masonry-layout": "^4.2.2",
     "next": "^15.2.3",
     "npm": "^11.0.0",
     "preline": "^2.5.1",
