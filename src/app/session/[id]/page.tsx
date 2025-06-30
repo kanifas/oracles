@@ -102,122 +102,119 @@ const Page = () => {
   }
 
   if (client) {
-      if (!client.sessions) {
-        client.sessions = []
-      }
-      if (client.sessions.length === 0) {
-        if (client.id == 1695) {
-          client.sessions.push({
-            id: 845774,
-            start: 'some',
-            end: 'some',
-            status: 'BOOKED',
-            duration: 123,
-            details: {
-              expertId: 1743,
-              expertName: 'Эксперт 1743',
-              expertSpeciality: 'some',
-              expertRating: 5,
-              expertMessage: 'some'
-            }
-          });
-        }
+    if (!client.sessions) {
+      client.sessions = []
+    }
 
-        if (client.id == 1704) {
-          client.sessions.push({
-            id: 3675627,
-            start: 'some',
-            end: 'some',
-            status: 'BOOKED',
-            duration: 123,
-            details: {
-              expertId: 1708,
-              expertName: 'Эксперт 1708',
-              expertSpeciality: 'some',
-              expertRating: 5,
-              expertMessage: 'some'
-            }
-          });
+    if (client.id == 1695 && !client.sessions.find(s => s.id === 845774)) {
+      client.sessions.push({
+        id: 845774,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        duration: 123,
+        details: {
+          expertId: 1743,
+          expertName: 'Эксперт 1743',
+          expertSpeciality: 'some',
+          expertRating: 5,
+          expertMessage: 'some'
         }
+      });
+    }
 
-        if (client.id == 1388) {
-          client.sessions.push({
-            id: 7346723,
-            start: 'some',
-            end: 'some',
-            status: 'BOOKED',
-            duration: 123,
-            details: {
-              expertId: 1657,
-              expertName: 'Мой Эксперт 1657',
-              expertSpeciality: 'some',
-              expertRating: 5,
-              expertMessage: 'some'
-            }
-          });
+    if (client.id == 1704 && !client.sessions.find(s => s.id === 3675627)) {
+      client.sessions.push({
+        id: 3675627,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        duration: 123,
+        details: {
+          expertId: 1708,
+          expertName: 'Эксперт 1708',
+          expertSpeciality: 'some',
+          expertRating: 5,
+          expertMessage: 'some'
         }
-      }
-      }
+      });
+    }
 
-    if (expert) {
-      if (!expert.schedule) {
-        expert.schedule = []
-      }
-      if (expert.schedule.length === 0) {
-        if (expert.id == 1743) {
-          expert.schedule.push({
-            id: 845774,
-            start: 'some',
-            end: 'some',
-            status: 'BOOKED',
-            details: {
-              clientId: 1695,
-              clientName: 'Клиент 1695',
-              clientBirthday: 'some',
-              clientMessage: 'some',
-              sessionType: 'VIDEO'
-            }
-          });
+    if (client.id == 1388  && !client.sessions.find(s => s.id === 7346723)) {
+      client.sessions.push({
+        id: 7346723,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        duration: 123,
+        details: {
+          expertId: 1657,
+          expertName: 'Мой Эксперт 1657',
+          expertSpeciality: 'some',
+          expertRating: 5,
+          expertMessage: 'some'
         }
+      });
+    }
+  }
 
-        if (expert.id == 1708) {
-          expert.schedule.push({
-            id: 3675627,
-            start: 'some',
-            end: 'some',
-            status: 'BOOKED',
-            details: {
-              clientId: 1704,
-              clientName: 'Эксперт 1704',
-              clientBirthday: 'some',
-              clientMessage: 'some',
-              sessionType: 'VIDEO'
-            }
-          });
-        }
+  if (expert) {
+    if (!expert.schedule) {
+      expert.schedule = []
+    }
 
-        if (expert.id == 1388) {
-          expert.schedule.push({
-            id: 7346723,
-            start: 'some',
-            end: 'some',
-            status: 'BOOKED',
-            details: {
-              clientId: 1657,
-              clientName: 'Мой клиент 1657',
-              clientBirthday: 'some',
-              clientMessage: 'some',
-              sessionType: 'VIDEO'
-            }
-          });
+    if (expert.id == 1743 && !expert.schedule.find(s => s.id === 845774)) {
+      expert.schedule.push({
+        id: 845774,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        details: {
+          clientId: 1695,
+          clientName: 'Клиент 1695',
+          clientBirthday: 'some',
+          clientMessage: 'some',
+          sessionType: 'VIDEO'
         }
-      }
+      });
+    }
+
+    if (expert.id == 1708 && !expert.schedule.find(s => s.id === 3675627)) {
+      expert.schedule.push({
+        id: 3675627,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        details: {
+          clientId: 1704,
+          clientName: 'Эксперт 1704',
+          clientBirthday: 'some',
+          clientMessage: 'some',
+          sessionType: 'VIDEO'
+        }
+      });
+    }
+
+    if (expert.id == 1657 && !expert.schedule.find(s => s.id === 7346723)) {
+      expert.schedule.push({
+        id: 7346723,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        details: {
+          clientId: 1388,
+          clientName: 'Мой клиент 1388',
+          clientBirthday: 'some',
+          clientMessage: 'some',
+          sessionType: 'VIDEO'
+        }
+      });
+    }
   }
 
   let remoteUsername;
 
   if (client) {
-    console.log('+++++', client.sessions);
     const session = client.sessions.find(s => s.id === Number(params.id));
 
     if (session) {

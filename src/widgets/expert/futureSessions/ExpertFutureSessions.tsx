@@ -18,24 +18,6 @@ const ExpertFutureSessions: FC<IProps> = ({ schedule }) => {
       {schedule.map(scheduleRecord => (
         <ExpertFutureSessionCard key={scheduleRecord.id} scheduleRecord={scheduleRecord} />
       ))}
-
-      {/* {expertId === 1743 && (
-        <ExpertFutureSessionCard scheduleRecord={} />
-      )}
-
-      {expertId === 1708 && (
-        <ExpertFutureSessionCard
-          expertId={expertId}
-          clientId={1704}
-         />
-      )}
-
-      {expertId === 1657 && (
-        <ExpertFutureSessionCard
-          expertId={expertId}
-          clientId={1388}
-        />
-      )} */}
     </div>
   )
 }
