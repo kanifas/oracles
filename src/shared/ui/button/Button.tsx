@@ -1,8 +1,7 @@
 'use client'
 
-import { HTMLAttributes } from 'react'
 import clsx from 'clsx'
-import { FC, ReactNode, CSSProperties } from 'react'
+import { FC, ReactNode, CSSProperties, HTMLAttributes } from 'react'
 import Link from 'next/link'
 
 interface IProps extends HTMLAttributes<HTMLElement> {

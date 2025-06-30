@@ -44,7 +44,6 @@ export interface IClient {
   email: string | null
   sex: TSex | null
   birthday: string | null
-  avatar: string | null
   commentAnonymously: boolean
   balance: number
   rememberCard: boolean

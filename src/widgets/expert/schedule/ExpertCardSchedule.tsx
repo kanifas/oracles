@@ -109,11 +109,11 @@ const ExpertCardSchedule: FC<IProps> = ({
     if (!recordId || !editingRecord) {
       return;
     }
-      
+
     setBookingRecordId(recordId);
     const formattedDate = dayjs(editingRecord.start).locale('ru').format('DD MMM YYYY');
     const formattedTimeSlot = `${formattedDate}, ${dayjs(editingRecord.start).format('HH:mm')}-${dayjs(editingRecord.end).format('HH:mm')}`;
-    
+
     setSelectedTimeSlot(formattedTimeSlot);
     setIsBookingModalOpen(true);
   }

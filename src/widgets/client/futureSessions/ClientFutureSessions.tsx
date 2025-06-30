@@ -5,11 +5,10 @@ import { IClient } from '@/shared/types';
 import { ClientFutureSessionCard } from '@/shared/ui';
 
 interface IProps {
-  clientId: number
   sessions: IClient['sessions']
 }
 
-const ClientFutureSessions: FC<IProps> = ({ clientId, sessions }) => {
+const ClientFutureSessions: FC<IProps> = ({ sessions }) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -26,7 +25,7 @@ const ClientFutureSessions: FC<IProps> = ({ clientId, sessions }) => {
         : (
           <div className="flex flex-col gap-4">
             {sessions.map(session => (
-              <ClientFutureSessionCard key={session.id} clientId={clientId} session={session} />
+              <ClientFutureSessionCard key={session.id} session={session} />
             ))}
           </div>
         )
