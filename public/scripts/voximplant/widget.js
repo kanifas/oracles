@@ -160,11 +160,12 @@ window.voximplantStartCall = async ({ clientId, expertId }) => {
       console.log('[ENDPOINT_EVENT] Removed');
     });
   });
+
   call.addEventListener(VoxImplant.CallEvents.EndpointRemoved, ({ call, endpoint }) => {
     // Когда покидает конфу или удален
     processTextElement.innerText = 'Собеседник отключился. Возможно вернется';
     processTextElement.style.display = 'block';
-    console.log('[ENDPOINT_EVENT] EndpointRemoved', call, endpoint);
+    console.log('[CallEvents ENDPOINT_EVENT] EndpointRemoved', call, endpoint);
   });
 
   hangupButton.addEventListener('click', () => {

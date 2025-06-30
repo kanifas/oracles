@@ -5,8 +5,6 @@ import { useCookies } from 'react-cookie'
 import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import toast, { Toaster } from 'react-hot-toast'
-import { ConferenceWidget } from '@/widgets'
-
 
 // import Image from 'next/image'
 // import loadingImage from '@/shared/assets/images/loading.svg'
@@ -114,7 +112,6 @@ const PageContent = () => {
       const { data, status, statusText } = await ClientService.getAvatar()
       if (status === 200) {
         const url = URL.createObjectURL(data)
-
         // let img = new Image()
         // img.onload = () => {
         //   URL.revokeObjectURL(url)
@@ -122,20 +119,12 @@ const PageContent = () => {
         // }
         // img.src = url
         return url;
-        return data
       }
-      // if (response.status === 404) throw new Error('404, Not found');
-      // if (response.status === 500) throw new Error('500, internal server error');
       throw new Error(`${status}: ${statusText}`)
     } catch (error) {
-      const e = error as AxiosError
-      if (e.status === 401 || e.status === 403) {
-        removeCookie('role')
-        router.replace('/login')
-      }
-      return Promise.reject(e)
+      return Promise.reject(error)
     }
-  }, [router, removeCookie])
+  }, [])
 
   const fetchExpert = useCallback(async (): Promise<IExpert> => {
     try {
@@ -326,62 +315,116 @@ const PageContent = () => {
     }
   }
 
-  if (clientData && clientData.id == 1695) {
-    clientData.sessions = [
-      {
-        id: 845774,
-        start: 'some',
-        end: 'some',
-        status: 'BOOKED',
-        duration: 123,
-        details: {
-          expertId: 1743,
-          expertName: 'Эксперт 1743',
-          expertSpeciality: 'some',
-          expertRating: 5,
-          expertMessage: 'some'
-        }
+  useEffect(() => {
+    if (clientData) {
+      if (!clientData.sessions) {
+        clientData.sessions = []
       }
-    ];
-  }
+      if (clientData.id == 1695) {
+        clientData.sessions.push({
+          id: 845774,
+          start: 'some',
+          end: 'some',
+          status: 'BOOKED',
+          duration: 123,
+          details: {
+            expertId: 1743,
+            expertName: 'Эксперт 1743',
+            expertSpeciality: 'some',
+            expertRating: 5,
+            expertMessage: 'some'
+          }
+        });
+      }
 
-  if (clientData && clientData.id == 1704) {
-    clientData.sessions = [
-      {
-        id: 3675627,
-        start: 'some',
-        end: 'some',
-        status: 'BOOKED',
-        duration: 123,
-        details: {
-          expertId: 1708,
-          expertName: 'Эксперт 1708',
-          expertSpeciality: 'some',
-          expertRating: 5,
-          expertMessage: 'some'
-        }
+      if (clientData.id == 1704) {
+        clientData.sessions.push({
+          id: 3675627,
+          start: 'some',
+          end: 'some',
+          status: 'BOOKED',
+          duration: 123,
+          details: {
+            expertId: 1708,
+            expertName: 'Эксперт 1708',
+            expertSpeciality: 'some',
+            expertRating: 5,
+            expertMessage: 'some'
+          }
+        });
       }
-    ];
-  }
 
-  if (clientData && clientData.id == 1388) {
-    clientData.sessions = [
-      {
-        id: 7346723,
-        start: 'some',
-        end: 'some',
-        status: 'BOOKED',
-        duration: 123,
-        details: {
-          expertId: 1657,
-          expertName: 'Мой Эксперт 1657',
-          expertSpeciality: 'some',
-          expertRating: 5,
-          expertMessage: 'some'
-        }
+      if (clientData.id == 1388) {
+        clientData.sessions.push({
+          id: 7346723,
+          start: 'some',
+          end: 'some',
+          status: 'BOOKED',
+          duration: 123,
+          details: {
+            expertId: 1657,
+            expertName: 'Мой Эксперт 1657',
+            expertSpeciality: 'some',
+            expertRating: 5,
+            expertMessage: 'some'
+          }
+        });
       }
-    ];
-  }
+    }
+
+    if (expertData) {
+      if (!expertData.schedule) {
+        expertData.schedule = []
+      }
+      if (expertData.id == 1743) {
+        expertData.schedule.push({
+          id: 845774,
+          start: 'some',
+          end: 'some',
+          status: 'BOOKED',
+          details: {
+            clientId: 1695,
+            clientName: 'Клиент 1695',
+            clientBirthday: 'some',
+            clientMessage: 'some',
+            sessionType: 'VIDEO'
+          }
+        });
+      }
+
+      if (expertData.id == 1708) {
+        expertData.schedule.push({
+          id: 3675627,
+          start: 'some',
+          end: 'some',
+          status: 'BOOKED',
+          details: {
+            clientId: 1704,
+            clientName: 'Эксперт 1704',
+            clientBirthday: 'some',
+            clientMessage: 'some',
+            sessionType: 'VIDEO'
+          }
+        });
+      }
+
+      if (expertData.id == 1388) {
+        expertData.schedule.push({
+          id: 7346723,
+          start: 'some',
+          end: 'some',
+          status: 'BOOKED',
+          details: {
+            clientId: 1657,
+            clientName: 'Мой клиент 1657',
+            clientBirthday: 'some',
+            clientMessage: 'some',
+            sessionType: 'VIDEO'
+          }
+        });
+      }
+    }
+  }, [clientData, expertData])
 
   return (
     <div className="flex flex-col justify-between gap-5 md:flex-row">
@@ -430,7 +473,7 @@ const PageContent = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientFutureSessions sessions={clientData.sessions} clientId={clientData.id}  />
+              <ClientFutureSessions sessions={clientData.sessions} />
             )}
             {expertData && (
               <ExpertCommingRequiests schedule={expertData.schedule} />
@@ -487,7 +530,7 @@ const PageContent = () => {
               <ClientLastSessions sessions={clientData.sessions} />
             )}
             {expertData && (
-              <ExpertFutureSessions expertId={expertData.id} />
+              <ExpertFutureSessions schedule={expertData.schedule} />
             )}
           </>
         )}
@@ -528,9 +571,6 @@ const PageContent = () => {
           </>
         )}
       </div>
-      {(cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT) && (
-        <ConferenceWidget />
-      )}
 
       <Toaster/>
     </div>

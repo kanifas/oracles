@@ -13,7 +13,7 @@ import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.
 import { IClient } from '@/shared/types'
 
 interface IProps extends Pick<IClient, 'name' | 'birthday' | 'sex' | 'commentAnonymously'> {
-  avatar?: File
+  avatar?: string | undefined
   onAvatarChange?: (f: File) => void
   onNameChange: (v: IClient['name']) => void
   onBirthdayChange: (v: IClient['birthday']) => void

@@ -1,23 +1,14 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import React, { FC } from 'react';
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
-// import { IScheduleRecord } from '@/shared/types';
+import { IScheduleRecord } from '@/shared/types';
 
 interface IProps {
-  expertId: number
-  clientId: number
+  scheduleRecord: IScheduleRecord
 }
 
-const ExpertFutureSessionCard: FC<IProps> = ({
-  expertId,
-  clientId,
-}) => {
-  const startSession = () => {
-    if ('voximplantStartCall' in window && typeof window.voximplantStartCall === 'function') {
-      console.log({ clientId, expertId });
-      window.voximplantStartCall({ clientId, expertId });
-    }
-  }
+const ExpertFutureSessionCard: FC<IProps> = ({ scheduleRecord }) => {
   return (
     <div className="bg-[#fff] rounded-[10px] p-4 border border-solid border-[#1E1D2B]">
       <div className='flex justify-between items-center'>
@@ -36,7 +27,7 @@ const ExpertFutureSessionCard: FC<IProps> = ({
         </div>
 
         <div>
-          <div className='font-serif text-lg leading-none'>Клиент {clientId}</div>
+          <div className='font-serif text-lg leading-none'>Клиент {scheduleRecord.details?.clientName}</div>
           <div className='font-normal text-sm text-[#858493] leading-none'>28 лет</div>
         </div>
       </div>
@@ -46,16 +37,13 @@ const ExpertFutureSessionCard: FC<IProps> = ({
       </div>
 
       <div className='flex gap-4 justify-between items-center mt-4'>
-        <div
-          className="bg-[#1E1D2B] text-[#fff] font-semibold px-8 py-2 rounded-[20px]"
-        >
+        <div className="bg-[#1E1D2B] text-[#fff] font-semibold px-8 py-2 rounded-[20px]">
           Отменить
         </div>
-        <div
-          className='bg-[#6D5390] text-[#fff] font-semibold px-8 py-2 rounded-[20px] cursor-pointer'
-          onClick={startSession}
-        >
-          Начать
+        <div className='bg-[#6D5390] text-[#fff] font-semibold px-8 py-2 rounded-[20px] cursor-pointer'>
+          <Link href={`/session/${scheduleRecord.id}`}>
+            Начать
+          </Link>
         </div>
       </div>
 
