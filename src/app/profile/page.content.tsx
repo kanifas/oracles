@@ -320,7 +320,8 @@ const PageContent = () => {
       if (!clientData.sessions) {
         clientData.sessions = []
       }
-      if (clientData.id == 1695) {
+
+      if (clientData.id == 1695 && !clientData.sessions.find(s => s.id === 845774)) {
         clientData.sessions.push({
           id: 845774,
           start: 'some',
@@ -337,7 +338,7 @@ const PageContent = () => {
         });
       }
 
-      if (clientData.id == 1704) {
+      if (clientData.id == 1704 && !clientData.sessions.find(s => s.id === 3675627)) {
         clientData.sessions.push({
           id: 3675627,
           start: 'some',
@@ -354,7 +355,7 @@ const PageContent = () => {
         });
       }
 
-      if (clientData.id == 1388) {
+      if (clientData.id == 1388  && !clientData.sessions.find(s => s.id === 7346723)) {
         clientData.sessions.push({
           id: 7346723,
           start: 'some',
@@ -376,7 +377,8 @@ const PageContent = () => {
       if (!expertData.schedule) {
         expertData.schedule = []
       }
-      if (expertData.id == 1743) {
+
+      if (expertData.id == 1743 && !expertData.schedule.find(s => s.id === 845774)) {
         expertData.schedule.push({
           id: 845774,
           start: 'some',
@@ -392,7 +394,7 @@ const PageContent = () => {
         });
       }
 
-      if (expertData.id == 1708) {
+      if (expertData.id == 1708 && !expertData.schedule.find(s => s.id === 3675627)) {
         expertData.schedule.push({
           id: 3675627,
           start: 'some',
@@ -408,15 +410,15 @@ const PageContent = () => {
         });
       }
 
-      if (expertData.id == 1388) {
+      if (expertData.id == 1657 && !expertData.schedule.find(s => s.id === 7346723)) {
         expertData.schedule.push({
           id: 7346723,
           start: 'some',
           end: 'some',
           status: 'BOOKED',
           details: {
-            clientId: 1657,
-            clientName: 'Мой клиент 1657',
+            clientId: 1388,
+            clientName: 'Мой клиент 1388',
             clientBirthday: 'some',
             clientMessage: 'some',
             sessionType: 'VIDEO'
