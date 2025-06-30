@@ -162,7 +162,7 @@ article {
 
 .seo-article {
   margin: 40px 0;
-  
+
   h2 {
     font-family: var(--angelica-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     font-size: 18px;
@@ -236,3 +236,48 @@ article {
   }
 }
 
+.session-video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: rgb(48 47 50);
+  border-radius: 10px;
+  overflow: hidden;
+
+  #remotevideo, #localvideo, #preparevideo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &.stage-dialog {
+    #localvideo {
+      width: 160px;
+      height: 160px;
+      top: 30px;
+      right: 30px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+  }
+
+  &.stage-preparing {
+    #remotevideo, #localvideo {
+      display: none;
+    }
+  }
+
+  .session-video-preparing-close-button {
+    position: absolute;
+    z-index: 50px;
+    top: 27px;
+    right: 26px;
+  }
+}

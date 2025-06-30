@@ -10,7 +10,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ExpertService } from '@/shared/services'
 
 interface IProps {
-  id: string
+  id: number
   name: string
   avatar?: string | null
   speciality: ISpeciality
@@ -102,11 +102,11 @@ const ExpertTeaser: FC<IProps> = ({
             {speciality?.name || '-'}
           </h4>
         </div>
-        
+
         <div className="leading-[18px] text-[15px]" >
           {description?.slice(0, 150) + '...'}
         </div>
-        
+
         <div className="mt-auto">
           <Button
             secondary

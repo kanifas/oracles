@@ -37,14 +37,13 @@ export type TClientProfileAction =
   | {key: 'notificationMethods', value: IClient['notificationMethods']}
   | {key: 'commentAnonymously', value: IClient['commentAnonymously']}
 export interface IClient {
-  id: string
+  id: number
   phone: string
   photo: string | null
   name: string | null
   email: string | null
   sex: TSex | null
   birthday: string | null
-  avatar: string | null
   commentAnonymously: boolean
   balance: number
   rememberCard: boolean
@@ -75,7 +74,7 @@ export type TExpertProfileState = Pick<IExpert, 'notificationMethods'>
 export type TExpertProfileAction =
   {key: 'notificationMethods', value: IExpert['notificationMethods']}
 export interface IExpert {
-  id: string
+  id: number
   phone: string
   name: string
   speciality: ISpeciality
