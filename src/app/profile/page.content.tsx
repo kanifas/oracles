@@ -363,8 +363,8 @@ const PageContent = () => {
           status: 'BOOKED',
           duration: 123,
           details: {
-            expertId: 1657,
-            expertName: 'Мой Эксперт 1657',
+            expertId: 1926,
+            expertName: 'Мой Эксперт 1926',
             expertSpeciality: 'some',
             expertRating: 5,
             expertMessage: 'some'
@@ -410,7 +410,7 @@ const PageContent = () => {
         });
       }
 
-      if (expertData.id == 1657 && !expertData.schedule.find(s => s.id === 7346723)) {
+      if (expertData.id == 1926 && !expertData.schedule.find(s => s.id === 7346723)) {
         expertData.schedule.push({
           id: 7346723,
           start: 'some',
