@@ -102,6 +102,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
   const onCallEndpointAdded = useCallback(({ call, endpoint }) => {
     console.log('[CALL_EVENT] EndpointAdded (id=)', endpoint, call);
 
+    /*
     endpoint.addEventListener(window.VoxImplant.EndpointEvents.RemoteMediaAdded, ({ endpoint, mediaRenderer }) => {
       console.log('[ENDPOINT_EVENT] RemoteMediaAdded', endpoint);
       // const mediaRendererKind = mediaRenderer.kind.replace('sharing', 'video');
@@ -138,19 +139,16 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
       //   }
       // });
     });
+    */
     endpoint.addEventListener(window.VoxImplant.EndpointEvents.RemoteMediaRemoved, () => {
       // setComment('Собеседник отключился. Возможно вернется');
       console.log('[ENDPOINT_EVENT] RemoteMediaRemoved');
-    });
-    endpoint.addEventListener(window.VoxImplant.EndpointEvents.Removed, () => {
-      // setComment('Собеседник отключился. Возможно вернется');
-      console.log('[ENDPOINT_EVENT] Removed');
     });
   }, []);
 
   const onCallEndpointRemoved = ({ call, endpoint }: { call: unknown, endpoint: unknown }) => {
     setComment('Собеседник отключился. Возможно вернется');
-    console.log('[ENDPOINT_EVENT] EndpointRemoved', call, endpoint);
+    console.log('[CALL_EVENT] EndpointRemoved', call, endpoint);
   };
 
   useEffect(() => {
