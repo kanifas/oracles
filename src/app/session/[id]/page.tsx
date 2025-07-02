@@ -195,7 +195,7 @@ const Page = () => {
       });
     }
 
-    if (expert.id == 1657 && !expert.schedule.find(s => s.id === 7346723)) {
+    if (expert.id == 1926 && !expert.schedule.find(s => s.id === 7346723)) {
       expert.schedule.push({
         id: 7346723,
         start: 'some',
