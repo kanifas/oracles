@@ -1,35 +1,26 @@
 'use client'
 
-import clsx from 'clsx'
-// import dynamic from 'next/dynamic';
-import { useRouter } from 'next/navigation'
-import { useCookies } from 'react-cookie'
-import { usePathname } from 'next/navigation'
-import { FC, useState, /*useEffect*/ } from 'react'
-import Image from "next/image"
-import Link from 'next/link'
-import logo from '@/shared/assets/images/logo.svg'
-import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
+import clsx from 'clsx';
+import { useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { FC, useState, /*useEffect*/ } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import logo from '@/shared/assets/images/logo.svg';
+import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg';
+import { hasRole } from '@/shared/utils';
 
-import { /* Modal, Auth,*/ Button } from '@/shared/ui'
+import { /* Modal, Auth,*/ Button } from '@/shared/ui';
 
-import { /*API,*/ ROLE, ROUTS } from '@/shared/constants'
+import { ROUTS } from '@/shared/constants';
 
-// const VoximplantWidget = dynamic(() =>
-//   import('@/widgets/voximplant/VoximplantWidget'),
-//   { ssr: false }
-// )
-//import VoximplantWidget from '@/widgets/voximplant/VoximplantWidget'
 
 const Header: FC = () => {
-  const pathname = usePathname()
-  const router = useRouter()
-  const [cookies, /*setCookie, removeCookie*/] = useCookies(['role'])
+  const pathname = usePathname();
+  const router = useRouter();
   // const [isModalOpen, setIsModalOpen] = useState(false)
-  const [avatar, /*setAvatar*/] = useState(defaultAvatar)
+  const [avatar, /*setAvatar*/] = useState(defaultAvatar);
 
-
-  const isAuthorized = cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT
 
   return (
     <>
@@ -73,7 +64,7 @@ const Header: FC = () => {
         </nav>
 
         <div className="flex gap-4">
-          {!isAuthorized && (
+          {!hasRole() && (
             <Button
               compact
               inline
@@ -85,7 +76,7 @@ const Header: FC = () => {
             </Button>
           )}
 
-          {isAuthorized && (
+          {hasRole() && (
             <>
               {/* <VoximplantWidget /> */}
               <Button

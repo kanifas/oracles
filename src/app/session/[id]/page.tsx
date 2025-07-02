@@ -1,19 +1,18 @@
 "use client"
 
 import { useParams } from 'next/navigation';
-import { useCookies } from 'react-cookie';
 import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query'
 import { Conference } from '@/widgets';
-import { ROLE } from '@/shared/constants';
 import { ClientService, ExpertService } from '@/shared/services';
 import { IClient, IExpert } from '@/shared/types';
 import { Icon } from '@/shared/ui';
-import { useEffect } from 'react';
+import { getRole, isClient, isExpert } from '@/shared/utils'
 
 const fetchClient = async (): Promise<IClient> => {
   try {
-    const { data, status, statusText } = await ClientService.getClient()
+    const { data, status, statusText } = await ClientService.getClient();
     if (status === 200) {
       return data
     }
@@ -25,7 +24,7 @@ const fetchClient = async (): Promise<IClient> => {
 
 const fetchExpert = async (): Promise<IExpert> => {
   try {
-    const { data, status, statusText } = await ExpertService.getExpert()
+    const { data, status, statusText } = await ExpertService.getExpert();
     if (status === 200) {
       return data
     }
@@ -55,29 +54,26 @@ const fetchExpert = async (): Promise<IExpert> => {
 
 const Page = () => {
   const params = useParams<{id: string}>();
-  const [cookies] = useCookies(['role']);
   const router = useRouter();
 
-  const isClient = cookies.role === ROLE.CLIENT;
-  const isExpert = cookies.role === ROLE.EXPERT;
 
   const {data: client } = useQuery({
     queryKey: ['clientData'],
     queryFn: fetchClient,
-    enabled: isClient
+    enabled: isClient()
   });
 
   const {data: expert } = useQuery({
     queryKey: ['expertData'],
     queryFn: fetchExpert,
-    enabled: isExpert
+    enabled: isExpert()
   });
 
   useEffect(() => {
-    if (!isClient && !isExpert) {
+    if (!isClient() && !isExpert()) {
       router.back()
     }
-  }, [isClient, isExpert, router]);
+  }, [router]);
 
 
   if (!params.id) {
@@ -85,7 +81,7 @@ const Page = () => {
   }
 
   // Пока данные не получены
-  if ((isClient && !client) || (isExpert && !expert)) {
+  if ((isClient() && !client) || (isExpert() && !expert)) {
     return (
       <div className="md:pb-[176px]">
         <h1 className="text-[15px] leading-none font-sans mb-2 text-[#858493]">
@@ -240,7 +236,7 @@ const Page = () => {
   return (
     <Conference
       id={params.id}
-      role={cookies.role}
+      role={getRole()}
       client={client}
       expert={expert}
       remoteUsername={remoteUsername}

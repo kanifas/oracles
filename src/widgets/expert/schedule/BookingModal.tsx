@@ -2,12 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import { useCallback } from 'react';
-import { useCookies } from 'react-cookie';
 import { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-
-import { ROLE } from '@/shared/constants';
+import { isClient } from '@/shared/utils';
 
 import {
   Dialog,
@@ -46,7 +44,6 @@ const BookingModal = ({
   price = 2400.00
 }: BookingModalProps) => {
     const router = useRouter();
-    const [cookies] = useCookies(['role']);
 
     const fetchClient = useCallback(async () => {
       try {
@@ -67,7 +64,7 @@ const BookingModal = ({
     const { data: clientData } = useQuery({
         queryKey: ['clientData'],
         queryFn: fetchClient,
-        enabled: cookies.role === ROLE.CLIENT
+        enabled: isClient()
     });
     const theme = useTheme();
     const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));

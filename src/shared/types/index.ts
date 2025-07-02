@@ -1,9 +1,10 @@
-export interface IFeedback {
+export interface IFeedBack {
   id: string
   date: string
   clientId: string
-  estimate: number
+  rating: number
   text: string | null
+  published: boolean
 }
 
 export interface ISpeciality {
@@ -93,7 +94,7 @@ export interface IExpert {
     date: string
     amount: number
   }>
-  feedbacks: IFeedback[]
+  feedBacks: IFeedBack[]
 }
 
 export interface IScheduleRecord {
