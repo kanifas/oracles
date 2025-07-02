@@ -5,7 +5,8 @@ import {
   useEffect,
   useRef,
   useState,
-  memo/*, KeyboardEvent*/
+  memo,
+  // KeyboardEvent
 } from 'react'
 
 import clsx from 'clsx'
@@ -58,6 +59,17 @@ const SmsCode:FC<IProps> = ({
             key={index}
             className={inputClassName}
             maxLength={1}
+            size={1}
+            // type='number'
+            // className={`
+            //   [-moz-appearance:_textfield]
+            //   [&::-webkit-inner-spin-button]:m-0
+            //   [&::-webkit-inner-spin-button]:appearance-none
+            //   [&::-webkit-outer-spin-button]:m-0
+            //   [&::-webkit-outer-spin-button]:appearance-none
+            //   ${inputClassName}
+            // `}
+
             // onKeyDown={(event: KeyboardEvent) => {
             //   if (!/^\d$/.test(event.key) && event.code.startsWith('Digit')) {
             //     event.preventDefault()
@@ -82,6 +94,42 @@ const SmsCode:FC<IProps> = ({
                     inputs[index+1].focus()
                   }
                 }
+              }
+            }}
+
+            onKeyDown={(event) => {
+              console.log(event);
+              if (event.key !== 'Backspace' && event.key !== 'Delete' && event.key !== 'Tab' && !event.code.startsWith('Digit')) {
+                event.nativeEvent.preventDefault();
+              }
+
+              if (event.key === 'Backspace' || event.key === 'Delete') {
+                if (index === 0) {
+                  return
+                }
+                const inputs = containerRef.current?.querySelectorAll('input')
+                if (inputs && inputs[index].value.trim() === '') {
+                  inputs[index - 1].value = '';
+                  inputs[index - 1].focus();
+                  setNums(nums => {
+                    nums[index - 1] = ''
+                    return [...nums]
+                  })
+                }
+              }
+            }}
+
+            onMouseUp={() => {
+              const inputs = containerRef.current?.querySelectorAll('input')
+              if (inputs) {
+                inputs[index].select()
+              }
+            }}
+
+            onClick={() => {
+              const inputs = containerRef.current?.querySelectorAll('input')
+              if (inputs) {
+                inputs[index].select()
               }
             }}
           />
