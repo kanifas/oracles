@@ -57,7 +57,7 @@ const initSDK = async () => {
 
 interface IProps {
   id: string,
-  role: string,
+  role: string | null,
   remoteUsername: string,
   client: IClient | undefined
   expert: IExpert | undefined

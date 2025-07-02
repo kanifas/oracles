@@ -1,13 +1,13 @@
 'use client'
 
-import { useCookies } from 'react-cookie'
-import /*axios,*/ { AxiosError } from 'axios'
+import { AxiosError } from 'axios'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { /*API,*/ ROUTS } from '@/shared/constants'
+import { ROUTS } from '@/shared/constants'
+import { removeRole, setRole } from '@/shared/utils'
 
 enum EUserType {
   Client = 'client',
@@ -40,9 +40,7 @@ const Auth:FC<IProps> = ({
   const [phone, setPhone] = useState('')
   const [smsCodeKey, setSmsCodeKey] = useState(1)
 
-  const router = useRouter()
-
-  const [/*cookies*/, setCookie, /*removeCookie*/] = useCookies(['role']);
+  const router = useRouter();
 
   const toggleUserType = () => {
     if (userType === EUserType.Client) {
@@ -110,23 +108,24 @@ const Auth:FC<IProps> = ({
   const onSmsCodeComplete = useCallback(async (code: string) => {
     setIsCodeComplete(true)
     try {
-      const { data, status } = await AuthService.login(phone, code)
+      const { data, status } = await AuthService.login(phone, code);
 
       if (status === 200 && data.success) {
-        setCookie('role', data.role)
-        router.push(ROUTS.PROFILE)
-        onComplete()
+        setRole(data.role);
+        router.push(ROUTS.PROFILE);
+        onComplete();
       }
     } catch (error) {
       const e = error as AxiosError
       setErrorText(e.message);
+      removeRole();
     } finally {
-      setHelpText(null)
-      setIsCodeComplete(false)
-      setIsGetCodeButtonDisabled(false)
-      setSmsCodeKey(Math.random())
+      setHelpText(null);
+      setIsCodeComplete(false);
+      setIsGetCodeButtonDisabled(false);
+      setSmsCodeKey(Math.random());
     }
-  }, [phone, onComplete, router, setCookie])
+  }, [phone, onComplete, router]);
 
   const onKeyDownPhone = (event: KeyboardEvent) => {
     if ((event.code === 'Enter' || event.code === 'NumpadEnter') && !isGetCodeButtonDisabled) {

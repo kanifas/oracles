@@ -1,18 +1,18 @@
 'use client'
 
-import { useCookies } from 'react-cookie'
+import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Modal, Auth } from '@/shared/ui'
-import { ROLE } from '@/shared/constants'
+import { hasRole } from '@/shared/utils'
 
 const LoginPage = () => {
   const router = useRouter()
-  const [cookies /*, setCookie, removeCookie*/] = useCookies(['role'])
 
-  if (cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT) {
-    router.push('/profile')
-    return null
-  }
+  useEffect(() => {
+    if (hasRole()) {
+      router.push('/profile')
+    }
+  }, [router]);
 
   return (
     <div className="min-h-screen">
