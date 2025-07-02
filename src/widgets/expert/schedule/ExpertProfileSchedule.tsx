@@ -3,7 +3,6 @@
 import clsx from 'clsx';
 import toast, { Toaster } from 'react-hot-toast';
 import { FC, useState, useCallback, useRef, HTMLAttributes } from 'react';
-// import { useCookies } from 'react-cookie';
 import { Modal, Button } from '@/shared/ui';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { DigitalClock, LocalizationProvider } from '@mui/x-date-pickers';
@@ -86,9 +85,6 @@ const ExpertProfileSchedule: FC<IProps> = ({
 
     return initedHash
   })
-
-  //const [cookies] = useCookies(['role'])
-  //cookies.role === ROLE.EXPERT
 
   const shouldDisableStartTime = useCallback((value: Dayjs, /*view: TimeView*/) => {
     if (!date) {

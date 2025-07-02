@@ -5,9 +5,9 @@ import { FC, useState } from 'react'
 import Image from 'next/image'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 import { FeedbackRating } from '@/shared/ui'
-import { IFeedback } from '@/shared/types'
+import { IFeedBack } from '@/shared/types'
 
-interface IProps extends Omit<IFeedback, 'id'> {
+interface IProps extends Omit<IFeedBack, 'id' | 'published'> {
   className?: string
 }
 
@@ -15,7 +15,7 @@ const Feedback:FC<IProps> = ({
   // clientId,
   date,
   text,
-  estimate = 4.5,
+  rating = 4.5,
   className = '',
 }) => {
   const [name, /*setName*/] = useState('Аноним')
@@ -40,7 +40,7 @@ const Feedback:FC<IProps> = ({
           <h2 className="font-semibold text-base text-brand-black leading-none">{name}</h2>
           <time className="font-semibold text-xs text-[#858493] leading-none">{date}</time>
         </div>
-        <FeedbackRating value={estimate} className="ml-auto self-start" />
+        <FeedbackRating value={rating} className="ml-auto self-start" />
       </div>
 
       <div className="mt-4">
