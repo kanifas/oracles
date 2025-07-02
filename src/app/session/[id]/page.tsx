@@ -80,23 +80,6 @@ const Page = () => {
     return null
   }
 
-  // Пока данные не получены
-  if ((isClient() && !client) || (isExpert() && !expert)) {
-    return (
-      <div className="md:pb-[176px]">
-        <h1 className="text-[15px] leading-none font-sans mb-2 text-[#858493]">
-          Подготовка к звонку
-        </h1>
-        <h2 className="text-[28px] leading-none font-serif mb-5">
-          Проверка камеры и микрофона
-        </h2>
-        <div className="w-full aspect-video bg-[#b8b4b1] rounded-[10px] flex justify-center items-center">
-          <Icon type="spiner" />
-        </div>
-      </div>
-    )
-  }
-
   if (client) {
     if (!client.sessions) {
       client.sessions = []
@@ -223,6 +206,23 @@ const Page = () => {
     if (session) {
       remoteUsername = session.details?.clientName ?  session.details.clientName : 'Без имени'
     }
+  }
+
+  // Пока данные не получены
+  if ((isClient() && !client) || (isExpert() && !expert)) {
+    return (
+      <div className="md:pb-[176px]">
+        <h1 className="text-[15px] leading-none font-sans mb-2 text-[#858493]">
+          Подготовка к звонку
+        </h1>
+        <h2 className="text-[28px] leading-none font-serif mb-5">
+          Проверка камеры и микрофона
+        </h2>
+        <div className="w-full aspect-video bg-[#b8b4b1] rounded-[10px] flex justify-center items-center">
+          <Icon type="spiner" />
+        </div>
+      </div>
+    )
   }
 
   if (!remoteUsername) {
