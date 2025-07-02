@@ -41,7 +41,8 @@ const initSDK = async () => {
     }
     try {
       // await sdk.login("username@app.account.voximplant.com","password");
-      await sdk.login('user1@oracles.dmitry.n3.voximplant.com', '&aZDDuF8');
+      //await sdk.login('user1@oracles.dmitry.n3.voximplant.com', '&aZDDuF8');
+      await sdk.login('owner@conference.oracles.n3.voximplant.com', 'u8]i1E0Z');
       console.log('VoxImplant sdk logged in!');
       // sdk.setLoggerCallback((...args) => console.log(...args));
       isSdkInited = true;
@@ -82,7 +83,6 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const videoWrapperElement = useRef<HTMLDivElement>(null);
   const prepareVideoElement = useRef<HTMLVideoElement>(null);
-  const localVideoContainerElement = useRef<HTMLDivElement>(null);
   const isOnceMounted = useRef(false);
 
   const onClosePrepareWindow = () => {
@@ -302,7 +302,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
         )}
 
         <div id="remotevideo" />
-        <div id="localvideo" ref={localVideoContainerElement} />
+        <div id="localvideo" />
 
         {/* Этап подготовки, проверки звука и камеры */}
         {stage === EStage.preparing && (
