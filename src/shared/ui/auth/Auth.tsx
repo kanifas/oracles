@@ -2,12 +2,11 @@
 
 import { AxiosError } from 'axios'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { ROUTS } from '@/shared/constants'
-import { removeRole, setRole } from '@/shared/utils'
+import { setRole } from '@/shared/utils'
+import { Icon } from '@/shared/ui';
 
 enum EUserType {
   Client = 'client',
@@ -39,8 +38,6 @@ const Auth:FC<IProps> = ({
   const [errorText, setErrorText] = useState<string | null>(null)
   const [phone, setPhone] = useState('')
   const [smsCodeKey, setSmsCodeKey] = useState(1)
-
-  const router = useRouter();
 
   const toggleUserType = () => {
     if (userType === EUserType.Client) {
@@ -109,23 +106,22 @@ const Auth:FC<IProps> = ({
     setIsCodeComplete(true)
     try {
       const { data, status } = await AuthService.login(phone, code);
-
       if (status === 200 && data.success) {
         setRole(data.role);
-        router.push(ROUTS.PROFILE);
         onComplete();
+      } else if (!data.success) {
+        throw Error('Некорректный SMS код')
       }
     } catch (error) {
       const e = error as AxiosError
       setErrorText(e.message);
-      removeRole();
+      setIsCodeComplete(false);
     } finally {
       setHelpText(null);
-      setIsCodeComplete(false);
       setIsGetCodeButtonDisabled(false);
       setSmsCodeKey(Math.random());
     }
-  }, [phone, onComplete, router]);
+  }, [phone, onComplete]);
 
   const onKeyDownPhone = (event: KeyboardEvent) => {
     if ((event.code === 'Enter' || event.code === 'NumpadEnter') && !isGetCodeButtonDisabled) {
@@ -149,9 +145,22 @@ const Auth:FC<IProps> = ({
 
       {step === EStep.Code && (
         <>
-          <div className="mb-2">Введите код из СМС-сообщения</div>
-          <SmsCode key={smsCodeKey} disabled={isCodeComplete} onComplete={onSmsCodeComplete} />
-          {helpText && <div className='mt-2'>{helpText}</div>}
+          {
+            !isCodeComplete
+            ? (
+              <>
+                <div className="mb-2">Введите код из СМС-сообщения</div>
+                {/* smsCodeKey это рандом для обновления (сброса) компонента */}
+                <SmsCode key={smsCodeKey} disabled={isCodeComplete} onComplete={onSmsCodeComplete} />
+                {helpText && <div className='mt-2'>{helpText}</div>}
+              </>
+            )
+            : (
+              <div className="flex justify-center items-center py-5">
+                <Icon type="spiner" />
+              </div>
+            )
+          }
         </>
       )}
 
@@ -161,15 +170,17 @@ const Auth:FC<IProps> = ({
         </>
       )}
 
-      <Button
-        className="mt-4 mb-8"
-        secondary
-        compact
-        disabled={isGetCodeButtonDisabled}
-        onClick={onGetCodeClick}
-      >
-        {step === EStep.Phone ? 'Получить код в СМС' : 'Запросить код снова'}
-      </Button>
+      {!isCodeComplete && (
+        <Button
+          className="mt-4 mb-8"
+          secondary
+          compact
+          disabled={isGetCodeButtonDisabled}
+          onClick={onGetCodeClick}
+        >
+          {step === EStep.Phone ? 'Получить код в СМС' : 'Запросить код снова'}
+        </Button>
+      )}
 
       <div className="text-[#858493] text-sm leading-[16px] mb-7 text-center">
         {step === EStep.Phone && userType === EUserType.Client && (

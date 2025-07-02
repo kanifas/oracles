@@ -37,7 +37,7 @@ import {
   hasRole,
   removeRole,
 } from '@/shared/utils'
-import { ClientService, ExpertService } from '@/shared/services'
+import { AuthService, ClientService, ExpertService } from '@/shared/services'
 import { USER_NAV_LINKS } from '@/shared/constants'
 import {
   TClientProfileAction,
@@ -435,6 +435,15 @@ const Page = () => {
     }
   }, [clientData, expertData])
 
+  const logout = async () => {
+    try {
+      await AuthService.logout();
+    } finally {
+      removeRole();
+      router.push('/');
+    }
+  }
+
   return (
     <div className="flex flex-col justify-between gap-5 md:flex-row">
       <aside className="md:w-1/3 flex flex-col justify-between">
@@ -450,7 +459,7 @@ const Page = () => {
             compact
             secondary
             outlined
-            href='/logout'
+            onClick={logout}
           >
             Выйти
           </Button>
