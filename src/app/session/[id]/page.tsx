@@ -148,8 +148,8 @@ const Page = () => {
         status: 'BOOKED',
         duration: 123,
         details: {
-          expertId: 1657,
-          expertName: 'Мой Эксперт 1657',
+          expertId: 1926,
+          expertName: 'Мой Эксперт 1926',
           expertSpeciality: 'some',
           expertRating: 5,
           expertMessage: 'some'
