@@ -8,6 +8,12 @@ import { FC, useCallback, useEffect, useRef, useState, memo } from 'react';
 import { Icon } from '@/shared/ui';
 import { IClient, IExpert } from '@/shared/types';
 
+import dayjs from 'dayjs';
+import durationPlugin from 'dayjs/plugin/duration';
+dayjs.extend(durationPlugin)
+
+
+
 declare global {
   interface Window {
     VoxImplant?: unknown;
@@ -81,6 +87,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
   const [isPhoneOff, setIsPhoneOff] = useState<boolean>(false);
   const [isCameraOff, setIsCameraOff] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [timeText, setTimeText] = useState('');
   const videoWrapperElement = useRef<HTMLDivElement>(null);
   const prepareVideoElement = useRef<HTMLVideoElement>(null);
   const isOnceMounted = useRef(false);
@@ -107,6 +114,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
       // const mediaRendererKind = mediaRenderer.kind.replace('sharing', 'video');
       console.log(document.getElementById('remotevideo'));
       mediaRenderer.render(document.getElementById('remotevideo'));
+      mediaRenderer.requestVideoSize(1920, 1080);
 
       // mediaRenderer.element.addEventListener('click', (event) => {
       //   if (event.ctrlKey || event.altKey) {
@@ -175,7 +183,8 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
         setIsPhoneAvailable(false);
       });
 
-      navigator.mediaDevices.getUserMedia({ video: true })
+      // navigator.mediaDevices.getUserMedia({ width: 1280, height: 720 })
+      navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 } })
       .then(stream => {
         setIsCameraAvailable(true);
         videoStream = stream;
@@ -215,8 +224,17 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
     call.addEventListener(window.VoxImplant.CallEvents.Disconnected, onCallDisconnected);
     call.addEventListener(window.VoxImplant.CallEvents.EndpointAdded, onCallEndpointAdded);
     call.addEventListener(window.VoxImplant.CallEvents.EndpointRemoved, onCallEndpointRemoved);
-    call.addEventListener(window.VoxImplant.CallEvents.MessageReceived, (e) => {
-      console.log('Получено сообщение', e);
+    call.addEventListener(window.VoxImplant.CallEvents.MessageReceived, (event) => {
+      console.log('Получено сообщение', event.text);
+      try {
+        const json = JSON.parse(event.text);
+        if (json.progress) {
+          const timeText = dayjs.duration(json.progress).format(json.progress < 3600000 ? 'HH:mm:ss' : 'mm:ss');
+          setTimeText(timeText);
+        }
+      } catch {
+        // noope
+      }
     });
   }
 
@@ -276,13 +294,24 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
   };
 
   return (
-    <div className="md:pb-[176px]">
-      <h1 className="text-[15px] leading-none font-sans mb-2 text-[#858493]">
+    <div className="
+      fixed
+      z-50
+      left-0
+      top-0
+      w-full
+      h-full
+      md:static
+      md:w-auto
+      md:h-auto
+      md:pb-[176px]
+    ">
+      <h1 className="hidden md:block text-[15px] leading-none font-sans mb-2 text-[#858493]">
         {stage === EStage.preparing && 'Подготовка к звонку'}
         {stage === EStage.dialog && 'Видеочат'}
       </h1>
 
-      <h2 className="text-[28px] leading-none font-serif mb-5">
+      <h2 className="hidden md:block text-[28px] leading-none font-serif mb-5">
         {stage === EStage.preparing && 'Проверка камеры и микрофона'}
         {stage === EStage.dialog && remoteUsername}
       </h2>
@@ -296,13 +325,25 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
         )}
       >
         {stage === EStage.dialog && (
-          <div className="absolute left-[50px] top-[50px] h-[50px] bg-[#68676766] px-4 flex items-center font-serif text-[#FCF9F7] text-lg leading-none z-20 rounded-[25px]">
+          <div className="hidden md:flex items-center absolute left-[50px] top-[50px] h-[50px] bg-[#68676766] px-4 font-serif text-[#FCF9F7] text-lg leading-none z-20 rounded-[25px]">
             {remoteUsername}
           </div>
         )}
 
-        <div id="remotevideo" />
-        <div id="localvideo" />
+        <div id="remotevideo">
+        </div>
+
+        <div id="localvideo">
+          {isCameraAvailable === true && isCameraOff && (
+            <div className="top-0 absolute w-full h-full flex justify-center items-center">
+              <Icon
+                style={{ width: '80%', height: 'auto' }}
+                type='conferenceAvatar' color="#8993a4"
+              />
+              {/* rgb(109 83 144) */}
+            </div>
+          )}
+        </div>
 
         {/* Этап подготовки, проверки звука и камеры */}
         {stage === EStage.preparing && (
@@ -335,7 +376,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
             */}
             {(isPhoneAvailable !== undefined || isCameraAvailable !== undefined) && (
               <>
-                <div className="absolute bottom-[30px] left-0 right-0 flex justify-center items-center gap-4 z-50">
+                <div className="absolute bottom-4 md:bottom-[30px] left-0 right-0 flex justify-center items-center gap-4 z-50">
                   {isPhoneAvailable === false && (
                     <div className="bg-white rounded-[25px] inline-flex h-[50px] gap-[6px] px-4 items-center">
                       <Icon type="phone" color="#EF222F" />
@@ -388,35 +429,51 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
         )}
 
         {stage === EStage.dialog && (
-          <div className="absolute bottom-[30px] left-0 right-0 flex justify-center items-center gap-4">
+          <div className="absolute bottom-4 md:bottom-[30px] left-0 right-0 flex justify-center items-center gap-4">
             {isPhoneAvailable && (
               <Icon
                 type={isPhoneOff ? 'phoneOff' : 'phone'}
                 round
                 color={isPhoneOff ? '#EF222F' : '#FCF9F7'}
-                background="#68676766"
+                background={isPhoneOff ? '#FCF9F7' : '#68676766'}
                 onClick={togglePhone}
               />
+            )}
+            {timeText && (
+              <div className="flex items-center md:hidden text-lg font-serif text-[#FCF9F7] h-[50px] bg-[#68676766] rounded-[50px] px-[36px]">
+                {timeText}
+              </div>
             )}
             {isCameraAvailable && (
               <Icon
                 type={isCameraOff ? 'cameraOff' : 'cameraOff'}
                 round
                 color={isCameraOff ? '#EF222F' : '#FCF9F7'}
-                background="#68676766"
+                background={isCameraOff ? '#FCF9F7' : '#68676766'}
                 onClick={toggleCamera}
               />
             )}
-            <div className="text-lg font-serif text-[#FCF9F7] h-[50px] bg-[#68676766] rounded-[50px] px-[36px] flex items-center">
-              15:20
+            {timeText && (
+              <div className="hidden md:flex items-center text-lg font-serif text-[#FCF9F7] h-[50px] bg-[#68676766] rounded-[50px] px-[36px]">
+                timeText
+              </div>
+            )}
+            <div className="hidden md:block">
+              <Icon
+                round
+                type={isFullscreen ? 'minscreen' : 'fullscreen'}
+                onClick={toggleFullscreen}
+                background="#68676766"
+              />
             </div>
-            <Icon
-              round
-              type={isFullscreen ? 'minscreen' : 'fullscreen'}
-              onClick={toggleFullscreen}
-              background="#68676766"
-            />
-            <Icon type="hangup" round background="#EF222F" onClick={hangup} />
+            <div className="fixed right-4 top-4 md:static">
+              <Icon
+                type="hangup"
+                round
+                background="#EF222F"
+                onClick={hangup}
+              />
+            </div>
           </div>
         )}
       </div>
