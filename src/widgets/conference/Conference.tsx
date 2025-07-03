@@ -455,7 +455,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
             )}
             {timeText && (
               <div className="hidden md:flex items-center text-lg font-serif text-[#FCF9F7] h-[50px] bg-[#68676766] rounded-[50px] px-[36px]">
-                timeText
+                {timeText}
               </div>
             )}
             <div className="hidden md:block">
