@@ -98,19 +98,20 @@ const SmsCode:FC<IProps> = ({
               }
             }}
 
-            onKeyDown={(event) => {
+            onKeyDown={event => {
+              const { key } = event;
               if (
-                event.key !== 'Backspace' &&
-                event.key !== 'Delete' &&
-                event.key !== 'Tab' &&
-                (event.code &&!event.code.startsWith('Digit'))
+                key !== 'Backspace' &&
+                key !== 'Delete' &&
+                key !== 'Tab' &&
+                !/^\d$/.test(key)
               ) {
                 event.nativeEvent.preventDefault();
               }
 
               const inputs = containerRef.current?.querySelectorAll('input')
 
-              if (event.key === 'Backspace' || event.key === 'Delete') {
+              if (key === 'Backspace' || key === 'Delete') {
                 if (index === 0) {
                   return
                 }
