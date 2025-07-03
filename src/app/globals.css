@@ -244,6 +244,23 @@ article {
   border-radius: 10px;
   overflow: hidden;
 
+  @media (orientation: landscape) {
+  /*Стиль применится при горизонтальной ориентации устройства*/
+  }
+  @media (orientation: portrait) {
+    /*Стиль применится при портретной ориентации устройства*/
+  }
+
+  @media (max-width: 790px) {
+    aspect-ratio: inherit;
+    border-radius: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   #remotevideo, #localvideo, #preparevideo {
     position: absolute;
     width: 100%;
@@ -265,6 +282,14 @@ article {
       border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 0 5px rgba(0,0,0,0.5);
+
+      @media (max-width: 790px) {
+        right: auto;
+        left: 16px;
+        top: 16px;
+        width: 100px;
+        height: 178px;
+      }
     }
   }
 
@@ -277,7 +302,11 @@ article {
   .session-video-preparing-close-button {
     position: absolute;
     z-index: 50px;
-    top: 27px;
+    top: 26px;
     right: 26px;
+    @media (max-width: 790px) {
+      top: 16px;
+      right: 16px;
+    }
   }
 }
