@@ -60,7 +60,8 @@ const SmsCode:FC<IProps> = ({
             className={inputClassName}
             maxLength={1}
             size={1}
-            // type='number'
+            type="tel"
+            inputMode="numeric"
             // className={`
             //   [-moz-appearance:_textfield]
             //   [&::-webkit-inner-spin-button]:m-0
@@ -98,7 +99,6 @@ const SmsCode:FC<IProps> = ({
             }}
 
             onKeyDown={(event) => {
-              console.log(event);
               if (event.key !== 'Backspace' && event.key !== 'Delete' && event.key !== 'Tab' && !event.code.startsWith('Digit')) {
                 event.nativeEvent.preventDefault();
               }
