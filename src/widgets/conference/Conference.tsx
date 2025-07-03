@@ -4,7 +4,7 @@
 
 import clsx from 'clsx';
 import { useRouter } from 'next/navigation';
-import { FC, useCallback, useEffect, useRef, useState, memo } from 'react';
+import { FC, useEffect, useRef, useState, memo } from 'react';
 import { Icon } from '@/shared/ui';
 import { IClient, IExpert } from '@/shared/types';
 
@@ -106,7 +106,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
     console.log('[CALL_EVENT] Disconnected');
   };
 
-  const onCallEndpointAdded = useCallback(({ call, endpoint }) => {
+  const onCallEndpointAdded = ({ call, endpoint }) => {
     console.log('[CALL_EVENT] EndpointAdded (id=)', endpoint, call);
 
     endpoint.addEventListener(window.VoxImplant.EndpointEvents.RemoteMediaAdded, ({ endpoint, mediaRenderer }) => {
@@ -152,7 +152,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
       // setComment('Собеседник отключился. Возможно вернется');
       console.log('[ENDPOINT_EVENT] RemoteMediaRemoved');
     });
-  }, []);
+  };
 
   const onCallEndpointRemoved = ({ call, endpoint }: { call: unknown, endpoint: unknown }) => {
     setComment('Собеседник отключился. Возможно вернется');
