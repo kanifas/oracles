@@ -229,7 +229,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
       try {
         const json = JSON.parse(event.text);
         if (json.progress) {
-          const timeText = dayjs.duration(json.progress).format(json.progress < 3600000 ? 'HH:mm:ss' : 'mm:ss');
+          const timeText = dayjs.duration(json.progress).format(json.progress < 3600000 ? 'mm:ss' : 'HH:mm:ss');
           setTimeText(timeText);
         }
       } catch {
