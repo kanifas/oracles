@@ -102,10 +102,10 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
   const onCallEndpointAdded = useCallback(({ call, endpoint }) => {
     console.log('[CALL_EVENT] EndpointAdded (id=)', endpoint, call);
 
-    /*
     endpoint.addEventListener(window.VoxImplant.EndpointEvents.RemoteMediaAdded, ({ endpoint, mediaRenderer }) => {
-      console.log('[ENDPOINT_EVENT] RemoteMediaAdded', endpoint);
+      console.log('[ENDPOINT_EVENT] RemoteMediaAdded. РЕНДЕРИМ', endpoint);
       // const mediaRendererKind = mediaRenderer.kind.replace('sharing', 'video');
+      console.log(document.getElementById('remotevideo'));
       mediaRenderer.render(document.getElementById('remotevideo'));
 
       // mediaRenderer.element.addEventListener('click', (event) => {
@@ -139,7 +139,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
       //   }
       // });
     });
-    */
+
     endpoint.addEventListener(window.VoxImplant.EndpointEvents.RemoteMediaRemoved, () => {
       // setComment('Собеседник отключился. Возможно вернется');
       console.log('[ENDPOINT_EVENT] RemoteMediaRemoved');
