@@ -99,15 +99,22 @@ const SmsCode:FC<IProps> = ({
             }}
 
             onKeyDown={(event) => {
-              if (event.key !== 'Backspace' && event.key !== 'Delete' && event.key !== 'Tab' && !event.code.startsWith('Digit')) {
+              if (
+                event.key !== 'Backspace' &&
+                event.key !== 'Delete' &&
+                event.key !== 'Tab' &&
+                (event.code &&!event.code.startsWith('Digit'))
+              ) {
                 event.nativeEvent.preventDefault();
               }
+
+              const inputs = containerRef.current?.querySelectorAll('input')
 
               if (event.key === 'Backspace' || event.key === 'Delete') {
                 if (index === 0) {
                   return
                 }
-                const inputs = containerRef.current?.querySelectorAll('input')
+
                 if (inputs && inputs[index].value.trim() === '') {
                   inputs[index - 1].value = '';
                   inputs[index - 1].focus();
@@ -116,6 +123,10 @@ const SmsCode:FC<IProps> = ({
                     return [...nums]
                   })
                 }
+              }
+
+              if (inputs && inputs[index].value.trim().length > 0) {
+                inputs[index].value = ''
               }
             }}
 
