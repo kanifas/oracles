@@ -31,19 +31,11 @@ const LoginPage = () => {
       <Modal
         title="Вход или регистрация"
         open={open}
-        onClose={() => {
-          router.back();
-          // Если закрываем форму логина и попадаем в профиль, то переброс на главную
-          // setTimeout(() => {
-          //   if (location.pathname.includes('profile')) {
-          //     router.push('/')
-          //   }
-          // }, 10)
-        }}
+        onClose={() => router.replace('/')}
       >
         <Auth onComplete={() => {
           setOpen(false);
-          router.push('/profile');
+          router.back();
         }} />
       </Modal>
     </div>

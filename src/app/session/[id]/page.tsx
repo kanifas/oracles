@@ -3,14 +3,19 @@
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
 import { Conference } from '@/widgets';
 import { ClientService, ExpertService } from '@/shared/services';
 import { IClient, IExpert } from '@/shared/types';
 import { Icon } from '@/shared/ui';
-import { getRole, isClient, isExpert } from '@/shared/utils'
+import { getRole, isClient, isExpert, removeRole } from '@/shared/utils';
 
-const fetchClient = async (): Promise<IClient> => {
+const Page = () => {
+  const params = useParams<{id: string}>();
+  const router = useRouter();
+
+  const fetchClient = async (): Promise<IClient> => {
   try {
     const { data, status, statusText } = await ClientService.getClient();
     if (status === 200) {
@@ -18,6 +23,11 @@ const fetchClient = async (): Promise<IClient> => {
     }
     throw new Error(`${status}: ${statusText}`)
   } catch (error) {
+    const e = error as AxiosError;
+    if (e.status === 401 || e.status === 403) {
+      removeRole();
+      router.push('/login');
+    }
     return Promise.reject(error);
   }
 };
@@ -30,6 +40,11 @@ const fetchExpert = async (): Promise<IExpert> => {
     }
     throw new Error(`${status}: ${statusText}`)
   } catch (error) {
+    const e = error as AxiosError;
+    if (e.status === 401 || e.status === 403) {
+      removeRole();
+      router.push('/login');
+    }
     return Promise.reject(error);
   }
 };
@@ -51,10 +66,6 @@ const fetchExpert = async (): Promise<IExpert> => {
   //   queryKey: ['expertCover', params.id],
   //   queryFn: fetchCover,
   // })
-
-const Page = () => {
-  const params = useParams<{id: string}>();
-  const router = useRouter();
 
 
   const {data: client } = useQuery({

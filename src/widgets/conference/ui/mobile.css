@@ -1,0 +1,8 @@
+@media (max-width: 790px) {
+  html, body {
+    overflow: hidden;
+  }
+  footer {
+    display: none;
+  }
+}
