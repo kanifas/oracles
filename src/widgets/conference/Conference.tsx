@@ -22,7 +22,7 @@ declare global {
 let sdk;
 let call;
 let isSdkInited = false;
-let isRemoteRenderedOnce = false;
+// let isRemoteRenderedOnce = false;
 
 const initSDK = async () => {
   if (isSdkInited) {
