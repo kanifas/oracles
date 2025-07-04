@@ -30,11 +30,14 @@ const LoginPage = () => {
     <Modal
       title="Вход или регистрация"
       open={open}
-      onClose={() => router.replace('/')}
+      onClose={() => {
+        setOpen(false);
+        router.replace('/')
+      }}
     >
       <Auth onComplete={() => {
         setOpen(false);
-        router.back();
+        router.push('/profile');
       }} />
     </Modal>
   );
