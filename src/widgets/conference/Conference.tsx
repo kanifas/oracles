@@ -22,6 +22,7 @@ declare global {
 let sdk;
 let call;
 let isSdkInited = false;
+let isRemoteRenderedOnce = false;
 
 const initSDK = async () => {
   if (isSdkInited) {
@@ -86,6 +87,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
   const [isPhoneOff, setIsPhoneOff] = useState<boolean>(false);
   const [isCameraOff, setIsCameraOff] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [isRemoteMediaRemoved, setIsRemoteMediaRemoved] = useState(false);
   const [timeText, setTimeText] = useState('');
   const videoWrapperElement = useRef<HTMLDivElement>(null);
   const prepareVideoElement = useRef<HTMLVideoElement>(null);
@@ -109,11 +111,12 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
     console.log('[CALL_EVENT] EndpointAdded (id=)', endpoint, call);
 
     endpoint.addEventListener(window.VoxImplant.EndpointEvents.RemoteMediaAdded, ({ endpoint, mediaRenderer }) => {
-      console.log('[ENDPOINT_EVENT] RemoteMediaAdded. РЕНДЕРИМ', endpoint);
+      setIsRemoteMediaRemoved(false);
       // const mediaRendererKind = mediaRenderer.kind.replace('sharing', 'video');
-      console.log(document.getElementById('remotevideo'));
-      mediaRenderer.render(document.getElementById('remotevideo'));
+      console.log('[ENDPOINT_EVENT] RemoteMediaAdded. РЕНДЕРИМ', endpoint);
       mediaRenderer.requestVideoSize(1920, 1080);
+      mediaRenderer.render(document.getElementById('remotevideo'));
+      isRemoteRenderedOnce = true;
 
       // mediaRenderer.element.addEventListener('click', (event) => {
       //   if (event.ctrlKey || event.altKey) {
@@ -150,6 +153,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
     endpoint.addEventListener(window.VoxImplant.EndpointEvents.RemoteMediaRemoved, () => {
       // setComment('Собеседник отключился. Возможно вернется');
       console.log('[ENDPOINT_EVENT] RemoteMediaRemoved');
+      setIsRemoteMediaRemoved(true);
     });
   };
 
@@ -183,7 +187,14 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
       });
 
       // navigator.mediaDevices.getUserMedia({ width: 1280, height: 720 })
-      navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 } })
+      navigator.mediaDevices.getUserMedia({
+        video: {
+          width: { min: 1280, ideal: 1920, max: 3840 },
+          height: { min: 720, ideal: 1080, max: 2160 },
+          //frameRate: { ideal: 10, max: 15 }
+          //facingMode: "user" | "environment"
+        }
+      })
       .then(stream => {
         setIsCameraAvailable(true);
         videoStream = stream;
@@ -262,7 +273,12 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
       setIsCameraOff(true);
     } else {/* Камера выключенаю Включаем */
       if (stage === EStage.preparing) {
-        videoStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        videoStream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            width: { min: 1280, ideal: 1920, max: 3840 },
+            height: { min: 720, ideal: 1080, max: 2160 }
+          }
+        });
         if (prepareVideoElement.current) {
           prepareVideoElement.current.srcObject = videoStream;
           await prepareVideoElement.current.play();
@@ -289,6 +305,7 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
   const hangup =() => {
     call.hangup();
     setComment('');
+    setTimeText('');
     setStage(EStage.preparing);
   };
 
@@ -341,13 +358,21 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
         )}
 
         <div id="remotevideo">
+          {isRemoteMediaRemoved && (
+            <Icon
+              style={{ position:'absolute', left:'50%', top:'50%', transform: 'translate(-50%,-50%)' }}
+              type='conferenceAvatar'
+              color="#8993a4"
+            />
+          )}
         </div>
 
         <div id="localvideo">
-          {isCameraAvailable === true && isCameraOff && (
+          {isCameraOff && (
             <div className="top-0 absolute w-full h-full flex justify-center items-center">
               <Icon
-                style={{ width: '80%', height: 'auto' }}
+                size={100}
+                style={{ position:'absolute', left:'50%', top:'50%', transform: 'translate(-50%,-50%)' }}
                 type='conferenceAvatar' color="#8993a4"
               />
               {/* rgb(109 83 144) */}
@@ -388,7 +413,19 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
               <>
                 <div className="absolute bottom-4 md:bottom-[30px] left-0 right-0 flex justify-center items-center gap-4 z-50">
                   {isPhoneAvailable === false && (
-                    <div className="bg-white rounded-[25px] inline-flex h-[50px] gap-[6px] px-4 items-center">
+                    <div className="
+                      fixed
+                      top-4
+                      left-4
+                      md:static
+                      bg-white
+                      rounded-[25px]
+                      h-[50px]
+                      gap-[6px]
+                      px-4
+                      inline-flex
+                      items-center
+                    ">
                       <Icon type="phone" color="#EF222F" />
                       <div className="text-[#EF222F]">Нет доступа к микрофону</div>
                     </div>
