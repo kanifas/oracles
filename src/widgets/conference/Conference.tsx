@@ -12,7 +12,6 @@ import dayjs from 'dayjs';
 import durationPlugin from 'dayjs/plugin/duration';
 dayjs.extend(durationPlugin)
 
-import './ui/mobile.css';
 
 declare global {
   interface Window {
@@ -306,6 +305,17 @@ const Conference: FC<IProps> = ({ id, role, remoteUsername, /*client,  expert*/ 
       md:h-auto
       md:pb-[176px]
     ">
+      <style dangerouslySetInnerHTML={{__html: `
+        @media (max-width: 790px) {
+          html, body {
+            overflow: hidden;
+          }
+          footer {
+            display: none;
+          }
+        }
+      `}}/>
+
       <h1 className="hidden md:block text-[15px] leading-none font-sans mb-2 text-[#858493]">
         {stage === EStage.preparing && 'Подготовка к звонку'}
         {stage === EStage.dialog && 'Видеочат'}
