@@ -108,7 +108,7 @@ const Page = () => {
       const e = error as AxiosError
       if (e.status === 401 || e.status === 403) {
         removeRole();
-        router.replace('/login')
+        router.push('/login')
       }
       return Promise.reject(e)
     }
@@ -146,7 +146,7 @@ const Page = () => {
       const e = error as AxiosError;
       if (e.status === 401 || e.status === 403) {
         removeRole();
-        router.replace('/login')
+        router.push('/login')
       }
       return Promise.reject(e)
     }

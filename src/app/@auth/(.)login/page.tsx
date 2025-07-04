@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { Modal, Auth } from '@/shared/ui'
 import { hasRole } from '@/shared/utils'
 
+const isCSR = typeof window !== 'undefined';
+
 const LoginPage = () => {
   const router = useRouter();
   const [open, setOpen] = useState(true);
@@ -15,6 +17,11 @@ const LoginPage = () => {
     }
   }, [router]);
 
+  /* Избавляемся от секундного появления модалки  */
+  if (!isCSR) {
+    return null
+  }
+
   if (hasRole()) {
     return null
   }
@@ -23,11 +30,11 @@ const LoginPage = () => {
     <Modal
       title="Вход или регистрация"
       open={open}
-      onClose={() => router.back()}
+      onClose={() => router.replace('/')}
     >
       <Auth onComplete={() => {
         setOpen(false);
-        router.push('/profile');
+        router.back();
       }} />
     </Modal>
   );

@@ -12,7 +12,7 @@ import dayjs from 'dayjs';
 import durationPlugin from 'dayjs/plugin/duration';
 dayjs.extend(durationPlugin)
 
-
+import './ui/mobile.css';
 
 declare global {
   interface Window {
