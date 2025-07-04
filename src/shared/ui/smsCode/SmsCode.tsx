@@ -62,20 +62,6 @@ const SmsCode:FC<IProps> = ({
             size={1}
             type="tel"
             inputMode="numeric"
-            // className={`
-            //   [-moz-appearance:_textfield]
-            //   [&::-webkit-inner-spin-button]:m-0
-            //   [&::-webkit-inner-spin-button]:appearance-none
-            //   [&::-webkit-outer-spin-button]:m-0
-            //   [&::-webkit-outer-spin-button]:appearance-none
-            //   ${inputClassName}
-            // `}
-
-            // onKeyDown={(event: KeyboardEvent) => {
-            //   if (!/^\d$/.test(event.key) && event.code.startsWith('Digit')) {
-            //     event.preventDefault()
-            //   }
-            // }}
             onChange={(event) => {
               const value = event.target.value.trim()
               if (value === '') {
