@@ -23,16 +23,16 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
   }
 
   const { mutate: generatePaymentLink } = useMutation({
-    mutationFn: async () => {
+        mutationFn: async () => {
       const { promise, resolve, reject } = createPromiseManipulator()
       const numericAmount = Number(rawAmount)
-      
+
       toast.promise(promise, {
         loading: 'Подготовка платежа...',
         success: 'Перенаправляем на страницу оплаты',
         error: 'Ошибка при создании платежа'
       })
-      
+
       try {
         debugger
         const response = await ClientService.generatePaymentLink(numericAmount)
@@ -40,7 +40,6 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
           resolve()
           return response.data.link
         }
-        
         reject()
         throw new Error('Не удалось получить ссылку для оплаты')
       } catch (error) {
@@ -50,8 +49,8 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
     },
     onSuccess: (paymentUrl) => {
       if (paymentUrl) {
-        window.location.href = paymentUrl
-      }
+      window.location.href = paymentUrl
+    }
     },
     onError: (error) => {
       console.error('Payment error:', error)
