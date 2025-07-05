@@ -40,6 +40,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
           resolve()
           return response.data.link
         }
+        debugger
         reject()
         throw new Error('Не удалось получить ссылку для оплаты')
       } catch (error) {
@@ -50,8 +51,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0 }) => {
     onSuccess: (paymentUrl) => {
       if (paymentUrl) {
       window.location.href = paymentUrl
-    }
-    },
+    }},
     onError: (error) => {
       console.error('Payment error:', error)
       toast.error('Произошла ошибка при попытке оплаты')
