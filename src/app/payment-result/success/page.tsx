@@ -23,7 +23,7 @@ export default function PaymentSuccessPage() {
           </Typography>
           
           <Typography variant="body1" color="text.secondary">
-            Ваш платеж был успешно обработан. test
+            Ваш платеж был успешно обработан.
           </Typography>
           
           <Button 
