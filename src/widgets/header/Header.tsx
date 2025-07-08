@@ -1,87 +1,115 @@
 'use client'
-
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { useCookies } from 'react-cookie'
-import { FC, useState, useEffect } from 'react'
+import { FC, useState, /*useEffect*/ } from 'react'
 import Image from "next/image"
 import Link from 'next/link'
 import logo from '@/shared/assets/images/logo.svg'
 import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 import { usePathname } from 'next/navigation'
 
-import { Button } from '@/shared/ui'
-import { ROLE, ROUTS } from '@/shared/constants'
+import { /* Modal, Auth,*/ Button } from '@/shared/ui'
+
+import { /*API,*/ ROLE, ROUTS } from '@/shared/constants'
 
 const Header: FC = () => {
   const pathname = usePathname()
   const router = useRouter()
-  const [cookies] = useCookies(['role'])
-  const [avatar] = useState(defaultAvatar)
-  const [isMounted, setIsMounted] = useState(false)
+  const [cookies, /*setCookie, removeCookie*/] = useCookies(['role'])
+  // const [isModalOpen, setIsModalOpen] = useState(false)
+  const [avatar, /*setAvatar*/] = useState(defaultAvatar)
 
-  useEffect(() => {
-    setIsMounted(true)
-  }, [])
 
-  // Only determine auth state on client-side to prevent hydration mismatch
-  const isAuthorized = isMounted && (cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT)
+  const isAuthorized = cookies.role === ROLE.CLIENT || cookies.role === ROLE.EXPERT
 
   return (
-    <header className="flex items-center justify-between">
-      <Link href="/">
-        <Image
-          src={logo}
-          height={40}
-          alt="Oracles"
-          priority
-        />
-      </Link>
-
-      <nav className="text-gray-600 font-serif text-[15px] gap-9 hidden md:flex">
-        <Link href="/experts" className={clsx(pathname === "/experts" ? 'text-brand-black' : 'text-[#858493]')}>
-          Каталог экспертов
+    <>
+      <header className="
+        flex
+        items-center
+        justify-between
+      ">
+        <Link href="/">
+          <Image
+            src={logo}
+            height={40}
+            alt="Oracles"
+            priority
+          />
         </Link>
 
-        <Link href="/lib" className={clsx(pathname === "/lib" ? 'text-brand-black' : 'text-[#858493]')}>
-          Знания
-        </Link>
-      </nav>
+        <nav className="
+          text-gray-600
+          font-serif
+          text-[15px]
+          gap-9
+          hidden
+          md:flex
+        ">
+          <Link  href="/experts" className={clsx(pathname === "/experts" ? 'text-brand-black' : 'text-[#858493]')}>
+            Каталог экспертов
+          </Link>
 
-      <div className="flex gap-4">
-        {!isAuthorized ? (
-          <Button
-            compact
-            inline
-            secondary
-            href='/login'
-          >
-            Личный кабинет
-          </Button>
-        ) : (
-          <>
+          {/* <Link href="/services"  className={clsx(pathname === "/services" ? 'text-brand-black' : 'text-[#858493]')}>
+            Услуги экспертов
+          </Link>
+
+          <Link href="/etic"  className={clsx(pathname === "/etic" ? 'text-brand-black' : 'text-[#858493]')}>
+            Этика
+          </Link> */}
+
+          <Link href="/lib"  className={clsx(pathname === "/lib" ? 'text-brand-black' : 'text-[#858493]')}>
+            Знания
+          </Link>
+        </nav>
+
+        <div className="flex gap-4">
+          {!isAuthorized && (
             <Button
               compact
               inline
               secondary
-              href={ROUTS.PROFILE}
-              className="hidden md:inline-block"
+              // onClick={() => setIsModalOpen(true)}
+              href='/login'
             >
-              Профиль
+              Личный кабинет
             </Button>
-            <Image
-              className="cursor-pointer rounded-[32px]"
-              src={avatar}
-              width={32}
-              height={32}
-              alt="Avatar"
-              priority
-              onClick={() => router.push(ROUTS.PROFILE)}
-            />
-          </>
-        )}
-      </div>
-    </header>
+          )}
+
+          {isAuthorized && (
+            <>
+              <Button
+                compact
+                inline
+                secondary
+                href={ROUTS.PROFILE}
+                className="hidden md:inline-block"
+              >
+                Профиль
+              </Button>
+              <Image
+                className="cursor-pointer rounded-[32px]"
+                src={avatar}
+                width={32}
+                height={32}
+                alt="Avatar"
+                priority
+                onClick={() => router.push(ROUTS.PROFILE)}
+              />
+            </>
+          )}
+        </div>
+      </header>
+
+      {/* <Modal
+        title="Вход или регистрация"
+        open={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      >
+        <Auth onComplete={() => setIsModalOpen(false)} />
+      </Modal> */}
+    </>
   )
 }
 
