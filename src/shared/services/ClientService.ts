@@ -3,6 +3,45 @@ import { $api } from '../api'
 import { IClient } from '../types'
 
 export class ClientService {
+   private static pendingPaymentData: {
+    amount: number;
+    clientId: string | number;
+    timestamp: number;
+  } | null = null;
+
+  // Метод для сохранения данных о платеже
+  private static STORAGE_KEY = 'pending_payment';
+
+  static setPendingPayment(amount: number, clientId: string | number): void {
+    const data = { amount, clientId, timestamp: Date.now() };
+    // Дублируем данные в sessionStorage
+    sessionStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+    this.pendingPaymentData = data;
+  }
+
+  static getPendingPayment() {
+    debugger
+    // Пробуем получить из памяти
+    if (this.pendingPaymentData) return this.pendingPaymentData;
+    
+    // Если в памяти нет - пробуем из sessionStorage
+    const stored = sessionStorage.getItem(this.STORAGE_KEY);
+    if (stored) {
+      try {
+        this.pendingPaymentData = JSON.parse(stored);
+        return this.pendingPaymentData;
+      } catch {
+        this.clearPendingPayment();
+      }
+    }
+    return null;
+  }
+
+  static clearPendingPayment(): void {
+    sessionStorage.removeItem(this.STORAGE_KEY);
+    this.pendingPaymentData = null;
+  }
+
   static async getClient(): Promise<AxiosResponse<IClient>>{
     return $api.get('/clients')
   }
@@ -55,5 +94,19 @@ export class ClientService {
 
   static async generatePaymentLink(amount: number): Promise<AxiosResponse<{ link: string }>> {
     return $api.post('/clients/generatePaymentLink', { amount })
+  }
+
+  static async updateClientBalance(
+    clientId: string | number, 
+    newBalance: number,
+    currentClientData: IClient // Добавляем текущие данные клиента
+  ): Promise<AxiosResponse<IClient>> {
+    // Создаем обновленный объект клиента
+    const updatedClient = {
+      ...currentClientData, // Копируем все текущие данные
+      balance: newBalance   // Обновляем только баланс
+    };
+    
+    return $api.patch(`/api/adm/clients/${clientId}`, updatedClient);
   }
 }

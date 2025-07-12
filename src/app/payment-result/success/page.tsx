@@ -10,7 +10,7 @@ export default function PaymentSuccessPage() {
   const router = useRouter()
 
   const handleProfileRedirect = () => {
-  window.location.href = '/profile';  }
+  window.location.href = '/profile?payment_return=true';  }
 
   return (
     <Container maxWidth="sm" sx={{ mt: 8, mb: 8 }}>
