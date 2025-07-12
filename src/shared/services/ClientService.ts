@@ -1,4 +1,4 @@
-import { AxiosResponse } from 'axios'
+import axios, { AxiosResponse } from 'axios'
 import { $api } from '../api'
 import { IClient } from '../types'
 
@@ -96,17 +96,37 @@ export class ClientService {
     return $api.post('/clients/generatePaymentLink', { amount })
   }
 
+  // static async updateClientBalance(
+  //   clientId: string | number, 
+  //   newBalance: number,
+  //   currentClientData: IClient
+  // ): Promise<AxiosResponse<IClient>> {
+  //   const updatedClient = {
+  //     ...currentClientData,
+  //     balance: newBalance
+  //   };
+    
+  //   return $api.patch(`/api/adm/clients/${clientId}`, updatedClient);
+  // }
   static async updateClientBalance(
     clientId: string | number, 
     newBalance: number,
-    currentClientData: IClient // Добавляем текущие данные клиента
+    currentClientData: IClient
   ): Promise<AxiosResponse<IClient>> {
-    // Создаем обновленный объект клиента
     const updatedClient = {
-      ...currentClientData, // Копируем все текущие данные
-      balance: newBalance   // Обновляем только баланс
+      ...currentClientData,
+      balance: newBalance
     };
-    
-    return $api.patch(`/api/adm/clients/${clientId}`, updatedClient);
+
+    // Создаем временный экземпляр axios с нужным baseURL
+    const tempAxios = axios.create({
+      baseURL: 'https://oracles.ru',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      // withCredentials: true, // если нужны куки
+    });
+
+    return tempAxios.patch(`/api/adm/clients/${clientId}`, updatedClient);
   }
 }
