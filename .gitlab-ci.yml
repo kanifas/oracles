@@ -52,7 +52,7 @@ verify:npm:
 
 # Transfer 
 .npm-transfer:
-#  stage: transfer
+  stage: transfer
 #  image: alpine:latest
   # needs:
   #   - verify:npm  # Explicit dependency (for DAG pipelines)
