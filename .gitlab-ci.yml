@@ -87,8 +87,7 @@ transfer:
     - .npm-transfer
 
 
-
-# Build 
+# Build
 .npm-build:
   stage: build
   image: alpine:latest
