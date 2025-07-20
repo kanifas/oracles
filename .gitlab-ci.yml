@@ -52,8 +52,8 @@ verify:npm:
 
 # Transfer 
 .npm-transfer:
-  stage: transfer
-  image: alpine:latest
+#  stage: transfer
+#  image: alpine:latest
   # needs:
   #   - verify:npm  # Explicit dependency (for DAG pipelines)
   rules:
@@ -79,6 +79,9 @@ verify:npm:
     - rsync -rzh --info=progress2 --no-i-r	$SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
       
 transfer:
+  image:
+    name: alpine:latest
+    pull_policy: if-not-present
   extends:
     - .ssh-config
     - .npm-transfer
