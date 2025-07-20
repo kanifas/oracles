@@ -37,9 +37,7 @@ variables:
 # disabled in prod because of lint errors and compute time limits
 .verify-npm:
   stage: verify
-  image:
-    name: node:latest
-    pull_policy: if-not-present
+  image: node:latest
   script:
     - npm install
     - npm run build 
@@ -55,9 +53,7 @@ verify:npm:
 # Transfer 
 .npm-transfer:
   stage: transfer
-  image:
-    name: alpine:latest
-    pull_policy: if-not-presentt
+  image: alpine:latest
   # needs:
   #   - verify:npm  # Explicit dependency (for DAG pipelines)
   rules:
@@ -92,9 +88,7 @@ transfer:
 # Build 
 .npm-build:
   stage: build
-  image:
-    name: alpine:latest
-    pull_policy: if-not-present
+  image: alpine:latest
   needs:
     - transfer  # Explicit dependency (for DAG pipelines)
   script:
@@ -118,9 +112,7 @@ build:npm:
 # Deploy 
 .npm-deploy:
   stage: deploy
-  image:
-    name: alpine:latest
-    pull_policy: if-not-present
+  image: alpine:latest
   needs:
     - build:npm  # Explicit dependency (for DAG pipelines)
   rules:
