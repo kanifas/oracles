@@ -37,6 +37,7 @@ variables:
 .verify-npm:
   stage: verify
   image: node:latest
+  pull_policy: if-not-present
   script:
     - npm install
     - npm run build 
@@ -53,6 +54,7 @@ verify:npm:
 .npm-transfer:
   stage: transfer
   image: alpine:latest
+  pull_policy: if-not-present
   # needs:
   #   - verify:npm  # Explicit dependency (for DAG pipelines)
   rules:
@@ -88,6 +90,7 @@ transfer:
 .npm-build:
   stage: build
   image: alpine:latest
+  pull_policy: if-not-present
   needs:
     - transfer  # Explicit dependency (for DAG pipelines)
   script:
@@ -112,6 +115,7 @@ build:npm:
 .npm-deploy:
   stage: deploy
   image: alpine:latest
+  pull_policy: if-not-present
   needs:
     - build:npm  # Explicit dependency (for DAG pipelines)
   rules:
