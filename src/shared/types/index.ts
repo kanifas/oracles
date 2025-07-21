@@ -51,10 +51,9 @@ export interface IClient {
   notificationMethods: string[]
   sessions: Array<{
     id: number
-    start: string
-    end: string
-    status: TClientSessionStatus
+    start: number
     duration: number | null
+    status: TClientSessionStatus
     details: {
       expertId: number
       expertName: string
@@ -99,16 +98,33 @@ export interface IExpert {
 
 export interface IScheduleRecord {
   id: number
-  start: string
-  end: string
-  status: TScheduleStatus // 'FREE' | 'SUSPENDED' | 'BOOKED'
-  details: {
-    clientId: number
-    clientName: string | null
-    clientBirthday: string | null
-    clientMessage: string | null
-    sessionType: TSessionType // 'VIDEO' | 'AUDIO' | 'CHAT'
-  } | null
+  range: {
+    start: number // timestamp
+    end: number // timestamp
+  }
+  books: [
+    {
+      start: number
+      duration: number
+      status: 'FREE' | 'SUSPENDED' | 'BOOKED'
+      clientId: number
+      clientName: string | null
+      clientBirthday: string | null
+      clientMessage: string | null
+      sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
+    }
+  ]
+  // id: number
+  // start: number
+  // duration: number
+  // status: TScheduleStatus // 'FREE' | 'SUSPENDED' | 'BOOKED'
+  // details: {
+  //   clientId: number
+  //   clientName: string | null
+  //   clientBirthday: string | null
+  //   clientMessage: string | null
+  //   sessionType: TSessionType // 'VIDEO' | 'AUDIO' | 'CHAT'
+  // } | null
 }
 
 
