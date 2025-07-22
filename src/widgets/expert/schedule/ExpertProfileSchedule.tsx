@@ -30,7 +30,7 @@ interface IProps extends HTMLAttributes<HTMLElement> {
 // Сортировка записей в столбце
 const sortRecords = (records: IScheduleRecord[]) => {
   return records.toSorted((recordA, recordB) => {
-    if (dayjs(recordA.start).isBefore(recordB.start)) {
+    if (dayjs(recordA.range.start).isBefore(recordB.range.start)) {
       return -1;
     }
     return 1;
@@ -70,7 +70,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
       acc: Record<string, IScheduleRecord[]>,
       item: IScheduleRecord
     ) => {
-      const key = dayjs(item.start).format('YYYY-MM-DD');
+      const key = dayjs(item.range.start).format('YYYY-MM-DD');
       if (!acc[key]) {
         acc[key] = [];
       }
@@ -99,9 +99,9 @@ const ExpertProfileSchedule: FC<IProps> = ({
     if (hash[key]) {
       for (const record of hash[key]) {
         if (
-          dayjs(record.start).hour() === value.hour()
+          dayjs(record.range.start).hour() === value.hour()
           ||
-          value.isBetween(dayjs(record.start), dayjs(record.end)))
+          value.isBetween(dayjs(record.range.start), dayjs(record.range.end)))
         {
           return true
         }
@@ -132,8 +132,8 @@ const ExpertProfileSchedule: FC<IProps> = ({
     if (hash[key]) {
       let nearestRecordForCompare: Dayjs | null = null;
       for (const record of hash[key]) {
-        if (dayjs(record.start).isAfter(startTime)) {
-          nearestRecordForCompare = dayjs(record.start);
+        if (dayjs(record.range.start).isAfter(startTime)) {
+          nearestRecordForCompare = dayjs(record.range.start);
           break
         }
       }
@@ -167,10 +167,10 @@ const ExpertProfileSchedule: FC<IProps> = ({
     const endDate = date.hour(endTime.hour()).minute(endTime.minute());
     const newRecord = {
       id: Math.random(),
-      start: startDate.format('YYYY-MM-DD HH:mm:ss'),
-      end: endDate.format('YYYY-MM-DD HH:mm:ss'),
-      status: 'FREE',
-      details: null,
+      range: {
+        start: startDate.format('YYYY-MM-DD HH:mm:ss'),
+        end: endDate.format('YYYY-MM-DD HH:mm:ss'),
+      },
     } as IScheduleRecord;
     const { promise, reject, resolve } = createPromiseManipulator();
     try {

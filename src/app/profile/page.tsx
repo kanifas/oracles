@@ -48,6 +48,7 @@ import {
   IExpert,
 } from '@/shared/types'
 
+
 const initClientProfileState = {
   name: null,
   email: null,
@@ -322,152 +323,6 @@ const Page = () => {
     }
   }
 
-  useEffect(() => {
-    if (clientData) {
-      if (!clientData.sessions) {
-        clientData.sessions = []
-      }
-
-      if (clientData.id == 1695 && !clientData.sessions.find(s => s.id === 845774)) {
-        clientData.sessions.push({
-          id: 845774,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          duration: 123,
-          details: {
-            expertId: 1743,
-            expertName: 'Эксперт 1743',
-            expertSpeciality: 'some',
-            expertRating: 5,
-            expertMessage: 'some'
-          }
-        });
-      }
-
-      if (clientData.id == 1704 && !clientData.sessions.find(s => s.id === 3675627)) {
-        clientData.sessions.push({
-          id: 3675627,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          duration: 123,
-          details: {
-            expertId: 1708,
-            expertName: 'Эксперт 1708',
-            expertSpeciality: 'some',
-            expertRating: 5,
-            expertMessage: 'some'
-          }
-        });
-      }
-
-      if (clientData.id == 1905  && !clientData.sessions.find(s => s.id === 4444444)) {
-        clientData.sessions.push({
-          id: 4444444,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          duration: 123,
-          details: {
-            expertId: 2097,
-            expertName: 'Эксперт 2097',
-            expertSpeciality: 'some',
-            expertRating: 5,
-            expertMessage: 'some'
-          }
-        });
-      }
-
-      if (clientData.id == 1388  && !clientData.sessions.find(s => s.id === 7346723)) {
-        clientData.sessions.push({
-          id: 7346723,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          duration: 123,
-          details: {
-            expertId: 1926,
-            expertName: 'Мой Эксперт 1926',
-            expertSpeciality: 'some',
-            expertRating: 5,
-            expertMessage: 'some'
-          }
-        });
-      }
-    }
-
-    if (expertData) {
-      if (!expertData.schedule) {
-        expertData.schedule = []
-      }
-
-      if (expertData.id == 1743 && !expertData.schedule.find(s => s.id === 845774)) {
-        expertData.schedule.push({
-          id: 845774,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          details: {
-            clientId: 1695,
-            clientName: 'Клиент 1695',
-            clientBirthday: 'some',
-            clientMessage: 'some',
-            sessionType: 'VIDEO'
-          }
-        });
-      }
-
-      if (expertData.id == 1708 && !expertData.schedule.find(s => s.id === 3675627)) {
-        expertData.schedule.push({
-          id: 3675627,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          details: {
-            clientId: 1704,
-            clientName: 'Эксперт 1704',
-            clientBirthday: 'some',
-            clientMessage: 'some',
-            sessionType: 'VIDEO'
-          }
-        });
-      }
-
-      if (expertData.id == 2097 && !expertData.schedule.find(s => s.id === 4444444)) {
-        expertData.schedule.push({
-          id: 4444444,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          details: {
-            clientId: 1905,
-            clientName: 'Клиент 1905',
-            clientBirthday: 'some',
-            clientMessage: 'some',
-            sessionType: 'VIDEO'
-          }
-        });
-      }
-
-      if (expertData.id == 1926 && !expertData.schedule.find(s => s.id === 7346723)) {
-        expertData.schedule.push({
-          id: 7346723,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          details: {
-            clientId: 1388,
-            clientName: 'Мой клиент 1388',
-            clientBirthday: 'some',
-            clientMessage: 'some',
-            sessionType: 'VIDEO'
-          }
-        });
-      }
-    }
-  }, [clientData, expertData])
-
   const logout = async () => {
     try {
       await AuthService.logout();
@@ -524,7 +379,7 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientFutureSessions sessions={clientData.sessions} />
+              <ClientFutureSessions sessions={clientData.books} />
             )}
             {expertData && (
               <ExpertCommingRequiests schedule={expertData.schedule} />
@@ -578,10 +433,12 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientLastSessions sessions={clientData.sessions} />
+              <ClientLastSessions sessions={clientData.books} />
             )}
             {expertData && (
-              <ExpertFutureSessions schedule={expertData.schedule} />
+              // TODO
+              // <ExpertFutureSessions schedule={expertData.schedule} />
+              <ExpertFutureSessions schedule={JSON.parse(localStorage.getItem('expert.schedule') || '[]')} />
             )}
           </>
         )}

@@ -49,25 +49,28 @@ export interface IClient {
   balance: number
   rememberCard: boolean
   notificationMethods: string[]
-  sessions: Array<{
-    id: number
-    start: number
-    duration: number | null
-    status: TClientSessionStatus
-    details: {
-      expertId: number
-      expertName: string
-      expertSpeciality: string
-      expertRating: number
-      expertMessage: string | null
-    }
-  }>
+  books: IClientBook[]
   experts: Array<{
     id: number
     name: string | null
     rating: number
     sessionsCount: number
   }>
+}
+
+export interface IClientBook {
+  id: number
+  start: string
+  end: string
+  status: "SUSPENDED" | "BOOKED" | "LAST" | "REJECTED"
+  sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
+  expert: {
+    id: number
+    name: string
+    speciality: string
+    rating: number
+    message: string | null // Появляется, если отказано с сопроводительным
+  }
 }
 
 export type TExpertProfileState = Pick<IExpert, 'notificationMethods'>
@@ -99,32 +102,24 @@ export interface IExpert {
 export interface IScheduleRecord {
   id: number
   range: {
-    start: number // timestamp
-    end: number // timestamp
+    start: string
+    end: string
   }
   books: [
     {
-      start: number
-      duration: number
-      status: 'FREE' | 'SUSPENDED' | 'BOOKED'
-      clientId: number
-      clientName: string | null
-      clientBirthday: string | null
-      clientMessage: string | null
+      id: number
+      start: string
+      end: string
+      status: "SUSPENDED" | "BOOKED" | "LAST" | "REJECTED"
       sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
+      client: {
+        id: number
+        name: string | null  // (если есть имя)
+        birthday: string | null  // (если есть дата)
+        message: string | null  // (если есть сопроводитетльное)
+      }
     }
   ]
-  // id: number
-  // start: number
-  // duration: number
-  // status: TScheduleStatus // 'FREE' | 'SUSPENDED' | 'BOOKED'
-  // details: {
-  //   clientId: number
-  //   clientName: string | null
-  //   clientBirthday: string | null
-  //   clientMessage: string | null
-  //   sessionType: TSessionType // 'VIDEO' | 'AUDIO' | 'CHAT'
-  // } | null
 }
 
 
