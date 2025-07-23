@@ -54,7 +54,7 @@ verify:npm:
         ENV_FILENAME: ".env_dev"
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | sh
-    - cp .secure_files/$ENV_FILENAME ./$ENV_FILENAME
+    - cp .secure_files/$ENV_FILENAME ./.env
     - |
       ssh $SSH_USER@$SSH_SERVER sh <<EOF
       set -ex
