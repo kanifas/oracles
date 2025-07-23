@@ -127,6 +127,7 @@ export class ClientService {
       // withCredentials: true, // если нужны куки
     });
 
-    return tempAxios.patch(`/api/adm/clients/${clientId}`, updatedClient);
+    // return tempAxios.patch(`/api/adm/clients/${clientId}`, updatedClient);
+    return $api.patch(`/adm/clients/${clientId}`, updatedClient);
   }
 }
