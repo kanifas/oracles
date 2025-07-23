@@ -49,7 +49,8 @@ verify:npm:
     - .verify-npm
 
 
-# Transfer 
+
+# Transfer
 .npm-transfer:
   stage: transfer
   image: alpine:latest
@@ -75,16 +76,37 @@ verify:npm:
       EOF
     - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP # explicitly copy .env as it it is in .gitignore
     #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
-    - rsync -rzh --info=progress2 --no-i-r	$SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
-      
+    - rsync -rzh --info=progress2 --no-i-r	$SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
+
+#transfer:
+#  extends:
+#    - .ssh-config
+#    - .npm-transfer
+
+# Production deployment (for tags)
 transfer:
   extends:
     - .ssh-config
     - .npm-transfer
+  variables:
+    SSH_SERVER: "51.250.33.40"  # Production server
+    SSH_USER: "gitlab"
+  rules:
+    - if: $CI_COMMIT_TAG
+
+# Development branch deployment
+transfer:
+  extends:
+    - .ssh-config
+    - .npm-transfer
+  variables:
+    SSH_SERVER: "95.163.222.33"  # Development server
+    SSH_USER: "gitlab"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
 
 
-
-# Build 
+# Build
 .npm-build:
   stage: build
   image: alpine:latest
@@ -108,7 +130,7 @@ build:npm:
 
 
 
-# Deploy 
+# Deploy
 .npm-deploy:
   stage: deploy
   image: alpine:latest
@@ -127,8 +149,25 @@ build:npm:
       sudo systemctl status $SERVICE_NAME
       EOF
 
-  
-deploy:npm:
+
+# Production deployment (for tags)
+deploy:npm
   extends:
     - .ssh-config
     - .npm-deploy
+  variables:
+    SSH_SERVER: "51.250.33.40"  # Production server
+    SSH_USER: "gitlab"
+  rules:
+    - if: $CI_COMMIT_TAG
+
+# Development branch deployment
+deploy:npm
+  extends:
+    - .ssh-config
+    - .npm-deploy
+  variables:
+    SSH_SERVER: "95.163.222.33"  # Development server
+    SSH_USER: "gitlab"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
