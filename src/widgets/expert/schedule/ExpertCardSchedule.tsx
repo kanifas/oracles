@@ -1,25 +1,24 @@
 'use client'
 
-import clsx from 'clsx'
-import { FC, useState, useCallback, useRef, HTMLAttributes } from 'react'
+import clsx from 'clsx';
+import { FC, useState, useCallback, useRef, HTMLAttributes } from 'react';
 // import { useCookies } from 'react-cookie'
-import { Modal, Button } from '@/shared/ui'
-import { LocalizationProvider } from '@mui/x-date-pickers'
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
-import { IScheduleRecord } from '@/shared/types'
+import { Modal, Button } from '@/shared/ui';
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { IScheduleRecord } from '@/shared/types';
 
-import dayjs from 'dayjs'
-import isSameOrBefore from 'dayjs/plugin/isSameOrBefore'
-import isSameOrAfter from 'dayjs/plugin/isSameOrAfter'
-import isBetween from 'dayjs/plugin/isBetween'
-import 'dayjs/locale/ru'
-import { scheduleSlider } from '@/shared/utils'
-import BookingModal from './BookingModal'
+import dayjs from 'dayjs';
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
+import isBetween from 'dayjs/plugin/isBetween';
+import 'dayjs/locale/ru';
+import scheduleSlider from './utils/scheduleSlider';
+import BookingModal from './BookingModal';
 
-
-dayjs.extend(isSameOrAfter)
-dayjs.extend(isSameOrBefore)
-dayjs.extend(isBetween)
+dayjs.extend(isSameOrAfter);
+dayjs.extend(isSameOrBefore);
+dayjs.extend(isBetween);
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data?: IScheduleRecord[]
@@ -27,9 +26,9 @@ interface IProps extends HTMLAttributes<HTMLElement> {
 }
 
 // Сортировка записей в столбце
-const sortRecords = (records: IScheduleRecord[]) => {
+const sortRecordsByStart = (records: IScheduleRecord[]) => {
   return records.toSorted((recordA, recordB) => {
-    if (dayjs(recordA.start).isBefore(recordB.start)) {
+    if (dayjs(recordA.range.start).isBefore(recordB.range.start)) {
       return -1
     }
     return 1
@@ -53,22 +52,25 @@ const ExpertCardSchedule: FC<IProps> = ({
   const [, setBookingRecordId] = useState<string | number>('');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('')
 
+  // Берёт всю кучу записей
+  // Собирает в колонки по дням
   const [hash, ] = useState<Record<string, IScheduleRecord[]>>(() => {
     const initedHash = data.reduce((
       acc: Record<string, IScheduleRecord[]>,
       item: IScheduleRecord
     ) => {
-      const key = dayjs(item.start).format('YYYY-MM-DD')
+      // Ключ это день format('YYYY-MM-DD')
+      const key = dayjs(item.range.start).format('YYYY-MM-DD');
       if (!acc[key]) {
         acc[key] = []
       }
-      acc[key].push(item)
+      acc[key].push(item);
       return acc
-    }, {})
+    }, {});
 
     // Сортировка по возрастанию
     Object.keys(initedHash).forEach(key => {
-      initedHash[key] = sortRecords(initedHash[key])
+      initedHash[key] = sortRecordsByStart(initedHash[key])
     })
 
     return initedHash
@@ -116,7 +118,7 @@ const ExpertCardSchedule: FC<IProps> = ({
 
     setSelectedTimeSlot(formattedTimeSlot);
     setIsBookingModalOpen(true);
-  }
+  };
 
   setTimeout(() => {
     scheduleSlider.init({
@@ -125,7 +127,7 @@ const ExpertCardSchedule: FC<IProps> = ({
       wrapper: wrapperRef.current,
       train: trainRef.current,
     })
-  }, 100)
+  }, 100);
 
   return (
     <div {...otherProps}>

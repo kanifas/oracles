@@ -14,8 +14,11 @@ import dayjs, { Dayjs } from 'dayjs';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isBetween from 'dayjs/plugin/isBetween';
-import { scheduleSlider, createPromiseManipulator } from '@/shared/utils';
 import 'dayjs/locale/ru';
+
+import { createPromiseManipulator } from '@/shared/utils';
+import scheduleSlider from './utils/scheduleSlider';
+
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isSameOrBefore);
 dayjs.extend(isBetween);
