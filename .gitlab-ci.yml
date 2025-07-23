@@ -123,11 +123,32 @@ transfer:
   rules:
   - if: $CI_COMMIT_TAG
 
+#build:npm:
+#  extends:
+#    - .ssh-config
+#    - .npm-build
+
+# Production deployment (for tags)
 build:npm:
   extends:
     - .ssh-config
     - .npm-build
+  variables:
+    SSH_SERVER: "51.250.33.40"  # Production server
+    SSH_USER: "gitlab"
+  rules:
+    - if: $CI_COMMIT_TAG
 
+# Development branch deployment
+build:npm:
+  extends:
+    - .ssh-config
+    - .npm-build
+  variables:
+    SSH_SERVER: "95.163.222.33"  # Development server
+    SSH_USER: "gitlab"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop"
 
 
 # Deploy
