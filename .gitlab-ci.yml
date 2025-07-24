@@ -15,7 +15,7 @@ variables:
   #SSH_SERVER: "158.160.131.34" # dev
   SSH_USER: "gitlab"   
   #CI_DEBUG_TRACE: "true"
-  CI_IMAGE_PULL_POLICY: "if-not-present"
+  CI_IMAGE_PULL_POLICY: "always"
 
 # Configure Runner for remote conection
 .ssh-config:
