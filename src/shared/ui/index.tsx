@@ -25,3 +25,4 @@ export { default as Breadcrumbs } from './breadcrumbs/Breadcrumbs'
 export { default as ClientFutureSessionCard } from './sessionCard/ClientFutureSessionCard'
 export { default as ExpertFutureSessionCard } from './sessionCard/ExpertFutureSessionCard'
 export { default as Icon } from './icon/Icon'
+

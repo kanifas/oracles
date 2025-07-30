@@ -101,10 +101,8 @@ export interface IExpert {
 
 export interface IScheduleRecord {
   id: number
-  range: {
-    start: string
-    end: string
-  }
+  start: string
+  end: string
   books: [
     {
       id: number

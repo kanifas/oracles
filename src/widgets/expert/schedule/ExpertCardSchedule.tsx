@@ -28,7 +28,7 @@ interface IProps extends HTMLAttributes<HTMLElement> {
 // Сортировка записей в столбце
 const sortRecordsByStart = (records: IScheduleRecord[]) => {
   return records.toSorted((recordA, recordB) => {
-    if (dayjs(recordA.range.start).isBefore(recordB.range.start)) {
+    if (dayjs(recordA.start).isBefore(recordB.start)) {
       return -1
     }
     return 1
@@ -60,7 +60,7 @@ const ExpertCardSchedule: FC<IProps> = ({
       item: IScheduleRecord
     ) => {
       // Ключ это день format('YYYY-MM-DD')
-      const key = dayjs(item.range.start).format('YYYY-MM-DD');
+      const key = dayjs(item.start).format('YYYY-MM-DD');
       if (!acc[key]) {
         acc[key] = []
       }

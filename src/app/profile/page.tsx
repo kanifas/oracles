@@ -87,7 +87,6 @@ const Page = () => {
   const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState);
   const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState);
   const [isSaveProcess, setIsSaveProcess] = useState(false);
-  //const [roleState, setRoleState] = useState<string | null>();
   // const [scheduleDate, setScheduleDate] = useState<Date | null>(new Date())
 
   useEffect(() => {
@@ -436,9 +435,7 @@ const Page = () => {
               <ClientLastSessions sessions={clientData.books} />
             )}
             {expertData && (
-              // TODO
-              // <ExpertFutureSessions schedule={expertData.schedule} />
-              <ExpertFutureSessions schedule={JSON.parse(localStorage.getItem('expert.schedule') || '[]')} />
+              <ExpertFutureSessions schedule={expertData.schedule} />
             )}
           </>
         )}
