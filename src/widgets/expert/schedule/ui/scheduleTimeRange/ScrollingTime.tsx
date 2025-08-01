@@ -3,7 +3,7 @@
 import dayjs, { Dayjs } from 'dayjs';
 import {
   FC,
-
+  memo,
   useEffect,
   useRef,
   useState,
@@ -16,13 +16,16 @@ interface IProps {
   date?: Dayjs
   onChange: (d: Dayjs) => void
   onClose: () => void
+  title?: string
+  error?: string
 }
 
-let onceMounted = false;
 const ScrollingTime: FC<IProps> = ({
   date = dayjs(),
   onChange,
   onClose,
+  title,
+  error,
 }) => {
   const hoursColumn = [];
   const minutesColumn = [];
@@ -49,12 +52,8 @@ const ScrollingTime: FC<IProps> = ({
   const oldMinutesColumnOffset = useRef(0);
 
   useEffect(() => {
-    if (onceMounted) return;
-
     setHour(date.hour());
     setMinute(date.minute());
-
-    return () => {onceMounted = true}
   }, [date]);
 
   useEffect(() => {
@@ -81,9 +80,14 @@ const ScrollingTime: FC<IProps> = ({
 
     clearTimeout(onChangeTimer.current);
     onChangeTimer.current = setTimeout(() => {
+      if (date.hour() == hour && date.minute() == minute) {
+        return
+      }
       onChange(date.hour(hour).minute(minute));
     }, 500);
   }, [hour, minute, date, onChange]);
+
+  console.log(3);
 
   const onHoursTouchStart = (event: TouchEvent) => {
     if (!hoursColumnRef.current || !modalRef.current) {
@@ -307,15 +311,25 @@ const ScrollingTime: FC<IProps> = ({
       <div
         className="absolute right-4 top-4 z-50 cursor-pointer"
         onClick={() => {
-          setHour(date.hour());
-          setMinute(date.minute());
           onClose();
         }}
       >
         <Icon type="cross" color='black' />
       </div>
+
+      {title && (
+        <div className='absolute left-4 top-3 z-50'>
+          {title}
+        </div>
+      )}
+
+      {error && (
+        <div className='absolute bottom-4 w-full left-0 text-red-500 text-sm font-bold text-center z-[100]'>
+          {error}
+        </div>
+      )}
     </div>
   )
 }
 
-export default ScrollingTime
+export default memo(ScrollingTime)

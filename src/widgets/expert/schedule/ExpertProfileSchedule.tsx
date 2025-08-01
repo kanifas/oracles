@@ -5,7 +5,7 @@ import toast, { Toaster } from 'react-hot-toast';
 import { FC, useState, useCallback, useRef, HTMLAttributes } from 'react';
 import { Modal, Button } from '@/shared/ui';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
-import { DigitalClock, LocalizationProvider } from '@mui/x-date-pickers';
+import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 // import { TimeView } from '@mui/x-date-pickers/models'
 import { IClientBook, IExpert, IScheduleRecord } from '@/shared/types';
@@ -14,16 +14,17 @@ import dayjs, { Dayjs } from 'dayjs';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isBetween from 'dayjs/plugin/isBetween';
+import isToday from 'dayjs/plugin/isToday';
 import 'dayjs/locale/ru';
+dayjs.extend(isSameOrAfter);
+dayjs.extend(isSameOrBefore);
+dayjs.extend(isBetween);
+dayjs.extend(isToday);
 
 import { createPromiseManipulator } from '@/shared/utils';
 import scheduleSlider from './utils/scheduleSlider';
 
 import { toRoundedMinutes } from './utils/toRoundedMinutes';
-
-dayjs.extend(isSameOrAfter);
-dayjs.extend(isSameOrBefore);
-dayjs.extend(isBetween);
 
 import { ExpertService } from '@/shared/services';
 import { ScheduleTimeRange } from './ui';
@@ -63,16 +64,16 @@ const deleteRecordOnServer = async(id: IScheduleRecord['id']) => {
 // 3. Нажали на диапазон - можно его удалить или изменить время (для этого min/max при расширении)
 // 4. Нажали на бронь (type: 'BOOK') - ее можно отменить
 type TRangeContext = {
-  type: 'NEW_DAY' | 'NEW_RANGE' | 'EDIT_RANGE' | 'BROWSE_BOOK'
+  type?: 'NEW_DAY' | 'NEW_RANGE' | 'EDIT_RANGE' | 'BROWSE_BOOK'
   day?: Dayjs
   start?: Dayjs
   end?: Dayjs
   min?: Dayjs
   max?: Dayjs
+  error?: string
   earlierChangingDisabled?: boolean
   laterChangingDisabled?: boolean
   target?: IScheduleRecord | IClientBook,
-  error?: string
 }
 
 const ExpertProfileSchedule: FC<IProps> = ({
@@ -85,14 +86,12 @@ const ExpertProfileSchedule: FC<IProps> = ({
   const nextRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trainRef = useRef<HTMLDivElement>(null);
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [isEditorModalOpan, setIsEditorModalOpen] = useState(false);
   const [editingRecord, setEditingRecord] = useState<IScheduleRecord | null>(null);
   const [date, setDate] = useState<Dayjs | null>(null);
   const [startTime, setStartTime] = useState<Dayjs | null>(null);
   const [endTime, setEndTime] = useState<Dayjs | null>(null);
-
-  const [rangeContext, setRangeContext] = useState<TRangeContext>();
+  const [rangeContext, setRangeContext] = useState<TRangeContext>({});
 
   const [hash, setHash] = useState<Record<string, IScheduleRecord[]>>(() => {
     const initedHash = data.reduce((
@@ -116,16 +115,13 @@ const ExpertProfileSchedule: FC<IProps> = ({
   });
 
   const closeCalendarModal = () => {
-    setRangeContext(undefined);
+    setRangeContext({});
     setDate(null);
     setStartTime(null);
     setEndTime(null);
-    setIsCalendarOpen(false);
   };
 
   const closeEditorModal = () => {
-    setEditingRecord(null);
-    setIsEditorModalOpen(false);
   };
 
   const handleSaveClick = useCallback(async () => {
@@ -136,10 +132,8 @@ const ExpertProfileSchedule: FC<IProps> = ({
     const endDate = date.hour(endTime.hour()).minute(endTime.minute());
     const newRecord = {
       id: Math.random(),
-      range: {
-        start: startDate.format('YYYY-MM-DD HH:mm:ss'),
-        end: endDate.format('YYYY-MM-DD HH:mm:ss'),
-      },
+      start: startDate.format('YYYY-MM-DD HH:mm:ss'),
+      end: endDate.format('YYYY-MM-DD HH:mm:ss'),
     } as IScheduleRecord;
     const { promise, reject, resolve } = createPromiseManipulator();
     try {
@@ -174,13 +168,11 @@ const ExpertProfileSchedule: FC<IProps> = ({
       setDate(null);
       setStartTime(null);
       setEndTime(null);
-      setIsCalendarOpen(false);
     }
   }, [date, startTime, endTime]);
 
   const handleRangeButtonClick = useCallback((range: IScheduleRecord) => {
     setEditingRecord(range);
-    setIsEditorModalOpen(true);
   }, []);
 
   const deleteSlot = async (recordId: number) => {
@@ -219,7 +211,6 @@ const ExpertProfileSchedule: FC<IProps> = ({
 
   const newTimeRangeClick = (dateString: string) => {
     setDate(dayjs(dateString));
-    setIsCalendarOpen(true);
   };
 
   setTimeout(() => {
@@ -241,10 +232,10 @@ const ExpertProfileSchedule: FC<IProps> = ({
 
   let modalTitle;
 
-  if (rangeContext?.type === 'NEW_DAY') {
+  if (rangeContext.type === 'NEW_DAY') {
     modalTitle = 'Выбирите день'
   }
-  if (rangeContext?.type === 'NEW_RANGE') {
+  if (rangeContext.type === 'NEW_RANGE') {
     modalTitle = dayjs(rangeContext.day).locale('ru').format('DD MMM, dd') + ' - новый';
   }
 
@@ -324,7 +315,6 @@ const ExpertProfileSchedule: FC<IProps> = ({
                   compact
                   onClick={() => {
                     setRangeContext({ type: 'NEW_DAY' });
-                    setIsCalendarOpen(true);
                   }}
                 >
                   +
@@ -336,48 +326,67 @@ const ExpertProfileSchedule: FC<IProps> = ({
 
         <Modal
           title={modalTitle}
-          open={isCalendarOpen}
+          open={Boolean(rangeContext.type)}
           onClose={closeCalendarModal}
           titleBackground='#FCF9F7'
           contentBackground='#F0E7E1'
         >
-          {rangeContext?.type === 'NEW_DAY' && (
+          {rangeContext.type === 'NEW_DAY' && (
             <DateCalendar
               views={['day']}
               onChange={day => {
-                setRangeContext({ type: 'NEW_RANGE', day});
-                setDate(day);
+                setRangeContext({
+                  type: 'NEW_RANGE',
+                  day: day
+                });
               }}
               //disablePast
               minDate={dayjs()}
             />
           )}
-          {rangeContext?.type === 'NEW_RANGE' && (
+          {rangeContext.type === 'NEW_RANGE' && rangeContext.day && (
             <>
-            {/* onChange={t => setStartTime(t)}
-                onChange={t => setEndTime(t)}
-            */}
-              <div className="p-4">
+              <div className="px-4 pt-4">
                 <ScheduleTimeRange
-                  start={toRoundedMinutes(dayjs()).add(20, 'm')}
-                  end={dayjs().hour(23).minute(0)}
-                  min={toRoundedMinutes(dayjs()).add(20, 'm')}
-                  max={dayjs().hour(23).minute(59)}
-                  onChange={(start, end, error) => {
-
+                  error={rangeContext.error}
+                  start={rangeContext.day.isToday() ? dayjs() : rangeContext.day}
+                  end={rangeContext.day.hour(23).minute(59)}
+                  onChange={(start, end) => {
+                    //console.log(start.format('YYYY MM DD HH:mm'), end.format('YYYY MM DD HH:mm'));
+                    if (end.isBefore(start.add(1, 'h'))) {
+                      setRangeContext(context => ({...context, error: 'Минимальный интервал 1 час'}));
+                      return;
+                    }
+                    setRangeContext(context => ({...context, start, end, error: undefined}));
+                    // if (end.isBefore(start)) {
+                    //   setRangeContext(context => ({
+                    //     ...context,
+                    //     error: 'Завершение раньше начала'
+                    //   }));
+                    //   return;
+                    // }
+                    // // TODO проверить на правильность в колонке
+                    // setRangeContext(context => ({
+                    //   ...context,
+                    //   start,
+                    //   end,
+                    //   error: undefined
+                    // }));
+                    // if (end) {
+                    //   return;
+                    // }
                   }}
                 />
+                <Button
+                  compact
+                  secondary
+                  disabled={Boolean(rangeContext.error)}
+                  style={{marginTop: 16, marginBottom: 16}}
+                  onClick={handleSaveClick}
+                >
+                  Создать интервал
+                </Button>
               </div>
-              {rangeContext.error && (<div className='text-red-500'>{rangeContext.error}</div>)}
-              <Button
-                compact
-                secondary
-                disabled={Boolean(rangeContext.error)}
-                style={{margin: '5px 16px 16px'}}
-                onClick={handleSaveClick}
-              >
-                Создать интервал
-              </Button>
             </>
           )}
         </Modal>
