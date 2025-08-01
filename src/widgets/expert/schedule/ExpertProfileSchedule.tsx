@@ -8,7 +8,7 @@ import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 // import { TimeView } from '@mui/x-date-pickers/models'
-import { IClientBook, IExpert, IScheduleRecord } from '@/shared/types';
+import { IClientBook, IExpertBook, IExpert, IScheduleRecord } from '@/shared/types';
 
 import dayjs, { Dayjs } from 'dayjs';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
@@ -44,17 +44,9 @@ const sortRecords = (records: IScheduleRecord[]) => {
   })
 };
 
-const createRecordOnServer = async(schedule: Omit<IScheduleRecord, 'id'>) => {
-  return ExpertService.createScheduleRecord(schedule);
-};
-
-// const updateRecordOnServer = async(id: IScheduleRecord['id']) => {
-//   return ExpertService.updateScheduleRecord(id)
-// }
-
-const deleteRecordOnServer = async(id: IScheduleRecord['id']) => {
-  return ExpertService.deleteScheduleRecord(id);
-};
+const updateRecordOnServer = async(id: IScheduleRecord['id']) => {
+  return ExpertService.updateScheduleRecord(id)
+}
 
 // Среди разных кейсов, в один момент времени работаем с определенным типом объекта
 // Это либо диапазон, либо бронь
@@ -64,16 +56,16 @@ const deleteRecordOnServer = async(id: IScheduleRecord['id']) => {
 // 3. Нажали на диапазон - можно его удалить или изменить время (для этого min/max при расширении)
 // 4. Нажали на бронь (type: 'BOOK') - ее можно отменить
 type TRangeContext = {
-  type?: 'NEW_DAY' | 'NEW_RANGE' | 'EDIT_RANGE' | 'BROWSE_BOOK'
+  id?: number
+  type?: 'NEW_DAY' | 'NEW_RANGE' | 'EDIT_RANGE' | 'BROWSE_BOOK' | 'REJECT_BOOK'
   day?: Dayjs
   start?: Dayjs
   end?: Dayjs
   min?: Dayjs
   max?: Dayjs
+  book?: IExpertBook
+  message?: string
   error?: string
-  earlierChangingDisabled?: boolean
-  laterChangingDisabled?: boolean
-  target?: IScheduleRecord | IClientBook,
 }
 
 const ExpertProfileSchedule: FC<IProps> = ({
@@ -88,14 +80,15 @@ const ExpertProfileSchedule: FC<IProps> = ({
   const trainRef = useRef<HTMLDivElement>(null);
   const [isEditorModalOpan, setIsEditorModalOpen] = useState(false);
   const [editingRecord, setEditingRecord] = useState<IScheduleRecord | null>(null);
-  const [date, setDate] = useState<Dayjs | null>(null);
-  const [startTime, setStartTime] = useState<Dayjs | null>(null);
-  const [endTime, setEndTime] = useState<Dayjs | null>(null);
   const [rangeContext, setRangeContext] = useState<TRangeContext>({});
 
-  const [hash, setHash] = useState<Record<string, IScheduleRecord[]>>(() => {
+  interface THashRecord extends Omit<IScheduleRecord, 'books'> {
+    book?: IExpertBook
+  };
+
+  const [hash, setHash] = useState<Record<string, THashRecord[]>>(() => {
     const initedHash = data.reduce((
-      acc: Record<string, IScheduleRecord[]>,
+      acc: Record<string, THashRecord[]>,
       item: IScheduleRecord
     ) => {
       const key = dayjs(item.start).format('YYYY-MM-DD');
@@ -114,84 +107,72 @@ const ExpertProfileSchedule: FC<IProps> = ({
     return initedHash
   });
 
-  const closeCalendarModal = () => {
-    setRangeContext({});
-    setDate(null);
-    setStartTime(null);
-    setEndTime(null);
-  };
-
-  const closeEditorModal = () => {
-  };
-
   const handleSaveClick = useCallback(async () => {
-    if (!date || !startTime || !endTime) {
+    if (!rangeContext.day || !rangeContext.start || !rangeContext.end) {
       return
     }
-    const startDate = date.hour(startTime.hour()).minute(startTime.minute());
-    const endDate = date.hour(endTime.hour()).minute(endTime.minute());
-    const newRecord = {
-      id: Math.random(),
-      start: startDate.format('YYYY-MM-DD HH:mm:ss'),
-      end: endDate.format('YYYY-MM-DD HH:mm:ss'),
-    } as IScheduleRecord;
     const { promise, reject, resolve } = createPromiseManipulator();
     try {
       toast.promise(promise, {
-        loading: 'Запись...',
-        success: <b>Запись добавлена</b>,
-        error: <b>Не получилось добавить</b>,
+        loading: 'Сохраненяем новый интервал',
+        success: <b>Интервал добавлен</b>,
+        error: <b>Не получилось добавить интервал</b>,
       });
-      await createRecordOnServer({
-        start: newRecord.start,
-        end: newRecord.end,
-        status: 'FREE',
-        details: null,
+      await ExpertService.createScheduleRecord({
+        start: rangeContext.start.format('YYYY-MM-DD HH:mm:ss'),
+        end: rangeContext.end.format('YYYY-MM-DD HH:mm:ss'),
       });
       resolve();
       setHash(currentHash => {
         const hashClone = {...currentHash};
-        const key = date.format('YYYY-MM-DD');
-
-        if (hashClone[key]) {
-          hashClone[key] = [...hashClone[key], newRecord]
-        } else {
-          hashClone[key] = [newRecord]
+        if (rangeContext.day && rangeContext.start && rangeContext.end) {
+          const key = rangeContext.day.format('YYYY-MM-DD');
+          if (!hashClone[key]) {
+            hashClone[key] = [{
+              id: Math.random(),
+              start: rangeContext.start.format('YYYY-MM-DD HH:mm:ss'),
+              end: rangeContext.end.format('YYYY-MM-DD HH:mm:ss'),
+            }]
+          } else {
+            hashClone[key] = [
+              ...hashClone[key],
+              {
+                id: Math.random(),
+                start: rangeContext.start.format('YYYY-MM-DD HH:mm:ss'),
+                end: rangeContext.end.format('YYYY-MM-DD HH:mm:ss'),
+              }
+            ]
+          }
+          // Сортировка по возрастанию
+          hashClone[key] = sortRecords(hashClone[key]);
         }
-        // Сортировка по возрастанию
-        hashClone[key] = sortRecords(hashClone[key]);
         return hashClone
-      })
+      });
     } catch {
       reject()
     } finally {
-      setDate(null);
-      setStartTime(null);
-      setEndTime(null);
+      setRangeContext({});
     }
-  }, [date, startTime, endTime]);
+  }, [rangeContext]);
 
-  const handleRangeButtonClick = useCallback((range: IScheduleRecord) => {
-    setEditingRecord(range);
-  }, []);
-
-  const deleteSlot = async (recordId: number) => {
-    if (!recordId) {
+  const deleteRange = async (rangeId: number) => {
+    if (!rangeId) {
       return
     }
     const { promise, reject, resolve } = createPromiseManipulator();
     try {
       toast.promise(promise, {
-        loading: 'Удаление...',
-        success: <b>Запись удалена</b>,
-        error: <b>Не получилось удалить</b>,
+        loading: 'Удаляем интервал...',
+        success: <b>Интервал удалён</b>,
+        error: <b>Не получилось удалить интервал</b>,
       });
-      await deleteRecordOnServer(recordId);
+      await ExpertService.deleteScheduleRecord(rangeId);
       resolve();
+
       const cloneHash = {...hash};
       for (const key of Object.keys(cloneHash)) {
         for (const { id } of cloneHash[key]) {
-          if (id === recordId) {
+          if (id === rangeId) {
             cloneHash[key] = cloneHash[key].filter(rec => rec.id !== id);
             if (cloneHash[key].length === 0) {
               delete cloneHash[key]
@@ -204,13 +185,8 @@ const ExpertProfileSchedule: FC<IProps> = ({
     } catch {
       reject();
     } finally {
-      setEditingRecord(null);
-      setIsEditorModalOpen(false);
+      setRangeContext({});
     }
-  };
-
-  const newTimeRangeClick = (dateString: string) => {
-    setDate(dayjs(dateString));
   };
 
   setTimeout(() => {
@@ -230,6 +206,10 @@ const ExpertProfileSchedule: FC<IProps> = ({
 
   }
 
+  const closeCalendarModal = () => {
+    setRangeContext({});
+  };
+
   let modalTitle;
 
   if (rangeContext.type === 'NEW_DAY') {
@@ -237,6 +217,19 @@ const ExpertProfileSchedule: FC<IProps> = ({
   }
   if (rangeContext.type === 'NEW_RANGE') {
     modalTitle = dayjs(rangeContext.day).locale('ru').format('DD MMM, dd') + ' - новый';
+  }
+  if (rangeContext.type === 'EDIT_RANGE') {
+    modalTitle = `
+      ${dayjs(rangeContext.day).locale('ru').format('DD MMM dd')}
+      -
+      ${dayjs(rangeContext.start).format('HH:mm')}-${dayjs(rangeContext.end).format('HH:mm')}
+      `;
+  }
+  if (rangeContext.type === 'BROWSE_BOOK') {
+    modalTitle = 'Детали бронирования';
+  }
+  if (rangeContext.type === 'REJECT_BOOK') {
+    modalTitle = 'Отмена консультации';
   }
 
   return (
@@ -274,18 +267,29 @@ const ExpertProfileSchedule: FC<IProps> = ({
                   <div className="text-black font-semibold">
                     {dayjs(key).locale('ru').format('DD MMM dd')}
                   </div>
-                  {hash[key].map(({ id, start, end, status, details }) => (
+                  {hash[key].map(({ id, start, end, book }) => (
                     <Button
                       key={id}
                       compact
-                      className={clsx(
-                        "text-sm leading-none",
-                      )}
+                      className="text-sm leading-none"
                       style={{
-                        color: status === 'SUSPENDED' ? '#1E1D2B' : (status === 'BOOKED' ? '#FCF9F7' : '#1E1D2B'),
-                        background: status === 'SUSPENDED' ? '#B09DCC' : (status === 'BOOKED' ? '#6D974C' : '#F0E7E1')
+                        color: book && (book.status === 'SUSPENDED' || book.status === 'BOOKED') ? '#FCF9F7' : '#1E1D2B',
+                        background: book && book.status === 'SUSPENDED' ? '#B09DCC'
+                          : book ? '#6D974C' : '#F0E7E1'
                       }}
-                      onClick={() => handleRangeButtonClick({id, start, end, status, details})}
+                      onClick={() => {
+                        if (book) {
+                          setRangeContext({ type: 'BROWSE_BOOK', book });
+                        } else {
+                          setRangeContext({
+                            id,
+                            type: 'EDIT_RANGE',
+                            day: dayjs(key),
+                            start: dayjs(start),
+                            end: dayjs(end)
+                          });
+                        }
+                      }}
                     >
                       {dayjs(start).format('HH:mm')}
                       {'-'}
@@ -297,8 +301,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
                     outlined
                     compact
                     onClick={() => {
-                      setRangeContext({ type: 'NEW_RANGE', day: dayjs() });
-                      newTimeRangeClick(key);
+                      setRangeContext({ type: 'NEW_RANGE', day: dayjs(key) });
                     }}
                   >
                     +
@@ -352,29 +355,31 @@ const ExpertProfileSchedule: FC<IProps> = ({
                   start={rangeContext.day.isToday() ? dayjs() : rangeContext.day}
                   end={rangeContext.day.hour(23).minute(59)}
                   onChange={(start, end) => {
-                    //console.log(start.format('YYYY MM DD HH:mm'), end.format('YYYY MM DD HH:mm'));
+                    if (!rangeContext.day) {
+                      return
+                    }
+                    if (rangeContext.day.isToday() && start.isBefore(dayjs().add(20, 'm'))) {
+                      setRangeContext(context => ({...context, error: 'До начала меньше 20 минут'}));
+                      return;
+                    }
                     if (end.isBefore(start.add(1, 'h'))) {
                       setRangeContext(context => ({...context, error: 'Минимальный интервал 1 час'}));
                       return;
                     }
+
+                    const key = rangeContext.day.format('YYYY-MM-DD');
+                    if (hash[key]) {
+                      const isIntersected = hash[key].some(record => {
+                        return start.isAfter(record.start) && start.isBefore(record.end)
+                          || end.isAfter(record.start) && end.isBefore(record.end)
+                          || dayjs(record.start).isAfter(start) && dayjs(record.end).isBefore(end)
+                      });
+                      if (isIntersected) {
+                        setRangeContext(context => ({...context, error: 'Новый диапазон захватывает другие'}));
+                        return;
+                      }
+                    }
                     setRangeContext(context => ({...context, start, end, error: undefined}));
-                    // if (end.isBefore(start)) {
-                    //   setRangeContext(context => ({
-                    //     ...context,
-                    //     error: 'Завершение раньше начала'
-                    //   }));
-                    //   return;
-                    // }
-                    // // TODO проверить на правильность в колонке
-                    // setRangeContext(context => ({
-                    //   ...context,
-                    //   start,
-                    //   end,
-                    //   error: undefined
-                    // }));
-                    // if (end) {
-                    //   return;
-                    // }
                   }}
                 />
                 <Button
@@ -389,40 +394,32 @@ const ExpertProfileSchedule: FC<IProps> = ({
               </div>
             </>
           )}
-        </Modal>
 
-        <Modal
-          title={
-            editingRecord?.status === 'FREE'
-            ? (dayjs(editingRecord?.start).locale('ru').format('DD MMM dd')) + '-' + dayjs(editingRecord?.start).format('HH:mm') + '-' + dayjs(editingRecord?.end).format('HH:mm')
-            : (
-              editingRecord?.status === 'SUSPENDED' ? 'Заявка на консультацию' : 'Консультация'
-            )
-          }
-          open={isEditorModalOpan}
-          onClose={closeEditorModal}
-        >
-          {editingRecord?.status === 'FREE' && (
-            <div className="p-4 bg-[#F0E7E1]">
-              <div style={{padding: '48px 0 64px'}} className="text-center">
-                Этот слот пока свободен
+          {rangeContext.type === 'EDIT_RANGE' && rangeContext.id && rangeContext.day && rangeContext.start && rangeContext.end && (
+            <>
+              <div className="px-4 pt-4">
+                <ScheduleTimeRange
+                  error={rangeContext.error}
+                  start={rangeContext.start}
+                  end={rangeContext.end}
+                  onChange={(start, end) => {
+                    // setRangeContext(context => ({...context, start, end, error: undefined}));
+                  }}
+                />
+                <Button
+                  compact
+                  disabled={Boolean(rangeContext.error)}
+                  style={{marginTop: 16, marginBottom: 16, background: '#1E1D2B', color: '#fff'}}
+                  onClick={() => rangeContext.id && deleteRange(rangeContext.id)}
+                >
+                  Удалить интервал
+                </Button>
               </div>
-              <Button
-                compact
-                outlined
-                onClick={() => deleteSlot(editingRecord?.id)}
-              >
-                <svg style={{display: 'inline', marginRight:10, position: 'relative', top: -1}} width="17" height="20" viewBox="0 0 17 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M15.8333 3.33333H13.25C13.0566 2.39284 12.5449 1.54779 11.801 0.940598C11.0572 0.333408 10.1268 0.0012121 9.16667 0L7.5 0C6.53983 0.0012121 5.60943 0.333408 4.86562 0.940598C4.12182 1.54779 3.61008 2.39284 3.41667 3.33333H0.833333C0.61232 3.33333 0.400358 3.42113 0.244078 3.57741C0.0877973 3.73369 0 3.94565 0 4.16667C0 4.38768 0.0877973 4.59964 0.244078 4.75592C0.400358 4.9122 0.61232 5 0.833333 5H1.66667V15.8333C1.66799 16.938 2.1074 17.997 2.88852 18.7781C3.66963 19.5593 4.72867 19.9987 5.83333 20H10.8333C11.938 19.9987 12.997 19.5593 13.7782 18.7781C14.5593 17.997 14.9987 16.938 15 15.8333V5H15.8333C16.0543 5 16.2663 4.9122 16.4226 4.75592C16.5789 4.59964 16.6667 4.38768 16.6667 4.16667C16.6667 3.94565 16.5789 3.73369 16.4226 3.57741C16.2663 3.42113 16.0543 3.33333 15.8333 3.33333ZM7.5 1.66667H9.16667C9.68356 1.6673 10.1876 1.82781 10.6097 2.1262C11.0317 2.42459 11.3512 2.84624 11.5242 3.33333H5.1425C5.31549 2.84624 5.63492 2.42459 6.05699 2.1262C6.47906 1.82781 6.9831 1.6673 7.5 1.66667ZM13.3333 15.8333C13.3333 16.4964 13.0699 17.1323 12.6011 17.6011C12.1323 18.0699 11.4964 18.3333 10.8333 18.3333H5.83333C5.17029 18.3333 4.53441 18.0699 4.06557 17.6011C3.59673 17.1323 3.33333 16.4964 3.33333 15.8333V5H13.3333V15.8333Z" fill="black"/>
-                  <path d="M6.66536 15.0007C6.88638 15.0007 7.09834 14.9129 7.25462 14.7566C7.4109 14.6003 7.4987 14.3883 7.4987 14.1673V9.16732C7.4987 8.9463 7.4109 8.73434 7.25462 8.57806C7.09834 8.42178 6.88638 8.33398 6.66536 8.33398C6.44435 8.33398 6.23239 8.42178 6.07611 8.57806C5.91983 8.73434 5.83203 8.9463 5.83203 9.16732V14.1673C5.83203 14.3883 5.91983 14.6003 6.07611 14.7566C6.23239 14.9129 6.44435 15.0007 6.66536 15.0007Z" fill="black"/>
-                  <path d="M10.0013 15.0007C10.2223 15.0007 10.4343 14.9129 10.5906 14.7566C10.7468 14.6003 10.8346 14.3883 10.8346 14.1673V9.16732C10.8346 8.9463 10.7468 8.73434 10.5906 8.57806C10.4343 8.42178 10.2223 8.33398 10.0013 8.33398C9.78029 8.33398 9.56833 8.42178 9.41205 8.57806C9.25577 8.73434 9.16797 8.9463 9.16797 9.16732V14.1673C9.16797 14.3883 9.25577 14.6003 9.41205 14.7566C9.56833 14.9129 9.78029 15.0007 10.0013 15.0007Z" fill="black"/>
-                </svg>
-                Удалить слот
-              </Button>
-            </div>
+            </>
           )}
         </Modal>
       </LocalizationProvider>
+
       <Toaster/>
     </div>
   )

@@ -17,7 +17,7 @@ export class ExpertService {
     return $api.post('/experts', body)
   }
 
-  static async createScheduleRecord(body: Omit<IScheduleRecord, 'id'>): Promise<AxiosResponse>{
+  static async createScheduleRecord(body: {start: string, end: string}): Promise<AxiosResponse>{
     return $api.post('/experts/schedule', body)
   }
 

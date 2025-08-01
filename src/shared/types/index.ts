@@ -103,21 +103,21 @@ export interface IScheduleRecord {
   id: number
   start: string
   end: string
-  books: [
-    {
-      id: number
-      start: string
-      end: string
-      status: "SUSPENDED" | "BOOKED" | "LAST" | "REJECTED"
-      sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
-      client: {
-        id: number
-        name: string | null  // (если есть имя)
-        birthday: string | null  // (если есть дата)
-        message: string | null  // (если есть сопроводитетльное)
-      }
-    }
-  ]
+  books?: IExpertBook[]
+}
+
+export interface IExpertBook {
+  id: number
+  start: string
+  end: string
+  status: "SUSPENDED" | "BOOKED" | "LAST" | "REJECTED"
+  sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
+  client: {
+    id: number
+    name: string | null  // (если есть имя)
+    birthday: string | null  // (если есть дата)
+    message: string | null  // (если есть сопроводитетльное)
+  }
 }
 
 
