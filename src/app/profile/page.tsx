@@ -48,7 +48,6 @@ import {
   IExpert,
 } from '@/shared/types'
 
-
 const initClientProfileState = {
   name: null,
   email: null,
@@ -101,8 +100,6 @@ const Page = () => {
       if (status === 200) {
         return data
       }
-      // if (response.status === 404) throw new Error('404, Not found');
-      // if (response.status === 500) throw new Error('500, internal server error');
       throw new Error(`${status}: ${statusText}`)
     } catch (error) {
       const e = error as AxiosError
@@ -112,7 +109,7 @@ const Page = () => {
       }
       return Promise.reject(e)
     }
-  }, [router])
+  }, [router]);
 
   const fetchClientAvatar = useCallback(async () => {
     try {
@@ -184,7 +181,7 @@ const Page = () => {
     queryKey: ['clientData'],
     queryFn: fetchClient,
     enabled: isClient()
-  })
+  });
 
   const {
     data: clientAvatar,
@@ -195,7 +192,7 @@ const Page = () => {
     queryKey: ['clientAvatar'],
     queryFn: fetchClientAvatar,
     enabled: Boolean(clientData)
-  })
+  });
 
   const {
     data: expertData,
@@ -206,7 +203,7 @@ const Page = () => {
     queryKey: ['expertData'],
     queryFn: fetchExpert,
     enabled: isExpert()
-  })
+  });
 
   const {
     data: expertAvatar,
@@ -214,7 +211,7 @@ const Page = () => {
     queryKey: ['expertAvatar', expertData?.id],
     queryFn: expertData ? () => fetchExpertAvatar(expertData.id) : () => '',
     enabled: Boolean(expertData)
-  })
+  });
 
   useEffect(() => {
     if (clientData) {
@@ -225,13 +222,77 @@ const Page = () => {
       clientProfileDispatch({key: 'notificationMethods', value: clientData.notificationMethods});
       clientProfileDispatch({key: 'commentAnonymously', value: clientData.commentAnonymously});
     }
-  }, [clientData])
+  }, [clientData]);
 
   useEffect(() => {
     if (expertData) {
       expertProfileDispatch({key: 'notificationMethods', value: expertData.notificationMethods})
     }
-  }, [expertData])
+  }, [expertData]);
+
+  // Добавим обработку успешной оплаты
+  useEffect(() => {
+    const handlePaymentReturn = async () => {
+      // 1. Проверяем параметры URL чтобы убедиться, что это возврат с платежа
+      if (!clientData) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const isPaymentReturn = urlParams.has('payment_return');
+      if (!isPaymentReturn) return;
+
+      const paymentData = ClientService.getPendingPayment();
+
+      // Если это не возврат с платежа - выходим
+      if (!isPaymentReturn) return;
+
+      // 2. Получаем данные о платеже
+      if (!paymentData) {
+        window.history.replaceState({}, '', window.location.pathname);
+        return;
+      }
+      try {
+        // 4. Проверяем, что данные не старше 1 часа
+        if (Date.now() - paymentData.timestamp > 3600000) {
+          ClientService.clearPendingPayment();
+          window.history.replaceState({}, '', window.location.pathname);
+          return;
+        }
+
+        // 5. Подготавливаем уведомление
+        const { promise, resolve } = createPromiseManipulator();
+        toast.promise(promise, {
+          loading: 'Подтверждение платежа...',
+          success: <b>Баланс успешно пополнен на {paymentData.amount} ₽!</b>,
+          error: <b>Не удалось подтвердить платеж</b>,
+        });
+
+        // 6. Вычисляем новый баланс
+        const newBalance = (clientData.balance || 0) + paymentData.amount;
+
+        // 7. Обновляем баланс на сервере
+        await ClientService.updateClientBalance(
+          paymentData.clientId,
+          newBalance,
+          clientData
+        );
+
+        // 8. Очищаем данные и URL
+        ClientService.clearPendingPayment();
+        window.history.replaceState({}, '', window.location.pathname);
+
+        // 9. Обновляем данные клиента
+        // await refetchClientData();
+
+        resolve();
+      } catch (error) {
+        console.error('Ошибка обработки платежа:', error);
+        // Показываем ошибку только если это действительно был платеж
+        toast.error('Не удалось подтвердить платеж. Пожалуйста, обратитесь в поддержку.');
+      }
+    };
+
+    handlePaymentReturn();
+  }, [clientData]);
 
   const handleClientAvatarChange = useCallback(async (file: File) => {
     if (!file) {
@@ -367,7 +428,10 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
             {clientData && (
-              <ClientBalance balance={clientData.balance} />
+              <ClientBalance
+                balance={clientData.balance}
+                clientId={clientData.id}
+              />
             )}
             {expertData && (
               <ExpertBalance balance={expertData.balance} />

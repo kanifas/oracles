@@ -1,8 +1,47 @@
-import { AxiosResponse } from 'axios'
+import axios, { AxiosResponse } from 'axios'
 import { $api } from '../api'
 import { IClient } from '../types'
 
 export class ClientService {
+   private static pendingPaymentData: {
+    amount: number;
+    clientId: string | number;
+    timestamp: number;
+  } | null = null;
+
+  // Метод для сохранения данных о платеже
+  private static STORAGE_KEY = 'pending_payment';
+
+  static setPendingPayment(amount: number, clientId: string | number): void {
+    const data = { amount, clientId, timestamp: Date.now() };
+    // Дублируем данные в sessionStorage
+    sessionStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+    this.pendingPaymentData = data;
+  }
+
+  static getPendingPayment() {
+    debugger
+    // Пробуем получить из памяти
+    if (this.pendingPaymentData) return this.pendingPaymentData;
+    
+    // Если в памяти нет - пробуем из sessionStorage
+    const stored = sessionStorage.getItem(this.STORAGE_KEY);
+    if (stored) {
+      try {
+        this.pendingPaymentData = JSON.parse(stored);
+        return this.pendingPaymentData;
+      } catch {
+        this.clearPendingPayment();
+      }
+    }
+    return null;
+  }
+
+  static clearPendingPayment(): void {
+    sessionStorage.removeItem(this.STORAGE_KEY);
+    this.pendingPaymentData = null;
+  }
+
   static async getClient(): Promise<AxiosResponse<IClient>>{
     return $api.get('/clients')
   }
@@ -29,7 +68,7 @@ export class ClientService {
 
   static async getAvatar(): Promise<AxiosResponse>{
     return $api.get('/clients/avatar',
-      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
+      { responseType: 'blob' }
     ) 
   }
 
@@ -53,7 +92,42 @@ export class ClientService {
     return $api.post('/client/book-slot', data);
   }
 
-  static async generatePaymentLink(): Promise<AxiosResponse<{ link: string }>> {
-    return $api.get('/clients/generatePaymentLink')
+  static async generatePaymentLink(amount: number): Promise<AxiosResponse<{ link: string }>> {
+    return $api.post('/clients/generatePaymentLink', { amount })
+  }
+
+  // static async updateClientBalance(
+  //   clientId: string | number, 
+  //   newBalance: number,
+  //   currentClientData: IClient
+  // ): Promise<AxiosResponse<IClient>> {
+  //   const updatedClient = {
+  //     ...currentClientData,
+  //     balance: newBalance
+  //   };
+    
+  //   return $api.patch(`/api/adm/clients/${clientId}`, updatedClient);
+  // }
+  static async updateClientBalance(
+    clientId: string | number, 
+    newBalance: number,
+    currentClientData: IClient
+  ): Promise<AxiosResponse<IClient>> {
+    const updatedClient = {
+      ...currentClientData,
+      balance: newBalance
+    };
+
+    // Создаем временный экземпляр axios с нужным baseURL
+    const tempAxios = axios.create({
+      baseURL: 'https://oracles.ru',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      // withCredentials: true, // если нужны куки
+    });
+
+    // return tempAxios.patch(`/api/adm/clients/${clientId}`, updatedClient);
+    return $api.patch(`/adm/clients/${clientId}`, updatedClient);
   }
 }
