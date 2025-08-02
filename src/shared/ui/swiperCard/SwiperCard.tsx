@@ -2,6 +2,7 @@ import clsx from 'clsx'
 import { FC } from 'react'
 import Image, { StaticImageData } from 'next/image'
 import Link from "next/link";
+import {Icon} from "@/shared/ui";
 
 interface IProps {
   background: string
@@ -68,9 +69,10 @@ export const SwiperCard:FC<IProps> = ({
             "
           >
               {title}
-              <svg width="21" height="15" viewBox="0 0 21 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path style={{fill: titleColor}} d="M20.2377 8.32918C20.6282 7.93865 20.6282 7.30549 20.2377 6.91496L13.8737 0.551003C13.4832 0.160478 12.85 0.160478 12.4595 0.551003C12.069 0.941527 12.069 1.57469 12.4595 1.96522L18.1163 7.62207L12.4595 13.2789C12.069 13.6694 12.069 14.3026 12.4595 14.6931C12.85 15.0837 13.4832 15.0837 13.8737 14.6931L20.2377 8.32918ZM0.804199 8.62207H19.5306V6.62207H0.804199V8.62207Z" fill="black"/>
-              </svg>
+            <Icon type='arrow' color={titleColor}/>
+              {/*<svg width="21" height="15" viewBox="0 0 21 15" fill="none" xmlns="http://www.w3.org/2000/svg">*/}
+              {/*  <path style={{fill: titleColor}} d="M20.2377 8.32918C20.6282 7.93865 20.6282 7.30549 20.2377 6.91496L13.8737 0.551003C13.4832 0.160478 12.85 0.160478 12.4595 0.551003C12.069 0.941527 12.069 1.57469 12.4595 1.96522L18.1163 7.62207L12.4595 13.2789C12.069 13.6694 12.069 14.3026 12.4595 14.6931C12.85 15.0837 13.4832 15.0837 13.8737 14.6931L20.2377 8.32918ZM0.804199 8.62207H19.5306V6.62207H0.804199V8.62207Z" fill="black"/>*/}
+              {/*</svg>*/}
               {/* <Image className="light-svg" src={Arrow} alt="" /> */}
           </h2>
         </Link>
