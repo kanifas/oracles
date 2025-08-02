@@ -1,9 +1,8 @@
 'use client'
 
-import clsx from 'clsx';
 import toast, { Toaster } from 'react-hot-toast';
 import { FC, useState, useCallback, useRef, HTMLAttributes } from 'react';
-import { Modal, Button } from '@/shared/ui';
+import { Modal, Button, Icon } from '@/shared/ui';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -44,10 +43,6 @@ const sortRecords = (records: IScheduleRecord[]) => {
   })
 };
 
-const updateRecordOnServer = async(id: IScheduleRecord['id']) => {
-  return ExpertService.updateScheduleRecord(id)
-}
-
 // Среди разных кейсов, в один момент времени работаем с определенным типом объекта
 // Это либо диапазон, либо бронь
 // Кейсы такие:
@@ -78,8 +73,6 @@ const ExpertProfileSchedule: FC<IProps> = ({
   const nextRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trainRef = useRef<HTMLDivElement>(null);
-  const [isEditorModalOpan, setIsEditorModalOpen] = useState(false);
-  const [editingRecord, setEditingRecord] = useState<IScheduleRecord | null>(null);
   const [rangeContext, setRangeContext] = useState<TRangeContext>({});
 
   interface THashRecord extends Omit<IScheduleRecord, 'books'> {
@@ -198,14 +191,6 @@ const ExpertProfileSchedule: FC<IProps> = ({
     });
   }, 100);
 
-  const onRangeClick = (range: IExpert['schedule'][0]) => {
-
-  }
-
-  const onBookClick = (book: IScheduleRecord['books'][0]) => {
-
-  }
-
   const closeCalendarModal = () => {
     setRangeContext({});
   };
@@ -244,14 +229,10 @@ const ExpertProfileSchedule: FC<IProps> = ({
             {Object.keys(hash).length > 2 && (
               <div className="flex gap-3">
                 <div ref={prevRef} className='cursor-pointer'>
-                  <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0.293104 8.70711C-0.0974197 8.31658 -0.0974197 7.68342 0.293104 7.29289L6.65707 0.928932C7.04759 0.538408 7.68076 0.538408 8.07128 0.928932C8.4618 1.31946 8.4618 1.95262 8.07128 2.34315L2.41442 8L8.07128 13.6569C8.4618 14.0474 8.4618 14.6805 8.07128 15.0711C7.68076 15.4616 7.04759 15.4616 6.65707 15.0711L0.293104 8.70711ZM19.7266 9H1.00021V7H19.7266V9Z" fill="#1E1D2B"/>
-                  </svg>
+                  <Icon type='left' color='black' />
                 </div>
                 <div ref={nextRef} className='cursor-pointer'>
-                  <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M19.4335 8.70711C19.824 8.31658 19.824 7.68342 19.4335 7.29289L13.0695 0.928932C12.679 0.538408 12.0458 0.538408 11.6553 0.928932C11.2648 1.31946 11.2648 1.95262 11.6553 2.34315L17.3121 8L11.6553 13.6569C11.2648 14.0474 11.2648 14.6805 11.6553 15.0711C12.0458 15.4616 12.679 15.4616 13.0695 15.0711L19.4335 8.70711ZM0 9H18.7264V7H0V9Z" fill="#1E1D2B"/>
-                  </svg>
+                  <Icon type='right' color='black' />
                 </div>
               </div>
             )}

@@ -3,7 +3,7 @@
 import clsx from 'clsx';
 import { FC, useState, useCallback, useRef, HTMLAttributes } from 'react';
 // import { useCookies } from 'react-cookie'
-import { Modal, Button } from '@/shared/ui';
+import { Modal, Button, Icon } from '@/shared/ui';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { IScheduleRecord } from '@/shared/types';
@@ -138,17 +138,13 @@ const ExpertCardSchedule: FC<IProps> = ({
         <div>
           <h2 className="text-xl leading-none font-serif mb-4 flex justify-between">
             Расписание эксперта {expertId}
-            {Object.keys(hash).length > 2 && (
+            {Object.keys(hash).length > 3 && (
               <div className="flex gap-3">
                 <div ref={prevRef} className='cursor-pointer'>
-                  <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0.293104 8.70711C-0.0974197 8.31658 -0.0974197 7.68342 0.293104 7.29289L6.65707 0.928932C7.04759 0.538408 7.68076 0.538408 8.07128 0.928932C8.4618 1.31946 8.4618 1.95262 8.07128 2.34315L2.41442 8L8.07128 13.6569C8.4618 14.0474 8.4618 14.6805 8.07128 15.0711C7.68076 15.4616 7.04759 15.4616 6.65707 15.0711L0.293104 8.70711ZM19.7266 9H1.00021V7H19.7266V9Z" fill="#1E1D2B"/>
-                  </svg>
+                  <Icon type='left' color='black' />
                 </div>
                 <div ref={nextRef} className='cursor-pointer'>
-                  <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M19.4335 8.70711C19.824 8.31658 19.824 7.68342 19.4335 7.29289L13.0695 0.928932C12.679 0.538408 12.0458 0.538408 11.6553 0.928932C11.2648 1.31946 11.2648 1.95262 11.6553 2.34315L17.3121 8L11.6553 13.6569C11.2648 14.0474 11.2648 14.6805 11.6553 15.0711C12.0458 15.4616 12.679 15.4616 13.0695 15.0711L19.4335 8.70711ZM0 9H18.7264V7H0V9Z" fill="#1E1D2B"/>
-                  </svg>
+                  <Icon type='right' color='black' />
                 </div>
               </div>
             )}
@@ -164,18 +160,13 @@ const ExpertCardSchedule: FC<IProps> = ({
                   <div className="text-black font-semibold">
                     {dayjs(key).locale('ru').format('DD MMM dd')}
                   </div>
-                  {hash[key].map(({ id, start, end, status, details }) => (
+                  {hash[key].map(({ id, start, end }) => (
                     <Button
                       key={id}
                       compact
-                      className={clsx(
-                        "text-sm leading-none",
-                      )}
-                      style={{
-                        color: status === 'SUSPENDED' ? '#1E1D2B' : (status === 'BOOKED' ? '#FCF9F7' : '#1E1D2B'),
-                        background: status === 'SUSPENDED' ? '#B09DCC' : (status === 'BOOKED' ? '#6D974C' : '#F0E7E1')
-                      }}
-                      onClick={() => handleRangeButtonClick({id, start, end, status, details})}
+                      className="text-sm leading-none"
+                      style={{color: '#1E1D2B', background: '#F0E7E1'}}
+                      onClick={() => handleRangeButtonClick({id, start, end})}
                     >
                       {dayjs(start).format('HH:mm')}
                       {'-'}
@@ -187,31 +178,6 @@ const ExpertCardSchedule: FC<IProps> = ({
             </div>
           </div>
         </div>
-
-        <Modal
-          title={
-            editingRecord?.status === 'FREE'
-            ? (dayjs(editingRecord?.start).locale('ru').format('DD MMM dd')) + '-' + dayjs(editingRecord?.start).format('HH:mm') + '-' + dayjs(editingRecord?.end).format('HH:mm')
-            : (editingRecord?.status === 'SUSPENDED' ? 'Слот зарезервирован' : 'Забронировано')
-          }
-          open={isEditorModalOpan}
-          onClose={closeEditorModal}
-        >
-          {editingRecord?.status === 'FREE' && (
-            <div className="p-4 bg-[#F0E7E1]">
-              <div style={{padding: '48px 0 64px'}} className="text-center">
-                Этот слот пока свободен
-              </div>
-              <Button
-                compact
-                outlined
-                onClick={() => openBookingModal(editingRecord?.id)}
-              >
-                Забронировать
-              </Button>
-            </div>
-          )}
-        </Modal>
 
         <BookingModal
           open={isBookingModalOpen}
