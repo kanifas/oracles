@@ -4,7 +4,7 @@ import Link from 'next/link'
 import logo from '@/shared/assets/images/footer-logo.svg'
 import payMethods from '@/shared/assets/images/pay-methods.svg'
 // import telegram from '@/shared/assets/images/telegram.svg'
-import mail from '@/shared/assets/images/mail.svg'
+import {Icon} from "@/shared/ui";
 
 
 const Footer: FC = () => {
@@ -28,9 +28,8 @@ const Footer: FC = () => {
                 className="mr-4 inline"
               /> */}
               <Link href="mailto:support@oracles.ru">
-                <Image
-                  src={mail}
-                  alt="mail"
+                <Icon
+                  type='mail'
                   className="inline"
                 />
               </Link>

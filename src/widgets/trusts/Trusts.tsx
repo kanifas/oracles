@@ -1,7 +1,5 @@
 import { FC } from 'react'
-import Image from "next/image";
-import { Button } from '@/shared/ui'
-import completedIcon from '@/shared/assets/images/completed.svg'
+import { Button, Icon } from '@/shared/ui'
 
 interface IProps {
   className?: string
@@ -28,12 +26,10 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
           <div className="text-[#858493] text-base leading-5">
             Все эксперты проходят тщательную проверку компетенций
           </div>
-          <Image
+          <Icon
             className="-right-[10px] -bottom-[10px] absolute"
-            src={completedIcon}
-            alt=""
-            width={52}
-            height={52}
+            type='completedIcon'
+            color='none'
           />
         </div>
 
@@ -54,12 +50,10 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
           <div className="text-[#858493] text-base leading-5">
             Оплата только внутри сервиса, без прямых переводов “на карту” 
           </div>
-          <Image
+          <Icon
             className="-right-[10px] -bottom-[10px] absolute"
-            src={completedIcon}
-            alt=""
-            width={52}
-            height={52}
+            type='completedIcon'
+            color='none'
           />
         </div>
 
@@ -80,13 +74,10 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
           <div className="text-[#858493] text-base leading-5">
             Мы гарантируем качество консультации и вернем деньги в противном случае
           </div>
-          <Image
+          <Icon
             className="-right-[10px] -bottom-[10px] absolute"
-            src={completedIcon}
-            alt=""
-            width={52}
-            height={52}
-          />
+            type='completedIcon'
+            color='none'/>
         </div>
 
         <div className="
@@ -106,12 +97,10 @@ const Trusts: FC<IProps> = ({ className = '' }) => {
           <div className="text-[#858493] text-base leading-5">
             Даем возможность общаться анонимно и не записываем консультации
           </div>
-          <Image
+          <Icon
             className="-right-[10px] -bottom-[10px] absolute"
-            src={completedIcon}
-            alt=""
-            width={52}
-            height={52}
+            type='completedIcon'
+            color='none'
           />
         </div>
       </div>        
