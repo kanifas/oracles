@@ -87,8 +87,6 @@ const ScrollingTime: FC<IProps> = ({
     }, 500);
   }, [hour, minute, date, onChange]);
 
-  console.log(3);
-
   const onHoursTouchStart = (event: TouchEvent) => {
     if (!hoursColumnRef.current || !modalRef.current) {
       return
@@ -113,7 +111,6 @@ const ScrollingTime: FC<IProps> = ({
     threshold.current = deltaY;
 
     if (deltaY < 0) {
-      // console.log('Вверх');
       if (hour === 23) {
         return
       }
@@ -122,7 +119,6 @@ const ScrollingTime: FC<IProps> = ({
       if (hour === 0) {
         return
       }
-      // console.log('Вниз')
     }
 
     const newOffset = oldHoursColumnOffset.current + deltaY;
@@ -150,7 +146,6 @@ const ScrollingTime: FC<IProps> = ({
 
     const way = speed * 500;
 
-    // console.log({distance, speed, way});
     const hours = Math.floor(way / 50);
     if (distance < 0) {
       let newHour = hour + hours;
@@ -191,13 +186,11 @@ const ScrollingTime: FC<IProps> = ({
     threshold.current = deltaY;
 
     if (deltaY < 0) {
-      // console.log('Вверх');
       if (minute === 59) {
         return
       }
     }
     if (deltaY > 0) {
-      // console.log('Вниз');
       if (minute === 0) {
         return
       }
@@ -228,7 +221,6 @@ const ScrollingTime: FC<IProps> = ({
 
     const way = speed * 500;
 
-    // console.log({distance, speed, way});
     const minutes = Math.floor(way / 50);
     if (distance < 0) {
       let newMinute = minute + minutes;

@@ -21,7 +21,6 @@ const ScheduleTimeRange:FC<IProps> = ({
   const [endDateState, setEndDateState] = useState(end);
   const [isOpenStartScrollTime, setIsOpenStartScrollTime] = useState(false);
   const [isOpenEndScrollTime, setIsOpenEndScrollTime] = useState(false);
-  console.log(2);
 
   return (
     <>

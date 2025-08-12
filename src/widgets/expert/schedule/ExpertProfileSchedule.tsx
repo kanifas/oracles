@@ -6,8 +6,7 @@ import { Modal, Button, Icon } from '@/shared/ui';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-// import { TimeView } from '@mui/x-date-pickers/models'
-import { IClientBook, IExpertBook, IExpert, IScheduleRecord } from '@/shared/types';
+import { IExpertBook, IScheduleRecord } from '@/shared/types';
 
 import dayjs, { Dayjs } from 'dayjs';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
@@ -23,7 +22,7 @@ dayjs.extend(isToday);
 import { createPromiseManipulator } from '@/shared/utils';
 import scheduleSlider from './utils/scheduleSlider';
 
-import { toRoundedMinutes } from './utils/toRoundedMinutes';
+// import { toRoundedMinutes } from './utils/toRoundedMinutes';
 
 import { ExpertService } from '@/shared/services';
 import { ScheduleTimeRange } from './ui';
@@ -48,8 +47,8 @@ const sortRecords = (records: IScheduleRecord[]) => {
 // Кейсы такие:
 // 1. Создать новый диапазон (если сегодняшний день, то старт это текущее время + 10 минут и до конца дня)
 // 2. Создать новый диапазон (если будущие дни, тогда старт - начало дня и до конца)
-// 3. Нажали на диапазон - можно его удалить или изменить время (для этого min/max при расширении)
-// 4. Нажали на бронь (type: 'BOOK') - ее можно отменить
+// 3. Нажали на диапазон - можно его удалить или изменить время
+// 4. Нажали на бронь (type: 'BROWSE_BOOK') - ее можно отменить
 type TRangeContext = {
   id?: number
   type?: 'NEW_DAY' | 'NEW_RANGE' | 'EDIT_RANGE' | 'BROWSE_BOOK' | 'REJECT_BOOK'
@@ -383,7 +382,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
                   error={rangeContext.error}
                   start={rangeContext.start}
                   end={rangeContext.end}
-                  onChange={(start, end) => {
+                  onChange={(/*start, end*/) => {
                     // setRangeContext(context => ({...context, start, end, error: undefined}));
                   }}
                 />

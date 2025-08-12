@@ -1,3 +1,5 @@
+'use client'
+
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { FC, useState } from 'react'

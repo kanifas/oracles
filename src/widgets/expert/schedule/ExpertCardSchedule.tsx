@@ -1,9 +1,8 @@
 'use client'
 
-import clsx from 'clsx';
-import { FC, useState, useCallback, useRef, HTMLAttributes } from 'react';
-// import { useCookies } from 'react-cookie'
-import { Modal, Button, Icon } from '@/shared/ui';
+import { Dayjs } from 'dayjs';
+import { FC, useState, useRef, HTMLAttributes } from 'react';
+import { Button, Icon } from '@/shared/ui';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { IScheduleRecord } from '@/shared/types';
@@ -12,17 +11,20 @@ import dayjs from 'dayjs';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isBetween from 'dayjs/plugin/isBetween';
+import duration, { Duration } from "dayjs/plugin/duration";
 import 'dayjs/locale/ru';
 import scheduleSlider from './utils/scheduleSlider';
 import BookingModal from './BookingModal';
+import { BookingTimeRange } from './ui';
 
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isSameOrBefore);
 dayjs.extend(isBetween);
+dayjs.extend(duration);
 
 interface IProps extends HTMLAttributes<HTMLElement> {
-  data?: IScheduleRecord[]
-  expertId?: string
+  data: IScheduleRecord[]
+  expertId: string
 }
 
 // Сортировка записей в столбце
@@ -35,26 +37,29 @@ const sortRecordsByStart = (records: IScheduleRecord[]) => {
   })
 }
 
+interface IBookContext {
+  rangeId?: number
+  min?: Dayjs
+  max?: Dayjs
+  start?: Dayjs
+  duration?: Duration
+  error?: string
+}
 
 const ExpertCardSchedule: FC<IProps> = ({
   data = [],
   expertId = '',
   ...otherProps
 }) => {
-  const prevRef = useRef<HTMLDivElement>(null)
-  const nextRef = useRef<HTMLDivElement>(null)
-  const wrapperRef = useRef<HTMLDivElement>(null)
-  const trainRef = useRef<HTMLDivElement>(null)
-
-  const [isEditorModalOpan, setIsEditorModalOpen] = useState(false)
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false)
-  const [editingRecord, setEditingRecord] = useState<IScheduleRecord | null>(null)
-  const [, setBookingRecordId] = useState<string | number>('');
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState('')
+  const prevRef = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const trainRef = useRef<HTMLDivElement>(null);
+  const [bookContext, setBookContext] = useState<IBookContext>();
 
   // Берёт всю кучу записей
   // Собирает в колонки по дням
-  const [hash, ] = useState<Record<string, IScheduleRecord[]>>(() => {
+  const [hash, setHash] = useState<Record<string, IScheduleRecord[]>>(() => {
     const initedHash = data.reduce((
       acc: Record<string, IScheduleRecord[]>,
       item: IScheduleRecord
@@ -74,20 +79,10 @@ const ExpertCardSchedule: FC<IProps> = ({
     })
 
     return initedHash
-  })
+  });
 
-  const closeEditorModal = () => {
-    setEditingRecord(null)
-    setIsEditorModalOpen(false)
-  }
-
-  const handleRangeButtonClick = useCallback((range: IScheduleRecord) => {
-    setEditingRecord(range)
-    setIsEditorModalOpen(true)
-  }, [])
-
-  // const bookSlot = async (recordId: string | number | undefined) => {
-    // if (typeof recordId === undefined) {
+  const handleBook = async () => {
+    // if (!bookContext?.rangeId) {
     //   return
     // }
     // const cloneHash = {...hash}
@@ -99,26 +94,11 @@ const ExpertCardSchedule: FC<IProps> = ({
     //         delete cloneHash[key]
     //       }
     //       setHash(cloneHash)
-    //       setEditingRecord(null)
-    //       setIsEditorModalOpen(false)
     //       return
     //     }
     //   }
     // }
-  // }
-
-  const openBookingModal = (recordId: string | number | undefined) => {
-    if (!recordId || !editingRecord) {
-      return;
-    }
-
-    setBookingRecordId(recordId);
-    const formattedDate = dayjs(editingRecord.start).locale('ru').format('DD MMM YYYY');
-    const formattedTimeSlot = `${formattedDate}, ${dayjs(editingRecord.start).format('HH:mm')}-${dayjs(editingRecord.end).format('HH:mm')}`;
-
-    setSelectedTimeSlot(formattedTimeSlot);
-    setIsBookingModalOpen(true);
-  };
+  }
 
   setTimeout(() => {
     scheduleSlider.init({
@@ -165,8 +145,19 @@ const ExpertCardSchedule: FC<IProps> = ({
                       key={id}
                       compact
                       className="text-sm leading-none"
-                      style={{color: '#1E1D2B', background: '#F0E7E1'}}
-                      onClick={() => handleRangeButtonClick({id, start, end})}
+                      style={{
+                        color: bookContext && bookContext.rangeId === id ? '#fff' : '#1E1D2B',
+                        background: bookContext && bookContext.rangeId === id ? '#6D974C' : '#F0E7E1'
+                      }}
+                      onClick={() => {
+                        setBookContext({
+                          rangeId: id,
+                          min: dayjs(start),
+                          max:dayjs(end),
+                          start: dayjs(start),
+                          duration: dayjs.duration(10, 'm')
+                        });
+                      }}
                     >
                       {dayjs(start).format('HH:mm')}
                       {'-'}
@@ -179,14 +170,80 @@ const ExpertCardSchedule: FC<IProps> = ({
           </div>
         </div>
 
-        <BookingModal
+        {bookContext && bookContext.start && (
+          <div className='mt-10'>
+            <h2 className="text-xl leading-none font-serif mb-4 flex justify-between">
+              Детали сеанса
+            </h2>
+            <div className='bg-[#F0E7E1] rounded-[10px] p-4'>
+              <BookingTimeRange
+                start={bookContext.start}
+                duration={bookContext.duration || dayjs.duration(10, 'm')}
+                error={bookContext.error}
+                onChange={(start, duration) => {
+                  if (start.isBefore(bookContext.min)) {
+                    setBookContext(context => ({
+                      ...context,
+                      start,
+                      duration,
+                      error: 'Время начала раньше допустимого',
+                    }));
+                    return
+                  }
+
+                  if (duration.minutes() < 10) {
+                    setBookContext(context => ({
+                      ...context,
+                      start,
+                      duration,
+                      error: 'Минимальное время сеанса 10 минут',
+                    }));
+                    return
+                  }
+
+                  if (start.add(duration).isAfter(bookContext.max)) {
+                    setBookContext(context => ({
+                      ...context,
+                      start,
+                      duration,
+                      error: 'Слишком долгая длительность',
+                    }));
+                    return
+                  }
+
+                  setBookContext(context => ({
+                    ...context,
+                    start,
+                    duration,
+                    error: undefined,
+                  }));
+                }}
+              />
+              {bookContext && bookContext.error && (
+                <div className='text-red-500 my-4 text-sm font-bold'>
+                  {bookContext.error}
+                </div>
+              )}
+              <div className='text-[#858493] text-sm my-5'>
+                Выберите длительность консультации - от 10 минут и более. Нажимая “Забронировать”,
+                вы вносите депозит на счет в личном кабинете для бронирования сеанса.
+                В случае отмены или досрочного завершения сеанса, средства вернутся в ваш личный кабинет.
+              </div>
+              <Button onClick={handleBook} disabled={Boolean(bookContext.error)}>
+                Забронировать
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* <BookingModal
           open={isBookingModalOpen}
           onClose={() => setIsBookingModalOpen(false)}
           timeSlot={selectedTimeSlot}
           expertId={expertId}
           recordId={editingRecord?.id || ''}
           price={2400.00}
-        />
+        /> */}
       </LocalizationProvider>
     </div>
   )

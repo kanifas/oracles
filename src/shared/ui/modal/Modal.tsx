@@ -21,6 +21,7 @@ const Modal:FC<IProps> = ({
   contentBackground,
 }) => {
   function closeModal() {
+    document.body.style.overflow = 'auto';
     onClose();
   }
 
@@ -28,6 +29,10 @@ const Modal:FC<IProps> = ({
     if (open) document.body.style.overflow = 'hidden';
     else document.body.style.overflow = 'auto';
   }, [open])
+
+  useEffect(() => {
+    return () => {document.body.style.overflow = 'auto'}
+  }, [])
 
   if (!open) {
     return null
