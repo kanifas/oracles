@@ -22,7 +22,7 @@ const BookingTimeRange:FC<IProps> = ({
   onChange = () => {},
 }) => {
   const [startDateState, setStartDateState] = useState(start);
-  const [durationState, setDarationState] = useState(end);
+  const [durationState, setDurationState] = useState(duration);
   const [isOpenStartScrollTime, setIsOpenStartScrollTime] = useState(false);
   const [isOpenDurationScrollTime, setIsOpenDurationScrollTime] = useState(false);
   // console.log(
@@ -65,7 +65,8 @@ const BookingTimeRange:FC<IProps> = ({
               error={error}
               date={start}
               onChange={date => {
-                onChange(date, duration);
+                setStartDateState(date);
+                onChange(date, durationState);
               }}
               onClose={() => setIsOpenStartScrollTime(false)}
             />
@@ -79,12 +80,15 @@ const BookingTimeRange:FC<IProps> = ({
           onClose={() => setIsOpenDurationScrollTime(false)}
         >
           <div className="min-h-52">
-            <ScrollingDuration
+            <ScrollingTime
               title="Длительность"
               error={error}
               date={dayjs().hour(duration.hours()).minute(duration.minutes())}
-              onChange={duration => {
-                console.log(date)
+              onChange={date => {
+                // const durationFromDate = duration.hours()
+                // setDurationState(duration);
+                // onChange(startDateState, date);
+
                 // onChange(start, duration);
               }}
               onClose={() => setIsOpenDurationScrollTime(false)}

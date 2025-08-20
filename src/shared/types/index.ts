@@ -40,11 +40,11 @@ export type TClientProfileAction =
 export interface IClient {
   id: number
   phone: string
-  photo: string | null
-  name: string | null
-  email: string | null
-  sex: TSex | null
-  birthday: string | null
+  photo: string
+  name: string
+  email: string
+  sex: TSex
+  birthday: string
   commentAnonymously: boolean
   balance: number
   rememberCard: boolean
@@ -52,7 +52,7 @@ export interface IClient {
   books: IClientBook[]
   experts: Array<{
     id: number
-    name: string | null
+    name: string
     rating: number
     sessionsCount: number
   }>
@@ -60,17 +60,14 @@ export interface IClient {
 
 export interface IClientBook {
   id: number
+  expertId: number
   start: string
-  end: string
-  status: "SUSPENDED" | "BOOKED" | "LAST" | "REJECTED"
+  fin: string
+  status: "SUSPENDED" | "BOOKED" | "REJECTED" | "COMPLETED"
   sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
-  expert: {
-    id: number
-    name: string
-    speciality: string
-    rating: number
-    message: string | null // Появляется, если отказано с сопроводительным
-  }
+  clientMessage: string
+  expertName: string
+  scheduleRecordId: number
 }
 
 export type TExpertProfileState = Pick<IExpert, 'notificationMethods'>
@@ -103,20 +100,20 @@ export interface IScheduleRecord {
   id: number
   start: string
   end: string
-  books?: IExpertBook[]
+  books: IExpertBook[]
 }
 
 export interface IExpertBook {
   id: number
   start: string
   end: string
-  status: "SUSPENDED" | "BOOKED" | "LAST" | "REJECTED"
+  status: "SUSPENDED" | "BOOKED" | "REJECTED" | "COMPLETED"
   sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
   client: {
     id: number
-    name: string | null  // (если есть имя)
-    birthday: string | null  // (если есть дата)
-    message: string | null  // (если есть сопроводитетльное)
+    name: string
+    birthday: string
+    message: string
   }
 }
 

@@ -146,7 +146,7 @@ const ExpertPage = () => {
         </div>
 
         <aside className="hidden md:block">
-          <ExpertCardSchedule data={expert.schedule} style={{marginBottom: 70}} />
+          <ExpertCardSchedule expertId={expert.id} data={expert.schedule} style={{marginBottom: 70}} />
 
           <ConsultDetails />
         </aside>

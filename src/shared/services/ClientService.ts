@@ -1,6 +1,6 @@
-import axios, { AxiosResponse } from 'axios'
+import { AxiosResponse } from 'axios'
 import { $api } from '../api'
-import { IClient } from '../types'
+import { IClient, IClientBook } from '../types'
 
 export class ClientService {
    private static pendingPaymentData: {
@@ -23,7 +23,7 @@ export class ClientService {
     debugger
     // Пробуем получить из памяти
     if (this.pendingPaymentData) return this.pendingPaymentData;
-    
+
     // Если в памяти нет - пробуем из sessionStorage
     const stored = sessionStorage.getItem(this.STORAGE_KEY);
     if (stored) {
@@ -44,6 +44,14 @@ export class ClientService {
 
   static async getClient(): Promise<AxiosResponse<IClient>>{
     return $api.get('/clients')
+  }
+
+  static async cancelBook(id: IClientBook['id'], message: string = ''): Promise<AxiosResponse<IClientBook[]>>{
+    return $api.post(`/clients/cancelBook/${id}`, { message })
+  }
+
+  static async getBooks(): Promise<AxiosResponse<IClientBook[]>>{
+    return $api.get('/clients/books')
   }
 
   static async logout(): Promise<AxiosResponse>{
@@ -69,7 +77,18 @@ export class ClientService {
   static async getAvatar(): Promise<AxiosResponse>{
     return $api.get('/clients/avatar',
       { responseType: 'blob' }
-    ) 
+    )
+  }
+
+  static async book(body: {
+    expertId: number
+    scheduleRecordId: number
+    start: string
+    fin: string
+    clientMessage: string
+    sessionType: string
+  }): Promise<AxiosResponse>{
+    return $api.post('/clients/book', body)
   }
 
   static async bookExpertSlot(data: {
@@ -97,7 +116,7 @@ export class ClientService {
   }
 
   // static async updateClientBalance(
-  //   clientId: string | number, 
+  //   clientId: string | number,
   //   newBalance: number,
   //   currentClientData: IClient
   // ): Promise<AxiosResponse<IClient>> {
@@ -105,11 +124,11 @@ export class ClientService {
   //     ...currentClientData,
   //     balance: newBalance
   //   };
-    
+
   //   return $api.patch(`/api/adm/clients/${clientId}`, updatedClient);
   // }
   static async updateClientBalance(
-    clientId: string | number, 
+    clientId: string | number,
     newBalance: number,
     currentClientData: IClient
   ): Promise<AxiosResponse<IClient>> {
@@ -118,16 +137,6 @@ export class ClientService {
       balance: newBalance
     };
 
-    // Создаем временный экземпляр axios с нужным baseURL
-    const tempAxios = axios.create({
-      baseURL: 'https://oracles.ru',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      // withCredentials: true, // если нужны куки
-    });
-
-    // return tempAxios.patch(`/api/adm/clients/${clientId}`, updatedClient);
     return $api.patch(`/adm/clients/${clientId}`, updatedClient);
   }
 }

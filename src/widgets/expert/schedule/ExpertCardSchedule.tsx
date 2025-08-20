@@ -5,7 +5,7 @@ import { FC, useState, useRef, HTMLAttributes } from 'react';
 import { Button, Icon } from '@/shared/ui';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { IScheduleRecord } from '@/shared/types';
+import { IScheduleRecord, IExpertBook } from '@/shared/types';
 
 import dayjs from 'dayjs';
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
@@ -15,6 +15,7 @@ import duration, { Duration } from "dayjs/plugin/duration";
 import 'dayjs/locale/ru';
 import scheduleSlider from './utils/scheduleSlider';
 import BookingModal from './BookingModal';
+import { ClientService } from '@/shared/services';
 import { BookingTimeRange } from './ui';
 
 dayjs.extend(isSameOrAfter);
@@ -24,11 +25,23 @@ dayjs.extend(duration);
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data: IScheduleRecord[]
-  expertId: string
+  expertId: number
 }
 
+type THashRecord = {
+  id: number
+  start: string
+  end: string
+  status?: "SUSPENDED" | "BOOKED" | "REJECTED" | "COMPLETED"
+  isBook?: boolean
+  books?: IExpertBook[]
+  client?: IExpertBook['client']
+};
+
+type THash = Record<string, THashRecord[]>
+
 // Сортировка записей в столбце
-const sortRecordsByStart = (records: IScheduleRecord[]) => {
+const sortRecords = (records: THashRecord[]) => {
   return records.toSorted((recordA, recordB) => {
     if (dayjs(recordA.start).isBefore(recordB.start)) {
       return -1
@@ -48,7 +61,7 @@ interface IBookContext {
 
 const ExpertCardSchedule: FC<IProps> = ({
   data = [],
-  expertId = '',
+  expertId,
   ...otherProps
 }) => {
   const prevRef = useRef<HTMLDivElement>(null);
@@ -57,29 +70,75 @@ const ExpertCardSchedule: FC<IProps> = ({
   const trainRef = useRef<HTMLDivElement>(null);
   const [bookContext, setBookContext] = useState<IBookContext>();
 
-  // Берёт всю кучу записей
-  // Собирает в колонки по дням
-  const [hash, setHash] = useState<Record<string, IScheduleRecord[]>>(() => {
+  const [hash, setHash] = useState<THash>(() => {
     const initedHash = data.reduce((
-      acc: Record<string, IScheduleRecord[]>,
-      item: IScheduleRecord
+      acc: THash,
+      item: THashRecord
     ) => {
-      // Ключ это день format('YYYY-MM-DD')
       const key = dayjs(item.start).format('YYYY-MM-DD');
       if (!acc[key]) {
-        acc[key] = []
+        acc[key] = [];
       }
-      acc[key].push(item);
-      return acc
+      // Если есть брони, делаем разбиение диапазона
+      if (item.books && item.books.length > 0) {
+        const rangeId = item.id;
+        const freePlaces = [];
+
+        for (const book of item.books) {
+          if (freePlaces.length === 0) {
+            const left: THashRecord = {
+              id: rangeId,
+              start: item.start,
+              end: book.start,
+            };
+            const right: THashRecord = {
+              id: rangeId,
+              start: book.end,
+              end: item.end,
+            };
+            freePlaces.push(left, right);
+          } else {
+            const intersectedRangeIndex = freePlaces.findIndex(place => (
+              dayjs(book.start).isSameOrAfter(place.start) && dayjs(book.end).isSameOrBefore(place.end)
+            ));
+            if (intersectedRangeIndex >= 0) {
+              const intersectedRange = freePlaces[intersectedRangeIndex];
+              freePlaces.splice(intersectedRangeIndex, 1);
+              const left: THashRecord = {
+                id: rangeId,
+                start: intersectedRange.start,
+                end: book.start,
+              };
+              const right: THashRecord = {
+                id: rangeId,
+                start: book.end,
+                end: intersectedRange.end,
+              };
+              freePlaces.push(left, right);
+            }
+          }
+        }
+        acc[key].push(
+          ...freePlaces,
+          /*
+            Для юзера в карте эксперта брони не показываем
+            ...item.books.map(book => ({...book, isBook: true}))
+          */
+        );
+      } else {
+        acc[key].push(item);
+      }
+      return acc;
     }, {});
 
     // Сортировка по возрастанию
     Object.keys(initedHash).forEach(key => {
-      initedHash[key] = sortRecordsByStart(initedHash[key])
-    })
+      initedHash[key] = sortRecords(initedHash[key]);
+    });
 
     return initedHash
   });
+
 
   const handleBook = async () => {
     // if (!bookContext?.rangeId) {
@@ -117,7 +176,7 @@ const ExpertCardSchedule: FC<IProps> = ({
       >
         <div>
           <h2 className="text-xl leading-none font-serif mb-4 flex justify-between">
-            Расписание эксперта {expertId}
+            Расписание эксперта
             {Object.keys(hash).length > 3 && (
               <div className="flex gap-3">
                 <div ref={prevRef} className='cursor-pointer'>
@@ -157,6 +216,15 @@ const ExpertCardSchedule: FC<IProps> = ({
                           start: dayjs(start),
                           duration: dayjs.duration(10, 'm')
                         });
+
+                        ClientService.book({
+                          expertId,
+                          scheduleRecordId: id,
+                          start: '2025-08-22 12:00:00',
+                          fin: '2025-08-22 12:30:00',
+                          clientMessage: 'Test test test',
+                          sessionType: 'VIDEO'
+                        })
                       }}
                     >
                       {dayjs(start).format('HH:mm')}

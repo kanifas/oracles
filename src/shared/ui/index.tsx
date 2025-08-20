@@ -22,7 +22,5 @@ export { default as Toggle } from './toggle/Toggle'
 export { default as Modal } from './modal/Modal'
 export { default as Auth } from './auth/Auth'
 export { default as Breadcrumbs } from './breadcrumbs/Breadcrumbs'
-export { default as ClientFutureSessionCard } from './sessionCard/ClientFutureSessionCard'
-export { default as ExpertFutureSessionCard } from './sessionCard/ExpertFutureSessionCard'
 export { default as Icon } from './icon/Icon'
 

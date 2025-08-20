@@ -26,14 +26,28 @@ import scheduleSlider from './utils/scheduleSlider';
 
 import { ExpertService } from '@/shared/services';
 import { ScheduleTimeRange } from './ui';
+import BookingDetails from './BookingDetails';
+import BookingCanceling from './BookingCanceling';
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data?: IScheduleRecord[],
   expertId?: number,
 }
 
+type THashRecord = {
+  id: number
+  start: string
+  end: string
+  status?: "SUSPENDED" | "BOOKED" | "REJECTED" | "COMPLETED"
+  isBook?: boolean
+  books?: IExpertBook[]
+  client?: IExpertBook['client']
+};
+
+type THash = Record<string, THashRecord[]>
+
 // Сортировка записей в столбце
-const sortRecords = (records: IScheduleRecord[]) => {
+const sortRecords = (records: THashRecord[]) => {
   return records.toSorted((recordA, recordB) => {
     if (dayjs(recordA.start).isBefore(recordB.start)) {
       return -1;
@@ -57,7 +71,8 @@ type TRangeContext = {
   end?: Dayjs
   min?: Dayjs
   max?: Dayjs
-  book?: IExpertBook
+  client?: IExpertBook['client']
+  status?: IExpertBook['status']
   message?: string
   error?: string
 }
@@ -74,20 +89,66 @@ const ExpertProfileSchedule: FC<IProps> = ({
   const trainRef = useRef<HTMLDivElement>(null);
   const [rangeContext, setRangeContext] = useState<TRangeContext>({});
 
-  interface THashRecord extends Omit<IScheduleRecord, 'books'> {
-    book?: IExpertBook
-  };
-
-  const [hash, setHash] = useState<Record<string, THashRecord[]>>(() => {
+  /*
+    Делаем удобный хеш-объект
+    Ключ - это дата дня YYYY-MM-DD. Это колонка дня
+    В колонке записи со start и end, причем записью может быть интервал, а может быть бронь
+   */
+  const [hash, setHash] = useState<THash>(() => {
     const initedHash = data.reduce((
-      acc: Record<string, THashRecord[]>,
-      item: IScheduleRecord
+      acc: THash,
+      item: THashRecord
     ) => {
       const key = dayjs(item.start).format('YYYY-MM-DD');
       if (!acc[key]) {
         acc[key] = [];
       }
-      acc[key].push(item);
+      // Если есть брони, делаем разбиение диапазона
+      if (item.books && item.books.length > 0) {
+        const rangeId = item.id;
+        const freePlaces = [];
+
+        for (const book of item.books) {
+          if (freePlaces.length === 0) {
+            const left: THashRecord = {
+              id: rangeId,
+              start: item.start,
+              end: book.start,
+            };
+            const right: THashRecord = {
+              id: rangeId,
+              start: book.end,
+              end: item.end,
+            };
+            freePlaces.push(left, right);
+          } else {
+            const intersectedRangeIndex = freePlaces.findIndex(place => (
+              dayjs(book.start).isSameOrAfter(place.start) && dayjs(book.end).isSameOrBefore(place.end)
+            ));
+            if (intersectedRangeIndex >= 0) {
+              const intersectedRange = freePlaces[intersectedRangeIndex];
+              freePlaces.splice(intersectedRangeIndex, 1);
+              const left: THashRecord = {
+                id: rangeId,
+                start: intersectedRange.start,
+                end: book.start,
+              };
+              const right: THashRecord = {
+                id: rangeId,
+                start: book.end,
+                end: intersectedRange.end,
+              };
+              freePlaces.push(left, right);
+            }
+          }
+        }
+        acc[key].push(
+          ...freePlaces,
+          ...item.books.map(book => ({...book, isBook: true}))
+        );
+      } else {
+        acc[key].push(item);
+      }
       return acc;
     }, {});
 
@@ -115,31 +176,6 @@ const ExpertProfileSchedule: FC<IProps> = ({
         end: rangeContext.end.format('YYYY-MM-DD HH:mm:ss'),
       });
       resolve();
-      setHash(currentHash => {
-        const hashClone = {...currentHash};
-        if (rangeContext.day && rangeContext.start && rangeContext.end) {
-          const key = rangeContext.day.format('YYYY-MM-DD');
-          if (!hashClone[key]) {
-            hashClone[key] = [{
-              id: Math.random(),
-              start: rangeContext.start.format('YYYY-MM-DD HH:mm:ss'),
-              end: rangeContext.end.format('YYYY-MM-DD HH:mm:ss'),
-            }]
-          } else {
-            hashClone[key] = [
-              ...hashClone[key],
-              {
-                id: Math.random(),
-                start: rangeContext.start.format('YYYY-MM-DD HH:mm:ss'),
-                end: rangeContext.end.format('YYYY-MM-DD HH:mm:ss'),
-              }
-            ]
-          }
-          // Сортировка по возрастанию
-          hashClone[key] = sortRecords(hashClone[key]);
-        }
-        return hashClone
-      });
     } catch {
       reject()
     } finally {
@@ -176,6 +212,28 @@ const ExpertProfileSchedule: FC<IProps> = ({
       }
     } catch {
       reject();
+    } finally {
+      setRangeContext({});
+    }
+  };
+
+  const handleAcceptBook = async (bookId: IExpertBook['id']) => {
+    try {
+      await ExpertService.acceptBook(bookId);
+      toast.success('Заявка принята. Отобразится в разделе Консультации');
+    } catch {
+      toast.error('Ошибка принятия заявки');
+    } finally {
+      setRangeContext({});
+    }
+  };
+
+  const handleCancelBook = async (bookId: IExpertBook['id'], message: string = '') => {
+    try {
+      await ExpertService.cancelBook(bookId, message);
+      toast.success('Заявка отменена');
+    } catch {
+      toast.error('Ошибка отмены заявки');
     } finally {
       setRangeContext({});
     }
@@ -247,35 +305,44 @@ const ExpertProfileSchedule: FC<IProps> = ({
                   <div className="text-black font-semibold">
                     {dayjs(key).locale('ru').format('DD MMM dd')}
                   </div>
-                  {hash[key].map(({ id, start, end, book }) => (
-                    <Button
-                      key={id}
-                      compact
-                      className="text-sm leading-none"
-                      style={{
-                        color: book && (book.status === 'SUSPENDED' || book.status === 'BOOKED') ? '#FCF9F7' : '#1E1D2B',
-                        background: book && book.status === 'SUSPENDED' ? '#B09DCC'
-                          : book ? '#6D974C' : '#F0E7E1'
-                      }}
-                      onClick={() => {
-                        if (book) {
-                          setRangeContext({ type: 'BROWSE_BOOK', book });
-                        } else {
-                          setRangeContext({
-                            id,
-                            type: 'EDIT_RANGE',
-                            day: dayjs(key),
-                            start: dayjs(start),
-                            end: dayjs(end)
-                          });
-                        }
-                      }}
-                    >
-                      {dayjs(start).format('HH:mm')}
-                      {'-'}
-                      {dayjs(end).format('HH:mm')}
-                    </Button>
-                  ))}
+                  {hash[key].map(record => {
+                    return (
+                      <Button
+                        key={record.start}
+                        compact
+                        className="text-sm leading-none"
+                        style={{
+                          color: record.isBook ? '#FCF9F7' : '#1E1D2B',
+                          background: record.isBook && record.status === 'SUSPENDED' ? '#B09DCC'
+                            : record.status === 'BOOKED' ? '#6D974C' : '#F0E7E1'
+                        }}
+                        onClick={() => {
+                          if (record.isBook) {
+                            setRangeContext({
+                              id: record.id,
+                              type: 'BROWSE_BOOK',
+                              start: dayjs(record.start),
+                              end: dayjs(record.end),
+                              status: record.status,
+                              client: record.client,
+                            });
+                          } else {
+                            setRangeContext({
+                              id: record.id,
+                              type: 'EDIT_RANGE',
+                              day: dayjs(key),
+                              start: dayjs(record.start),
+                              end: dayjs(record.end),
+                            });
+                          }
+                        }}
+                      >
+                        {dayjs(record.start).format('HH:mm')}
+                        {'-'}
+                        {dayjs(record.end).format('HH:mm')}
+                      </Button>
+                    )
+                  })}
                   <Button
                     className="leading-none"
                     outlined
@@ -333,7 +400,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
                 <ScheduleTimeRange
                   error={rangeContext.error}
                   start={rangeContext.day.isToday() ? dayjs() : rangeContext.day}
-                  end={rangeContext.day.hour(23).minute(59)}
+                  end={rangeContext.day.hour(23).minute(0)}
                   onChange={(start, end) => {
                     if (!rangeContext.day) {
                       return
@@ -393,6 +460,77 @@ const ExpertProfileSchedule: FC<IProps> = ({
                   onClick={() => rangeContext.id && deleteRange(rangeContext.id)}
                 >
                   Удалить интервал
+                </Button>
+              </div>
+            </>
+          )}
+
+          {rangeContext.type === 'BROWSE_BOOK' && rangeContext.start && rangeContext.end && rangeContext.client && (
+            <>
+              <div className="px-4 pt-4">
+                <BookingDetails
+                  start={rangeContext.start}
+                  end={rangeContext.end}
+                  client={rangeContext.client}
+                />
+                <div className="my-4 flex justify-between items-center gap-4">
+                  <div className='w-1/2'>
+                    <Button
+                      compact
+                      style={{background: '#1E1D2B', color: '#fff'}}
+                      onClick={() => {
+                        setRangeContext(context => ({
+                          ...context,
+                          type: 'REJECT_BOOK'
+                        }));
+                      }}
+                    >
+                      Отменить
+                    </Button>
+                  </div>
+                  <div className='w-1/2'>
+                    <Button
+                      compact
+                      onClick={() => {
+                        if (rangeContext.status === 'SUSPENDED') {
+                          if (typeof rangeContext.id === 'number') {
+                            handleAcceptBook(rangeContext.id)
+                          }
+                        } else {
+                          setRangeContext({});
+                        }
+                      }}
+                    >
+                      {rangeContext.status === 'SUSPENDED' ? 'Принять' : 'Ok'}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {rangeContext.type === 'REJECT_BOOK' && rangeContext.start && rangeContext.end && rangeContext.client && (
+            <>
+              <div className="px-4 pt-4">
+                <BookingCanceling
+                  onChangeMessage={(message) => {
+                    setRangeContext(context => ({
+                      ...context,
+                      message
+                    }))
+                  }}
+                />
+
+                <Button
+                  compact
+                  style={{background: '#1E1D2B', color: '#fff', marginBottom: 16}}
+                  onClick={() => {
+                    if (typeof rangeContext.id === 'number') {
+                      handleCancelBook(rangeContext.id, rangeContext.message)
+                    }
+                  }}
+                >
+                  Отменить консультацию
                 </Button>
               </div>
             </>

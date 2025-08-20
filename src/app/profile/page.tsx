@@ -96,7 +96,24 @@ const Page = () => {
 
   const fetchClient = useCallback(async () => {
     try {
-      const { data, status, statusText } = await ClientService.getClient()
+      const { data, status, statusText } = await ClientService.getClient();
+      if (status === 200) {
+        return data
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      const e = error as AxiosError
+      if (e.status === 401 || e.status === 403) {
+        removeRole();
+        router.push('/login')
+      }
+      return Promise.reject(e)
+    }
+  }, [router]);
+
+  const fetchClientBooks = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ClientService.getBooks();
       if (status === 200) {
         return data
       }
@@ -184,10 +201,15 @@ const Page = () => {
   });
 
   const {
+    data: clientBooks,
+  } = useQuery({
+    queryKey: ['clientBooks'],
+    queryFn: fetchClientBooks,
+    enabled: isClient()
+  });
+
+  const {
     data: clientAvatar,
-    // isLoading: isClientDataLoading,
-    // isError: isClientDataError,
-    // isSuccess: isClientDataSuccess
   } = useQuery({
     queryKey: ['clientAvatar'],
     queryFn: fetchClientAvatar,
@@ -196,9 +218,6 @@ const Page = () => {
 
   const {
     data: expertData,
-    //isLoading: isExpertDataLoading,
-    // isError: isExpertDataError,
-    // isSuccess: isExpertDataSuccess
   } = useQuery({
     queryKey: ['expertData'],
     queryFn: fetchExpert,
@@ -442,7 +461,7 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientFutureSessions sessions={clientData.books} />
+              <ClientFutureSessions books={clientBooks || []} />
             )}
             {expertData && (
               <ExpertCommingRequiests schedule={expertData.schedule} />
