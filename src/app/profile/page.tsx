@@ -195,7 +195,8 @@ const Page = () => {
   } = useQuery({
     queryKey: ['clientData'],
     queryFn: fetchClient,
-    enabled: isClient()
+    enabled: isClient(),
+    refetchInterval: 10000, /* рефетч данных каждые 10 секунд */
   });
 
   const {
@@ -203,7 +204,8 @@ const Page = () => {
   } = useQuery({
     queryKey: ['clientBooks'],
     queryFn: fetchClientBooks,
-    enabled: isClient()
+    enabled: isClient(),
+    refetchInterval: 10000, /* рефетч данных каждые 10 секунд */
   });
 
   const {
@@ -216,10 +218,12 @@ const Page = () => {
 
   const {
     data: expertData,
+    refetch: refetchExpertData,
   } = useQuery({
     queryKey: ['expertData'],
     queryFn: fetchExpert,
-    enabled: isExpert()
+    enabled: isExpert(),
+    refetchInterval: 10000, /* рефетч данных 10 секунд */
   });
 
   const {
@@ -458,11 +462,11 @@ const Page = () => {
 
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
-            {clientData && (
+            {clientBooks && (
               <ClientFutureSessions books={clientBooks || []} />
             )}
             {expertData && (
-              <ExpertCommingRequiests schedule={expertData.schedule} />
+              <ExpertCommingRequiests schedule={expertData.schedule} refetch={refetchExpertData} />
             )}
           </>
         )}
@@ -516,7 +520,7 @@ const Page = () => {
               <ClientLastSessions />
             )}
             {expertData && (
-              <ExpertFutureSessions schedule={expertData.schedule} />
+              <ExpertFutureSessions schedule={expertData.schedule} refetch={refetchExpertData} />
             )}
           </>
         )}
@@ -546,6 +550,7 @@ const Page = () => {
                 <ExpertProfileSchedule
                   data={expertData.schedule}
                   expertId={expertData.id}
+                  refetch={refetchExpertData}
                 />
                 <br /><br />
                 <ExpertNotifies

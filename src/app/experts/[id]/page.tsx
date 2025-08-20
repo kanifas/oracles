@@ -29,9 +29,13 @@ const ExpertPage = () => {
     }
   }, [])
 
-  const { data: expertsList = []} = useQuery({
+  const {
+    data: expertsList = [],
+    refetch,
+  } = useQuery({
     queryKey: ['expertsList'],
     queryFn: fetchExpertsList,
+    refetchInterval: 10000,
   })
 
   const fetchCover = useCallback(async () => {
@@ -146,7 +150,12 @@ const ExpertPage = () => {
         </div>
 
         <aside className="hidden md:block">
-          <ExpertCardSchedule expertId={expert.id} data={expert.schedule} style={{marginBottom: 70}} />
+          <ExpertCardSchedule
+            style={{marginBottom: 70}}
+            data={expert.schedule}
+            expertId={expert.id}
+            refetch={refetch}
+          />
 
           <ConsultDetails />
         </aside>
