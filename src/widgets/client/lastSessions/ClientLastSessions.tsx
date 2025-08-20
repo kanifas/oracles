@@ -1,11 +1,11 @@
 'use client'
 
 import { FC } from 'react'
-import { IClient } from '@/shared/types'
+// import { IClient } from '@/shared/types'
 
-type IProps = Pick<IClient, 'sessions'>
+// type IProps = Pick<IClient, 'sessions'>
 
-const ClientLastSessions: FC<IProps> = ({ /*lastSessions,*/}) => {
+const ClientLastSessions: FC = ({ /*lastSessions,*/}) => {
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">

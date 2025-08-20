@@ -47,7 +47,7 @@ const PhoneInput:FC<IProps> = ({
       border-solid
       border-brand-black
       px-4
-      pt-[12px]
+      pt-[10px]
       pb-[8px]
       flex
       items-center

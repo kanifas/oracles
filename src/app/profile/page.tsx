@@ -5,8 +5,6 @@ import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import toast, { Toaster } from 'react-hot-toast'
 
-// import Image from 'next/image'
-// import loadingImage from '@/shared/assets/images/loading.svg'
 // import Skeleton from '@/widgets/client/personal/ClientPersonalSkeleton'
 import { /*useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
 import {
@@ -49,9 +47,9 @@ import {
 } from '@/shared/types'
 
 const initClientProfileState = {
-  name: null,
-  email: null,
-  sex: null,
+  name: '',
+  email: '',
+  sex: '',
   birthday: '',
   notificationMethods: [],
   commentAnonymously: false
@@ -86,7 +84,6 @@ const Page = () => {
   const [clientProfileState, clientProfileDispatch] = useReducer(clientProfileReducer, initClientProfileState);
   const [expertProfileState, expertProfileDispatch] = useReducer(expertProfileReducer, initExpertProfileState);
   const [isSaveProcess, setIsSaveProcess] = useState(false);
-  //const [roleState, setRoleState] = useState<string | null>();
   // const [scheduleDate, setScheduleDate] = useState<Date | null>(new Date())
 
   useEffect(() => {
@@ -97,12 +94,10 @@ const Page = () => {
 
   const fetchClient = useCallback(async () => {
     try {
-      const { data, status, statusText } = await ClientService.getClient()
+      const { data, status, statusText } = await ClientService.getClient();
       if (status === 200) {
         return data
       }
-      // if (response.status === 404) throw new Error('404, Not found');
-      // if (response.status === 500) throw new Error('500, internal server error');
       throw new Error(`${status}: ${statusText}`)
     } catch (error) {
       const e = error as AxiosError
@@ -112,7 +107,24 @@ const Page = () => {
       }
       return Promise.reject(e)
     }
-  }, [router])
+  }, [router]);
+
+  const fetchClientBooks = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ClientService.getBooks();
+      if (status === 200) {
+        return data
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      const e = error as AxiosError
+      if (e.status === 401 || e.status === 403) {
+        removeRole();
+        router.push('/login')
+      }
+      return Promise.reject(e)
+    }
+  }, [router]);
 
   const fetchClientAvatar = useCallback(async () => {
     try {
@@ -184,29 +196,31 @@ const Page = () => {
     queryKey: ['clientData'],
     queryFn: fetchClient,
     enabled: isClient()
-  })
+  });
+
+  const {
+    data: clientBooks,
+  } = useQuery({
+    queryKey: ['clientBooks'],
+    queryFn: fetchClientBooks,
+    enabled: isClient()
+  });
 
   const {
     data: clientAvatar,
-    // isLoading: isClientDataLoading,
-    // isError: isClientDataError,
-    // isSuccess: isClientDataSuccess
   } = useQuery({
     queryKey: ['clientAvatar'],
     queryFn: fetchClientAvatar,
     enabled: Boolean(clientData)
-  })
+  });
 
   const {
     data: expertData,
-    //isLoading: isExpertDataLoading,
-    // isError: isExpertDataError,
-    // isSuccess: isExpertDataSuccess
   } = useQuery({
     queryKey: ['expertData'],
     queryFn: fetchExpert,
     enabled: isExpert()
-  })
+  });
 
   const {
     data: expertAvatar,
@@ -214,7 +228,7 @@ const Page = () => {
     queryKey: ['expertAvatar', expertData?.id],
     queryFn: expertData ? () => fetchExpertAvatar(expertData.id) : () => '',
     enabled: Boolean(expertData)
-  })
+  });
 
   useEffect(() => {
     if (clientData) {
@@ -225,13 +239,77 @@ const Page = () => {
       clientProfileDispatch({key: 'notificationMethods', value: clientData.notificationMethods});
       clientProfileDispatch({key: 'commentAnonymously', value: clientData.commentAnonymously});
     }
-  }, [clientData])
+  }, [clientData]);
 
   useEffect(() => {
     if (expertData) {
       expertProfileDispatch({key: 'notificationMethods', value: expertData.notificationMethods})
     }
-  }, [expertData])
+  }, [expertData]);
+
+  // Добавим обработку успешной оплаты
+  useEffect(() => {
+    const handlePaymentReturn = async () => {
+      // 1. Проверяем параметры URL чтобы убедиться, что это возврат с платежа
+      if (!clientData) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const isPaymentReturn = urlParams.has('payment_return');
+      if (!isPaymentReturn) return;
+
+      const paymentData = ClientService.getPendingPayment();
+
+      // Если это не возврат с платежа - выходим
+      if (!isPaymentReturn) return;
+
+      // 2. Получаем данные о платеже
+      if (!paymentData) {
+        window.history.replaceState({}, '', window.location.pathname);
+        return;
+      }
+      try {
+        // 4. Проверяем, что данные не старше 1 часа
+        if (Date.now() - paymentData.timestamp > 3600000) {
+          ClientService.clearPendingPayment();
+          window.history.replaceState({}, '', window.location.pathname);
+          return;
+        }
+
+        // 5. Подготавливаем уведомление
+        const { promise, resolve } = createPromiseManipulator();
+        toast.promise(promise, {
+          loading: 'Подтверждение платежа...',
+          success: <b>Баланс успешно пополнен на {paymentData.amount} ₽!</b>,
+          error: <b>Не удалось подтвердить платеж</b>,
+        });
+
+        // 6. Вычисляем новый баланс
+        const newBalance = (clientData.balance || 0) + paymentData.amount;
+
+        // 7. Обновляем баланс на сервере
+        await ClientService.updateClientBalance(
+          paymentData.clientId,
+          newBalance,
+          clientData
+        );
+
+        // 8. Очищаем данные и URL
+        ClientService.clearPendingPayment();
+        window.history.replaceState({}, '', window.location.pathname);
+
+        // 9. Обновляем данные клиента
+        // await refetchClientData();
+
+        resolve();
+      } catch (error) {
+        console.error('Ошибка обработки платежа:', error);
+        // Показываем ошибку только если это действительно был платеж
+        toast.error('Не удалось подтвердить платеж. Пожалуйста, обратитесь в поддержку.');
+      }
+    };
+
+    handlePaymentReturn();
+  }, [clientData]);
 
   const handleClientAvatarChange = useCallback(async (file: File) => {
     if (!file) {
@@ -322,152 +400,6 @@ const Page = () => {
     }
   }
 
-  useEffect(() => {
-    if (clientData) {
-      if (!clientData.sessions) {
-        clientData.sessions = []
-      }
-
-      if (clientData.id == 1695 && !clientData.sessions.find(s => s.id === 845774)) {
-        clientData.sessions.push({
-          id: 845774,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          duration: 123,
-          details: {
-            expertId: 1743,
-            expertName: 'Эксперт 1743',
-            expertSpeciality: 'some',
-            expertRating: 5,
-            expertMessage: 'some'
-          }
-        });
-      }
-
-      if (clientData.id == 1704 && !clientData.sessions.find(s => s.id === 3675627)) {
-        clientData.sessions.push({
-          id: 3675627,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          duration: 123,
-          details: {
-            expertId: 1708,
-            expertName: 'Эксперт 1708',
-            expertSpeciality: 'some',
-            expertRating: 5,
-            expertMessage: 'some'
-          }
-        });
-      }
-
-      if (clientData.id == 1905  && !clientData.sessions.find(s => s.id === 4444444)) {
-        clientData.sessions.push({
-          id: 4444444,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          duration: 123,
-          details: {
-            expertId: 2097,
-            expertName: 'Эксперт 2097',
-            expertSpeciality: 'some',
-            expertRating: 5,
-            expertMessage: 'some'
-          }
-        });
-      }
-
-      if (clientData.id == 1388  && !clientData.sessions.find(s => s.id === 7346723)) {
-        clientData.sessions.push({
-          id: 7346723,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          duration: 123,
-          details: {
-            expertId: 1926,
-            expertName: 'Мой Эксперт 1926',
-            expertSpeciality: 'some',
-            expertRating: 5,
-            expertMessage: 'some'
-          }
-        });
-      }
-    }
-
-    if (expertData) {
-      if (!expertData.schedule) {
-        expertData.schedule = []
-      }
-
-      if (expertData.id == 1743 && !expertData.schedule.find(s => s.id === 845774)) {
-        expertData.schedule.push({
-          id: 845774,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          details: {
-            clientId: 1695,
-            clientName: 'Клиент 1695',
-            clientBirthday: 'some',
-            clientMessage: 'some',
-            sessionType: 'VIDEO'
-          }
-        });
-      }
-
-      if (expertData.id == 1708 && !expertData.schedule.find(s => s.id === 3675627)) {
-        expertData.schedule.push({
-          id: 3675627,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          details: {
-            clientId: 1704,
-            clientName: 'Эксперт 1704',
-            clientBirthday: 'some',
-            clientMessage: 'some',
-            sessionType: 'VIDEO'
-          }
-        });
-      }
-
-      if (expertData.id == 2097 && !expertData.schedule.find(s => s.id === 4444444)) {
-        expertData.schedule.push({
-          id: 4444444,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          details: {
-            clientId: 1905,
-            clientName: 'Клиент 1905',
-            clientBirthday: 'some',
-            clientMessage: 'some',
-            sessionType: 'VIDEO'
-          }
-        });
-      }
-
-      if (expertData.id == 1926 && !expertData.schedule.find(s => s.id === 7346723)) {
-        expertData.schedule.push({
-          id: 7346723,
-          start: 'some',
-          end: 'some',
-          status: 'BOOKED',
-          details: {
-            clientId: 1388,
-            clientName: 'Мой клиент 1388',
-            clientBirthday: 'some',
-            clientMessage: 'some',
-            sessionType: 'VIDEO'
-          }
-        });
-      }
-    }
-  }, [clientData, expertData])
-
   const logout = async () => {
     try {
       await AuthService.logout();
@@ -513,7 +445,10 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
             {clientData && (
-              <ClientBalance balance={clientData.balance} />
+              <ClientBalance
+                balance={clientData.balance}
+                clientId={clientData.id}
+              />
             )}
             {expertData && (
               <ExpertBalance balance={expertData.balance} />
@@ -524,7 +459,7 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientFutureSessions sessions={clientData.sessions} />
+              <ClientFutureSessions books={clientBooks || []} />
             )}
             {expertData && (
               <ExpertCommingRequiests schedule={expertData.schedule} />
@@ -578,7 +513,7 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientLastSessions sessions={clientData.sessions} />
+              <ClientLastSessions />
             )}
             {expertData && (
               <ExpertFutureSessions schedule={expertData.schedule} />

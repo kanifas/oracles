@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios'
 import { $api } from '../api'
-import { IExpert, IScheduleRecord } from '../types'
+import { IExpert, IExpertBook, IScheduleRecord } from '../types'
 
 export type TExpertsResponse = Array<Omit<IExpert, 'balance'>>
 
@@ -17,7 +17,7 @@ export class ExpertService {
     return $api.post('/experts', body)
   }
 
-  static async createScheduleRecord(body: Omit<IScheduleRecord, 'id'>): Promise<AxiosResponse>{
+  static async createScheduleRecord(body: {start: string, end: string}): Promise<AxiosResponse>{
     return $api.post('/experts/schedule', body)
   }
 
@@ -27,6 +27,14 @@ export class ExpertService {
 
   static async deleteScheduleRecord(id: IScheduleRecord['id']): Promise<AxiosResponse>{
     return $api.delete(`/experts/schedule/${id}`)
+  }
+
+  static async acceptBook(id: IExpertBook['id']): Promise<AxiosResponse>{
+    return $api.post(`/experts/acceptRequest/${id}`)
+  }
+
+  static async cancelBook(id: IExpertBook['id'], message: string): Promise<AxiosResponse>{
+    return $api.post(`/experts/rejectRequest/${id}`, { message })
   }
 
   static async getCover(id: string): Promise<AxiosResponse>{

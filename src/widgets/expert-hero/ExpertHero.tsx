@@ -16,7 +16,7 @@ export const ExpertHero: FC<TProps> = ({
   name,
   cover,
   rating,
-  isOnline,
+  // isOnline,
   speciality,
 }) => {
   return (
@@ -52,7 +52,7 @@ export const ExpertHero: FC<TProps> = ({
               className="px-3 pt-[5px] pb-[6px] hidden md:inline-flex"
             />
           )}
-          <span className="
+          {/* <span className="
             align-middle
             rounded-xl
             bg-white
@@ -65,7 +65,7 @@ export const ExpertHero: FC<TProps> = ({
             ml-auto md:ml-0
           ">
             {isOnline ? 'Сейчас онлайн' : 'Сейчас офлайн'}
-          </span>
+          </span> */}
         </div>
 
         <div>

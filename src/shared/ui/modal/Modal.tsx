@@ -1,14 +1,15 @@
 'use client'
 
-import { FC, ReactNode, KeyboardEvent, HTMLAttributes } from 'react'
-import Image from 'next/image'
-import closeSVG from '@/shared/assets/images/close-modal.svg'
+import { FC, ReactNode, KeyboardEvent, HTMLAttributes, CSSProperties, useEffect } from 'react';
+import Icon from '../icon/Icon';
 
 interface IProps extends HTMLAttributes<HTMLDivElement> {
   open: boolean
   onClose: () => void
   children: ReactNode
   title?: string
+  titleBackground?: string
+  contentBackground?: string
 }
 
 const Modal:FC<IProps> = ({
@@ -16,13 +17,37 @@ const Modal:FC<IProps> = ({
   open,
   onClose = () => {},
   children,
+  titleBackground,
+  contentBackground,
 }) => {
   function closeModal() {
+    document.body.style.overflow = 'auto';
     onClose();
   }
 
+  useEffect(() => {
+    if (open) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = 'auto';
+  }, [open])
+
+  useEffect(() => {
+    return () => {document.body.style.overflow = 'auto'}
+  }, [])
+
   if (!open) {
     return null
+  }
+
+  const titleStyle: CSSProperties = {};
+  const contentStyle: CSSProperties = {
+    transform: 'translate(-50%, -50%)'
+  };
+
+  if (titleBackground) {
+    titleStyle.background = titleBackground
+  }
+  if (contentBackground) {
+    contentStyle.background = contentBackground;
   }
 
   return (
@@ -50,7 +75,7 @@ const Modal:FC<IProps> = ({
             event.stopPropagation()
           }
         }}
-        style={{transform: 'translate(-50%, -50%)'}}
+        style={contentStyle}
         className="
           absolute
           rounded-[10px]
@@ -66,24 +91,17 @@ const Modal:FC<IProps> = ({
           font-serif
           text-xl
           leading-none
-          pl-4
+          px-4
           py-5
-          pr-14
-        ">
-          {title}
-          <div
-            className="
-              p-2
-              absolute
-              right-2
-              top-1/2
-              cursor-pointer
-            "
-            style={{transform: 'translateY(-50%)'}}
-            onClick={closeModal}
-          >
-            <Image src={closeSVG} alt="close authorisation modal" />
-          </div>
+          flex
+          justify-between
+          items-center
+          gap-1
+        "
+        style={titleStyle}
+        >
+          <div>{title}</div>
+          <Icon type='cross' color='black' className='cursor-pointer' onClick={closeModal} />
         </h2>
         {children}
       </div>

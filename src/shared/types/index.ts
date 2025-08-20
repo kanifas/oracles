@@ -3,7 +3,7 @@ export interface IFeedBack {
   date: string
   clientId: string
   rating: number
-  text: string | null
+  text: string
   published: boolean
 }
 
@@ -22,7 +22,7 @@ export interface ITag {
   name: string
 }
 
-export type TSex = 'MALE' | 'FEMALE'
+export type TSex = 'MALE' | 'FEMALE' | ''
 export type TSessionType = 'VIDEO' | 'AUDIO' | 'CHAT'
 export type TRole = 'CLIENT' | 'EXPERT'
 export type TScheduleStatus = 'FREE' | 'SUSPENDED' | 'BOOKED'
@@ -40,35 +40,35 @@ export type TClientProfileAction =
 export interface IClient {
   id: number
   phone: string
-  photo: string | null
-  name: string | null
-  email: string | null
-  sex: TSex | null
-  birthday: string | null
+  photo: string
+  name: string
+  email: string
+  sex: string
+  birthday: string
   commentAnonymously: boolean
   balance: number
   rememberCard: boolean
   notificationMethods: string[]
-  sessions: Array<{
-    id: number
-    start: string
-    end: string
-    status: TClientSessionStatus
-    duration: number | null
-    details: {
-      expertId: number
-      expertName: string
-      expertSpeciality: string
-      expertRating: number
-      expertMessage: string | null
-    }
-  }>
+  books: IClientBook[]
   experts: Array<{
     id: number
-    name: string | null
+    name: string
     rating: number
     sessionsCount: number
   }>
+}
+
+export interface IClientBook {
+  id: number
+  expertId: number
+  start: string
+  fin: string
+  status: "SUSPENDED" | "BOOKED" | "REJECTED" | "COMPLETED"
+  sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
+  clientMessage: string
+  expertName: string
+  expertSpeciality: string
+  scheduleRecordId: number
 }
 
 export type TExpertProfileState = Pick<IExpert, 'notificationMethods'>
@@ -90,7 +90,7 @@ export interface IExpert {
   schedule: IScheduleRecord[]
   paymentHistory: Array<{
     clientId: number
-    clientName: string | null
+    clientName: string
     date: string
     amount: number
   }>
@@ -101,14 +101,21 @@ export interface IScheduleRecord {
   id: number
   start: string
   end: string
-  status: TScheduleStatus // 'FREE' | 'SUSPENDED' | 'BOOKED'
-  details: {
-    clientId: number
-    clientName: string | null
-    clientBirthday: string | null
-    clientMessage: string | null
-    sessionType: TSessionType // 'VIDEO' | 'AUDIO' | 'CHAT'
-  } | null
+  books: IExpertBook[]
+}
+
+export interface IExpertBook {
+  id: number
+  start: string
+  end: string
+  status: "SUSPENDED" | "BOOKED" | "REJECTED" | "COMPLETED"
+  sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
+  client: {
+    id: number
+    name: string
+    birthday: string
+    message: string
+  }
 }
 
 

@@ -18,7 +18,6 @@ const ExpertPersonal:FC<IProps> = ({
   categories = [],
   speciality,
 }) => {
-  console.log(categories);
   return (
     <div>
       <h2 className="text-xl leading-none font-serif mb-4">
@@ -41,7 +40,7 @@ const ExpertPersonal:FC<IProps> = ({
             <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>
           </div>
         </div>
-        
+
         <h4 className="text-[#1E1D2B] mt-5 mb-2 font-serif">Описание краткое</h4>
         <div className="text-[15px] text-[#858493] leading-[19px]">
           {brief}
