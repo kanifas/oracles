@@ -12,7 +12,7 @@ import { USER_NAV_LINKS } from '@/shared/constants'
 const data = [
   {
     key: USER_NAV_LINKS.BALANCE,
-    name: 'Баланс',
+    name: 'Общее',
   },
   {
     key: USER_NAV_LINKS.SESSIONS,
@@ -27,7 +27,7 @@ const data = [
 const UserAside:FC<IProps> = ({
   onChoice = () => {}
 }) => {
-  const [currentKey, setCurrentKey] = useState(USER_NAV_LINKS.PROFILE)
+  const [currentKey, setCurrentKey] = useState(USER_NAV_LINKS.BALANCE)
 
   useEffect(() => {
     onChoice(currentKey)

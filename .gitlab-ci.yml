@@ -9,22 +9,14 @@ variables:
   SERVICE_FILENAMES: "./*"
   SERVICE_BASEPATH: "/opt/frontend"
   SERVICE_BASEPATH_TEMP: "/opt/frontend_temp"
-  #SECURE_FILES_DOWNLOAD_PATH: './secure_files/'
-  #SSH_SERVER: "84.201.168.142" # back prod
-  SSH_SERVER: "51.250.33.40" # front prod
-  #SSH_SERVER: "158.160.131.34" # dev
-  SSH_USER: "gitlab"   
-  #CI_DEBUG_TRACE: "true"
 
-# Configure Runner for remote conection
+  # Default to production values
+  SSH_SERVER: "51.250.33.40" # front prod
+  SSH_USER: "gitlab"
+
 .ssh-config:
   before_script:
-    #- echo "Debug info"  # Add debug statements
-    #- env | sort         # Check environment variables
-    #- set -x             # Enable shell debugging for following commands %% %%
-    - apk add -qU openssh # add openssh lib
-    - apk add -qU curl # add curl
-    - apk add -qU rsync  # add rsync
+    - apk add -qU openssh curl rsync
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - echo $GITLAB_DEPLOYER_SSH_KEY | base64 -d > ~/.ssh/id_rsa
@@ -32,38 +24,37 @@ variables:
     - ssh-keyscan -H $SSH_SERVER > ~/.ssh/known_hosts
     - chmod 644 ~/.ssh/known_hosts
 
-# Verify 
-# disabled in prod because of lint errors and compute time limits
+# Verify
 .verify-npm:
   stage: verify
   image: node:latest
   script:
     - npm install
-    - npm run build 
-    #- ls -al
+    - npm run build
   except:
     variables:
       - $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
 verify:npm:
   extends:
     - .verify-npm
 
-
-# Transfer 
+# Transfer
 .npm-transfer:
   stage: transfer
   image: alpine:latest
-  # needs:
-  #   - verify:npm  # Explicit dependency (for DAG pipelines)
   rules:
-  - if: $CI_COMMIT_TAG
-
+    - if: $CI_COMMIT_TAG
+      variables:
+        SSH_SERVER: "51.250.33.40"  # Production
+        ENV_FILENAME: ".env"
+    - if: $CI_COMMIT_BRANCH == "develop"
+      variables:
+        SSH_SERVER: "95.163.222.33"  # Development
+        ENV_FILENAME: ".env_dev"
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | sh
-    - ls -lah
-    #- cat .secure_files/.env
-    - cp .secure_files/.env ./.env
-    - ls -lah
+    - cp .secure_files/$ENV_FILENAME ./.env
     - |
       ssh $SSH_USER@$SSH_SERVER sh <<EOF
       set -ex
@@ -73,23 +64,26 @@ verify:npm:
       sudo mkdir -p $SERVICE_BASEPATH_TEMP
       sudo chown $SSH_USER:$SSH_USER $SERVICE_BASEPATH_TEMP
       EOF
-    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP # explicitly copy .env as it it is in .gitignore
-    #- scp -rv $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
-    - rsync -rzh --info=progress2 --no-i-r	$SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP 
-      
+    - scp -r ./.env $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
+    - rsync -rzh --info=progress2 --no-i-r $SERVICE_FILENAMES $SSH_USER@$SSH_SERVER:$SERVICE_BASEPATH_TEMP
+
 transfer:
   extends:
     - .ssh-config
     - .npm-transfer
 
-
-
-# Build 
+# Build
 .npm-build:
   stage: build
   image: alpine:latest
-  needs:
-    - transfer  # Explicit dependency (for DAG pipelines)
+  needs: [transfer]
+  rules:
+    - if: $CI_COMMIT_TAG
+      variables:
+        SSH_SERVER: "51.250.33.40"  # Production
+    - if: $CI_COMMIT_BRANCH == "develop"
+      variables:
+        SSH_SERVER: "95.163.222.33"  # Development
   script:
     - |
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
@@ -98,37 +92,36 @@ transfer:
       npm install
       npm run build
       EOF
-  rules:
-  - if: $CI_COMMIT_TAG
 
 build:npm:
   extends:
     - .ssh-config
     - .npm-build
 
-
-
-# Deploy 
+# Deploy
 .npm-deploy:
   stage: deploy
   image: alpine:latest
-  needs:
-    - build:npm  # Explicit dependency (for DAG pipelines)
+  needs: [build:npm]
   rules:
-  - if: $CI_COMMIT_TAG
-
+    - if: $CI_COMMIT_TAG
+      variables:
+        SSH_SERVER: "51.250.33.40"  # Production
+    - if: $CI_COMMIT_BRANCH == "develop"
+      variables:
+        SSH_SERVER: "95.163.222.33"  # Development
   script:
     - |
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
       cd $SERVICE_BASEPATH_TEMP
-      rsync -arh --delete --info=progress2 --no-i-r $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
+      rsync -arh --delete --no-i-r $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
       sudo systemctl restart $SERVICE_NAME
       sudo systemctl status $SERVICE_NAME
       EOF
 
-  
 deploy:npm:
   extends:
     - .ssh-config
     - .npm-deploy
+

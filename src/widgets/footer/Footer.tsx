@@ -4,7 +4,7 @@ import Link from 'next/link'
 import logo from '@/shared/assets/images/footer-logo.svg'
 import payMethods from '@/shared/assets/images/pay-methods.svg'
 // import telegram from '@/shared/assets/images/telegram.svg'
-import mail from '@/shared/assets/images/mail.svg'
+import {Icon} from "@/shared/ui";
 
 
 const Footer: FC = () => {
@@ -28,9 +28,8 @@ const Footer: FC = () => {
                 className="mr-4 inline"
               /> */}
               <Link href="mailto:support@oracles.ru">
-                <Image
-                  src={mail}
-                  alt="mail"
+                <Icon
+                  type='mail'
                   className="inline"
                 />
               </Link>
@@ -100,7 +99,7 @@ const Footer: FC = () => {
             Эксперты сервиса Oracles.ru не являются членами команды сервиса или его представителями.
             Oracles.ru тщательно проверяет всех экспертов и дает допуск к работе через сервис,
             однако не несет ответственности за обещания и утверждения,
-            указанные на страницах экспертов и в отхывах других пользователей об экспертах сервиса.
+            указанные на страницах экспертов и в отзывах других пользователей об экспертах сервиса.
           </p>
           <p>
             ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ &quot;СНИЗИМ.РУ&quot;

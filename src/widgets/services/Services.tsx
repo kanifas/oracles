@@ -3,7 +3,7 @@ import { FC, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Button } from '@/shared/ui'
+import {Button, Icon} from '@/shared/ui'
 import img1 from '@/shared/assets/images/landing-category-cards.svg'
 import img2 from '@/shared/assets/images/landing-category-astro.svg'
 import img3 from '@/shared/assets/images/landing-category-matrix.svg'
@@ -12,7 +12,6 @@ import img5 from '@/shared/assets/images/landing-category-runes.svg'
 import img6 from '@/shared/assets/images/landing-category-blocks.svg'
 import img7 from '@/shared/assets/images/landing-category-notal.svg'
 import img8 from '@/shared/assets/images/landing-category-psyho.svg'
-import iconArrow from '@/shared/assets/images/external-arrow.svg'
 
 interface IProps {
   className?: string
@@ -74,22 +73,22 @@ const Services: FC<IProps> = ({ className = '' }) => {
           <Link href="/experts?speciality=452" className="p-4 relative flex gap-4 justify-between items-center bg-[#686767] rounded-[10px] overflow-hidden">
             <h2 className="text-[22px] text-[#FCF9F7] leading-[24px] font-bold relative z-10">Карты</h2>
             <Image src={img1} width={104} height={100} alt='' className="absolute left-1/2 -ml-[44px]" />
-            <Image src={iconArrow} width={50} height={50} alt='' className="relative z-10" />
+            <Icon type='iconArrow' className="relative z-10" />
           </Link>
           <Link href="/experts?speciality=550" className="p-4 relative flex gap-4 justify-between items-center bg-[#9383A9] rounded-[10px] overflow-hidden">
             <h2 className="text-[22px] text-[#FCF9F7] leading-[24px] font-bold relative z-10">Астрология</h2>
             <Image src={img2} width={112} height={110} alt='' className="absolute  z-0 left-1/2 -ml-[14px]" />
-            <Image src={iconArrow} width={50} height={50} alt='' className="relative z-10" />
+            <Icon type='iconArrow' className="relative z-10" />
           </Link>
           <Link href="/experts?speciality=654" className="p-4 relative flex gap-4 justify-between items-center bg-[#DBCEBE] rounded-[10px] overflow-hidden">
             <h2 className="text-[22px] text-[#1E1D2B] leading-[24px] font-bold relative z-10">Матрица судьбы</h2>
             <Image src={img3} width={115} height={110} alt='' className="absolute z-0 -right-[5px]" />
-            <Image src={iconArrow} width={50} height={50} alt='' className="relative z-10" />
+            <Icon type='iconArrow' className="relative z-10" />
           </Link>
           <Link href="/experts?speciality=677" className="p-4 relative flex gap-4 justify-between items-center bg-[#DFCDD2] rounded-[10px] overflow-hidden">
             <h2 className="text-[22px] text-[#1E1D2B] leading-[24px] font-bold relative z-10">Нумерология</h2>
             <Image src={img4} width={98} height={110} alt='' className="absolute z-0 left-1/2 ml-[12px]" />
-            <Image src={iconArrow} width={50} height={50} alt='' className="relative z-10" />
+            <Icon type='iconArrow' className="relative z-10" />
           </Link>
         </div>
 
@@ -97,22 +96,22 @@ const Services: FC<IProps> = ({ className = '' }) => {
           <Link href="/experts?speciality=717" className="p-4 relative flex gap-4 justify-between items-center bg-[#C8B1A0] rounded-[10px] overflow-hidden">
             <h2 className="text-[22px] text-[#1E1D2B] leading-[24px] font-bold relative z-10">Руны</h2>
             <Image src={img5} width={104} height={100} alt='' className="absolute z-0 left-1/2 -ml-[46px]" />
-            <Image src={iconArrow} width={50} height={50} alt='' className="relative z-10" />
+            <Icon type='iconArrow' className="relative z-10" />
           </Link>
           <Link href="/experts" className="p-4 relative flex gap-4 justify-between items-center bg-[#9CAB93] rounded-[10px] overflow-hidden">
             <h2 className="text-[22px] text-[#FCF9F7] leading-[24px] font-bold relative z-10">Диагностика и снятие блоков</h2>
             <Image src={img6} width={112} height={110} alt='' className="absolute z-0 left-1/2" />
-            <Image src={iconArrow} width={50} height={50} alt='' className="relative z-10" />
+            <Icon type='iconArrow' className="relative z-10" />
           </Link>
           <Link href="/experts?speciality=452" className="p-4 relative flex gap-4 justify-between items-center bg-[#EBE7E5] rounded-[10px] overflow-hidden">
             <h2 className="text-[22px] text-[#1E1D2B] leading-[24px] font-bold relative z-10">Натальная карта</h2>
             <Image src={img7} width={105} height={110} alt='' className="absolute z-0 left-1/2 -ml-[10px]" />
-            <Image src={iconArrow} width={50} height={50} alt='' className="relative z-10" />
+            <Icon type='iconArrow' className="relative z-10" />
           </Link>
           <Link href="/experts" className="p-4 relative flex gap-4 justify-between items-center bg-[#E0E1F2] rounded-[10px] overflow-hidden">
             <h2 className="text-[22px] text-[#1E1D2B] leading-[24px] font-bold relative z-10">Психосоматика</h2>
             <Image src={img8} width={110} height={110} alt='' className="absolute z-0 left-1/2 ml-[5px]" />
-            <Image src={iconArrow} width={50} height={50} alt='' className="relative z-10" />
+            <Icon type='iconArrow' className="relative z-10" />
           </Link>
         </div>
       </div>
