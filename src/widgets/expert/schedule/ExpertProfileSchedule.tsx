@@ -177,7 +177,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
       });
       resolve();
     } catch {
-      reject()
+      reject();
     } finally {
       setRangeContext({});
     }

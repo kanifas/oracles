@@ -1,5 +1,6 @@
 'use client'
 
+import toast, { Toaster } from 'react-hot-toast';
 import { Dayjs } from 'dayjs';
 import { FC, useState, useRef, HTMLAttributes } from 'react';
 import { Button, Icon } from '@/shared/ui';
@@ -13,15 +14,16 @@ import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isBetween from 'dayjs/plugin/isBetween';
 import duration, { Duration } from "dayjs/plugin/duration";
 import 'dayjs/locale/ru';
-import scheduleSlider from './utils/scheduleSlider';
-import BookingModal from './BookingModal';
-import { ClientService } from '@/shared/services';
-import { BookingTimeRange } from './ui';
-
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isSameOrBefore);
 dayjs.extend(isBetween);
 dayjs.extend(duration);
+
+import { createPromiseManipulator } from '@/shared/utils';
+import scheduleSlider from './utils/scheduleSlider';
+// import BookingModal from './BookingModal';
+import { ClientService } from '@/shared/services';
+import { BookingTimeRange } from './ui';
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data: IScheduleRecord[]
@@ -68,9 +70,9 @@ const ExpertCardSchedule: FC<IProps> = ({
   const nextRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trainRef = useRef<HTMLDivElement>(null);
-  const [bookContext, setBookContext] = useState<IBookContext>();
+  const [bookContext, setBookContext] = useState<IBookContext>({});
 
-  const [hash, setHash] = useState<THash>(() => {
+  const [hash, ] = useState<THash>(() => {
     const initedHash = data.reduce((
       acc: THash,
       item: THashRecord
@@ -141,22 +143,31 @@ const ExpertCardSchedule: FC<IProps> = ({
 
 
   const handleBook = async () => {
-    // if (!bookContext?.rangeId) {
-    //   return
-    // }
-    // const cloneHash = {...hash}
-    // for (const key of Object.keys(cloneHash)) {
-    //   for (const { id } of cloneHash[key]) {
-    //     if (id === recordId) {
-    //       cloneHash[key] = cloneHash[key].filter(rec => rec.id !== id)
-    //       if (cloneHash[key].length === 0) {
-    //         delete cloneHash[key]
-    //       }
-    //       setHash(cloneHash)
-    //       return
-    //     }
-    //   }
-    // }
+    if (!bookContext?.rangeId || !bookContext.start || !bookContext.duration) {
+      return
+    }
+    const { promise, reject, resolve } = createPromiseManipulator();
+
+    try {
+      toast.promise(promise, {
+        loading: 'Бронируем...',
+        success: <b>Успешно забронировано. Дождитесь принятия экспертом</b>,
+        error: <b>Не получилось забронировать</b>,
+      });
+      await ClientService.book({
+        expertId,
+        scheduleRecordId: bookContext.rangeId,
+        start: bookContext.start.format('YYYY-MM-DD HH:mm:ss'),
+        fin: bookContext.start.add(bookContext.duration).format('YYYY-MM-DD HH:mm:ss'),
+        clientMessage: 'Test test test',
+        sessionType: 'VIDEO'
+      });
+      resolve();
+    } catch {
+      reject();
+    } finally {
+      setBookContext({});
+    }
   }
 
   setTimeout(() => {
@@ -216,15 +227,6 @@ const ExpertCardSchedule: FC<IProps> = ({
                           start: dayjs(start),
                           duration: dayjs.duration(10, 'm')
                         });
-
-                        ClientService.book({
-                          expertId,
-                          scheduleRecordId: id,
-                          start: '2025-08-22 12:00:00',
-                          fin: '2025-08-22 12:30:00',
-                          clientMessage: 'Test test test',
-                          sessionType: 'VIDEO'
-                        })
                       }}
                     >
                       {dayjs(start).format('HH:mm')}
@@ -287,11 +289,6 @@ const ExpertCardSchedule: FC<IProps> = ({
                   }));
                 }}
               />
-              {bookContext && bookContext.error && (
-                <div className='text-red-500 my-4 text-sm font-bold'>
-                  {bookContext.error}
-                </div>
-              )}
               <div className='text-[#858493] text-sm my-5'>
                 Выберите длительность консультации - от 10 минут и более. Нажимая “Забронировать”,
                 вы вносите депозит на счет в личном кабинете для бронирования сеанса.
@@ -313,6 +310,8 @@ const ExpertCardSchedule: FC<IProps> = ({
           price={2400.00}
         /> */}
       </LocalizationProvider>
+
+      <Toaster/>
     </div>
   )
 }

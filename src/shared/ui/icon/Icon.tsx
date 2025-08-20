@@ -39,7 +39,7 @@ const Icon:FC<IProps> = ({
   round = false,
   background = '#FCF9F7',
   className = '',
-  size,
+  size = 50,
   ...otherProps
 }) => {
   let Component = null;
@@ -230,11 +230,15 @@ const Icon:FC<IProps> = ({
     return (
       <div
         className={clsx(
-          'inline-flex w-[50px] h-[50px] justify-center items-center rounded-[50px] cursor-pointer',
+          `inline-flex justify-center items-center rounded-[50px] cursor-pointer`,
           className
         )}
         {...otherProps}
-        style={{background}}
+        style={{
+          background,
+          width: size,
+          height: size,
+        }}
       >
         {Component}
       </div>

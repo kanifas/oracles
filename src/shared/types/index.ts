@@ -67,6 +67,7 @@ export interface IClientBook {
   sessionType: 'VIDEO' | 'AUDIO' | 'CHAT'
   clientMessage: string
   expertName: string
+  expertSpeciality: string
   scheduleRecordId: number
 }
 
