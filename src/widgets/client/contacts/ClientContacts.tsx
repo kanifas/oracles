@@ -43,7 +43,7 @@ const ClientContacts:FC<IProps> = ({
         <Input
           defaultValue={defaultEmailValue || ''}
           onChange={value => {
-            onEmailChange(value.length > 0 ? value : null)
+            onEmailChange(value.length > 0 ? value : '')
           }}
         />
       </div>

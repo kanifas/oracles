@@ -3,7 +3,7 @@ export interface IFeedBack {
   date: string
   clientId: string
   rating: number
-  text: string | null
+  text: string
   published: boolean
 }
 
@@ -22,7 +22,7 @@ export interface ITag {
   name: string
 }
 
-export type TSex = 'MALE' | 'FEMALE'
+export type TSex = 'MALE' | 'FEMALE' | ''
 export type TSessionType = 'VIDEO' | 'AUDIO' | 'CHAT'
 export type TRole = 'CLIENT' | 'EXPERT'
 export type TScheduleStatus = 'FREE' | 'SUSPENDED' | 'BOOKED'
@@ -43,7 +43,7 @@ export interface IClient {
   photo: string
   name: string
   email: string
-  sex: TSex
+  sex: string
   birthday: string
   commentAnonymously: boolean
   balance: number
@@ -90,7 +90,7 @@ export interface IExpert {
   schedule: IScheduleRecord[]
   paymentHistory: Array<{
     clientId: number
-    clientName: string | null
+    clientName: string
     date: string
     amount: number
   }>

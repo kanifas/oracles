@@ -1,11 +1,11 @@
-export const formateBirthday = (date: string | null): string | null => {
+export const formateBirthday = (date: string): string => {
   if (date && /\d\d\d\d-\d\d-\d\d/.test(date)) {
     return date.split('-').reverse().join('.')
   }
   return date
 }
 
-export const unformateBirthday = (date: string | null): string | null => {
+export const unformateBirthday = (date: string): string => {
   if (date && /\d\d.\d\d.\d\d\d\d/.test(date)) {
     return date.split('.').reverse().join('-')
   }

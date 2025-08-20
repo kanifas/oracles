@@ -5,8 +5,6 @@ import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import toast, { Toaster } from 'react-hot-toast'
 
-// import Image from 'next/image'
-// import loadingImage from '@/shared/assets/images/loading.svg'
 // import Skeleton from '@/widgets/client/personal/ClientPersonalSkeleton'
 import { /*useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
 import {
@@ -49,9 +47,9 @@ import {
 } from '@/shared/types'
 
 const initClientProfileState = {
-  name: null,
-  email: null,
-  sex: null,
+  name: '',
+  email: '',
+  sex: '',
   birthday: '',
   notificationMethods: [],
   commentAnonymously: false
@@ -515,7 +513,7 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientData && (
-              <ClientLastSessions sessions={clientData.books} />
+              <ClientLastSessions />
             )}
             {expertData && (
               <ExpertFutureSessions schedule={expertData.schedule} />

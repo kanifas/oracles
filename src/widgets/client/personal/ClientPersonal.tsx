@@ -22,9 +22,9 @@ interface IProps extends Pick<IClient, 'name' | 'birthday' | 'sex' | 'commentAno
 }
 
 const ClientPersonal:FC<IProps> = ({
-  name = null,
-  birthday = null,
-  sex = null,
+  name = '',
+  birthday = '',
+  sex = '',
   avatar = accountDefaultAvatar.src,
   commentAnonymously,
   onAvatarChange = () => {},

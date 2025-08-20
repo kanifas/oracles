@@ -24,6 +24,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
     setRawAmount(String(value))
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { mutate: generatePaymentLink } = useMutation({
         mutationFn: async () => {
       const { promise, resolve, reject } = createPromiseManipulator()
@@ -66,11 +67,11 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
       console.error('Payment error:', error)
       toast.error('Произошла ошибка при попытке оплаты')
     }
-  })
+  });
 
    const handlePayment = async () => {
     const numericAmount = Number(rawAmount);
-    
+
     // Валидация суммы
     if (isNaN(numericAmount) || numericAmount <= 0) {
       toast.error('Пожалуйста, укажите корректную сумму');
@@ -87,15 +88,14 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
       toast.error('Не удалось идентифицировать клиента');
       return;
     }
-    debugger
+
+    const { promise, resolve, reject } = createPromiseManipulator();
     try {
       // Сохраняем данные о платеже
       ClientService.setPendingPayment(numericAmount, clientId);
-      
+
       setIsProcessing(true);
-      
-      const { promise, resolve, reject } = createPromiseManipulator();
-      
+
       toast.promise(promise, {
         loading: 'Подготовка платежа...',
         success: 'Перенаправляем на страницу оплаты',
@@ -103,7 +103,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
       });
 
       const response = await ClientService.generatePaymentLink(numericAmount);
-      
+
       if (response.status === 200 && response.data?.link) {
         resolve();
         window.location.href = response.data.link;
@@ -111,6 +111,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
         throw new Error('Не удалось получить ссылку для оплаты');
       }
     } catch (error) {
+      reject();
       ClientService.clearPendingPayment();
       setIsProcessing(false);
       console.error('Payment error:', error);
@@ -126,7 +127,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
       <h2 className="text-xl leading-none font-serif mb-4">
         Баланс аккаунта
       </h2>
-    
+
       <div className="bg-peach p-4 rounded-[10px] mb-4">
         <div className="text-[#858493] text-sm leading-4 mb-1">
           Прямо сейчас на вашем счёте
@@ -154,28 +155,28 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
       </div>
 
       <div className="flex justify-between">
-        <Button 
-          secondary 
-          compact 
-          inline 
+        <Button
+          secondary
+          compact
+          inline
           style={{width: '30%'}}
           onClick={() => handleQuickAmount(700)}
         >
           700 ₽
         </Button>
-        <Button 
-          secondary 
-          compact 
-          inline 
+        <Button
+          secondary
+          compact
+          inline
           style={{width: '30%'}}
           onClick={() => handleQuickAmount(1500)}
         >
           1500 ₽
         </Button>
-        <Button 
-          secondary 
-          compact 
-          inline 
+        <Button
+          secondary
+          compact
+          inline
           style={{width: '30%'}}
           onClick={() => handleQuickAmount(4000)}
         >
@@ -183,8 +184,8 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
         </Button>
       </div>
 
-      <Button 
-        className="mt-10" 
+      <Button
+        className="mt-10"
         compact
         onClick={handlePayment}
         disabled={isProcessing}
