@@ -1,11 +1,9 @@
 'use client'
 
 import clsx from 'clsx'
-import Image from 'next/image'
 import { FC, useEffect, useState } from 'react'
-import sexmSVG from '@/shared/assets/images/sexm.svg'
-import sexfSVG from '@/shared/assets/images/sexf.svg'
 import { IClient } from '@/shared/types'
+import {Icon} from "@/shared/ui";
 
 interface IProps {
   value: IClient['sex']
@@ -31,7 +29,7 @@ const Gender:FC<IProps> = ({
       <div className="font-normal text-center">Пол</div>
 
       <div className="flex gap-4 mt-[6px]">
-        <div 
+        <div
           className={clsx(
             'w-10 h-10 rounded-3xl cursor-pointer flex justify-center items-center',
             choosenSex === ESex.MALE ? 'bg-[#b59f7f]' : 'bg-[#e1d1c5]'
@@ -42,16 +40,13 @@ const Gender:FC<IProps> = ({
             onChange(newValue)
           }}
         >
-          <Image
-            src={sexmSVG}
-            alt="male"
-            width={22}
-            height={22}
+          <Icon
+            type='sexmSVG'
             className={clsx(choosenSex === ESex.MALE && 'invert')}
           />
         </div>
-        
-        <div 
+
+        <div
           className={clsx(
             'w-10 h-10 rounded-3xl cursor-pointer flex justify-center items-center',
             choosenSex === ESex.FEMALE ? 'bg-[#b59f7f]' : 'bg-[#e1d1c5]'
@@ -62,11 +57,8 @@ const Gender:FC<IProps> = ({
             onChange(newValue)
           }}
         >
-          <Image
-            src={sexfSVG}
-            alt="female"
-            width={16}
-            height={24}
+          <Icon
+            type='sexfSVG'
             className={clsx(choosenSex === ESex.FEMALE && 'invert')}
           />
         </div>

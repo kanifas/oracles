@@ -2,13 +2,10 @@
 
 import clsx from 'clsx'
 import { FC, memo, useCallback, useEffect, useRef, useState } from 'react'
-import { ExpertTeaser, ExpertTeaserMobile } from '@/shared/ui'
+import {ExpertTeaser, ExpertTeaserMobile, Icon} from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
 import { TExpertsFilterState } from '@/shared/types'
-import Image from 'next/image'
-import arrowLeft from '@/shared/assets/images/arrow-left.svg'
-import arrowRight from '@/shared/assets/images/arrow-right.svg'
 
 interface IProps {
   filterState?: TExpertsFilterState
@@ -109,11 +106,9 @@ const ExpertsList: FC<IProps> = ({
         <div className="flex justify-between items-center text-center w-full" style={{marginBottom: 22}}>
           <div>
             {filteredExpertsList.length > 3 && (
-              <Image
-                alt=""
+              <Icon
                 className="cursor-pointer"
-                src={arrowLeft}
-                width={50} height={50}
+                type='arrowLeft'
                 onClick={onLeftClick}
               />
             )}
@@ -126,11 +121,9 @@ const ExpertsList: FC<IProps> = ({
           </h2>
           <div>
             {filteredExpertsList.length > 3 && (
-              <Image
-                alt=""
+              <Icon
                 className="cursor-pointer"
-                src={arrowRight}
-                width={50} height={50}
+                type='arrowRight'
                 onClick={onRightClick}
               />
             )}

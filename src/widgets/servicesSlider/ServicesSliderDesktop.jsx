@@ -5,7 +5,7 @@ import "slick-carousel/slick/slick.css"
 import "./index.css"
 
 import { useRef } from 'react';
-import { Button, SwiperCard } from '@/shared/ui'
+import {Button, Icon, SwiperCard} from '@/shared/ui'
 import clsx from 'clsx'
 
 import Image from 'next/image'
@@ -162,18 +162,14 @@ const ServicesSliderDesktop = ({ className = '' }) => {
       `,
       className
     )}>
-      <Image
-        alt=""
+      <Icon
         className="absolute -left-[70px] top-40 cursor-pointer"
-        src={arrowLeft}
-        width={50} height={50}
+        type='arrowLeft'
         onClick={previous}
       />
-      <Image
-        alt=""
+      <Icon
         className="absolute -right-[70px] top-40 cursor-pointer"
-        src={arrowRight}
-        width={50} height={50}
+        type='arrowRight'
         onClick={next}
       />
 
