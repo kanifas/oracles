@@ -11,6 +11,7 @@ dayjs.extend(durationPlugin);
 
 interface IProps {
   book: IClientBook
+  refetch?: () => void
 }
 
 const ClientFutureSessionCard:FC<IProps> = ({
@@ -24,7 +25,8 @@ const ClientFutureSessionCard:FC<IProps> = ({
     // clientMessage,
     expertName,
     // scheduleRecordId,
-  }
+  },
+  refetch = () => {},
 }) => {
   const [cancelingModalOpen, setCancelingModalOpen] = useState(false);
   const [cancelingReasonText, setCancelingReasonText] = useState('');
@@ -49,6 +51,7 @@ const ClientFutureSessionCard:FC<IProps> = ({
     try {
       await ClientService.cancelBook(id, cancelingReasonText);
       toast.success('Заявка отменена');
+      refetch();
     } catch {
       toast.error('Ошибка отмены заявки');
     } finally {
