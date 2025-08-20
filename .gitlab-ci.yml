@@ -115,6 +115,7 @@ build:npm:
       ssh $SSH_USER@$SSH_SERVER bash <<EOF
       set -ex
       cd $SERVICE_BASEPATH_TEMP
+      sudo systemctl stop $SERVICE_NAME
       rsync -arh --delete --no-i-r $SERVICE_BASEPATH_TEMP/ $SERVICE_BASEPATH/
       sudo systemctl restart $SERVICE_NAME
       sudo systemctl status $SERVICE_NAME
