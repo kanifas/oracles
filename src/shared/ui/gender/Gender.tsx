@@ -35,7 +35,7 @@ const Gender:FC<IProps> = ({
             choosenSex === ESex.MALE ? 'bg-[#b59f7f]' : 'bg-[#e1d1c5]'
           )}
           onClick={() => {
-            const newValue = choosenSex === ESex.MALE ? null : ESex.MALE
+            const newValue = choosenSex === ESex.MALE ? '' : ESex.MALE
             setChoosenSex(newValue)
             onChange(newValue)
           }}
@@ -52,7 +52,7 @@ const Gender:FC<IProps> = ({
             choosenSex === ESex.FEMALE ? 'bg-[#b59f7f]' : 'bg-[#e1d1c5]'
           )}
           onClick={() => {
-            const newValue = choosenSex === ESex.FEMALE ? null : ESex.FEMALE
+            const newValue = choosenSex === ESex.FEMALE ? '' : ESex.FEMALE
             setChoosenSex(newValue)
             onChange(newValue)
           }}
