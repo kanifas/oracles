@@ -130,6 +130,23 @@ const fetchExpert = async (): Promise<IExpert> => {
       });
     }
 
+    if (client.id == 1905  && !client.sessions.find(s => s.id === 4444444)) {
+      client.sessions.push({
+        id: 4444444,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        duration: 123,
+        details: {
+          expertId: 2097,
+          expertName: 'Эксперт 2097',
+          expertSpeciality: 'some',
+          expertRating: 5,
+          expertMessage: 'some'
+        }
+      });
+    }
+
     if (client.id == 1388  && !client.sessions.find(s => s.id === 7346723)) {
       client.sessions.push({
         id: 7346723,
@@ -178,6 +195,22 @@ const fetchExpert = async (): Promise<IExpert> => {
         details: {
           clientId: 1704,
           clientName: 'Эксперт 1704',
+          clientBirthday: 'some',
+          clientMessage: 'some',
+          sessionType: 'VIDEO'
+        }
+      });
+    }
+
+    if (expert.id == 2097 && !expert.schedule.find(s => s.id === 4444444)) {
+      expert.schedule.push({
+        id: 4444444,
+        start: 'some',
+        end: 'some',
+        status: 'BOOKED',
+        details: {
+          clientId: 1905,
+          clientName: 'Клиент 1905',
           clientBirthday: 'some',
           clientMessage: 'some',
           sessionType: 'VIDEO'

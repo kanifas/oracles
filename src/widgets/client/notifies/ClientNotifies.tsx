@@ -42,30 +42,50 @@ const ClientNotifies: FC<IProps> = ({
       <h2 className="text-xl leading-none font-serif mb-4">
         Уведомления о сеансах
       </h2>
-
-      <div className="flex flex-nowrap gap-4 items-center">
-        {data.map(({key, val}) => (
+      <div className="flex flex-nowrap gap-4 items-center justify-between">
+        <div className="flex flex-nowrap gap-4 items-center">
+          {data.map(({key, val}) => (
+            <div
+              key={key}
+              onClick={() => onClick(key)}
+              className="
+                rounded-3xl
+                cursor-pointer
+                leading-none
+                px-[15px]
+                pt-[7px]
+                pb-[9px]
+                text-[15px]
+                font-semibold
+              "
+              style={{
+                background: keys.includes(key) ? '#6D5390' : '#f0e7e1',
+                color: keys.includes(key) ? '#ffffff' : '#1e1d2b'
+              }}
+            >
+              {val}
+            </div>
+          ))}
+        </div>
           <div
-            key={key}
-            onClick={() => onClick(key)}
-            className="
-              rounded-3xl
-              cursor-pointer
-              leading-none
-              px-[15px]
-              pt-[7px]
-              pb-[9px]
-              text-[15px]
-              font-semibold
-            "
-            style={{
-              background: keys.includes(key) ? '#6d974c' : '#f0e7e1',
-              color: keys.includes(key) ? '#ffffff' : '#1e1d2b'
-            }}
-          >
-            {val}
-          </div>
-        ))}
+              onClick={() => console.log('save profile')}
+              className="
+                rounded-3xl
+                cursor-pointer
+                leading-none
+                px-[15px]
+                pt-[7px]
+                pb-[9px]
+                text-[15px]
+                font-semibold
+              "
+              style={{
+                background: '#6D5390',
+                color: '#ffffff'
+              }}
+            >
+              Сохранить
+            </div>
       </div>
     </div>
   )
