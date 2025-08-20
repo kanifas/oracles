@@ -46,12 +46,12 @@ export class ClientService {
     return $api.get('/clients')
   }
 
-  static async cancelBook(id: IClientBook['id'], message: string = ''): Promise<AxiosResponse<IClientBook[]>>{
-    return $api.post(`/clients/cancelBook/${id}`, { message })
-  }
-
   static async getBooks(): Promise<AxiosResponse<IClientBook[]>>{
     return $api.get('/clients/books')
+  }
+
+  static async cancelBook(id: IClientBook['id'], message: string = ''): Promise<AxiosResponse<IClientBook[]>>{
+    return $api.post(`/clients/cancelBook/${id}`, { message })
   }
 
   static async logout(): Promise<AxiosResponse>{

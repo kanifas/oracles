@@ -29,7 +29,21 @@ const ClientFutureSessionCard:FC<IProps> = ({
   const [cancelingModalOpen, setCancelingModalOpen] = useState(false);
   const [cancelingReasonText, setCancelingReasonText] = useState('');
   const [readyToStart, setReadyToStart] = useState(false);
-  const checkToStartTimer = useRef<ReturnType<typeof setInterval>>(setInterval(()=>{}))
+  const checkToStartTimer = useRef<ReturnType<typeof setInterval>>(setInterval(()=>{}));
+
+  useEffect(() => {
+    if (dayjs().add(10, 'm').isAfter(dayjs(start))) {
+      setReadyToStart(true);
+    }
+    checkToStartTimer.current = setInterval(() => {
+      if (dayjs().add(10, 'm').isAfter(dayjs(start))) {
+        setReadyToStart(true);
+        clearInterval(checkToStartTimer.current);
+      }
+    }, 3000);
+
+    return () => clearInterval(checkToStartTimer.current)
+  }, [start]);
 
   const handleCancelBook = async () => {
     try {
@@ -43,17 +57,6 @@ const ClientFutureSessionCard:FC<IProps> = ({
     }
   };
 
-  useEffect(() => {
-    checkToStartTimer.current = setInterval(() => {
-      if (dayjs().add(10, 'm').isAfter(dayjs(start))) {
-        setReadyToStart(true);
-        clearInterval(checkToStartTimer.current);
-      }
-    }, 3000);
-
-    return () => clearInterval(checkToStartTimer.current)
-  }, [start]);
-  console.log(readyToStart)
   return (
     <div
       className="bg-[#EBE6F1] rounded-[10px] p-4"

@@ -7,7 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { Conference } from '@/widgets';
 import { ClientService, ExpertService } from '@/shared/services';
-import { IClient, IExpert } from '@/shared/types';
+import { IClient, IClientBook, IExpert } from '@/shared/types';
 import { Icon } from '@/shared/ui';
 import { getRole, isClient, isExpert, removeRole } from '@/shared/utils';
 
@@ -16,38 +16,55 @@ const Page = () => {
   const router = useRouter();
 
   const fetchClient = async (): Promise<IClient> => {
-  try {
-    const { data, status, statusText } = await ClientService.getClient();
-    if (status === 200) {
-      return data
+    try {
+      const { data, status, statusText } = await ClientService.getClient();
+      if (status === 200) {
+        return data
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      const e = error as AxiosError;
+      if (e.status === 401 || e.status === 403) {
+        removeRole();
+        router.push('/login');
+      }
+      return Promise.reject(error);
     }
-    throw new Error(`${status}: ${statusText}`)
-  } catch (error) {
-    const e = error as AxiosError;
-    if (e.status === 401 || e.status === 403) {
-      removeRole();
-      router.push('/login');
-    }
-    return Promise.reject(error);
-  }
-};
+  };
 
-const fetchExpert = async (): Promise<IExpert> => {
-  try {
-    const { data, status, statusText } = await ExpertService.getExpert();
-    if (status === 200) {
-      return data
+  const fetchClientBooks = async (): Promise<IClientBook[]> => {
+    try {
+      const { data, status, statusText } = await ClientService.getBooks();
+      if (status === 200) {
+        return data
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      const e = error as AxiosError;
+      if (e.status === 401 || e.status === 403) {
+        removeRole();
+        router.push('/login');
+      }
+      return Promise.reject(error);
     }
-    throw new Error(`${status}: ${statusText}`)
-  } catch (error) {
-    const e = error as AxiosError;
-    if (e.status === 401 || e.status === 403) {
-      removeRole();
-      router.push('/login');
+  };
+
+  const fetchExpert = async (): Promise<IExpert> => {
+    try {
+      const { data, status, statusText } = await ExpertService.getExpert();
+      if (status === 200) {
+        return data
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      const e = error as AxiosError;
+      if (e.status === 401 || e.status === 403) {
+        removeRole();
+        router.push('/login');
+      }
+      return Promise.reject(error);
     }
-    return Promise.reject(error);
-  }
-};
+  };
 
 // const fetchCover = useCallback(async () => {
   //   try {
@@ -74,6 +91,15 @@ const fetchExpert = async (): Promise<IExpert> => {
     enabled: isClient()
   });
 
+  const {
+    data: clientBooks,
+  } = useQuery({
+    queryKey: ['clientBooks'],
+    queryFn: fetchClientBooks,
+    enabled: isClient(),
+    refetchInterval: 10000, /* рефетч данных каждые 10 секунд */
+  });
+
   const {data: expert } = useQuery({
     queryKey: ['expertData'],
     queryFn: fetchExpert,
@@ -93,8 +119,8 @@ const fetchExpert = async (): Promise<IExpert> => {
 
   let remoteUsername;
 
-  if (client) {
-    const book = client.books.find(book => book.id === Number(params.id));
+  if (client && clientBooks) {
+    const book = clientBooks.find(book => book.id === Number(params.id));
 
     if (book) {
       remoteUsername = book.expertName

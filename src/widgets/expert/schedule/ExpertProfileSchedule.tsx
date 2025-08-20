@@ -32,6 +32,7 @@ import BookingCanceling from './BookingCanceling';
 interface IProps extends HTMLAttributes<HTMLElement> {
   data?: IScheduleRecord[],
   expertId?: number,
+  refetch?: () => void,
 }
 
 type THashRecord = {
@@ -81,6 +82,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
   data = [],
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   expertId,
+  refetch = () => {},
   ...otherProps
 }) => {
   const prevRef = useRef<HTMLDivElement>(null);
@@ -94,70 +96,66 @@ const ExpertProfileSchedule: FC<IProps> = ({
     Ключ - это дата дня YYYY-MM-DD. Это колонка дня
     В колонке записи со start и end, причем записью может быть интервал, а может быть бронь
    */
-  const [hash, setHash] = useState<THash>(() => {
-    const initedHash = data.reduce((
-      acc: THash,
-      item: THashRecord
-    ) => {
-      const key = dayjs(item.start).format('YYYY-MM-DD');
-      if (!acc[key]) {
-        acc[key] = [];
-      }
-      // Если есть брони, делаем разбиение диапазона
-      if (item.books && item.books.length > 0) {
-        const rangeId = item.id;
-        const freePlaces = [];
+  const hash:THash = data.reduce((
+    acc: THash,
+    item: THashRecord
+  ) => {
+    const key = dayjs(item.start).format('YYYY-MM-DD');
+    if (!acc[key]) {
+      acc[key] = [];
+    }
+    // Если есть брони, делаем разбиение диапазона
+    if (item.books && item.books.length > 0) {
+      const rangeId = item.id;
+      const freePlaces = [];
 
-        for (const book of item.books) {
-          if (freePlaces.length === 0) {
+      for (const book of item.books) {
+        if (freePlaces.length === 0) {
+          const left: THashRecord = {
+            id: rangeId,
+            start: item.start,
+            end: book.start,
+          };
+          const right: THashRecord = {
+            id: rangeId,
+            start: book.end,
+            end: item.end,
+          };
+          freePlaces.push(left, right);
+        } else {
+          const intersectedRangeIndex = freePlaces.findIndex(place => (
+            dayjs(book.start).isSameOrAfter(place.start) && dayjs(book.end).isSameOrBefore(place.end)
+          ));
+          if (intersectedRangeIndex >= 0) {
+            const intersectedRange = freePlaces[intersectedRangeIndex];
+            freePlaces.splice(intersectedRangeIndex, 1);
             const left: THashRecord = {
               id: rangeId,
-              start: item.start,
+              start: intersectedRange.start,
               end: book.start,
             };
             const right: THashRecord = {
               id: rangeId,
               start: book.end,
-              end: item.end,
+              end: intersectedRange.end,
             };
             freePlaces.push(left, right);
-          } else {
-            const intersectedRangeIndex = freePlaces.findIndex(place => (
-              dayjs(book.start).isSameOrAfter(place.start) && dayjs(book.end).isSameOrBefore(place.end)
-            ));
-            if (intersectedRangeIndex >= 0) {
-              const intersectedRange = freePlaces[intersectedRangeIndex];
-              freePlaces.splice(intersectedRangeIndex, 1);
-              const left: THashRecord = {
-                id: rangeId,
-                start: intersectedRange.start,
-                end: book.start,
-              };
-              const right: THashRecord = {
-                id: rangeId,
-                start: book.end,
-                end: intersectedRange.end,
-              };
-              freePlaces.push(left, right);
-            }
           }
         }
-        acc[key].push(
-          ...freePlaces,
-          ...item.books.map(book => ({...book, isBook: true}))
-        );
-      } else {
-        acc[key].push(item);
       }
-      return acc;
-    }, {});
+      acc[key].push(
+        ...freePlaces,
+        ...item.books.map(book => ({...book, isBook: true}))
+      );
+    } else {
+      acc[key].push(item);
+    }
+    return acc;
+  }, {});
 
-    // Сортировка по возрастанию
-    Object.keys(initedHash).forEach(key => {
-      initedHash[key] = sortRecords(initedHash[key]);
-    });
-
-    return initedHash
+  // Сортировка по возрастанию в колонках
+  Object.keys(hash).forEach(key => {
+    hash[key] = sortRecords(hash[key]);
   });
 
   const handleSaveClick = useCallback(async () => {
@@ -176,12 +174,13 @@ const ExpertProfileSchedule: FC<IProps> = ({
         end: rangeContext.end.format('YYYY-MM-DD HH:mm:ss'),
       });
       resolve();
+      refetch();
     } catch {
       reject();
     } finally {
       setRangeContext({});
     }
-  }, [rangeContext]);
+  }, [rangeContext, refetch]);
 
   const deleteRange = async (rangeId: number) => {
     if (!rangeId) {
@@ -196,20 +195,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
       });
       await ExpertService.deleteScheduleRecord(rangeId);
       resolve();
-
-      const cloneHash = {...hash};
-      for (const key of Object.keys(cloneHash)) {
-        for (const { id } of cloneHash[key]) {
-          if (id === rangeId) {
-            cloneHash[key] = cloneHash[key].filter(rec => rec.id !== id);
-            if (cloneHash[key].length === 0) {
-              delete cloneHash[key]
-            }
-            setHash(cloneHash);
-            return
-          }
-        }
-      }
+      refetch();
     } catch {
       reject();
     } finally {
@@ -221,6 +207,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
     try {
       await ExpertService.acceptBook(bookId);
       toast.success('Заявка принята. Отобразится в разделе Консультации');
+      refetch();
     } catch {
       toast.error('Ошибка принятия заявки');
     } finally {
@@ -232,6 +219,7 @@ const ExpertProfileSchedule: FC<IProps> = ({
     try {
       await ExpertService.cancelBook(bookId, message);
       toast.success('Заявка отменена');
+      refetch();
     } catch {
       toast.error('Ошибка отмены заявки');
     } finally {

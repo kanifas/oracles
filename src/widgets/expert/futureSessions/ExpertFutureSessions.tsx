@@ -5,10 +5,14 @@ import { IExpert, IExpertBook } from '@/shared/types';
 import ExpertFutureSessionCard from './ExpertFutureSessionCard';
 
 interface IProps {
-  schedule: IExpert['schedule']
+  schedule: IExpert['schedule'],
+  refetch?: () => void,
 }
 
-const ExpertFutureSessions: FC<IProps> = ({ schedule }) => {
+const ExpertFutureSessions: FC<IProps> = ({
+  schedule,
+  refetch,
+}) => {
   const bookRequests: IExpertBook[] = [];
 
   for (const { books } of schedule) {
@@ -36,7 +40,7 @@ const ExpertFutureSessions: FC<IProps> = ({ schedule }) => {
 
       {bookRequests.map(book => (
         <div className="mb-5" key={book.id}>
-          <ExpertFutureSessionCard book={book} />
+          <ExpertFutureSessionCard book={book} refetch={refetch} />
         </div>
       ))}
     </div>

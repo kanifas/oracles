@@ -4,9 +4,15 @@ import { FC } from 'react';
 import { IExpert, IExpertBook } from '@/shared/types';
 import CommingRequestCard from './CommingRequestCard';
 
-type IProps = Pick<IExpert, 'schedule'>
+interface IProps {
+  schedule: IExpert['schedule'],
+  refetch?: () => void,
+}
 
-const ExpertCommingRequests: FC<IProps> = ({ schedule }) => {
+const ExpertCommingRequests: FC<IProps> = ({
+  schedule,
+  refetch,
+}) => {
   const bookRequests: IExpertBook[] = [];
 
   for (const { books } of schedule) {
@@ -33,7 +39,9 @@ const ExpertCommingRequests: FC<IProps> = ({ schedule }) => {
       )}
 
       {bookRequests.map(book => (
-        <CommingRequestCard key={book.id} book={book} />
+        <div className="mb-5" key={book.id}>
+          <CommingRequestCard book={book} refetch={refetch} />
+        </div>
       ))}
     </div>
   )
