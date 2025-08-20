@@ -201,6 +201,7 @@ const Page = () => {
 
   const {
     data: clientBooks,
+    refetch: refetchBooks,
   } = useQuery({
     queryKey: ['clientBooks'],
     queryFn: fetchClientBooks,
@@ -463,7 +464,7 @@ const Page = () => {
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
             {clientBooks && (
-              <ClientFutureSessions books={clientBooks || []} />
+              <ClientFutureSessions books={clientBooks || []} refetch={refetchBooks} />
             )}
             {expertData && (
               <ExpertCommingRequiests schedule={expertData.schedule} refetch={refetchExpertData} />
