@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import rune1 from '@/shared/assets/images/rune-taro.svg'
-import { Button, Rating } from '@/shared/ui'
+import { Rating } from '@/shared/ui'
 import { ISpeciality } from '@/shared/types'
 import { FC } from 'react'
 
@@ -88,12 +88,6 @@ export const ExpertHero: FC<TProps> = ({
               </span>
             </div>
           </div>
-        </div>
-
-        <div className="hidden md:block">
-          <Button href="/" inline className="px-6 font-bold">
-            Получить консультацию
-          </Button>
         </div>
       </div>
     </div>
