@@ -1,9 +1,15 @@
 'use client'
+
 import Image from 'next/image';
-import { useCallback } from 'react'
-import { useParams } from 'next/navigation'
+import { useCallback, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { ExpertHero, ExpertCardSchedule, Feedbacks } from '@/widgets';
+import {
+  ExpertHero,
+  ExpertCardSchedule,
+  Feedbacks,
+  ExpertCardScheduleMobileModal,
+} from '@/widgets';
 import {
   Hello,
   ConsultDetails,
@@ -15,7 +21,8 @@ import rune2 from '@/shared/assets/images/rune-rune.svg';
 import { ExpertService } from '@/shared/services';
 
 const ExpertPage = () => {
-  const params = useParams<{id: string}>()
+  const params = useParams<{id: string}>();
+  const [isMobileBookingModalOpen, setIsMobileBookingModalOpen] = useState(false);
 
   const fetchExpertsList = useCallback(async () => {
     try {
@@ -160,6 +167,33 @@ const ExpertPage = () => {
           <ConsultDetails />
         </aside>
       </div>
+
+      {!isMobileBookingModalOpen && (
+        <div
+          className="md:hidden p-4 fixed bottom-0 left-0 right-0"
+          style={{
+            background: 'linear-gradient(0deg,rgba(255, 255, 255, 1) 70%, rgba(255, 255, 255, 0) 100%)'
+          }}
+        >
+          <Button
+            className="px-6 font-bold"
+            onClick={() => setIsMobileBookingModalOpen(true)}
+          >
+            Получить консультацию
+          </Button>
+        </div>
+      )}
+      {isMobileBookingModalOpen && (
+        <div className="md:hidden">
+          <ExpertCardScheduleMobileModal
+            data={expert.schedule}
+            expertId={expert.id}
+            expertName={expert.name}
+            onClose={() => setIsMobileBookingModalOpen(false)}
+            refetch={refetch}
+          />
+        </div>
+      )}
     </>
   )
 }

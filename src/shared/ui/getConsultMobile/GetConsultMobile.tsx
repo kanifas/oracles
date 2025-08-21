@@ -53,19 +53,7 @@ const GetConsultMobile = () => {
         <Button secondary>
           Забронировать
         </Button>
-
-        <br /><br /><br />
       </div>
-
-      <Button
-        className={clsx(`
-          px-6 font-bold md:hidden fixed bottom-4 left-4 right-4 z-30`,
-          isOpen && 'hidden'
-        )}
-        onClick={() => setIsOpen(true)}
-      >
-        Получить консультацию
-      </Button>
     </div>
   )
 }
