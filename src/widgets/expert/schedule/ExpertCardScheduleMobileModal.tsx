@@ -5,7 +5,7 @@ import { Dayjs } from 'dayjs';
 import { FC, useState, HTMLAttributes } from 'react';
 import Image from "next/image";
 import logo from '@/shared/assets/images/logo.svg'
-import { Button, Icon, ExpertTeaser, ExpertTeaserMobile, Rating } from '@/shared/ui';
+import { Button, Icon, Rating } from '@/shared/ui';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { IScheduleRecord, IExpertBook } from '@/shared/types';
