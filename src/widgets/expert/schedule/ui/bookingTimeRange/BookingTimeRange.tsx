@@ -12,8 +12,8 @@ dayjs.extend(duration);
 interface IProps {
   start: Dayjs
   duration: Duration
-  onChange: (start: Dayjs, duration: Duration) => void
   error?: string
+  onChange: (start: Dayjs, duration: Duration) => void
 }
 
 const BookingTimeRange:FC<IProps> = ({
@@ -26,9 +26,7 @@ const BookingTimeRange:FC<IProps> = ({
   const [durationState, setDurationState] = useState(duration);
   const [isOpenStartScrollTime, setIsOpenStartScrollTime] = useState(false);
   const [isOpenDurationScrollTime, setIsOpenDurationScrollTime] = useState(false);
-  // console.log(
-  //   dayjs().hour(duration.hours()).minute(duration.minutes()).format('HH:mm')
-  // )
+
   return (
     <>
       <div>
