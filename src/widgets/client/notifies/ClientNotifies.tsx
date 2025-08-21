@@ -68,7 +68,7 @@ const ClientNotifies: FC<IProps> = ({
           ))}
         </div>
           <div
-              onClick={() => console.log('save profile')}
+              onClick={() => {}}
               className="
                 rounded-3xl
                 cursor-pointer

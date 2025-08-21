@@ -13,7 +13,6 @@ import {
 import {
   Hello,
   ConsultDetails,
-  GetConsultMobile,
   Button,
   // Breadcrumbs,
 } from '@/shared/ui';
@@ -152,7 +151,6 @@ const ExpertPage = () => {
 
           <div className="md:hidden mt-8">
             <ConsultDetails />
-            <GetConsultMobile />
           </div>
         </div>
 

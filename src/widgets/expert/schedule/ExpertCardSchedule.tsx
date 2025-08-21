@@ -73,6 +73,7 @@ const ExpertCardSchedule: FC<IProps> = ({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trainRef = useRef<HTMLDivElement>(null);
   const [bookContext, setBookContext] = useState<IBookContext>({});
+  const [remountTimeRangeKey, setRemountTimeRangeKey] = useState(Math.random());
 
   const hash:THash = data.reduce((
     acc: THash,
@@ -218,6 +219,7 @@ const ExpertCardSchedule: FC<IProps> = ({
                         background: bookContext && bookContext.rangeId === id ? '#6D974C' : '#F0E7E1'
                       }}
                       onClick={() => {
+                        setRemountTimeRangeKey(Math.random());
                         setBookContext({
                           rangeId: id,
                           min: dayjs(start),
@@ -245,6 +247,7 @@ const ExpertCardSchedule: FC<IProps> = ({
             </h2>
             <div className='bg-[#F0E7E1] rounded-[10px] p-4'>
               <BookingTimeRange
+                key={remountTimeRangeKey}
                 start={bookContext.start}
                 duration={bookContext.duration || dayjs.duration(10, 'm')}
                 error={bookContext.error}
