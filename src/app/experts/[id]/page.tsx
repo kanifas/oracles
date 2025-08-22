@@ -27,7 +27,14 @@ const ExpertPage = () => {
     try {
       const { data, status, statusText } = await ExpertService.getExperts()
       if (status === 200) {
-        return data
+        const expertsWithUniqueCategories = data.map(expert => ({
+          ...expert,
+          categories: Array.from(
+            new Map(expert.categories.map(category => [category.id, category])).values()
+          )
+        }))
+        debugger
+        return expertsWithUniqueCategories
       }
       throw new Error(`${status}: ${statusText}`)
     } catch (error) {

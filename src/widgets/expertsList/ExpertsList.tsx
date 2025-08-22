@@ -18,18 +18,6 @@ interface IProps {
   title?: string
 }
 
-const fetchExpertsList = async () => {
-  try {
-    const { data, status, statusText } = await ExpertService.getExperts()
-    if (status === 200) {
-      return data
-    }
-    throw new Error(`${status}: ${statusText}`)
-  } catch (error) {
-    return Promise.reject(error)
-  }
-}
-
 const ExpertsList: FC<IProps> = ({
   className = '',
   direction = 'col',
@@ -46,6 +34,25 @@ const ExpertsList: FC<IProps> = ({
   const [maxItemsCount, setMaxItemsCount] = useState(3)
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
   const step = useRef(0)
+
+  const fetchExpertsList = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ExpertService.getExperts()
+      if (status === 200) {
+        const expertsWithUniqueCategories = data.map(expert => ({
+          ...expert,
+          categories: Array.from(
+            new Map(expert.categories.map(category => [category.id, category])).values()
+          )
+        }))
+        return expertsWithUniqueCategories
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }, [])
+
   const {
     data: expertsList = [],
     //isLoading,
