@@ -43,7 +43,7 @@ const ExpertsListMobile: FC<IProps> = ({
   })
 
   let filteredExpertsList = [...expertsList]
-  
+
   if (filterState.speciality) {
     filteredExpertsList = filteredExpertsList.filter(({ speciality }) => speciality?.id.toString() === filterState.speciality)
   }
@@ -53,7 +53,7 @@ const ExpertsListMobile: FC<IProps> = ({
       return categories.some(({ id }) => id.toString() === filterState.category)
     })
   }
-  
+
   return (
     <div className={clsx(`
       flex
@@ -62,7 +62,7 @@ const ExpertsListMobile: FC<IProps> = ({
     `,
       className
     )}>
-      {filteredExpertsList.slice(0, 3).map(({
+      {filteredExpertsList.map(({
         id,
         name,
         speciality,

@@ -1,7 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
-import { FC, memo, useCallback, useEffect, useRef, useState } from 'react'
+import { FC, memo, useCallback, useRef } from 'react'
 import {ExpertTeaser, ExpertTeaserMobile, Icon} from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
@@ -43,7 +43,6 @@ const ExpertsList: FC<IProps> = ({
   interactive = false,
   title = 'Эксперты',
 }) => {
-  const [maxItemsCount, setMaxItemsCount] = useState(3)
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
   const step = useRef(0)
   const {
@@ -55,12 +54,6 @@ const ExpertsList: FC<IProps> = ({
     queryKey: ['expertsList'],
     queryFn: fetchExpertsList,
   })
-
-  useEffect(() => {
-    if (window.innerWidth > 790) {
-      setMaxItemsCount(Infinity)
-    }
-  }, [])
 
   const onLeftClick = useCallback(() => {
     if (!animateFrameRef.current) {
@@ -139,7 +132,7 @@ const ExpertsList: FC<IProps> = ({
             direction === 'row' ? 'flex-row flex-nowrap' : 'flex-col',
           )}
         >
-          {filteredExpertsList.slice(0, maxItemsCount).map(({
+          {filteredExpertsList.map(({
             id,
             name,
             speciality,
@@ -164,7 +157,7 @@ const ExpertsList: FC<IProps> = ({
           })}
         </div>
       </div>
-      
+
       {/* Mobile */}
       <div className={clsx(`flex flex-col gap-4 md:hidden`,
         className
@@ -172,7 +165,7 @@ const ExpertsList: FC<IProps> = ({
         <h2 className="text-xl font-serif">
           {title}
         </h2>
-        {filteredExpertsList.slice(0, 3).map(({
+        {filteredExpertsList.map(({
           id,
           name,
           speciality,
