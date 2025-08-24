@@ -1,13 +1,12 @@
 'use client'
 
 import clsx from 'clsx'
-import { FC, useCallback } from 'react'
-import Image from 'next/image'
+import { FC } from 'react'
 import { ISpeciality } from '@/shared/types'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
-import { useQuery } from '@tanstack/react-query'
 import { ExpertService } from '@/shared/services'
+import Avatar, {FetchAvatar} from "@/shared/ui/avatar/Avatar";
 
 interface IProps {
   id: number
@@ -29,35 +28,22 @@ const ExpertTeaserMobile: FC<IProps> = ({
   className = '',
 }) => {
 
-  const fetchAvatar = useCallback(async () => {
-    try {
-      const { data, status, statusText } = await ExpertService.getAvatar(id)
-      if (status === 200) {
-        const url = URL.createObjectURL(data)
-        return url;
-      }
-      throw new Error(`${status}: ${statusText}`)
-    } catch (err) {
-      return Promise.reject(err)
-    }
-  }, [id])
-
-  const { data: avatar } = useQuery({
-    queryKey: ['expertAvatar', id],
-    queryFn: fetchAvatar,
-  })
-
   return (
     <div className="bg-[#EBE6F1] flex flex-col p-4 gap-4 rounded-[10px]">
       <div className={clsx(`flex gap-4`, className)}>
-        <div style={{ position: 'relative', width: 100, height: 100 }}>
-          <Image
-            src={avatar || defaultAvatar}
-            alt={name}
-            layout='fill'
-            className="rounded-[10px] object-cover"
-          />
-        </div>
+        <Avatar
+            style={{ position: 'relative', width: 100, height: 100 }}
+            className='rounded-[10px] '
+            imageSetting={{alt: `expert_${id}`, defaultImg: defaultAvatar}}
+            fetchSetting={
+              {
+                fetch: ExpertService.getAvatar as FetchAvatar,
+                id,
+                queryParams: {
+                  queryKey: ['expertsAvatar', id]
+                },
+              }
+            }/>
 
         <div className="flex flex-col justify-between">
           <div>

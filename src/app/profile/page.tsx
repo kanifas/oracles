@@ -126,25 +126,6 @@ const Page = () => {
     }
   }, [router]);
 
-  const fetchClientAvatar = useCallback(async () => {
-    try {
-      const { data, status, statusText } = await ClientService.getAvatar()
-      if (status === 200) {
-        const url = URL.createObjectURL(data);
-        // let img = new Image()
-        // img.onload = () => {
-        //   URL.revokeObjectURL(url)
-        //   resolve(img)
-        // }
-        // img.src = url
-        return url;
-      }
-      throw new Error(`${status}: ${statusText}`)
-    } catch (error) {
-      return Promise.reject(error)
-    }
-  }, [])
-
   const fetchExpert = useCallback(async (): Promise<IExpert> => {
     try {
       const { data, status, statusText } = await ExpertService.getExpert()
@@ -207,14 +188,6 @@ const Page = () => {
     queryFn: fetchClientBooks,
     enabled: isClient(),
     refetchInterval: 10000, /* рефетч данных каждые 10 секунд */
-  });
-
-  const {
-    data: clientAvatar,
-  } = useQuery({
-    queryKey: ['clientAvatar'],
-    queryFn: fetchClientAvatar,
-    enabled: Boolean(clientData)
   });
 
   const {
@@ -477,7 +450,7 @@ const Page = () => {
             {clientData && (
               <ClientPersonal
                 name={clientData.name}
-                avatar={clientAvatar}
+                clientId={clientData.id}
                 birthday={formateBirthday(clientData.birthday)}
                 sex={clientData.sex}
                 commentAnonymously={clientData.commentAnonymously}

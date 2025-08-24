@@ -11,9 +11,12 @@ import {
 } from '@/shared/ui'
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 import { IClient } from '@/shared/types'
+import Avatar, {FetchAvatar} from "@/shared/ui/avatar/Avatar";
+import {ClientService} from "@/shared/services";
 
 interface IProps extends Pick<IClient, 'name' | 'birthday' | 'sex' | 'commentAnonymously'> {
   avatar?: string | undefined
+  clientId: number
   onAvatarChange?: (f: File) => void
   onNameChange: (v: IClient['name']) => void
   onBirthdayChange: (v: IClient['birthday']) => void
@@ -25,7 +28,7 @@ const ClientPersonal:FC<IProps> = ({
   name = '',
   birthday = '',
   sex = '',
-  avatar = accountDefaultAvatar.src,
+  clientId,
   commentAnonymously,
   onAvatarChange = () => {},
   onNameChange = () => {},
@@ -63,13 +66,19 @@ const ClientPersonal:FC<IProps> = ({
       </h2>
 
       <div className="bg-peach rounded-[10px] p-4">
-        <div className="flex gap-4">
-          <img
-            src={image || avatar || accountDefaultAvatar.src}
-            alt="avatar"
-            width={120}
-            height={120}
-            className="rounded-[10px] w-[120px] h-[120px]"
+        <div className="grid grid-cols-[auto_auto] gap-4">
+          <Avatar
+              className="rounded-[10px] w-[120px] h-[120px] flex"
+              imageSetting={{alt: `avatar`, defaultImg: accountDefaultAvatar.src, additionalImg: image}}
+              fetchSetting={
+                {
+                  fetch: ClientService.getAvatar as FetchAvatar,
+                  queryParams: {
+                    queryKey: ['clientAvatar'],
+                    enabled: !!clientId,
+                  }
+                }
+              }
           />
 
           <div className="flex flex-col justify-between">
