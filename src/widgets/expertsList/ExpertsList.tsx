@@ -110,7 +110,7 @@ const ExpertsList: FC<IProps> = ({
   return (
     <div className={className}>
       {interactive && (
-        <div className="flex justify-between items-center text-center w-full" style={{marginBottom: 22}}>
+        <div className="hidden md:flex justify-between items-center text-center w-full" style={{marginBottom: 22, marginTop: 22}}>
           <div>
             {filteredExpertsList.length > 3 && (
               <Icon
@@ -173,7 +173,7 @@ const ExpertsList: FC<IProps> = ({
       </div>
       
       {/* Mobile */}
-      <div className={clsx(`flex flex-col gap-4 md:hidden`,
+      <div className={clsx(`flex flex-col gap-4 mt-4 md:hidden`,
         className
       )}>
         <h2 className="text-xl font-serif">
