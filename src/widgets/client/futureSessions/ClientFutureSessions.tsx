@@ -6,9 +6,13 @@ import ClientFutureSessionCard from './ClientFutureSessionCard';
 
 interface IProps {
   books: IClientBook[]
+  refetch?: () => void
 }
 
-const ClientFutureSessions: FC<IProps> = ({ books }) => {
+const ClientFutureSessions: FC<IProps> = ({
+  books,
+  refetch,
+}) => {
   const scheduledBooks: IClientBook[] = [];
 
   for (const book of books) {
@@ -31,7 +35,7 @@ const ClientFutureSessions: FC<IProps> = ({ books }) => {
 
       {scheduledBooks.map(book => (
         <div className="mb-5" key={book.id}>
-          <ClientFutureSessionCard book={book} />
+          <ClientFutureSessionCard book={book} refetch={refetch} />
         </div>
       ))}
     </div>

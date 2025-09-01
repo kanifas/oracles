@@ -10,7 +10,8 @@ import { ExpertService } from '@/shared/services';
 dayjs.extend(durationPlugin);
 
 interface IProps {
-  book: IExpertBook
+  book: IExpertBook,
+  refetch?: () => void,
 }
 
 const CommingRequestCard:FC<IProps> = ({
@@ -23,7 +24,8 @@ const CommingRequestCard:FC<IProps> = ({
       birthday,
       message
     }
-  }
+  },
+  refetch = () => {}
 }) => {
   const shortedName = name.split(' ')[0] + ' ' + name.split(' ')[1].slice(0,1) + '.';
   const [cancelingModalOpen, setCancelingModalOpen] = useState(false);
@@ -33,6 +35,7 @@ const CommingRequestCard:FC<IProps> = ({
     try {
       await ExpertService.acceptBook(id);
       toast.success('Заявка одобрена. Отобразится в разделе Консультации');
+      refetch();
     } catch {
       toast.error('Ошибка принятия заявки');
     } finally {
@@ -45,6 +48,7 @@ const CommingRequestCard:FC<IProps> = ({
     try {
       await ExpertService.cancelBook(id, cancelingReasonText);
       toast.success('Заявка отменена');
+      refetch();
     } catch {
       toast.error('Ошибка отмены заявки');
     } finally {

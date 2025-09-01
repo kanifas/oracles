@@ -1,5 +1,5 @@
 import toast from 'react-hot-toast';
-import { FC, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import dayjs from 'dayjs';
 import durationPlugin from 'dayjs/plugin/duration';
 import 'dayjs/locale/ru';
@@ -10,7 +10,8 @@ import { Modal, Button, Icon } from '@/shared/ui';
 dayjs.extend(durationPlugin);
 
 interface IProps {
-  book: IExpertBook
+  book: IExpertBook,
+  refetch?: () => void,
 }
 
 const ExpertFutureSessionCard:FC<IProps> = ({
@@ -23,16 +24,34 @@ const ExpertFutureSessionCard:FC<IProps> = ({
       birthday,
       message
     }
-  }
+  },
+  refetch = () => {},
 }) => {
   const shortedName = name.split(' ')[0] + ' ' + name.split(' ')[1].slice(0,1) + '.';
   const [cancelingModalOpen, setCancelingModalOpen] = useState(false);
   const [cancelingReasonText, setCancelingReasonText] = useState('');
+  const [readyToStart, setReadyToStart] = useState(false);
+  const checkToStartTimer = useRef<ReturnType<typeof setInterval>>(setInterval(()=>{}));
+
+  useEffect(() => {
+    if (dayjs().add(10, 'm').isAfter(dayjs(start))) {
+      setReadyToStart(true);
+    }
+    checkToStartTimer.current = setInterval(() => {
+      if (dayjs().add(10, 'm').isAfter(dayjs(start))) {
+        setReadyToStart(true);
+        clearInterval(checkToStartTimer.current);
+      }
+    }, 3000);
+
+    return () => clearInterval(checkToStartTimer.current)
+  }, [start]);
 
   const handleCancelBook = async () => {
     try {
       await ExpertService.cancelBook(id, cancelingReasonText);
       toast.success('Заявка отменена');
+      refetch();
     } catch {
       toast.error('Ошибка отмены заявки');
     } finally {
@@ -92,6 +111,7 @@ const ExpertFutureSessionCard:FC<IProps> = ({
           <Button
             compact
             secondary
+            disabled={!readyToStart}
             href={`/session/${id}`}
           >
             Начать

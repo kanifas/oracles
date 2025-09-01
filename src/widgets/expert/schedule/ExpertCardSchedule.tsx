@@ -27,7 +27,8 @@ import { BookingTimeRange } from './ui';
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data: IScheduleRecord[]
-  expertId: number
+  expertId: number,
+  refetch?: () => void,
 }
 
 type THashRecord = {
@@ -64,6 +65,7 @@ interface IBookContext {
 const ExpertCardSchedule: FC<IProps> = ({
   data = [],
   expertId,
+  refetch = () => {},
   ...otherProps
 }) => {
   const prevRef = useRef<HTMLDivElement>(null);
@@ -71,76 +73,72 @@ const ExpertCardSchedule: FC<IProps> = ({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trainRef = useRef<HTMLDivElement>(null);
   const [bookContext, setBookContext] = useState<IBookContext>({});
+  const [remountTimeRangeKey, setRemountTimeRangeKey] = useState(Math.random());
 
-  const [hash, ] = useState<THash>(() => {
-    const initedHash = data.reduce((
-      acc: THash,
-      item: THashRecord
-    ) => {
-      const key = dayjs(item.start).format('YYYY-MM-DD');
-      if (!acc[key]) {
-        acc[key] = [];
-      }
-      // Если есть брони, делаем разбиение диапазона
-      if (item.books && item.books.length > 0) {
-        const rangeId = item.id;
-        const freePlaces = [];
+  const hash:THash = data.reduce((
+    acc: THash,
+    item: THashRecord
+  ) => {
+    const key = dayjs(item.start).format('YYYY-MM-DD');
+    if (!acc[key]) {
+      acc[key] = [];
+    }
+    // Если есть брони, делаем разбиение диапазона
+    if (item.books && item.books.length > 0) {
+      const rangeId = item.id;
+      const freePlaces = [];
 
-        for (const book of item.books) {
-          if (freePlaces.length === 0) {
+      for (const book of item.books) {
+        if (freePlaces.length === 0) {
+          const left: THashRecord = {
+            id: rangeId,
+            start: item.start,
+            end: book.start,
+          };
+          const right: THashRecord = {
+            id: rangeId,
+            start: book.end,
+            end: item.end,
+          };
+          freePlaces.push(left, right);
+        } else {
+          const intersectedRangeIndex = freePlaces.findIndex(place => (
+            dayjs(book.start).isSameOrAfter(place.start) && dayjs(book.end).isSameOrBefore(place.end)
+          ));
+          if (intersectedRangeIndex >= 0) {
+            const intersectedRange = freePlaces[intersectedRangeIndex];
+            freePlaces.splice(intersectedRangeIndex, 1);
             const left: THashRecord = {
               id: rangeId,
-              start: item.start,
+              start: intersectedRange.start,
               end: book.start,
             };
             const right: THashRecord = {
               id: rangeId,
               start: book.end,
-              end: item.end,
+              end: intersectedRange.end,
             };
             freePlaces.push(left, right);
-          } else {
-            const intersectedRangeIndex = freePlaces.findIndex(place => (
-              dayjs(book.start).isSameOrAfter(place.start) && dayjs(book.end).isSameOrBefore(place.end)
-            ));
-            if (intersectedRangeIndex >= 0) {
-              const intersectedRange = freePlaces[intersectedRangeIndex];
-              freePlaces.splice(intersectedRangeIndex, 1);
-              const left: THashRecord = {
-                id: rangeId,
-                start: intersectedRange.start,
-                end: book.start,
-              };
-              const right: THashRecord = {
-                id: rangeId,
-                start: book.end,
-                end: intersectedRange.end,
-              };
-              freePlaces.push(left, right);
-            }
           }
         }
-        acc[key].push(
-          ...freePlaces,
-          /*
-            Для юзера в карте эксперта брони не показываем
-            ...item.books.map(book => ({...book, isBook: true}))
-          */
-        );
-      } else {
-        acc[key].push(item);
       }
-      return acc;
-    }, {});
+      acc[key].push(
+        ...freePlaces,
+        /*
+          Для юзера в карте эксперта брони не показываем
+          ...item.books.map(book => ({...book, isBook: true}))
+        */
+      );
+    } else {
+      acc[key].push(item);
+    }
+    return acc;
+  }, {});
 
-    // Сортировка по возрастанию
-    Object.keys(initedHash).forEach(key => {
-      initedHash[key] = sortRecords(initedHash[key]);
-    });
-
-    return initedHash
+  // Сортировка по возрастанию в колонках
+  Object.keys(hash).forEach(key => {
+    hash[key] = sortRecords(hash[key]);
   });
-
 
   const handleBook = async () => {
     if (!bookContext?.rangeId || !bookContext.start || !bookContext.duration) {
@@ -163,6 +161,7 @@ const ExpertCardSchedule: FC<IProps> = ({
         sessionType: 'VIDEO'
       });
       resolve();
+      refetch();
     } catch {
       reject();
     } finally {
@@ -220,6 +219,7 @@ const ExpertCardSchedule: FC<IProps> = ({
                         background: bookContext && bookContext.rangeId === id ? '#6D974C' : '#F0E7E1'
                       }}
                       onClick={() => {
+                        setRemountTimeRangeKey(Math.random());
                         setBookContext({
                           rangeId: id,
                           min: dayjs(start),
@@ -247,6 +247,7 @@ const ExpertCardSchedule: FC<IProps> = ({
             </h2>
             <div className='bg-[#F0E7E1] rounded-[10px] p-4'>
               <BookingTimeRange
+                key={remountTimeRangeKey}
                 start={bookContext.start}
                 duration={bookContext.duration || dayjs.duration(10, 'm')}
                 error={bookContext.error}

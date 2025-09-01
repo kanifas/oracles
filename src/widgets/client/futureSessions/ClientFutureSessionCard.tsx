@@ -11,6 +11,7 @@ dayjs.extend(durationPlugin);
 
 interface IProps {
   book: IClientBook
+  refetch?: () => void
 }
 
 const ClientFutureSessionCard:FC<IProps> = ({
@@ -24,26 +25,18 @@ const ClientFutureSessionCard:FC<IProps> = ({
     // clientMessage,
     expertName,
     // scheduleRecordId,
-  }
+  },
+  refetch = () => {},
 }) => {
   const [cancelingModalOpen, setCancelingModalOpen] = useState(false);
   const [cancelingReasonText, setCancelingReasonText] = useState('');
   const [readyToStart, setReadyToStart] = useState(false);
-  const checkToStartTimer = useRef<ReturnType<typeof setInterval>>(setInterval(()=>{}))
-
-  const handleCancelBook = async () => {
-    try {
-      await ClientService.cancelBook(id, cancelingReasonText);
-      toast.success('Заявка отменена');
-    } catch {
-      toast.error('Ошибка отмены заявки');
-    } finally {
-      setCancelingModalOpen(false);
-      setCancelingReasonText('');
-    }
-  };
+  const checkToStartTimer = useRef<ReturnType<typeof setInterval>>(setInterval(()=>{}));
 
   useEffect(() => {
+    if (dayjs().add(10, 'm').isAfter(dayjs(start))) {
+      setReadyToStart(true);
+    }
     checkToStartTimer.current = setInterval(() => {
       if (dayjs().add(10, 'm').isAfter(dayjs(start))) {
         setReadyToStart(true);
@@ -53,7 +46,20 @@ const ClientFutureSessionCard:FC<IProps> = ({
 
     return () => clearInterval(checkToStartTimer.current)
   }, [start]);
-  console.log(readyToStart)
+
+  const handleCancelBook = async () => {
+    try {
+      await ClientService.cancelBook(id, cancelingReasonText);
+      toast.success('Заявка отменена');
+      refetch();
+    } catch {
+      toast.error('Ошибка отмены заявки');
+    } finally {
+      setCancelingModalOpen(false);
+      setCancelingReasonText('');
+    }
+  };
+
   return (
     <div
       className="bg-[#EBE6F1] rounded-[10px] p-4"

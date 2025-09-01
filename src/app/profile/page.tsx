@@ -126,25 +126,6 @@ const Page = () => {
     }
   }, [router]);
 
-  const fetchClientAvatar = useCallback(async () => {
-    try {
-      const { data, status, statusText } = await ClientService.getAvatar()
-      if (status === 200) {
-        const url = URL.createObjectURL(data);
-        // let img = new Image()
-        // img.onload = () => {
-        //   URL.revokeObjectURL(url)
-        //   resolve(img)
-        // }
-        // img.src = url
-        return url;
-      }
-      throw new Error(`${status}: ${statusText}`)
-    } catch (error) {
-      return Promise.reject(error)
-    }
-  }, [])
-
   const fetchExpert = useCallback(async (): Promise<IExpert> => {
     try {
       const { data, status, statusText } = await ExpertService.getExpert()
@@ -195,31 +176,28 @@ const Page = () => {
   } = useQuery({
     queryKey: ['clientData'],
     queryFn: fetchClient,
-    enabled: isClient()
+    enabled: isClient(),
+    refetchInterval: 10000, /* рефетч данных каждые 10 секунд */
   });
 
   const {
     data: clientBooks,
+    refetch: refetchBooks,
   } = useQuery({
     queryKey: ['clientBooks'],
     queryFn: fetchClientBooks,
-    enabled: isClient()
-  });
-
-  const {
-    data: clientAvatar,
-  } = useQuery({
-    queryKey: ['clientAvatar'],
-    queryFn: fetchClientAvatar,
-    enabled: Boolean(clientData)
+    enabled: isClient(),
+    refetchInterval: 10000, /* рефетч данных каждые 10 секунд */
   });
 
   const {
     data: expertData,
+    refetch: refetchExpertData,
   } = useQuery({
     queryKey: ['expertData'],
     queryFn: fetchExpert,
-    enabled: isExpert()
+    enabled: isExpert(),
+    refetchInterval: 10000, /* рефетч данных 10 секунд */
   });
 
   const {
@@ -458,11 +436,11 @@ const Page = () => {
 
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
-            {clientData && (
-              <ClientFutureSessions books={clientBooks || []} />
+            {clientBooks && (
+              <ClientFutureSessions books={clientBooks || []} refetch={refetchBooks} />
             )}
             {expertData && (
-              <ExpertCommingRequiests schedule={expertData.schedule} />
+              <ExpertCommingRequiests schedule={expertData.schedule} refetch={refetchExpertData} />
             )}
           </>
         )}
@@ -472,7 +450,7 @@ const Page = () => {
             {clientData && (
               <ClientPersonal
                 name={clientData.name}
-                avatar={clientAvatar}
+                clientId={clientData.id}
                 birthday={formateBirthday(clientData.birthday)}
                 sex={clientData.sex}
                 commentAnonymously={clientData.commentAnonymously}
@@ -516,7 +494,7 @@ const Page = () => {
               <ClientLastSessions />
             )}
             {expertData && (
-              <ExpertFutureSessions schedule={expertData.schedule} />
+              <ExpertFutureSessions schedule={expertData.schedule} refetch={refetchExpertData} />
             )}
           </>
         )}
@@ -546,6 +524,7 @@ const Page = () => {
                 <ExpertProfileSchedule
                   data={expertData.schedule}
                   expertId={expertData.id}
+                  refetch={refetchExpertData}
                 />
                 <br /><br />
                 <ExpertNotifies

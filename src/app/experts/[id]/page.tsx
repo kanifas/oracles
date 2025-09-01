@@ -1,13 +1,18 @@
 'use client'
+
 import Image from 'next/image';
-import { useCallback } from 'react'
-import { useParams } from 'next/navigation'
+import { useCallback, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { ExpertHero, ExpertCardSchedule, Feedbacks } from '@/widgets';
+import {
+  ExpertHero,
+  ExpertCardSchedule,
+  Feedbacks,
+  ExpertCardScheduleMobileModal,
+} from '@/widgets';
 import {
   Hello,
   ConsultDetails,
-  GetConsultMobile,
   Button,
   // Breadcrumbs,
 } from '@/shared/ui';
@@ -15,13 +20,21 @@ import rune2 from '@/shared/assets/images/rune-rune.svg';
 import { ExpertService } from '@/shared/services';
 
 const ExpertPage = () => {
-  const params = useParams<{id: string}>()
+  const params = useParams<{id: string}>();
+  const [isMobileBookingModalOpen, setIsMobileBookingModalOpen] = useState(false);
 
   const fetchExpertsList = useCallback(async () => {
     try {
       const { data, status, statusText } = await ExpertService.getExperts()
       if (status === 200) {
-        return data
+        const expertsWithUniqueCategories = data.map(expert => ({
+          ...expert,
+          categories: Array.from(
+            new Map(expert.categories.map(category => [category.id, category])).values()
+          )
+        }))
+        debugger
+        return expertsWithUniqueCategories
       }
       throw new Error(`${status}: ${statusText}`)
     } catch (error) {
@@ -29,9 +42,13 @@ const ExpertPage = () => {
     }
   }, [])
 
-  const { data: expertsList = []} = useQuery({
+  const {
+    data: expertsList = [],
+    refetch,
+  } = useQuery({
     queryKey: ['expertsList'],
     queryFn: fetchExpertsList,
+    refetchInterval: 10000,
   })
 
   const fetchCover = useCallback(async () => {
@@ -141,16 +158,47 @@ const ExpertPage = () => {
 
           <div className="md:hidden mt-8">
             <ConsultDetails />
-            <GetConsultMobile />
           </div>
         </div>
 
         <aside className="hidden md:block">
-          <ExpertCardSchedule expertId={expert.id} data={expert.schedule} style={{marginBottom: 70}} />
+          <ExpertCardSchedule
+            style={{marginBottom: 70}}
+            data={expert.schedule}
+            expertId={expert.id}
+            refetch={refetch}
+          />
 
           <ConsultDetails />
         </aside>
       </div>
+
+      {!isMobileBookingModalOpen && (
+        <div
+          className="md:hidden p-4 fixed bottom-0 left-0 right-0"
+          style={{
+            background: 'linear-gradient(0deg,rgba(255, 255, 255, 1) 70%, rgba(255, 255, 255, 0) 100%)'
+          }}
+        >
+          <Button
+            className="px-6 font-bold"
+            onClick={() => setIsMobileBookingModalOpen(true)}
+          >
+            Получить консультацию
+          </Button>
+        </div>
+      )}
+      {isMobileBookingModalOpen && (
+        <div className="md:hidden">
+          <ExpertCardScheduleMobileModal
+            data={expert.schedule}
+            expertId={expert.id}
+            expertName={expert.name}
+            onClose={() => setIsMobileBookingModalOpen(false)}
+            refetch={refetch}
+          />
+        </div>
+      )}
     </>
   )
 }
