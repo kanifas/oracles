@@ -20,7 +20,7 @@ export default async function RootPage() {
         Получить консультацию
       </Button>
 
-      <div className="pb-px hidden md:block">
+      <div className="pb-px hidden md:none">
         <div
           className="hidden md:block absolute left-0 right-0 h-px w-full"
           style={{background: "url(\"data:image/svg+xml,%3Csvg width='2723' height='1' viewBox='0 0 2723 1' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline y1='0.5' x2='2723' y2='0.5' stroke='%236D974C' stroke-dasharray='20 20'/%3E%3C/svg%3E%0A\") repeat-x"}}
@@ -32,7 +32,7 @@ export default async function RootPage() {
       </div>
 
       {/* Эксперты онлайн */}
-      <div className="flex md:block justify-between items-center mb-[25px] mt-[60px] md:mt-[70px]">
+      <div className="hidden md:none justify-between items-center mb-[25px] mt-[60px] md:mt-[70px]">
         <Link href="/experts" className="
           hover:underline
           text-brand-green

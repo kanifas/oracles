@@ -12,6 +12,8 @@ import { usePathname } from 'next/navigation'
 import { /* Modal, Auth,*/ Button } from '@/shared/ui'
 import { ROUTS } from '@/shared/constants'
 import { hasRole } from '@/shared/utils'
+import Avatar, {FetchAvatar} from "@/shared/ui/avatar/Avatar";
+import {ClientService} from "@/shared/services";
 
 const Header: FC = () => {
   const pathname = usePathname()
@@ -67,15 +69,19 @@ const Header: FC = () => {
             >
               Профиль
             </Button>
-            <Image
-              className="cursor-pointer rounded-[32px]"
-              src={avatar}
-              width={32}
-              height={32}
-              alt="Avatar"
-              priority
-              onClick={() => router.push(ROUTS.PROFILE)}
-            />
+              <Avatar
+                  className="rounded-[32px] cursor-pointer w-[38px] h-[38px] flex"
+                  imageSetting={{alt: `avatar`, defaultImg: avatar}}
+                  fetchSetting={
+                      {
+                          fetch: ClientService.getAvatar as FetchAvatar,
+                          queryParams: {
+                              queryKey: ['clientAvatar'],
+                          }
+                      }
+                  }
+                  onClick={() => router.push(ROUTS.PROFILE)}
+              />
           </>
         )}
       </div>

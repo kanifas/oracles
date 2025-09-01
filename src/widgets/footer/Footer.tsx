@@ -4,7 +4,7 @@ import Link from 'next/link'
 import logo from '@/shared/assets/images/footer-logo.svg'
 import payMethods from '@/shared/assets/images/pay-methods.svg'
 // import telegram from '@/shared/assets/images/telegram.svg'
-import {Icon} from "@/shared/ui";
+import {SocialIcons} from "@/widgets/footer/components/SocialIcons";
 
 
 const Footer: FC = () => {
@@ -21,18 +21,8 @@ const Footer: FC = () => {
           <div className="pb-4 text-base max-w-60 flex flex-col">
             <Image src={logo} alt="Oracles" />
             <h1 className="font-serif leading-5 mt-4">Онлайн консультации с экспертами в области эзотерики</h1>
-            <div className="items-end mt-auto pt-3">
-              {/* <Image
-                src={telegram}
-                alt="telegram"
-                className="mr-4 inline"
-              /> */}
-              <Link href="mailto:support@oracles.ru">
-                <Icon
-                  type='mail'
-                  className="inline"
-                />
-              </Link>
+            <div className="flex items-end mt-auto pt-3 gap-4 flex-wrap">
+              <SocialIcons />
             </div>
           </div>
 

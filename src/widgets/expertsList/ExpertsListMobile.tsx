@@ -1,7 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
-import { FC, memo, /*useEffect, useState*/ } from 'react'
+import { FC, memo, useCallback } from 'react'
 import { ExpertTeaserMobile } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
@@ -14,18 +14,6 @@ interface IProps {
   expertButtonText?: string
 }
 
-const fetchExpertsList = async () => {
-  try {
-    const { data, status, statusText } = await ExpertService.getExperts()
-    if (status === 200) {
-      return data
-    }
-    throw new Error(`${status}: ${statusText}`)
-  } catch (error) {
-    return Promise.reject(error)
-  }
-}
-
 const ExpertsListMobile: FC<IProps> = ({
   className = '',
   filterState = {
@@ -35,6 +23,24 @@ const ExpertsListMobile: FC<IProps> = ({
   },
   expertButtonText,
 }) => {
+  const fetchExpertsList = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ExpertService.getExperts()
+      if (status === 200) {
+        const expertsWithUniqueCategories = data.map(expert => ({
+          ...expert,
+          categories: Array.from(
+            new Map(expert.categories.map(category => [category.id, category])).values()
+          )
+        }))
+        return expertsWithUniqueCategories
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }, [])
+
   const {
     data: expertsList = [],
   } = useQuery({

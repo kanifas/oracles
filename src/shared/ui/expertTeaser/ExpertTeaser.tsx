@@ -1,13 +1,12 @@
 'use client'
 
 import clsx from 'clsx'
-import { FC, useCallback } from 'react'
-import Image from 'next/image'
+import { FC} from 'react'
 import { ISpeciality } from '@/shared/types'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
-import { useQuery } from '@tanstack/react-query'
 import { ExpertService } from '@/shared/services'
+import Avatar, {FetchAvatar} from "@/shared/ui/avatar/Avatar";
 
 interface IProps {
   id: number
@@ -32,29 +31,6 @@ const ExpertTeaser: FC<IProps> = ({
   className = '',
 }) => {
 
-  const fetchAvatar = useCallback(async () => {
-    try {
-      const { data, status, statusText } = await ExpertService.getAvatar(id)
-      if (status === 200) {
-        const url = URL.createObjectURL(data)
-        return url;
-      }
-      throw new Error(`${status}: ${statusText}`)
-    } catch (err) {
-      return Promise.reject(err)
-    }
-  }, [id])
-
-  const {
-    data: avatar,
-    // isLoading: isClientDataLoading,
-    // isError: isClientDataError,
-    // isSuccess: isClientDataSuccess
-  } = useQuery({
-    queryKey: ['expertAvatar', id],
-    queryFn: fetchAvatar,
-  })
-
   return (
     <div
       className={clsx(`
@@ -68,20 +44,22 @@ const ExpertTeaser: FC<IProps> = ({
         className
       )}
     >
-      <div
-        style={{
-          position: 'relative',
-          minWidth: 182,
-          minHeight: type === 'vertical' ? 250 : 182
-        }}
-      >
-        <Image
-          src={avatar || defaultAvatar}
-          alt={name}
-          layout='fill'
-          className="rounded-[10px] object-cover"
-        />
-      </div>
+      <Avatar
+          style={{
+            minWidth: 182,
+            minHeight: type === 'vertical' ? 250 : 182,
+          }}
+          className='rounded-[10px] '
+          imageSetting={{alt: `expert_${id}`, defaultImg: defaultAvatar}}
+          fetchSetting={
+            {
+              fetch: ExpertService.getAvatar as FetchAvatar,
+              id,
+              queryParams: {
+                queryKey: ['expertsAvatar', id]
+              },
+            }
+          }/>
 
       <div className={clsx(`
         flex

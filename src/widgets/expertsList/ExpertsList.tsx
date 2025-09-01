@@ -18,18 +18,6 @@ interface IProps {
   title?: string
 }
 
-const fetchExpertsList = async () => {
-  try {
-    const { data, status, statusText } = await ExpertService.getExperts()
-    if (status === 200) {
-      return data
-    }
-    throw new Error(`${status}: ${statusText}`)
-  } catch (error) {
-    return Promise.reject(error)
-  }
-}
-
 const ExpertsList: FC<IProps> = ({
   className = '',
   direction = 'col',
@@ -45,6 +33,25 @@ const ExpertsList: FC<IProps> = ({
 }) => {
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
   const step = useRef(0)
+
+  const fetchExpertsList = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ExpertService.getExperts()
+      if (status === 200) {
+        const expertsWithUniqueCategories = data.map(expert => ({
+          ...expert,
+          categories: Array.from(
+            new Map(expert.categories.map(category => [category.id, category])).values()
+          )
+        }))
+        return expertsWithUniqueCategories
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }, [])
+
   const {
     data: expertsList = [],
     //isLoading,
@@ -96,7 +103,7 @@ const ExpertsList: FC<IProps> = ({
   return (
     <div className={className}>
       {interactive && (
-        <div className="flex justify-between items-center text-center w-full" style={{marginBottom: 22}}>
+        <div className="hidden md:flex justify-between items-center text-center w-full" style={{marginBottom: 22, marginTop: 22}}>
           <div>
             {filteredExpertsList.length > 3 && (
               <Icon
@@ -159,7 +166,7 @@ const ExpertsList: FC<IProps> = ({
       </div>
 
       {/* Mobile */}
-      <div className={clsx(`flex flex-col gap-4 md:hidden`,
+      <div className={clsx(`flex flex-col gap-4 mt-4 md:hidden`,
         className
       )}>
         <h2 className="text-xl font-serif">
