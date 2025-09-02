@@ -96,7 +96,13 @@ const ExpertProfileSchedule: FC<IProps> = ({
     Ключ - это дата дня YYYY-MM-DD. Это колонка дня
     В колонке записи со start и end, причем записью может быть интервал, а может быть бронь
    */
-  const hash:THash = data.reduce((
+  const hash:THash = data
+  .filter(item => {
+    return dayjs(item.start).year() >= dayjs().year()
+    && dayjs(item.start).month() >= dayjs().month()
+    && dayjs(item.start).day() >= dayjs().day()
+  })
+  .reduce((
     acc: THash,
     item: THashRecord
   ) => {

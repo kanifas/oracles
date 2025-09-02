@@ -2,29 +2,30 @@
 
 import clsx from 'clsx'
 import { FC} from 'react'
-import { ISpeciality } from '@/shared/types'
+import { IExpert } from '@/shared/types'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 import { ExpertService } from '@/shared/services'
 import Avatar, {FetchAvatar} from "@/shared/ui/avatar/Avatar";
 
 interface IProps {
-  id: number
-  name: string
+  expert: IExpert
   avatar?: string | null
-  speciality: ISpeciality
-  description: string
   className?: string
   inlineButton?: boolean
   buttonText?: string
+  isOnline?: boolean
   type?: 'horizontal' | 'vertical'
 }
 
 const ExpertTeaser: FC<IProps> = ({
-  id,
-  name,
-  speciality,
-  description = '',
+  expert: {
+    id,
+    name,
+    speciality,
+    description = '',
+  },
+  isOnline = false,
   inlineButton = false,
   buttonText = 'Перейти в профиль',
   type = 'horizontal',
@@ -45,33 +46,29 @@ const ExpertTeaser: FC<IProps> = ({
       )}
     >
       <Avatar
-          style={{
-            minWidth: 182,
-            minHeight: type === 'vertical' ? 250 : 182,
+        style={{
+          minWidth: 182,
+          minHeight: type === 'vertical' ? 250 : 182,
+        }}
+        className='rounded-[10px] '
+        imageSetting={{alt: `expert_${id}`, defaultImg: defaultAvatar}}
+        fetchSetting={
+          {
+            fetch: ExpertService.getAvatar as FetchAvatar,
+            id,
+            queryParams: {
+              queryKey: ['expertsAvatar', id]
+            },
           }}
-          className='rounded-[10px] '
-          imageSetting={{alt: `expert_${id}`, defaultImg: defaultAvatar}}
-          fetchSetting={
-            {
-              fetch: ExpertService.getAvatar as FetchAvatar,
-              id,
-              queryParams: {
-                queryKey: ['expertsAvatar', id]
-              },
-            }
-          }/>
+      />
 
-      <div className={clsx(`
-        flex
-        flex-col
-        gap-3
-        `,
+      <div className={clsx('flex flex-col gap-3',
         type === 'vertical' ? 'mx-4 mb-4 min-h-[221px] h-[221px]' : ''
       )}>
         <Rating value={4.5} className="absolute right-4 top-4" />
-        <div>
-          <IsOnline off={true} />
-        </div>
+        {isOnline && (
+          <div><IsOnline off={false} /></div>
+        )}
         <div className="text-[#1E1D2B]">
           <h3 className="text-lg leading-none font-serif">
             {name}

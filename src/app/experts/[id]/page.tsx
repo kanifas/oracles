@@ -33,7 +33,6 @@ const ExpertPage = () => {
             new Map(expert.categories.map(category => [category.id, category])).values()
           )
         }))
-        debugger
         return expertsWithUniqueCategories
       }
       throw new Error(`${status}: ${statusText}`)

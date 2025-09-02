@@ -20,7 +20,6 @@ export class ClientService {
   }
 
   static getPendingPayment() {
-    debugger
     // Пробуем получить из памяти
     if (this.pendingPaymentData) return this.pendingPaymentData;
 

@@ -5,7 +5,8 @@ import { FC, memo, useCallback } from 'react'
 import { ExpertTeaserMobile } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
-import { TExpertsFilterState } from '@/shared/types'
+import { TExpertsFilterState, IExpert } from '@/shared/types'
+import { isOnline } from '@/shared/utils'
 
 interface IProps {
   filterState?: TExpertsFilterState
@@ -49,7 +50,7 @@ const ExpertsListMobile: FC<IProps> = ({
   })
 
   let filteredExpertsList = [...expertsList]
-  
+
   if (filterState.speciality) {
     filteredExpertsList = filteredExpertsList.filter(({ speciality }) => speciality?.id.toString() === filterState.speciality)
   }
@@ -59,7 +60,14 @@ const ExpertsListMobile: FC<IProps> = ({
       return categories.some(({ id }) => id.toString() === filterState.category)
     })
   }
-  
+
+  filteredExpertsList = filteredExpertsList.sort((expertA: IExpert, /*expertB: IExpert*/) => {
+    if (isOnline(expertA)) {
+      return -1
+    }
+    return 0
+  })
+
   return (
     <div className={clsx(`
       flex
@@ -68,19 +76,12 @@ const ExpertsListMobile: FC<IProps> = ({
     `,
       className
     )}>
-      {filteredExpertsList.slice(0, 3).map(({
-        id,
-        name,
-        speciality,
-        description,
-      }) => {
+      {filteredExpertsList.map((expert) => {
         return (
           <ExpertTeaserMobile
-            key={id}
-            id={id}
-            name={name || ''}
-            speciality={speciality}
-            description={description}
+            key={expert.id}
+            expert={expert}
+            isOnline={isOnline(expert)}
             buttonText={expertButtonText}
           />
         )
