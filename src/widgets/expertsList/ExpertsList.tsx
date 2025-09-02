@@ -2,10 +2,11 @@
 
 import clsx from 'clsx'
 import { FC, memo, useCallback, useRef } from 'react'
-import {ExpertTeaser, ExpertTeaserMobile, Icon} from '@/shared/ui'
+import { ExpertTeaser, ExpertTeaserMobile, Icon } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
 import { useQuery } from '@tanstack/react-query'
 import { TExpertsFilterState } from '@/shared/types'
+import { isOnline } from '@/shared/utils'
 
 interface IProps {
   filterState?: TExpertsFilterState
@@ -16,6 +17,7 @@ interface IProps {
   cardType?: 'horizontal' | 'vertical'
   interactive?: boolean
   title?: string
+  onlineOnly?: boolean
 }
 
 const ExpertsList: FC<IProps> = ({
@@ -30,6 +32,7 @@ const ExpertsList: FC<IProps> = ({
   cardType = 'horizontal',
   interactive = false,
   title = 'Эксперты',
+  onlineOnly = false,
 }) => {
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
   const step = useRef(0)
@@ -60,6 +63,7 @@ const ExpertsList: FC<IProps> = ({
   } = useQuery({
     queryKey: ['expertsList'],
     queryFn: fetchExpertsList,
+    refetchInterval: 10000
   })
 
   const onLeftClick = useCallback(() => {
@@ -100,6 +104,21 @@ const ExpertsList: FC<IProps> = ({
     })
   }
 
+  if (onlineOnly) {
+    filteredExpertsList = filteredExpertsList.filter(expert => isOnline(expert))
+  } else {
+    filteredExpertsList = filteredExpertsList.toSorted((expertA, expertB) => {
+      if (isOnline(expertA) && !isOnline(expertB)) {
+        return -1
+      } else if (!isOnline(expertA) && isOnline(expertB)) {
+        return +1
+      } else {
+        return 0
+      }
+    })
+  }
+
+
   return (
     <div className={className}>
       {interactive && (
@@ -139,19 +158,12 @@ const ExpertsList: FC<IProps> = ({
             direction === 'row' ? 'flex-row flex-nowrap' : 'flex-col',
           )}
         >
-          {filteredExpertsList.map(({
-            id,
-            name,
-            speciality,
-            description,
-          }) => {
+          {filteredExpertsList.map(expert => {
             return (
               <ExpertTeaser
-                key={id}
-                id={id}
-                name={name || ''}
-                speciality={speciality}
-                description={description}
+                key={expert.id}
+                expert={expert}
+                isOnline={isOnline(expert)}
                 className={clsx(
                   direction === 'row' && 'md:flex-col',
                   direction === 'row' && 'md:min-w-[328px]'
@@ -172,19 +184,12 @@ const ExpertsList: FC<IProps> = ({
         <h2 className="text-xl font-serif">
           {title}
         </h2>
-        {filteredExpertsList.map(({
-          id,
-          name,
-          speciality,
-          description,
-        }) => {
+        {filteredExpertsList.map((expert) => {
           return (
             <ExpertTeaserMobile
-              key={id}
-              id={id}
-              name={name || ''}
-              speciality={speciality}
-              description={description}
+              key={expert.id}
+              expert={expert}
+              isOnline={isOnline(expert)}
               inlineButton={direction !== 'row'}
               buttonText={expertButtonText}
             />

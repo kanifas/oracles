@@ -75,7 +75,13 @@ const ExpertCardSchedule: FC<IProps> = ({
   const [bookContext, setBookContext] = useState<IBookContext>({});
   const [remountTimeRangeKey, setRemountTimeRangeKey] = useState(Math.random());
 
-  const hash:THash = data.reduce((
+  const hash:THash = data
+  .filter(item => {
+    return dayjs(item.start).year() >= dayjs().year()
+    && dayjs(item.start).month() >= dayjs().month()
+    && dayjs(item.start).day() >= dayjs().day()
+  })
+  .reduce((
     acc: THash,
     item: THashRecord
   ) => {
@@ -198,6 +204,9 @@ const ExpertCardSchedule: FC<IProps> = ({
               </div>
             )}
           </h2>
+          {Object.keys(hash).length === 0 && (
+            <div>Расписания ещё нет</div>
+          )}
           <div ref={wrapperRef} className="overflow-hidden w-full">
             <div ref={trainRef} className="flex flex-nowrap gap-4">
               {Object.keys(hash)

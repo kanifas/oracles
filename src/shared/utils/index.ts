@@ -14,3 +14,4 @@ export const unformateBirthday = (date: string): string => {
 
 export { default as createPromiseManipulator } from './promiseManipulator'
 export { isClient, isExpert, isClientByValue, isExpertByValue, getRole, setRole, removeRole, hasRole } from './role'
+export { isOnline } from './expert'

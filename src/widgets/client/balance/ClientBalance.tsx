@@ -29,7 +29,6 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
         mutationFn: async () => {
       const { promise, resolve, reject } = createPromiseManipulator()
       const numericAmount = Number(rawAmount)
-      debugger
       toast.promise(promise, {
         loading: 'Подготовка платежа...',
         success: 'Перенаправляем на страницу оплаты',
@@ -37,13 +36,11 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
       })
 
       try {
-        debugger
         const response = await ClientService.generatePaymentLink(numericAmount)
         if (response.status === 200 && response.data?.link) {
           resolve()
           return response.data.link
         }
-        debugger
         reject()
         throw new Error('Не удалось получить ссылку для оплаты')
       } catch (error) {

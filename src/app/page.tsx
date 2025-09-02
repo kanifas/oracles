@@ -9,7 +9,7 @@ import {
   OurWork
 } from '@/widgets'
 
-export default async function RootPage() { 
+export default async function RootPage() {
   return (
     <>
       <Hero />
@@ -48,8 +48,9 @@ export default async function RootPage() {
         cardType='vertical'
         title='Эксперты онлайн'
         interactive
+        onlineOnly
       />
-      
+
       <Button href="/experts" className="max-w-80 mx-auto mt-10 hidden md:block">
         Увидеть всех экспертов
       </Button>

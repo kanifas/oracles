@@ -2,14 +2,12 @@ import { AxiosResponse } from 'axios'
 import { $api } from '../api'
 import { IExpert, IExpertBook, IScheduleRecord } from '../types'
 
-export type TExpertsResponse = Array<Omit<IExpert, 'balance'>>
-
 export class ExpertService {
   static async getExpert(): Promise<AxiosResponse<IExpert>>{
     return $api.get('/experts')
   }
 
-  static async getExperts(): Promise<AxiosResponse<TExpertsResponse>>{
+  static async getExperts(): Promise<AxiosResponse<IExpert[]>>{
     return $api.get('/experts/list')
   }
 
