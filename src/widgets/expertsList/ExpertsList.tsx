@@ -53,7 +53,7 @@ const ExpertsList: FC<IProps> = ({
     } catch (error) {
       return Promise.reject(error)
     }
-  }, [])
+  }, []);
 
   const {
     data: expertsList = [],
