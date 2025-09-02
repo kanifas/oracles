@@ -22,4 +22,5 @@ export { default as Modal } from './modal/Modal'
 export { default as Auth } from './auth/Auth'
 export { default as Breadcrumbs } from './breadcrumbs/Breadcrumbs'
 export { default as Icon } from './icon/Icon'
+export { default as LoadingSpinner } from './loadingSpinner/LoadingSpinner'
 

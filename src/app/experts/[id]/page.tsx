@@ -109,7 +109,7 @@ const ExpertPage = () => {
             leading-5
             font-serif
           ">
-            “{expert.slogan}”
+            &ldquo;{expert.slogan}&rdquo;
           </h2>
 
           <Hello/>

@@ -399,10 +399,10 @@ const ExpertProfileSchedule: FC<IProps> = ({
                     if (!rangeContext.day) {
                       return
                     }
-                    if (rangeContext.day.isToday() && start.isBefore(dayjs().add(20, 'm'))) {
-                      setRangeContext(context => ({...context, error: 'До начала меньше 20 минут'}));
-                      return;
-                    }
+                    // if (rangeContext.day.isToday() && start.isBefore(dayjs().add(20, 'm'))) {
+                    //   setRangeContext(context => ({...context, error: 'До начала меньше 20 минут'}));
+                    //   return;
+                    // }
                     if (end.isBefore(start.add(1, 'h'))) {
                       setRangeContext(context => ({...context, error: 'Минимальный интервал 1 час'}));
                       return;

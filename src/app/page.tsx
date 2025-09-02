@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { Hero, Button } from '@/shared/ui'
 import {
   ServicesSliderMobile,
@@ -32,23 +31,13 @@ export default async function RootPage() {
       </div>
 
       {/* Эксперты онлайн */}
-      <div className="hidden md:none justify-between items-center mb-[25px] mt-[60px] md:mt-[70px]">
-        <Link href="/experts" className="
-          hover:underline
-          text-brand-green
-          cursor-pointer
-          md:hidden
-        ">
-          Смотреть всех
-        </Link>
-      </div>
       <ExpertsList
         direction="row"
         expertButtonText='Получить консультацию сейчас'
         cardType='vertical'
         title='Эксперты онлайн'
         interactive
-        onlineOnly
+        // onlineOnly
       />
 
       <Button href="/experts" className="max-w-80 mx-auto mt-10 hidden md:block">

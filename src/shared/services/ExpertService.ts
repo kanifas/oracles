@@ -7,8 +7,16 @@ export class ExpertService {
     return $api.get('/experts')
   }
 
-  static async getExperts(): Promise<AxiosResponse<IExpert[]>>{
-    return $api.get('/experts/list')
+  static async getExperts(page?: number, limit?: number): Promise<AxiosResponse<IExpert[]>>{
+    if (!page && !limit) {
+      return $api.get('/experts/list')
+    }
+    return $api.get('/experts/list', {
+      params: {
+        page,
+        size: limit
+      }
+    })
   }
 
   static async saveExpert(body: Partial<IExpert>): Promise<AxiosResponse>{
