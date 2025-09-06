@@ -2,15 +2,21 @@ import { AxiosResponse } from 'axios'
 import { $api } from '../api'
 import { IExpert, IExpertBook, IScheduleRecord } from '../types'
 
-export type TExpertsResponse = Array<Omit<IExpert, 'balance'>>
-
 export class ExpertService {
   static async getExpert(): Promise<AxiosResponse<IExpert>>{
     return $api.get('/experts')
   }
 
-  static async getExperts(): Promise<AxiosResponse<TExpertsResponse>>{
-    return $api.get('/experts/list')
+  static async getExperts(page?: number, limit?: number): Promise<AxiosResponse<IExpert[]>>{
+    if (!page && !limit) {
+      return $api.get('/experts/list')
+    }
+    return $api.get('/experts/list', {
+      params: {
+        page,
+        size: limit
+      }
+    })
   }
 
   static async saveExpert(body: Partial<IExpert>): Promise<AxiosResponse>{

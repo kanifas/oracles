@@ -33,7 +33,6 @@ const ExpertPage = () => {
             new Map(expert.categories.map(category => [category.id, category])).values()
           )
         }))
-        debugger
         return expertsWithUniqueCategories
       }
       throw new Error(`${status}: ${statusText}`)
@@ -110,7 +109,7 @@ const ExpertPage = () => {
             leading-5
             font-serif
           ">
-            “{expert.slogan}”
+            &ldquo;{expert.slogan}&rdquo;
           </h2>
 
           <Hello/>

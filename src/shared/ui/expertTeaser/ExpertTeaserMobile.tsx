@@ -2,28 +2,29 @@
 
 import clsx from 'clsx'
 import { FC } from 'react'
-import { ISpeciality } from '@/shared/types'
+import { IExpert } from '@/shared/types'
 import { Button, Rating, IsOnline } from '@/shared/ui'
 import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 import { ExpertService } from '@/shared/services'
 import Avatar, {FetchAvatar} from "@/shared/ui/avatar/Avatar";
 
 interface IProps {
-  id: number
-  name: string
+  expert: IExpert
   avatar?: string | null
-  speciality: ISpeciality
-  description: string
   className?: string
   inlineButton?: boolean
   buttonText?: string
+  isOnline?: boolean
 }
 
 const ExpertTeaserMobile: FC<IProps> = ({
-  id,
-  name,
-  speciality,
-  description = '',
+  expert: {
+    id,
+    name,
+    speciality,
+    description = '',
+  },
+  isOnline = false,
   buttonText = 'Перейти в профиль',
   className = '',
 }) => {
@@ -59,9 +60,9 @@ const ExpertTeaserMobile: FC<IProps> = ({
             </h4>
           </div>
 
-          <div>
-            <IsOnline off={true} />
-          </div>
+          {isOnline && (
+            <div><IsOnline off={false} /></div>
+          )}
         </div>
       </div>
 
