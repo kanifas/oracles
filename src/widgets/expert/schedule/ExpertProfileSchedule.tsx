@@ -92,16 +92,16 @@ const ExpertProfileSchedule: FC<IProps> = ({
   const [rangeContext, setRangeContext] = useState<TRangeContext>({});
 
   /*
-    Делаем удобный хеш-объект
-    Ключ - это дата дня YYYY-MM-DD. Это колонка дня
+    Делаем хеш-объект
+    Ключ - это дата дня YYYY-MM-DD.
     В колонке записи со start и end, причем записью может быть интервал, а может быть бронь
-   */
+  */
   const hash:THash = data
-  .filter(item => {
-    return dayjs(item.start).year() >= dayjs().year()
-    && dayjs(item.start).month() >= dayjs().month()
-    && dayjs(item.start).day() >= dayjs().day()
-  })
+  // .filter(item => {
+  //   return dayjs(item.start).year() >= dayjs().year()
+  //   && dayjs(item.start).month() >= dayjs().month()
+  //   && dayjs(item.start).day() >= dayjs().day()
+  // })
   .reduce((
     acc: THash,
     item: THashRecord
@@ -399,10 +399,10 @@ const ExpertProfileSchedule: FC<IProps> = ({
                     if (!rangeContext.day) {
                       return
                     }
-                    // if (rangeContext.day.isToday() && start.isBefore(dayjs().add(20, 'm'))) {
-                    //   setRangeContext(context => ({...context, error: 'До начала меньше 20 минут'}));
-                    //   return;
-                    // }
+                    if (rangeContext.day.isToday() && start.isBefore(dayjs().add(20, 'm'))) {
+                      setRangeContext(context => ({...context, error: 'До начала меньше 20 минут'}));
+                      return;
+                    }
                     if (end.isBefore(start.add(1, 'h'))) {
                       setRangeContext(context => ({...context, error: 'Минимальный интервал 1 час'}));
                       return;
