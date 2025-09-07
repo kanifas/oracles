@@ -76,6 +76,7 @@ export type TExpertProfileAction =
   {key: 'notificationMethods', value: IExpert['notificationMethods']}
 export interface IExpert {
   id: number
+  rate: number,
   phone: string
   name: string
   speciality: ISpeciality

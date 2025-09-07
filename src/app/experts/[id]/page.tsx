@@ -163,6 +163,7 @@ const ExpertPage = () => {
         <aside className="hidden md:block">
           <ExpertCardSchedule
             style={{marginBottom: 70}}
+            rate={expert.rate}
             data={expert.schedule}
             expertId={expert.id}
             refetch={refetch}
@@ -191,6 +192,7 @@ const ExpertPage = () => {
         <div className="md:hidden">
           <ExpertCardScheduleMobileModal
             data={expert.schedule}
+            rate={expert.rate}
             expertId={expert.id}
             expertName={expert.name}
             onClose={() => setIsMobileBookingModalOpen(false)}

@@ -62,6 +62,12 @@ const Auth:FC<IProps> = ({
       return
     }
 
+    // Яндекс метрика
+    if (typeof window.ym !== undefined) {
+      // @ts-expect-error disabling check ym function
+      window.ym(100045421,'reachGoal','consult')
+    }
+
     window.clearInterval(timerRef.current);
 
     setStep(EStep.Code);

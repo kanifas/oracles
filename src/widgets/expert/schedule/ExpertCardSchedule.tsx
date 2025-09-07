@@ -27,6 +27,7 @@ import { BookingTimeRange } from './ui';
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data: IScheduleRecord[]
+  rate: number,
   expertId: number,
   refetch?: () => void,
 }
@@ -64,6 +65,7 @@ interface IBookContext {
 
 const ExpertCardSchedule: FC<IProps> = ({
   data = [],
+  rate,
   expertId,
   refetch = () => {},
   ...otherProps
@@ -185,6 +187,11 @@ const ExpertCardSchedule: FC<IProps> = ({
     })
   }, 100);
 
+  let finalyRateSum: number = 0;
+  if (rate && bookContext.duration?.minutes()) {
+    finalyRateSum = rate * bookContext.duration.minutes()
+  }
+
   return (
     <div {...otherProps}>
       <LocalizationProvider
@@ -300,6 +307,14 @@ const ExpertCardSchedule: FC<IProps> = ({
                   }));
                 }}
               />
+              {finalyRateSum && (
+                <div className="my-[22px] text-[#858493] text-sm">
+                  Стоимость консультации
+                  <div className="text-[#1E1D2B] text-[28px] font-serif mt-[6px]">
+                    {finalyRateSum} ₽
+                  </div>
+                </div>
+              )}
               <div className='text-[#858493] text-sm my-5'>
                 Выберите длительность консультации - от 10 минут и более. Нажимая “Забронировать”,
                 вы вносите депозит на счет в личном кабинете для бронирования сеанса.

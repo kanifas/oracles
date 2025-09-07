@@ -90,7 +90,7 @@ const data = [
     background: '#C8B1A0',
     titleColor: '#1E1D2B',
     subtitleColor: '#FFF',
-  },  
+  },
   {
     id: 'u8iuw1',
     title: 'Карты',
@@ -163,12 +163,14 @@ const ServicesSliderDesktop = ({ className = '' }) => {
       className
     )}>
       <Icon
-        className="absolute -left-[70px] top-40 cursor-pointer"
+        style={{transform: 'translateY(-50%)'}}
+        className="absolute -left-[70px] top-1/2 cursor-pointer"
         type='arrowLeft'
         onClick={previous}
       />
       <Icon
-        className="absolute -right-[70px] top-40 cursor-pointer"
+        style={{transform: 'translateY(-50%)'}}
+        className="absolute -right-[70px] top-1/2 cursor-pointer"
         type='arrowRight'
         onClick={next}
       />
