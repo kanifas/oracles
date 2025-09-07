@@ -77,9 +77,10 @@ const ExpertCardSchedule: FC<IProps> = ({
 
   const hash:THash = data
   .filter(item => {
-    return dayjs(item.start).year() >= dayjs().year()
-    && dayjs(item.start).month() >= dayjs().month()
-    && dayjs(item.start).day() >= dayjs().day()
+    const currentDate = dayjs();
+    return dayjs(item.start).get('year') >= currentDate.get('year')
+    && dayjs(item.start).get('month') >= currentDate.get('month')
+    && dayjs(item.start).get('date') >= currentDate.get('date')
   })
   .reduce((
     acc: THash,
