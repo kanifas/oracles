@@ -68,17 +68,17 @@ const ClientPersonal:FC<IProps> = ({
       <div className="bg-peach rounded-[10px] p-4">
         <div className="grid grid-cols-[auto_auto] gap-4">
           <Avatar
-              className="rounded-[10px] w-[120px] h-[120px] flex"
-              imageSetting={{alt: `avatar`, defaultImg: accountDefaultAvatar.src, additionalImg: image}}
-              fetchSetting={
-                {
-                  fetch: ClientService.getAvatar as FetchAvatar,
-                  queryParams: {
-                    queryKey: ['clientAvatar'],
-                    enabled: !!clientId,
-                  }
+            className="rounded-[10px] w-[120px] h-[120px] flex"
+            imageSetting={{alt: `avatar`, defaultImg: accountDefaultAvatar.src, additionalImg: image}}
+            fetchSetting={
+              {
+                fetch: ClientService.getAvatar as FetchAvatar,
+                queryParams: {
+                  queryKey: ['clientAvatar'],
+                  enabled: !!clientId,
                 }
               }
+            }
           />
 
           <div className="flex flex-col justify-between">

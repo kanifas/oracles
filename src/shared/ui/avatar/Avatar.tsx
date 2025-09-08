@@ -9,28 +9,28 @@ import clsx from "clsx";
 import {StaticImport} from "next/dist/shared/lib/get-img-props";
 
 export type FetchAvatar = {
-    (id: number): Promise<AxiosResponse<Blob | MediaSource>>;
-    (id?: number): Promise<AxiosResponse<Blob | MediaSource>>
+  (id: number): Promise<AxiosResponse<Blob | MediaSource>>;
+  (id?: number): Promise<AxiosResponse<Blob | MediaSource>>
 }
 
 type ImageSettings = {
-    defaultImg: string | StaticImport;
-    alt?: string;
-    additionalImg?: string | StaticImport | ArrayBuffer | null;
+  defaultImg: string | StaticImport;
+  alt?: string;
+  additionalImg?: string | StaticImport | ArrayBuffer | null;
 }
 
 type FetchSettings = {
-    fetch: FetchAvatar,
-    queryParams: Record<string, unknown>,
-    id?: number,
+  fetch: FetchAvatar,
+  queryParams: Record<string, unknown>,
+  id?: number,
 }
 
 interface IProps {
-    imageSetting: ImageSettings,
-    fetchSetting: FetchSettings
-    style?: CSSProperties;
-    className?: string,
-    onClick?: () => void,
+  imageSetting: ImageSettings,
+  fetchSetting: FetchSettings
+  style?: CSSProperties;
+  className?: string,
+  onClick?: () => void,
 }
 
 const Avatar: FC<IProps> = ({className, style, onClick, imageSetting, fetchSetting}) => {

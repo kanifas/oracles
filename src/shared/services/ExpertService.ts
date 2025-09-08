@@ -49,7 +49,13 @@ export class ExpertService {
     )
   }
 
-  static async getAvatar(id: number): Promise<AxiosResponse>{
+  static async getAvatar(): Promise<AxiosResponse>{
+    return $api.get('/experts/avatar',
+      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
+    )
+  }
+
+  static async getAvatarById(id: number): Promise<AxiosResponse>{
     return $api.get(`/experts/avatar/${id}`,
       { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
     )

@@ -11,9 +11,9 @@ import { usePathname } from 'next/navigation'
 
 import { /* Modal, Auth,*/ Button } from '@/shared/ui'
 import { ROUTS } from '@/shared/constants'
-import { hasRole } from '@/shared/utils'
-import Avatar, {FetchAvatar} from "@/shared/ui/avatar/Avatar";
-import {ClientService} from "@/shared/services";
+import { hasRole, isClient, /*isExpert*/ } from '@/shared/utils'
+import Avatar, { /*FetchAvatar */} from "@/shared/ui/avatar/Avatar";
+import { ClientService, ExpertService } from "@/shared/services";
 
 const Header: FC = () => {
   const pathname = usePathname()
@@ -69,19 +69,17 @@ const Header: FC = () => {
             >
               Профиль
             </Button>
-              <Avatar
-                  className="rounded-[32px] cursor-pointer w-[38px] h-[38px] flex"
-                  imageSetting={{alt: `avatar`, defaultImg: avatar}}
-                  fetchSetting={
-                      {
-                          fetch: ClientService.getAvatar as FetchAvatar,
-                          queryParams: {
-                              queryKey: ['clientAvatar'],
-                          }
-                      }
-                  }
-                  onClick={() => router.push(ROUTS.PROFILE)}
-              />
+            <Avatar
+              className="rounded-[32px] cursor-pointer w-[38px] h-[38px] flex"
+              imageSetting={{alt: `avatar`, defaultImg: avatar}}
+              fetchSetting={{
+                fetch: isClient() ? ClientService.getAvatar : ExpertService.getAvatar,
+                queryParams: {
+                    queryKey: ['clientAvatar'],
+                }
+              }}
+              onClick={() => router.push(ROUTS.PROFILE)}
+            />
           </>
         )}
       </div>
