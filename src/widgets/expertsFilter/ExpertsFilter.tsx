@@ -56,7 +56,7 @@ const ExpertsFilter = () => {
       // }
       params.set(paramName, paramValue)
     }
-    
+
     return params
   }, [searchParams])
 
@@ -71,7 +71,7 @@ const ExpertsFilter = () => {
           [typeName]: null
         }
       })
-      
+
       router.push(pathname + '?' + createQueryString(typeName, null))
     } else {
       setSelected(selectedState => {
@@ -83,7 +83,6 @@ const ExpertsFilter = () => {
       router.push(pathname + '?' + createQueryString(typeName, typeId))
     }
   }, [selected, pathname, router, createQueryString])
-
 
   let categories: Array<ICategory & {tags: ITag[]}> = []
   if (expertsMetaData && expertsMetaData.specialities) {
