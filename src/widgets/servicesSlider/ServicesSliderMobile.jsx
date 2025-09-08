@@ -27,7 +27,7 @@ const data = [
   //   background: '#f2e8e0',
   //   titleColor: '#1E1D2B',
   //   subtitleColor: '#858493',
-  // },  
+  // },
   {
     id: '4dadff',
     title: 'Астрология',
@@ -37,6 +37,7 @@ const data = [
     background: '#493C5C',
     titleColor: '#FFF',
     subtitleColor: '#F0E7E1',
+    borderColor: '#CDC0DF',
   },
   {
     id: '2darfy',
@@ -47,6 +48,7 @@ const data = [
     background: '#9CAB93',
     titleColor: '#FFF',
     subtitleColor: '#FCF9F7',
+    borderColor: '#4E6142',
   },
   {
     id: 'dsf8f8',
@@ -57,6 +59,7 @@ const data = [
     background: '#DBCEBE',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
+    borderColor: '#A1845F',
   },
   {
     id: 'tyf6f5',
@@ -67,6 +70,7 @@ const data = [
     background: '#DFCDD2',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
+    borderColor: '#7F595A',
   },
   {
     id: 'ugr6w9',
@@ -77,6 +81,7 @@ const data = [
     background: '#E0E1F2',
     titleColor: '#1E1D2B',
     subtitleColor: '#858493',
+    borderColor: '#84739B',
   },
   {
     id: 'wiy6w1',
@@ -87,7 +92,8 @@ const data = [
     background: '#C8B1A0',
     titleColor: '#1E1D2B',
     subtitleColor: '#FFF',
-  },  
+    borderColor: '#84739B',
+  },
   {
     id: 'u8iuw1',
     title: 'Карты',
@@ -97,6 +103,18 @@ const data = [
     background: '#69606B',
     titleColor: '#FFF',
     subtitleColor: '#F0E7E1',
+    borderColor: '#D6BB83',
+  },
+  {
+    id: 'sg90fg09fd',
+    title: 'Чакры',
+    subtitle: 'Онлайн-консультация',
+    image: slide7,
+    link: '/experts?speciality=2546',
+    background: '#A76B9D',
+    titleColor: '#FFF',
+    subtitleColor: '#F0E7E1',
+    borderColor: '#E4B6DC',
   },
 ]
 
@@ -233,6 +251,7 @@ const ServicesSlider = ({ className = '' }) => {
               background,
               titleColor,
               subtitleColor,
+              borderColor,
               // foreground,
             }) => {
               return (
@@ -252,6 +271,7 @@ const ServicesSlider = ({ className = '' }) => {
                     subtitle={subtitle}
                     image={image}
                     isMobile={true}
+                    borderColor={borderColor}
                   />
                 </div>
               )
