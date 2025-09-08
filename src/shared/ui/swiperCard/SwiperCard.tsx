@@ -34,7 +34,6 @@ export const SwiperCard:FC<IProps> = ({
   styleProps,
   isMobile,
 }) => {
-  console.log(borderColor);
   return (
     <div
       style={{...styleProps}}
