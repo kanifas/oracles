@@ -54,7 +54,7 @@ const ExpertTeaser: FC<IProps> = ({
         imageSetting={{alt: `expert_${id}`, defaultImg: defaultAvatar}}
         fetchSetting={
           {
-            fetch: ExpertService.getAvatar as FetchAvatar,
+            fetch: ExpertService.getAvatarById as FetchAvatar,
             id,
             queryParams: {
               queryKey: ['expertsAvatar', id]

@@ -150,7 +150,7 @@ const Page = () => {
       return
     }
     try {
-      const { data, status, statusText } = await ExpertService.getAvatar(id)
+      const { data, status, statusText } = await ExpertService.getAvatarById(id)
       if (status === 200) {
         const url = URL.createObjectURL(data);
         return url;

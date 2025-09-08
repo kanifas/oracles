@@ -2,12 +2,12 @@
 
 import clsx from 'clsx'
 import { FC, memo, useCallback, useRef } from 'react'
-import { ExpertTeaser, ExpertTeaserMobile, Icon, LoadingSpinner } from '@/shared/ui'
+import { ExpertTeaser, ExpertTeaserMobile, Icon, /*LoadingSpinner*/ } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
-import { /*useQuery,*/ useInfiniteQuery } from '@tanstack/react-query'
+import { useQuery, /*useInfiniteQuery*/ } from '@tanstack/react-query'
 import { TExpertsFilterState } from '@/shared/types'
 import { isOnline } from '@/shared/utils'
-import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll'
+// import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll'
 
 interface IProps {
   filterState?: TExpertsFilterState
@@ -38,76 +38,76 @@ const ExpertsList: FC<IProps> = ({
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
   const step = useRef(0)
 
-  // const fetchExpertsList = useCallback(async () => {
-  //   try {
-  //     const { data, status, statusText } = await ExpertService.getExperts()
-  //     if (status === 200) {
-  //       const expertsWithUniqueCategories = data.map(expert => ({
-  //         ...expert,
-  //         categories: Array.from(
-  //           new Map(expert.categories.map(category => [category.id, category])).values()
-  //         )
-  //       }))
-  //       return expertsWithUniqueCategories
-  //     }
-  //     throw new Error(`${status}: ${statusText}`)
-  //   } catch (error) {
-  //     return Promise.reject(error)
-  //   }
-  // }, []);
-
-  // const {
-  //   data: expertsList = [],
-  // } = useQuery({
-  //   queryKey: ['expertsList'],
-  //   queryFn: fetchExpertsList,
-  //   refetchInterval: 10000
-  // })
+  const fetchExpertsList = useCallback(async () => {
+    try {
+      const { data, status, statusText } = await ExpertService.getExperts()
+      if (status === 200) {
+        const expertsWithUniqueCategories = data.map(expert => ({
+          ...expert,
+          categories: Array.from(
+            new Map(expert.categories.map(category => [category.id, category])).values()
+          )
+        }))
+        return expertsWithUniqueCategories
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  }, []);
 
   const {
-    data: expertsData,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isLoading,
-    error,
-  } = useInfiniteQuery({
-    queryKey: ['expertsInfinite', filterState],
-    queryFn: async ({ pageParam = 1 }) => {
-      try {
-        const limit = 2;
-        const { data, status, statusText } = await ExpertService.getExperts(pageParam, limit);
-        if (status === 200) {
-          console.log(`✅ Получено ${data.length} экспертов для страницы ${pageParam}`);
-          return {
-            experts: data,
-            nextPage: pageParam + 1,
-            hasMore: data.length === limit,
-          };
-        }
-        throw new Error(`${status}: ${statusText}`);
-      } catch (error) {
-        console.error(`❌ Ошибка загрузки страницы ${pageParam}:`, error);
-        return Promise.reject(error);
-      }
-    },
-    refetchInterval: 10000,
-    getNextPageParam: (lastPage) => lastPage.hasMore ? lastPage.nextPage : undefined,
-    initialPageParam: 1,
+    data: expertsList = [],
+  } = useQuery({
+    queryKey: ['expertsList'],
+    queryFn: fetchExpertsList,
+    refetchInterval: 10000
   })
 
-  const { setupObserver } = useInfiniteScroll(
-    fetchNextPage,
-    hasNextPage ?? false,
-    isFetchingNextPage
-  )
+  // const {
+  //   data: expertsData,
+  //   fetchNextPage,
+  //   hasNextPage,
+  //   isFetchingNextPage,
+  //   isLoading,
+  //   error,
+  // } = useInfiniteQuery({
+  //   queryKey: ['expertsInfinite', filterState],
+  //   queryFn: async ({ pageParam = 1 }) => {
+  //     try {
+  //       const limit = 2;
+  //       const { data, status, statusText } = await ExpertService.getExperts(pageParam, limit);
+  //       if (status === 200) {
+  //         console.log(`✅ Получено ${data.length} экспертов для страницы ${pageParam}`);
+  //         return {
+  //           experts: data,
+  //           nextPage: pageParam + 1,
+  //           hasMore: data.length === limit,
+  //         };
+  //       }
+  //       throw new Error(`${status}: ${statusText}`);
+  //     } catch (error) {
+  //       console.error(`❌ Ошибка загрузки страницы ${pageParam}:`, error);
+  //       return Promise.reject(error);
+  //     }
+  //   },
+  //   refetchInterval: 10000,
+  //   getNextPageParam: (lastPage) => lastPage.hasMore ? lastPage.nextPage : undefined,
+  //   initialPageParam: 1,
+  // })
+
+  // const { setupObserver } = useInfiniteScroll(
+  //   fetchNextPage,
+  //   hasNextPage ?? false,
+  //   isFetchingNextPage
+  // )
 
   // Получаем всех загруженных экспертов
-  const loadedExperts = expertsData?.pages.flatMap(page => page.experts) || []
+  // const loadedExperts = expertsData?.pages.flatMap(page => page.experts) || []
 
 
-  // let filteredExpertsList = [...expertsList] // это если использовать обычный useQuery (см выше закомментированный кусок)
-  let filteredExpertsList = [...loadedExperts]
+  let filteredExpertsList = [...expertsList] // это если использовать обычный useQuery (см выше закомментированный кусок)
+  // let filteredExpertsList = [...loadedExperts]
 
   if (filterState.speciality) {
     filteredExpertsList = filteredExpertsList.filter(({ speciality }) => speciality?.id.toString() === filterState.speciality)
@@ -199,59 +199,59 @@ const ExpertsList: FC<IProps> = ({
             direction === 'row' ? 'flex-row flex-nowrap' : 'flex-col',
           )}
         >
-          {filteredExpertsList.map((expert, index, array) => {
-            const isLastElement = index === array.length - 1;
+          {filteredExpertsList.map((expert, /*index, array*/) => {
+            // const isLastElement = index === array.length - 1;
 
             return (
-              // <ExpertTeaser
-              //   key={expert.id}
-              //   expert={expert}
-              //   isOnline={isOnline(expert)}
-              //   className={clsx(
-              //     direction === 'row' && 'md:flex-col',
-              //     direction === 'row' && 'md:min-w-[328px]'
-              //   )}
-              //   inlineButton={direction !== 'row'}
-              //   buttonText={expertButtonText}
-              //   type={cardType}
-              // />
-              <div
+              <ExpertTeaser
                 key={expert.id}
-                ref={isLastElement ? (element) => {
-                  if (element) {
-                    // Проверяем размеры элемента
-                    const rect = element.getBoundingClientRect();
-                    if (rect.width > 0 && rect.height > 0) {
-                      setupObserver(element);
-                    } else {
-                      // Используем ResizeObserver для отслеживания изменений размера
-                      const resizeObserver = new ResizeObserver((entries) => {
-                        for (const entry of entries) {
-                          if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
-                            console.log('✅ Элемент получил размеры, устанавливаем observer');
-                            setupObserver(element);
-                            resizeObserver.disconnect();
-                            break;
-                          }
-                        }
-                      });
-                      resizeObserver.observe(element);
-                    }
-                  }
-                } : null}
-              >
-                <ExpertTeaser
-                  expert={expert}
-                  isOnline={isOnline(expert)}
-                  className={clsx(
-                    direction === 'row' && 'md:flex-col',
-                    direction === 'row' && 'md:min-w-[328px]'
-                  )}
-                  inlineButton={direction !== 'row'}
-                  buttonText={expertButtonText}
-                  type={cardType}
-                />
-              </div>
+                expert={expert}
+                isOnline={isOnline(expert)}
+                className={clsx(
+                  direction === 'row' && 'md:flex-col',
+                  direction === 'row' && 'md:min-w-[328px]'
+                )}
+                inlineButton={direction !== 'row'}
+                buttonText={expertButtonText}
+                type={cardType}
+              />
+              // <div
+              //   key={expert.id}
+              //   ref={isLastElement ? (element) => {
+              //     if (element) {
+              //       // Проверяем размеры элемента
+              //       const rect = element.getBoundingClientRect();
+              //       if (rect.width > 0 && rect.height > 0) {
+              //         setupObserver(element);
+              //       } else {
+              //         // Используем ResizeObserver для отслеживания изменений размера
+              //         const resizeObserver = new ResizeObserver((entries) => {
+              //           for (const entry of entries) {
+              //             if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+              //               console.log('✅ Элемент получил размеры, устанавливаем observer');
+              //               setupObserver(element);
+              //               resizeObserver.disconnect();
+              //               break;
+              //             }
+              //           }
+              //         });
+              //         resizeObserver.observe(element);
+              //       }
+              //     }
+              //   } : null}
+              // >
+              //   <ExpertTeaser
+              //     expert={expert}
+              //     isOnline={isOnline(expert)}
+              //     className={clsx(
+              //       direction === 'row' && 'md:flex-col',
+              //       direction === 'row' && 'md:min-w-[328px]'
+              //     )}
+              //     inlineButton={direction !== 'row'}
+              //     buttonText={expertButtonText}
+              //     type={cardType}
+              //   />
+              // </div>
             )
           })}
         </div>
@@ -260,53 +260,53 @@ const ExpertsList: FC<IProps> = ({
       {/* Mobile */}
       <div className={clsx(`flex flex-col gap-4 mt-4 md:hidden`, className)}>
         <h2 className="text-xl font-serif">{title}</h2>
-        {filteredExpertsList.map((expert, index, array) => {
-          const isLastElement = index === array.length - 1;
+        {filteredExpertsList.map((expert, /*index, array*/) => {
+          // const isLastElement = index === array.length - 1;
 
           return (
-            // <ExpertTeaserMobile
-            //   key={expert.id}
-            //   expert={expert}
-            //   isOnline={isOnline(expert)}
-            //   inlineButton={direction !== 'row'}
-            //   buttonText={expertButtonText}
-            // />
-            <div
+            <ExpertTeaserMobile
               key={expert.id}
-              ref={isLastElement ? (element) => {
-                if (element) {
-                  // Проверяем размеры элемента
-                  const rect = element.getBoundingClientRect();
-                  if (rect.width > 0 && rect.height > 0) {
-                    setupObserver(element);
-                  } else {
-                    const resizeObserver = new ResizeObserver((entries) => {
-                      for (const entry of entries) {
-                        if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
-                          setupObserver(element);
-                          resizeObserver.disconnect();
-                          break;
-                        }
-                      }
-                    });
-                    resizeObserver.observe(element);
-                  }
-                }
-              } : null}
-            >
-              <ExpertTeaserMobile
-                expert={expert}
-                isOnline={isOnline(expert)}
-                inlineButton={direction !== 'row'}
-                buttonText={expertButtonText}
-              />
-            </div>
+              expert={expert}
+              isOnline={isOnline(expert)}
+              inlineButton={direction !== 'row'}
+              buttonText={expertButtonText}
+            />
+            // <div
+            //   key={expert.id}
+            //   ref={isLastElement ? (element) => {
+            //     if (element) {
+            //       // Проверяем размеры элемента
+            //       const rect = element.getBoundingClientRect();
+            //       if (rect.width > 0 && rect.height > 0) {
+            //         setupObserver(element);
+            //       } else {
+            //         const resizeObserver = new ResizeObserver((entries) => {
+            //           for (const entry of entries) {
+            //             if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+            //               setupObserver(element);
+            //               resizeObserver.disconnect();
+            //               break;
+            //             }
+            //           }
+            //         });
+            //         resizeObserver.observe(element);
+            //       }
+            //     }
+            //   } : null}
+            // >
+            //   <ExpertTeaserMobile
+            //     expert={expert}
+            //     isOnline={isOnline(expert)}
+            //     inlineButton={direction !== 'row'}
+            //     buttonText={expertButtonText}
+            //   />
+            // </div>
           )
         })}
       </div>
 
       {/* Индикаторы загрузки */}
-      {(isLoading || isFetchingNextPage) && (
+      {/* {(isLoading || isFetchingNextPage) && (
         <>
           <div className="flex justify-center mt-6 hidden md:flex">
             <LoadingSpinner />
@@ -321,25 +321,25 @@ const ExpertsList: FC<IProps> = ({
             </span>
           </div>
         </>
-      )}
+      )} */}
 
-      {error && (
+      {/* {error && (
         <div className="text-center mt-6 text-red-500">
           Ошибка загрузки экспертов. Попробуйте обновить страницу.
         </div>
-      )}
+      )} */}
 
-      {!hasNextPage && filteredExpertsList.length > 0 && (
+      {/* {!hasNextPage && filteredExpertsList.length > 0 && (
         <div className="text-center mt-6 text-gray-500">
           Все эксперты загружены ({filteredExpertsList.length} экспертов)
         </div>
-      )}
+      )} */}
 
-      {!isLoading && filteredExpertsList.length === 0 && (
+      {/* {!isLoading && filteredExpertsList.length === 0 && (
         <div className="text-center mt-6 text-gray-500">
           Эксперты не найдены
         </div>
-      )}
+      )} */}
     </div>
   )
 }
