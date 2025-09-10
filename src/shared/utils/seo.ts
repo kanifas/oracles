@@ -94,10 +94,30 @@ const seo: TSeo = {
       title: 'Матрица судьбы',
       images: ['/images/og/speciality/matrix-of-fate.png']
     },
-    /* Нумеролог */
+    /* Нумерология */
     '677': {
       title: 'Нумерология',
       images: ['/images/og/speciality/numerology.jpg']
+    },
+    /* Руны */
+    '678': {
+      title: 'Руны',
+      images: ['/images/og/speciality/runs.jpg']
+    },
+    /* Чакры */
+    '679': {
+      title: 'Чакры',
+      images: ['/images/og/speciality/chakras.jpg']
+    },
+    /* Экстрасенсорика */
+    '680': {
+      title: 'Экстрасенсорика',
+      images: ['/images/og/speciality/extrasensory.jpg']
+    },
+    /* Карты */
+    '681': {
+      title: 'Карты',
+      images: ['/images/og/speciality/maps.jpg']
     },
   },
 
