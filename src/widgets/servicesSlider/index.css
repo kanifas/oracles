@@ -3,8 +3,8 @@
 }
 
 .mobile-slider .slick-slide.slick-active.slick-center.slick-current div {
-  height: 615px;
+  height: auto;
 }
 .mobile-slider .slick-slide div {
-  height: 615px;
+  height: auto;
 }
