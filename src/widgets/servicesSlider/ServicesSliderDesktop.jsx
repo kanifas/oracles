@@ -4,8 +4,8 @@ import Slider from "react-slick"
 import "slick-carousel/slick/slick.css"
 import "./index.css"
 
-import { useRef } from 'react';
-import {Button, Icon, SwiperCard} from '@/shared/ui'
+import { useRef, useState, useEffect } from 'react';
+import { Button, Icon, SwiperCard } from '@/shared/ui'
 import clsx from 'clsx'
 
 import Image from 'next/image'
@@ -21,16 +21,6 @@ import slide6 from '@/shared/assets/images/slide6.svg'
 import slide7 from '@/shared/assets/images/slide7.svg'
 
 const data = [
-  // {
-  //   id: 'd7s78f',
-  //   title: 'Расклады Таро',
-  //   subtitle: 'Онлайн-консультация',
-  //   image: slide1,
-  //   link: '/experts?tags=taro',
-  //   background: '#f2e8e0',
-  //   titleColor: '#1E1D2B',
-  //   subtitleColor: '#858493',
-  // },
   {
     id: '4dadff',
     title: 'Астрология',
@@ -132,35 +122,72 @@ function SampleNextArrow() {
 const ServicesSliderDesktop = ({ className = '' }) => {
   const wrapperRef = useRef()
   let sliderRef = useRef(null);
+  // const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const [screenSize, setScreenSize] = useState({
+    isSmallScreen: false,   // < 1280px
+    isExtraSmallScreen: false, // < 1020px
+  });
+
+
+  useEffect(() => {
+    const checkScreenSize = () => {
+      const width = window.innerWidth;
+      setScreenSize({
+        isSmallScreen: width < 1280,
+        isExtraSmallScreen: width < 1020,
+      });
+    };
+    
+    // Initial check
+    checkScreenSize();
+    
+    // Add event listener
+    window.addEventListener('resize', checkScreenSize);
+    
+    // Clean up
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
+
+  const getSlidesToShow = () => {
+    if (screenSize.isExtraSmallScreen) return 2;
+    if (screenSize.isSmallScreen) return 3;
+    return 4;
+  };
 
   const settings = {
     infinite: true,
-    centerPadding: 0,
-    slidesToShow: 4,
+    centerPadding: "0px",
+    slidesToShow: getSlidesToShow(),
     slidesToScroll: 1,
     speed: 500,
     initialSlide: 0,
     prevArrow: <SamplePrevArrow/>,
-    nextArrow: <SampleNextArrow/>
-    // responsive: [
-    //   // {
-    //   //   breakpoint: 600,
-    //   //   settings: {
-    //   //     slidesToShow: 2,
-    //   //     slidesToScroll: 2,
-    //   //     initialSlide: 2
-    //   //   }
-    //   // },
-    //   // {
-    //   //   breakpoint: 480,
-    //   //   settings: {
-    //   //     slidesToShow: 1,
-    //   //     slidesToScroll: 1
-    //   //   }
-    //   // }
-    // ]
+    nextArrow: <SampleNextArrow/>,
+    responsive: [
+      {
+        breakpoint: 1280,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          centerPadding: "0px",
+        }
+      },
+      {
+        breakpoint: 1020,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 1,
+          centerPadding: "0px",
+        }
+      }
+    ],
   };
 
+  const getMarginLeft = () => {
+    if (screenSize.isExtraSmallScreen) return '135px';
+    if (screenSize.isSmallScreen) return '70px';
+    return '0px';
+  };
   const next = () => {
     sliderRef.slickNext();
   };
@@ -171,29 +198,43 @@ const ServicesSliderDesktop = ({ className = '' }) => {
   return (
     <div
       ref={wrapperRef}
-      style={{
-        //width: viewportW
-      }}
       className={clsx(`
         relative
         w-full
+        mx-auto
+        max-w-[1200px]
+        {{screenSize.isSmallScreen ? "left-4" : "-left-[70px]"}}
       `,
       className
     )}>
+      {/* Стрелки с адаптивным позиционированием */}
       <Icon
         style={{transform: 'translateY(-50%)'}}
-        className="absolute -left-[70px] top-1/2 cursor-pointer"
+        className={clsx(
+          "absolute top-1/2 cursor-pointer z-10",
+          screenSize.isSmallScreen ? "left-4" : "-left-[70px]"
+        )}
         type='arrowLeft'
         onClick={previous}
       />
       <Icon
         style={{transform: 'translateY(-50%)'}}
-        className="absolute -right-[70px] top-1/2 cursor-pointer"
+        className={clsx(
+          "absolute top-1/2 cursor-pointer z-10",
+          screenSize.isSmallScreen ? "right-4" : "-right-[70px]"
+        )}
         type='arrowRight'
         onClick={next}
       />
 
-      <div className="overflow-hidden w-[calc(100%+16px)] ">
+      {/* Основной контейнер слайдера */}
+      <div 
+        className={clsx(
+          "overflow-hidden",
+          screenSize.isSmallScreen ? "px-30" : "w-[calc(100%+16px)]"
+        )}
+        style={{ marginLeft: getMarginLeft() }}
+      >
         <Slider
           ref={slider => {
             sliderRef = slider;
@@ -210,14 +251,15 @@ const ServicesSliderDesktop = ({ className = '' }) => {
               titleColor,
               subtitleColor,
               borderColor,
-              // foreground,
             }) => {
               return (
-                <div key={id}>
+                <div key={id} className={clsx(
+                  screenSize.isSmallScreen ? "px-1" : "px-2"
+                )}>
                   <SwiperCard
                     styleProps={{
-                      width: 240,
-                      minWidth: 240,
+                      width: screenSize.isSmallScreen ? "100%" : 240,
+                      minWidth: screenSize.isSmallScreen ? "auto" : 240,
                       background: background,
                     }}
                     href={link}
@@ -229,6 +271,7 @@ const ServicesSliderDesktop = ({ className = '' }) => {
                     subtitle={subtitle}
                     image={image}
                     borderColor={borderColor}
+                    isMobile={false}
                   />
                 </div>
               )
