@@ -1,6 +1,6 @@
 <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
 <foreignObject x="-8" y="-8" width="66" height="66"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(4px);clip-path:url(#bgblur_0_1851_454_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_i_1851_454)" data-figma-bg-blur-radius="8">
-<rect width="50" height="50" rx="25" fill="#686767" fill-opacity="0.4"/>
+<rect width="50" height="50" rx="25" fill="#686767" fillOpacity="0.4"/>
 </g>
 <path d="M31 19L19 31M31 31L19 19" stroke="#FCF9F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="bevel"/>
 <defs>
