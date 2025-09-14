@@ -1,7 +1,6 @@
 import clsx from 'clsx'
 import { FC } from 'react'
-import Image from 'next/image'
-import star from '@/shared/assets/images/star.svg'
+import Icon from '../icon/Icon'
 
 interface IProps {
   value: string | number
@@ -15,13 +14,14 @@ const Rating: FC<IProps> = ({
   return (
     <div className={clsx(`
       align-middle
-      rounded-xl
+      rounded-3xl
       bg-brand-green
       text-white
-      px-2 py-1
+      pl-[12px] pr-[10px] pt-[6px] pb-[6px]
       leading-none
-      text-sm
-      flex
+      text-lg
+      font-semibold
+      inline-flex
       items-center
       gap-1
       place-self-start
@@ -29,13 +29,7 @@ const Rating: FC<IProps> = ({
       className
     )}>
       {value}
-      <Image
-        className="invert"
-        width={14}
-        height={14}
-        src={star}
-        alt=""
-      />
+      <Icon type='star' size={19} />
     </div>
   )
 }

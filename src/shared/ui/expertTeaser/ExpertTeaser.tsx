@@ -22,6 +22,7 @@ const ExpertTeaser: FC<IProps> = ({
   expert: {
     id,
     name,
+    rate,
     speciality,
     description = '',
   },
@@ -31,7 +32,6 @@ const ExpertTeaser: FC<IProps> = ({
   type = 'horizontal',
   className = '',
 }) => {
-
   return (
     <div
       className={clsx(`
@@ -65,9 +65,19 @@ const ExpertTeaser: FC<IProps> = ({
       <div className={clsx('flex flex-col gap-3',
         type === 'vertical' ? 'mx-4 mb-4 min-h-[221px] h-[221px]' : ''
       )}>
-        <Rating value={4.5} className="absolute right-4 top-4" />
+        <div className='flex gap-2 absolute right-4 top-4'>
+          <Rating value={4.5} />
+          {rate && (
+            <div className={clsx(
+              'px-[12px] py-[8px] leading-none rounded-3xl text-[14px] border border-solid',
+              type === 'vertical' ? 'text-[#fff] border-[#fff]' : 'text-[#6D5390] border-[#6D5390]'
+            )}>
+              {rate}{' '}₽/мин
+            </div>
+          )}
+        </div>
         {isOnline && (
-          <div><IsOnline off={false} /></div>
+          <div><IsOnline /></div>
         )}
         <div className="text-[#1E1D2B]">
           <h3 className="text-lg leading-none font-serif">

@@ -77,7 +77,14 @@ const ExpertCardSchedule: FC<IProps> = ({
 }) => {
   const [bookContext, setBookContext] = useState<IBookContext>({});
 
-  const hash:THash = data.reduce((
+  const hash:THash = data
+  .filter(item => {
+    const currentDate = dayjs();
+    return dayjs(item.start).get('year') >= currentDate.get('year')
+    && dayjs(item.start).get('month') >= currentDate.get('month')
+    && dayjs(item.start).get('date') >= currentDate.get('date')
+  })
+  .reduce((
     acc: THash,
     item: THashRecord
   ) => {
