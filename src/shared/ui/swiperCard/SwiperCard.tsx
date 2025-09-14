@@ -19,7 +19,7 @@ interface IProps {
     minWidth: string | number,
     background: string,
   }
-  isMobile: boolean,
+  isMobile?: boolean,
 }
 
 export const SwiperCard:FC<IProps> = ({
@@ -32,7 +32,6 @@ export const SwiperCard:FC<IProps> = ({
   subtitleColor,
   borderColor,
   styleProps,
-  isMobile,
 }) => {
   return (
     <Link href={href} className="block h-full">

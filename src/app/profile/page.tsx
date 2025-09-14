@@ -4,6 +4,7 @@ import { AxiosError } from 'axios'
 import { useState, useEffect, useReducer, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import toast, { Toaster } from 'react-hot-toast'
+import styles from './Profile.module.css'
 
 // import Skeleton from '@/widgets/client/personal/ClientPersonalSkeleton'
 import { /*useQueries, useIsFetching, */ useQuery } from '@tanstack/react-query'
@@ -388,8 +389,8 @@ const Page = () => {
   }
 
   return (
-    <div className="flex flex-col justify-between gap-5 md:flex-row">
-      <aside className="md:w-1/3 flex flex-col justify-between">
+    <div className={`${styles.wrapper} flex flex-col justify-between md:flex-row`}>
+      <aside className={`${styles.aside} aside flex flex-col justify-between`}>
         <div className="md:mb-28">
           <h1 className="text-[28px] leading-none font-serif mb-8">
             {clientData && clientProfileState.name}
@@ -419,7 +420,7 @@ const Page = () => {
         </div>
       </aside>
 
-      <div className="md:w-1/3">
+      <div className={`${styles.balance} balance`}>
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
             {clientData && (
@@ -476,7 +477,7 @@ const Page = () => {
         )}
       </div>
 
-      <div className="md:w-1/3 flex flex-col">
+      <div className={`${styles.experts} experts flex flex-col`}>
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
             {clientData && (

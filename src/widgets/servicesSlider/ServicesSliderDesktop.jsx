@@ -122,7 +122,6 @@ function SampleNextArrow() {
 const ServicesSliderDesktop = ({ className = '' }) => {
   const wrapperRef = useRef()
   let sliderRef = useRef(null);
-  // const [isSmallScreen, setIsSmallScreen] = useState(false);
   const [screenSize, setScreenSize] = useState({
     isSmallScreen: false,   // < 1280px
     isExtraSmallScreen: false, // < 1020px
@@ -138,13 +137,10 @@ const ServicesSliderDesktop = ({ className = '' }) => {
       });
     };
     
-    // Initial check
     checkScreenSize();
     
-    // Add event listener
     window.addEventListener('resize', checkScreenSize);
     
-    // Clean up
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
