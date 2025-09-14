@@ -1,0 +1,30 @@
+.wrapper {
+    gap: 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .aside,
+  .balance,
+  .experts {
+    width: 100%;
+  }
+  
+  /* Медиа-запрос для desktop */
+  @media (min-width: 768px) {
+    .wrapper {
+      flex-direction: row;
+    }
+    
+    .aside {
+      width: 30%;
+    }
+    
+    .balance {
+      width: 35%;
+    }
+    
+    .experts {
+      width: 40%;
+    }
+  }
