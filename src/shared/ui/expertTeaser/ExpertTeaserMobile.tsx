@@ -21,6 +21,7 @@ const ExpertTeaserMobile: FC<IProps> = ({
   expert: {
     id,
     name,
+    rate,
     speciality,
     description = '',
   },
@@ -47,8 +48,13 @@ const ExpertTeaserMobile: FC<IProps> = ({
             }/>
 
         <div className="flex flex-col justify-between">
-          <div>
+          <div className='flex gap-2'>
             <Rating value={4.5} />
+            {rate && (
+              <div className='text-[#6D5390] px-[12px] py-[8px] leading-none rounded-3xl text-[14px] border border-solid border-[#6D5390]'>
+                {rate}{' '}₽/мин
+              </div>
+            )}
           </div>
 
           <div className="text-[#1E1D2B]">
@@ -61,7 +67,7 @@ const ExpertTeaserMobile: FC<IProps> = ({
           </div>
 
           {isOnline && (
-            <div><IsOnline off={false} /></div>
+            <div><IsOnline /></div>
           )}
         </div>
       </div>

@@ -23,7 +23,6 @@ export const Hello = () => {
 
   return (
     <figure className="
-      mt-8
       flex
       items-center
       gap-2

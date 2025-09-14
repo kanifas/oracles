@@ -1,27 +1,26 @@
-import Image from 'next/image'
-import rune1 from '@/shared/assets/images/rune-taro.svg'
-import { Rating } from '@/shared/ui'
-import { ISpeciality } from '@/shared/types'
+import { IsOnline, Rating } from '@/shared/ui'
 import { FC } from 'react'
 
 type TProps = {
-  name: string | null | undefined
+  rate: number
+  name: string
   cover: string | null | undefined
-  rating: number | null | undefined
-  isOnline: boolean | null | undefined
-  speciality: ISpeciality | null | undefined
+  rating: number
+  isOnline: boolean
+  speciality: string
 }
 
 export const ExpertHero: FC<TProps> = ({
+  rate,
   name,
   cover,
   rating,
-  // isOnline,
+  isOnline,
   speciality,
 }) => {
   return (
     <div
-      className="rounded-[10px] overflow-hidden h-80 relative"
+      className="overflow-hidden h-80 relative mx-[-16px] md:mx-auto md:rounded-[10px]"
       style={{
         backgroundColor: '#3a2260',
         backgroundImage: `url("${cover}")`,
@@ -48,24 +47,32 @@ export const ExpertHero: FC<TProps> = ({
         <div className="flex gap-2 items-center">
           {rating && (
             <Rating
-              value={rating}
-              className="px-3 pt-[5px] pb-[6px] hidden md:inline-flex"
+              value={5.3}
+              className="hidden md:inline-flex"
             />
           )}
-          {/* <span className="
-            align-middle
-            rounded-xl
-            bg-white
-            px-3 pt-[5px] pb-[6px]
-            leading-none
-            text-[15px]
-            inline-block
-            text-brand-black
-            font-semibold
-            ml-auto md:ml-0
-          ">
-            {isOnline ? 'Сейчас онлайн' : 'Сейчас офлайн'}
-          </span> */}
+          <div className='ml-auto md:ml-0 flex flex-col md:flex-row gap-2'>
+            {isOnline && (
+              <span className="
+                align-middle
+                rounded-3xl
+                bg-white
+                px-[10px] pt-[6px] pb-[8px]
+                leading-none
+                text-[15px]
+                inline-block
+                text-brand-black
+                font-semibold
+              ">
+                <IsOnline />
+              </span>
+            )}
+            {rate && (
+              <div className='bg-[#6D5390] text-white px-[12px] py-[8px] leading-none self-end rounded-3xl text-[15px]'>
+                {rate}{' '}₽/мин
+              </div>
+            )}
+          </div>
         </div>
 
         <div>
@@ -78,16 +85,12 @@ export const ExpertHero: FC<TProps> = ({
           ">
             {name}
           </h1>
-          <div className="hidden md:flex gap-5 text-[#f2e8e0]">
-            <div>
-              <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
-                <Image src={rune1} alt="" />
-              </div>
-              <span className="">
-                {speciality?.name}
-              </span>
-            </div>
+
+          <div className="font-semibold text-[#F2E8E0]">
+            {/* <Image src={rune1} alt="" /> */}
+            {speciality}
           </div>
+
         </div>
       </div>
     </div>

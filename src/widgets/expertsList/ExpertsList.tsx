@@ -32,7 +32,7 @@ const ExpertsList: FC<IProps> = ({
   expertButtonText,
   cardType = 'horizontal',
   interactive = false,
-  title = 'Эксперты',
+  title = '',
   onlineOnly = false,
 }) => {
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
@@ -172,12 +172,14 @@ const ExpertsList: FC<IProps> = ({
               />
             )}
           </div>
-          <h2
-            className="text-2xl md:text-[28px] font-serif"
-            style={{ marginTop: 0, marginBottom: 0 }}
-          >
-            {title}
-          </h2>
+          {title && (
+            <h2
+              className="text-2xl md:text-[28px] font-serif"
+              style={{ marginTop: 0, marginBottom: 0 }}
+            >
+              {title}
+            </h2>
+          )}
           <div>
             {filteredExpertsList.length > 3 && (
               <Icon

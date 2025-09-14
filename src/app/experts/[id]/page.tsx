@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image';
 import { useCallback, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
@@ -16,8 +15,8 @@ import {
   Button,
   // Breadcrumbs,
 } from '@/shared/ui';
-import rune2 from '@/shared/assets/images/rune-rune.svg';
 import { ExpertService } from '@/shared/services';
+import { isOnline } from '@/shared/utils';
 
 const ExpertPage = () => {
   const params = useParams<{id: string}>();
@@ -87,24 +86,19 @@ const ExpertPage = () => {
       ">
         <div>
           <ExpertHero
+            rate={expert.rate}
             cover={cover}
             name={expert.name}
-            isOnline={false}
+            isOnline={isOnline(expert)}
             rating={5}
-            speciality={expert.speciality}
+            speciality={expert.speciality.name}
           />
 
-          <div className="flex md:hidden mt-8 gap-5 text-[#858493]">
-            <div>
-              <div className="w-12 h-12 bg-[#f2e8e0] rounded-[50px] flex justify-center items-center">
-                <Image src={rune2} alt="" />
-              </div>
-              рунолог
-            </div>
-          </div>
-
           <h2 className="
-            mt-8
+            mt-[18px]
+            md:mt-8
+            mb-[18px]
+            md:mb-8
             text-lg
             leading-5
             font-serif
@@ -115,7 +109,8 @@ const ExpertPage = () => {
           <Hello/>
 
           <h2 className="
-            mt-8
+            mt-[18px]
+            md:mt-8
             text-lg
             leading-none
             font-serif
@@ -175,7 +170,7 @@ const ExpertPage = () => {
 
       {!isMobileBookingModalOpen && (
         <div
-          className="md:hidden p-4 fixed bottom-0 left-0 right-0"
+          className="md:hidden p-4 fixed bottom-0 left-0 right-0 z-50"
           style={{
             background: 'linear-gradient(0deg,rgba(255, 255, 255, 1) 70%, rgba(255, 255, 255, 0) 100%)'
           }}
