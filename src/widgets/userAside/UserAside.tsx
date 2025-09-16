@@ -12,7 +12,7 @@ import { USER_NAV_LINKS } from '@/shared/constants'
 const data = [
   {
     key: USER_NAV_LINKS.BALANCE,
-    name: 'Общее',
+    name: 'Баланс',
   },
   {
     key: USER_NAV_LINKS.SESSIONS,
