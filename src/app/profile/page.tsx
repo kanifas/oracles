@@ -411,6 +411,7 @@ const Page = () => {
             {navKey === USER_NAV_LINKS.PROFILE && (
               <Button
                 compact
+                secondary
                 process={isSaveProcess}
                 onClick={saveChanges}
               >
@@ -536,8 +537,9 @@ const Page = () => {
             )}
 
             <Button
-              className="md:hidden"
+              className="md:hidden mt-10"
               compact
+              secondary
               process={isSaveProcess}
               onClick={saveChanges}
             >
