@@ -1,8 +1,7 @@
 // window.d.ts
 declare global {
   interface Window {
-    // Здесь вы объявляете свое новое свойство
-    ym: () => void; // Или любой другой тип данных
+    ym: (a: number, b: string, c: string) => void;
   }
 }
 

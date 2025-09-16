@@ -177,7 +177,13 @@ const ExpertPage = () => {
         >
           <Button
             className="px-6 font-bold"
-            onClick={() => setIsMobileBookingModalOpen(true)}
+            onClick={() => {
+              setIsMobileBookingModalOpen(true);
+              // Яндекс метрика
+              if (typeof window.ym !== undefined) {
+                window.ym(100045421,'reachGoal','consult');
+              }
+            }}
           >
             Получить консультацию
           </Button>
