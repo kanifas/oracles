@@ -408,15 +408,15 @@ const Page = () => {
             Выйти
           </Button>
           <br />
-          {navKey === USER_NAV_LINKS.PROFILE && (
-            <Button
-              compact
-              process={isSaveProcess}
-              onClick={saveChanges}
-            >
-              Сохранить изменения
-            </Button>
-          )}
+            {navKey === USER_NAV_LINKS.PROFILE && (
+              <Button
+                compact
+                process={isSaveProcess}
+                onClick={saveChanges}
+              >
+                Сохранить изменения
+              </Button>
+            )}
         </div>
       </aside>
 
@@ -534,6 +534,15 @@ const Page = () => {
                 />
               </div>
             )}
+
+            <Button
+              className="md:hidden"
+              compact
+              process={isSaveProcess}
+              onClick={saveChanges}
+            >
+              Сохранить изменения
+            </Button>
           </>
         )}
       </div>
