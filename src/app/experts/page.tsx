@@ -29,9 +29,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 async function fetchExpertsMeta(): Promise<TExpertsMetaData> {
   try {
-    const res = await fetch(`${process.env.NEXT_SERVER_API_URL}/meta`, {
-      cache: 'no-store',
-    })
+    const res = await fetch(`${process.env.NEXT_SERVER_API_URL}/meta`)
 
     const data = await res.json()
     if (!data) {
