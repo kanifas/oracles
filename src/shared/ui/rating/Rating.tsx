@@ -4,11 +4,13 @@ import Icon from '../icon/Icon'
 
 interface IProps {
   value: string | number
+  compact?: boolean,
   className?: string
 }
 
 const Rating: FC<IProps> = ({
   value,
+  compact,
   className = '',
 }) => {
   return (
@@ -17,9 +19,9 @@ const Rating: FC<IProps> = ({
       rounded-3xl
       bg-brand-green
       text-white
-      pl-[12px] pr-[10px] pt-[6px] pb-[6px]
+      ${compact ? 'text-sm' : 'text-lg'}
+      ${compact ? 'pl-[7px] pr-[6px] pt-[4px] pb-[4px]' : 'pl-[12px] pr-[10px] pt-[6px] pb-[6px]'}
       leading-none
-      text-lg
       font-semibold
       inline-flex
       items-center
@@ -29,7 +31,7 @@ const Rating: FC<IProps> = ({
       className
     )}>
       {value}
-      <Icon type='star' size={19} />
+      <Icon type='star' size={compact ? 14 : 19} />
     </div>
   )
 }
