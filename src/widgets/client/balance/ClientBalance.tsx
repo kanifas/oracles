@@ -1,5 +1,6 @@
 'use client'
 import { FC, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/shared/ui'
 import { IClient } from '@/shared/types'
 import { useMutation } from '@tanstack/react-query'
@@ -12,6 +13,7 @@ type IProps = Pick<IClient, 'balance'> & {
 };
 
 const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
+  const router = useRouter();
   const [rawAmount, setRawAmount] = useState('1000')
   const [isProcessing, setIsProcessing] = useState(false)
 
@@ -48,16 +50,12 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
         throw error
       }
     },
-    // onSuccess: (paymentUrl) => {
-    //   if (paymentUrl) {
-    //   window.location.href = paymentUrl
-    // }},
     onSuccess: (paymentUrl) => {
       if (paymentUrl) {
         // Добавляем сумму платежа в URL для возврата
         const returnUrl = new URL(paymentUrl);
         returnUrl.searchParams.append('return_amount', rawAmount);
-        window.location.href = returnUrl.toString();
+        router.push(returnUrl.toString())
       }
     },
     onError: (error) => {
@@ -80,7 +78,6 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
       return;
     }
 
-    // Проверяем clientId (вместо clientData.id)
     if (!clientId) {
       toast.error('Не удалось идентифицировать клиента');
       return;
@@ -103,7 +100,7 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
 
       if (response.status === 200 && response.data?.link) {
         resolve();
-        window.location.href = response.data.link;
+        router.push(response.data.link);
       } else {
         throw new Error('Не удалось получить ссылку для оплаты');
       }

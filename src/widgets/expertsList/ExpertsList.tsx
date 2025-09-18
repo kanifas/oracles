@@ -1,6 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
+import dayjs from 'dayjs'
 import { FC, memo, useCallback, useRef } from 'react'
 import { ExpertTeaser, ExpertTeaserMobile, Icon, /*LoadingSpinner*/ } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
@@ -107,12 +108,14 @@ const ExpertsList: FC<IProps> = ({
 
 
   let filteredExpertsList = [...expertsList] // это если использовать обычный useQuery (см выше закомментированный кусок)
-  // let filteredExpertsList = [...loadedExperts]
+  // let filteredExpertsList = [...loadedExperts] // это, если использовать автоподгрузку
 
+  // Фильтруем по специальности
   if (filterState.speciality) {
     filteredExpertsList = filteredExpertsList.filter(({ speciality }) => speciality?.id.toString() === filterState.speciality)
   }
 
+  // Фильтруем по категории
   if (filterState.category) {
     filteredExpertsList = filteredExpertsList.filter(({ categories }) => {
       return categories.some(({ id }) => id.toString() === filterState.category)
@@ -120,8 +123,10 @@ const ExpertsList: FC<IProps> = ({
   }
 
   if (onlineOnly) {
+    //  Либо только те, кто онлайн
     filteredExpertsList = filteredExpertsList.filter(expert => isOnline(expert))
   } else {
+    // Либо поднимаем в топ, кто онлайн
     filteredExpertsList = filteredExpertsList.toSorted((expertA, expertB) => {
       if (isOnline(expertA) && !isOnline(expertB)) {
         return -1
@@ -132,6 +137,15 @@ const ExpertsList: FC<IProps> = ({
       }
     })
   }
+
+  // Убираем тех, у кого нет расписания,
+  // а точнее, у кого нет ни одной записи в расписании, у которой end позже текущего времени
+  filteredExpertsList = filteredExpertsList.filter(expert => {
+    const actualScheduleRecord = expert.schedule.some(record => {
+      return dayjs(record.end).isAfter(dayjs())
+    });
+    return actualScheduleRecord;
+  });
 
   const onLeftClick = useCallback(() => {
     if (!animateFrameRef.current) {
@@ -192,7 +206,7 @@ const ExpertsList: FC<IProps> = ({
         </div>
       )}
 
-      {/* Desctop */}
+      {/* Desktop */}
       <div className="overflow-hidden">
         <div
           ref={animateFrameRef}

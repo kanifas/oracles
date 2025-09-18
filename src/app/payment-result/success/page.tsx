@@ -4,15 +4,8 @@ import { Container, Typography, Box, Paper } from '@mui/material'
 import { CheckCircleOutline } from '@mui/icons-material'
 import { green } from '@mui/material/colors'
 import { Button } from '@/shared/ui'
-import { useRouter } from 'next/navigation'
 
 export default function PaymentSuccessPage() {
-  const router = useRouter()
-
-  const handleProfileRedirect = () => {
-    router.push('/profile?payment_return=true');
-  }
-
   return (
     <Container maxWidth="sm" sx={{ mt: 8, mb: 8 }}>
       <Paper elevation={3} sx={{ p: 4, textAlign: 'center' }}>
@@ -28,7 +21,7 @@ export default function PaymentSuccessPage() {
           </Typography>
 
           <Button
-            onClick={handleProfileRedirect}
+            href="/profile?payment_return=true"
             style={{ marginTop: '16px' }}
           >
             Вернуться в профиль
