@@ -23,8 +23,10 @@ dayjs.extend(duration);
 
 import { createPromiseManipulator } from '@/shared/utils';
 // import BookingModal from './BookingModal';
-import { ClientService } from '@/shared/services';
+import { ClientService, ExpertService } from '@/shared/services';
 import { BookingTimeRange } from './ui';
+import Avatar, {FetchAvatar} from "@/shared/ui/avatar/Avatar";
+import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data: IScheduleRecord[]
@@ -195,12 +197,13 @@ const ExpertCardSchedule: FC<IProps> = ({
           priority
         />
 
-        <Icon
-          type='cross'
-          color='#000'
-          className='p-1'
-          onClick={onClose}
-        />
+        <div onClick={onClose} className="h-8 w-8 flex items-center justify-center bg-[#F0E7E1] rounded-[40px]">
+          <Icon
+            type='cross'
+            size={10}
+            color='#000'
+          />
+        </div>
       </header>
 
       <h2 className="font-serif text-xl mb-4">
@@ -209,17 +212,35 @@ const ExpertCardSchedule: FC<IProps> = ({
 
       <div className="flex gap-4 mb-7 bg-[#F0E7E1] p-4 rounded-[10px]">
         <div className="flex justify-center items-center w-[100px] h-[100px] rounded-[10px]" style={{border: '1px solid #555'}}>
-          <Icon type="anonym" color='#444' />
+          <Avatar
+            style={{
+              minWidth: 100,
+              minHeight: 100,
+            }}
+            className='rounded-[10px] '
+            imageSetting={{alt: `expert_${expertId}`, defaultImg: defaultAvatar}}
+            fetchSetting={
+              {
+                fetch: ExpertService.getAvatarById as FetchAvatar,
+                id: expertId,
+                queryParams: {
+                  queryKey: ['expertsAvatar', expertId]
+                },
+              }}
+          />
         </div>
         <div className="flex flex-col justify-between">
-          <Rating value={4.95} />
+          <Rating value={4.95} compact />
           <div>
             <div className="font-serif text-lg leading-none">
               {expertName}
             </div>
-            <div className="text-[#858493] text-sm">
+            <div className="text-[#858493] text-sm leading-none">
               Таролог
             </div>
+          </div>
+          <div className="self-start text-[#6D5390] font-serif px-[8px] pt-[5px] pb-[4px] leading-none rounded-3xl text-[14px] border border-solid border-[#6D5390]">
+            {rate}{' '}₽/мин
           </div>
         </div>
       </div>
