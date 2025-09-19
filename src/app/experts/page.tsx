@@ -38,6 +38,9 @@ async function fetchExpertsMeta(): Promise<TExpertsMetaData> {
       return { error: true }
     }
 
+    console.log(data);
+
+
     const convertNumberToStringIds = (data: TExpertsMetaData) => {
       data?.specialities?.forEach(spec => {
         spec.id = spec.id.toString()
