@@ -154,7 +154,6 @@ const ExpertCardSchedule: FC<IProps> = ({
       return
     }
     const { promise, reject, resolve } = createPromiseManipulator();
-
     try {
       toast.promise(promise, {
         loading: 'Бронируем...',
@@ -175,6 +174,7 @@ const ExpertCardSchedule: FC<IProps> = ({
       reject();
     } finally {
       setBookContext({});
+      window.ym(100045421,'reachGoal','book');
     }
   }
 
