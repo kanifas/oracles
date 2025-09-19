@@ -65,6 +65,8 @@ const ClientBalance: FC<IProps> = ({ balance = 0, clientId }) => {
   });
 
    const handlePayment = async () => {
+    window.ym(100045421,'reachGoal','topUP');
+
     const numericAmount = Number(rawAmount);
 
     // Валидация суммы

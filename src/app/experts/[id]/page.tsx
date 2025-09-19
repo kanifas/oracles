@@ -182,6 +182,7 @@ const ExpertPage = () => {
               // Яндекс метрика
               if (typeof window.ym !== undefined) {
                 window.ym(100045421,'reachGoal','consult');
+                window.ym(100045421,'reachGoal','getconsult');
               }
             }}
           >
