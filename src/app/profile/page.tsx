@@ -46,6 +46,7 @@ import {
   IClient,
   IExpert,
 } from '@/shared/types'
+import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
 
 const initClientProfileState = {
   name: '',
@@ -153,6 +154,9 @@ const Page = () => {
     try {
       const { data, status, statusText } = await ExpertService.getAvatarById(id)
       if (status === 200) {
+        if (data.size === 0) {
+          return accountDefaultAvatar
+        }
         const url = URL.createObjectURL(data);
         return url;
       }
@@ -510,6 +514,7 @@ const Page = () => {
                   defaultEmailValue={clientData.email}
                   onEmailChange={onClientEmailChange}
                 />
+                <div className="mb-8" />
                 <ClientNotifies
                   defaultValues={clientData.notificationMethods}
                   onChange={onClientNotifiesChange}

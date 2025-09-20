@@ -6,7 +6,6 @@ import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.
 
 interface IProps extends Pick<IExpert, 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'> {
   avatar: string | undefined,
-  onAvatarChange?: (f: File) => void
 }
 
 const ExpertPersonal:FC<IProps> = ({
