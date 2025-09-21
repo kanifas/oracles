@@ -2,7 +2,8 @@
 
 import toast, { Toaster } from 'react-hot-toast';
 import { Dayjs } from 'dayjs';
-import { FC, useState, useRef, HTMLAttributes } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation'
+import { FC, useState, useRef, HTMLAttributes, useEffect } from 'react';
 import { Button, Icon } from '@/shared/ui';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -19,10 +20,10 @@ dayjs.extend(isSameOrBefore);
 dayjs.extend(isBetween);
 dayjs.extend(duration);
 
-import { createPromiseManipulator } from '@/shared/utils';
+import { createPromiseManipulator, hasRole, isClient, isExpert } from '@/shared/utils';
 import scheduleSlider from './utils/scheduleSlider';
 // import BookingModal from './BookingModal';
-import { ClientService } from '@/shared/services';
+import { ClientService, userHistory } from '@/shared/services';
 import { BookingTimeRange } from './ui';
 
 interface IProps extends HTMLAttributes<HTMLElement> {
@@ -70,6 +71,8 @@ const ExpertCardSchedule: FC<IProps> = ({
   refetch = () => {},
   ...otherProps
 }) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const prevRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -149,9 +152,49 @@ const ExpertCardSchedule: FC<IProps> = ({
     hash[key] = sortRecords(hash[key]);
   });
 
+  useEffect(() => {
+    if (searchParams.has('restore')) {
+      if (isExpert()) {
+        // Если незалогиненным оказался Эксперт, то чистим стор
+        userHistory.clearState();
+      }
+      if (isClient()) {
+        // Пробуем достать из стора
+        const state = userHistory.getState();
+        // Сразу чистим
+        userHistory.clearState();
+        // Если есть сохранённое, то восстанавливаем
+        if (state) {
+          setBookContext(context => ({
+            ...context,
+            rangeId: state.rangeId,
+            start: dayjs(state.start),
+            duration: dayjs.duration(state.duration, 'm'),
+          }))
+        }
+      }
+      // И в любом случае убираем параметр из урла, больше не нужен
+      const url = new URL(window.location.href);
+      const params = url.searchParams;
+      params.delete('restore');
+      history.replaceState(null, '', url.toString());
+    }
+  }, [searchParams]);
+
   const handleBook = async () => {
     if (!bookContext?.rangeId || !bookContext.start || !bookContext.duration) {
       return
+    }
+    if (!hasRole()) {
+      userHistory.save({
+        rangeId: bookContext.rangeId,
+        // min?: Dayjs
+        // max?: Dayjs
+        start: bookContext.start.format('YYYY-MM-DD HH:mm:ss'),
+        duration: bookContext.duration.asMinutes() // Полное количество минут (то есть, включая часы)
+      });
+      router.push(`/login?expert=${expertId}`);
+      return;
     }
     const { promise, reject, resolve } = createPromiseManipulator();
     try {
@@ -236,6 +279,9 @@ const ExpertCardSchedule: FC<IProps> = ({
                         background: bookContext && bookContext.rangeId === id ? '#6D974C' : '#F0E7E1'
                       }}
                       onClick={() => {
+                        if (isExpert()) {
+                          return
+                        }
                         setRemountTimeRangeKey(Math.random());
                         setBookContext({
                           rangeId: id,
