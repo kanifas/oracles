@@ -75,7 +75,7 @@ const Header: FC = () => {
               fetchSetting={{
                 fetch: isClient() ? ClientService.getAvatar : ExpertService.getAvatar,
                 queryParams: {
-                    queryKey: ['clientAvatar'],
+                    queryKey: [isClient() ? 'clientAvatar' : 'expertAvatar'],
                 }
               }}
               onClick={() => router.push(ROUTS.PROFILE)}

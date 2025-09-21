@@ -21,7 +21,7 @@ dayjs.extend(isSameOrBefore);
 dayjs.extend(isBetween);
 dayjs.extend(duration);
 
-import { createPromiseManipulator } from '@/shared/utils';
+import { createPromiseManipulator, isExpert } from '@/shared/utils';
 // import BookingModal from './BookingModal';
 import { ClientService, ExpertService } from '@/shared/services';
 import { BookingTimeRange } from './ui';
@@ -78,6 +78,7 @@ const ExpertCardSchedule: FC<IProps> = ({
   ...otherProps
 }) => {
   const [bookContext, setBookContext] = useState<IBookContext>({});
+  const [remountTimeRangeKey, setRemountTimeRangeKey] = useState(Math.random());
 
   const hash:THash = data
   .filter(item => {
@@ -271,6 +272,10 @@ const ExpertCardSchedule: FC<IProps> = ({
                         background: bookContext && bookContext.rangeId === id ? '#6D974C' : '#F0E7E1'
                       }}
                       onClick={() => {
+                        if (isExpert()) {
+                          return
+                        }
+                        setRemountTimeRangeKey(Math.random());
                         setBookContext({
                           rangeId: id,
                           min: dayjs(start),
@@ -298,6 +303,7 @@ const ExpertCardSchedule: FC<IProps> = ({
             </h2>
             <div className='bg-[#F0E7E1] rounded-[10px] p-4'>
               <BookingTimeRange
+                key={remountTimeRangeKey}
                 start={bookContext.start}
                 duration={bookContext.duration || dayjs.duration(10, 'm')}
                 error={bookContext.error}

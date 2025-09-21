@@ -25,8 +25,8 @@ export const ExpertHero: FC<TProps> = ({
         backgroundColor: '#3a2260',
         backgroundImage: `url("${cover}")`,
         backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'right top',
-        backgroundSize: '100% 100%',
+        backgroundPosition: 'center center',
+        backgroundSize: 'cover',
       }}
     >
       <div style={{

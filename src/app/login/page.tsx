@@ -9,7 +9,7 @@ const isCSR = typeof window !== 'undefined';
 
 const LoginPage = () => {
   const router = useRouter()
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(true)
 
   useEffect(() => {
     if (hasRole()) {
@@ -26,23 +26,23 @@ const LoginPage = () => {
     return null
   }
 
-  return (
+  return open ? (
     <div className="min-h-screen">
       <Modal
         title="Вход или регистрация"
         open={open}
         onClose={() => {
-          setOpen(false);
           router.replace('/')
+          setOpen(false);
       }}
       >
         <Auth onComplete={() => {
-          setOpen(false);
           router.push('/profile');
+          setOpen(false);
         }} />
       </Modal>
     </div>
-  );
+  ) : null
 };
 
 export default LoginPage

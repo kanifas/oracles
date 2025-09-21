@@ -2,10 +2,11 @@
 
 import { AxiosError } from 'axios'
 import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useRef, useState, KeyboardEvent, useCallback, FC } from 'react'
 import { AuthService } from '@/shared/services/AuthService'
 import { InputPhone, Button, SmsCode } from '@/shared/ui'
-import { setRole } from '@/shared/utils'
+import { isClientByValue, setRole } from '@/shared/utils'
 import { Icon } from '@/shared/ui';
 
 enum EUserType {
@@ -26,6 +27,8 @@ const Auth:FC<IProps> = ({
   onComplete = () => {}
 }) => {
   const RESEND_CODE_SECONDS = 60
+  const router = useRouter()
+  const searchParams = useSearchParams()
   const [key, setKey] = useState(Math.random())
   const [userType, setUserType] = useState<EUserType>(EUserType.Client)
   const [step, setStep] = useState<EStep>(EStep.Phone)
@@ -113,7 +116,16 @@ const Auth:FC<IProps> = ({
       const { data, status } = await AuthService.login(phone, code);
       if (status === 200 && data.success) {
         setRole(data.role);
-        onComplete();
+        if (isClientByValue(data.role) && searchParams.get('expert')) {
+          // Если юзер - Клиент, и он пришёл сюда с попытки бронирования, будучи не залогиненным,
+          // а об этом говорит параметр expert (expertId),
+          // то кидаем его на страницу Эксперта с параметром restore,
+          // чтобы там попытаться восстановить из localStorage
+          router.replace(`/experts/${searchParams.get('expert')}?restore`)
+          // Здесь onComplete() не вызываем, потому что эта внешняя функция редиректит на профиль
+        } else {
+          onComplete();
+        }
       } else if (!data.success) {
         throw Error('Некорректный SMS код')
       }
