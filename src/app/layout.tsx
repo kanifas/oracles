@@ -5,6 +5,7 @@ import { fontConfig } from '@/shared/config';
 import { TanQueryProvider } from '@/shared/providers/TanQueryProvider';
 
 import './globals.css?v=5'
+import { InternetAccessibility } from '@/shared/ui';
 
 export const metadata: Metadata = {
   title: "Oracles",
@@ -71,6 +72,9 @@ export default function RootLayout({
             <Footer />
           </div>
         </div>
+
+        <InternetAccessibility />
+
         <Script strategy="beforeInteractive" src="/scripts/voximplant/voximplant.min.js" />
       </body>
     </html>

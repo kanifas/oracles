@@ -282,7 +282,6 @@ const ExpertCardSchedule: FC<IProps> = ({
                         if (isExpert()) {
                           return
                         }
-                        setRemountTimeRangeKey(Math.random());
                         // Если выбран сегодняшний день, то сразу ставим start на текущее время + 10 минут
                         // То есть, время начала в окне выбора времени будет сразу установлено на текущее + 10 минут
                         if (
@@ -296,12 +295,11 @@ const ExpertCardSchedule: FC<IProps> = ({
                             rangeId: id,
                             min: dayjs(start),
                             max:dayjs(end),
-                            start: dayjs(start).hour(dayjs().hour()).minute(dayjs().minute()).add(11, 'm'),
+                            start: dayjs(start).hour(dayjs().hour()).minute(dayjs().minute()).add(11, 'm')  ,
                             duration: dayjs.duration(10, 'm')
                           });
                           return
                         }
-
                         setBookContext({
                           rangeId: id,
                           min: dayjs(start),
@@ -309,6 +307,7 @@ const ExpertCardSchedule: FC<IProps> = ({
                           start: dayjs(start),
                           duration: dayjs.duration(10, 'm')
                         });
+                        setRemountTimeRangeKey(Math.random());
                       }}
                     >
                       {dayjs(start).format('HH:mm')}

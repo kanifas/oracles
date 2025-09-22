@@ -191,11 +191,11 @@ article {
     border-radius: 10px;
     padding: 30px 16px 16px 16px;
     margin-bottom:16px;
-    
+
     @media (max-width: 1015px) {
       width: calc(50% - 10px);
     }
-    
+
     @media (max-width: 789px) {
       width: 100%;
     }
@@ -341,4 +341,18 @@ article {
   }
 }
 
-/* transform: translate(0, -50%); */
+.internet-is-not-available::after {
+  content: "Нет подключения у Интернету";
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 10000;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0,0,0, 0.7);
+  text-align: center;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
