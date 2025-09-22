@@ -1,18 +1,14 @@
 import { FC } from 'react';
-import Image from 'next/image';
 import { Rating } from '@/shared/ui';
 import { IExpert } from '@/shared/types';
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
 import Avatar, { FetchAvatar } from "@/shared/ui/avatar/Avatar";
 import { ExpertService } from '@/shared/services';
 
-interface IProps extends Pick<IExpert, 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'> {
-  avatar: string | undefined,
-}
+type IProps = Pick<IExpert, 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'>
 
 const ExpertPersonal:FC<IProps> = ({
   name = '',
-  avatar = '',
   brief = '',
   description = '',
   slogan = '',

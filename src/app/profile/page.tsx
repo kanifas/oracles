@@ -46,7 +46,6 @@ import {
   IClient,
   IExpert,
 } from '@/shared/types'
-import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
 
 const initClientProfileState = {
   name: '',
@@ -147,25 +146,6 @@ const Page = () => {
     }
   }, [router]);
 
-  const fetchExpertAvatar = useCallback(async (id: number) => {
-    if (!id) {
-      return
-    }
-    try {
-      const { data, status, statusText } = await ExpertService.getAvatarById(id)
-      if (status === 200) {
-        if (data.size === 0) {
-          return accountDefaultAvatar
-        }
-        const url = URL.createObjectURL(data);
-        return url;
-      }
-      throw new Error(`${status}: ${statusText}`);
-    } catch (err) {
-      return Promise.reject(err)
-    }
-  }, []);
-
 /*
   isError
   error
@@ -203,14 +183,6 @@ const Page = () => {
     queryFn: fetchExpert,
     enabled: isExpert(),
     refetchInterval: 10000, /* рефетч данных 10 секунд */
-  });
-
-  const {
-    data: expertAvatar,
-  } = useQuery({
-    queryKey: ['expertAvatar', expertData?.id],
-    queryFn: expertData ? () => fetchExpertAvatar(expertData.id) : () => '',
-    enabled: Boolean(expertData)
   });
 
   useEffect(() => {
@@ -469,7 +441,6 @@ const Page = () => {
             {expertData && (
               <ExpertPersonal
                 name={expertData.name}
-                avatar={expertAvatar}
                 categories={expertData.categories}
                 speciality={expertData.speciality}
                 brief={expertData.brief}
