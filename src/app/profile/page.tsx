@@ -456,7 +456,6 @@ const Page = () => {
             {clientData && (
               <ClientPersonal
                 name={clientData.name}
-                clientId={clientData.id}
                 birthday={formateBirthday(clientData.birthday)}
                 sex={clientData.sex}
                 commentAnonymously={clientData.commentAnonymously}

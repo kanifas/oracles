@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { Rating } from '@/shared/ui';
 import { IExpert } from '@/shared/types';
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
+import Avatar, { FetchAvatar } from "@/shared/ui/avatar/Avatar";
+import { ExpertService } from '@/shared/services';
 
 interface IProps extends Pick<IExpert, 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'> {
   avatar: string | undefined,
@@ -25,13 +27,25 @@ const ExpertPersonal:FC<IProps> = ({
 
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4 mb-[26px]">
-          <Image
+          <Avatar
+            className="rounded-[10px] w-[120px] h-[120px] flex"
+            imageSetting={{alt: 'avatar', defaultImg: accountDefaultAvatar.src}}
+            fetchSetting={
+              {
+                fetch: ExpertService.getAvatar as FetchAvatar,
+                queryParams: {
+                  queryKey: ['expertAvatar']
+                }
+              }
+            }
+          />
+          {/* <Image
             src={avatar || accountDefaultAvatar}
             alt=""
             width={120}
             height={120}
             className="rounded-[10px] w-[120px] h-[120px]"
-          />
+          /> */}
 
           <div>
             <Rating value={4.5} className="" />
@@ -63,7 +77,7 @@ const ExpertPersonal:FC<IProps> = ({
         <div className="w-full h-px bg-[#858493] my-5" />
 
         <div className="text-[#1E1D2B] text-sm leading-[19px]">
-          Для внесения изменений в регистрационные данные и экспертную информацию напишите нам на почту: info@oracles.com
+          Для внесения изменений в регистрационные данные и экспертную информацию напишите нам на почту: info@oracles.ru
         </div>
       </div>
     </div>

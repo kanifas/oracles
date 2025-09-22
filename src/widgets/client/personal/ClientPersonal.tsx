@@ -16,7 +16,6 @@ import {ClientService} from "@/shared/services";
 
 interface IProps extends Pick<IClient, 'name' | 'birthday' | 'sex' | 'commentAnonymously'> {
   avatar?: string | undefined
-  clientId: number
   onAvatarChange?: (f: File) => void
   onNameChange: (v: IClient['name']) => void
   onBirthdayChange: (v: IClient['birthday']) => void
@@ -28,7 +27,6 @@ const ClientPersonal:FC<IProps> = ({
   name = '',
   birthday = '',
   sex = '',
-  clientId,
   commentAnonymously,
   onAvatarChange = () => {},
   onNameChange = () => {},
@@ -69,13 +67,12 @@ const ClientPersonal:FC<IProps> = ({
         <div className="grid grid-cols-[auto_auto] gap-4">
           <Avatar
             className="rounded-[10px] w-[120px] h-[120px] flex"
-            imageSetting={{alt: `avatar`, defaultImg: accountDefaultAvatar.src, additionalImg: image}}
+            imageSetting={{alt: 'avatar', defaultImg: accountDefaultAvatar.src, additionalImg: image}}
             fetchSetting={
               {
                 fetch: ClientService.getAvatar as FetchAvatar,
                 queryParams: {
-                  queryKey: ['clientAvatar'],
-                  enabled: !!clientId,
+                  queryKey: ['clientAvatar']
                 }
               }
             }
