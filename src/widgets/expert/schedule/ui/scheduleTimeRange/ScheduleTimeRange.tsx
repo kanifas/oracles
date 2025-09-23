@@ -54,7 +54,7 @@ const ScheduleTimeRange:FC<IProps> = ({
 
       {isOpenStartScrollTime && (
         <ScrollingTime
-          title="Начало"
+          title="Начало сеанса"
           error={error}
           date={startDateState}
           onChange={date => {
@@ -67,7 +67,7 @@ const ScheduleTimeRange:FC<IProps> = ({
 
       {isOpenEndScrollTime && (
         <ScrollingTime
-          title="Завершение"
+          title="Конец сеанса"
           error={error}
           date={endDateState}
           onChange={date => {
