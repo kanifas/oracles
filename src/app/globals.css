@@ -350,9 +350,62 @@ article {
   z-index: 10000;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #fff;
   background: rgba(0,0,0, 0.7);
   text-align: center;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
+
+.expert-play-button {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background-color: #6D5390;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+  .expert-play-button-icon-container {
+    display: block;
+    width: 15px;
+    height: 15px;
+    position: relative;
+    transition: left .3s ease;
+  }
+
+  &.pause .expert-play-button-icon-container {
+    left: 2px;
+  }
+
+  &.play .expert-play-button-icon-container {
+    left: 1px;
+  }
+
+  .expert-play-button-icon {
+    display: inline-block;
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #fff;
+    transition: clip-path .3s ease;
+  }
+
+  .expert-play-button-icon-before {
+    clip-path: polygon(0 0, 50% 25%, 50% 75%, 0% 100%);
+  }
+
+  .expert-play-button-icon-after {
+    clip-path: polygon(50% 25%, 100% 50%, 100% 50%, 50% 75%);
+  }
+
+  &.play .expert-play-button-icon-before {
+    clip-path: polygon(0 0, 30% 0, 30% 100%, 0% 100%);
+  }
+
+  &.play .expert-play-button-icon-after {
+    clip-path: polygon(70% 0, 100% 0, 100% 100%, 70% 100%);
+  }
+}
+

@@ -44,20 +44,18 @@ export class ExpertService {
   }
 
   static async getCover(id: string): Promise<AxiosResponse>{
-    return $api.get(`/experts/photo/${id}`,
-      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
-    )
+    return $api.get(`/experts/photo/${id}`, { responseType: 'blob' })
   }
 
   static async getAvatar(): Promise<AxiosResponse>{
-    return $api.get('/experts/avatar',
-      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
-    )
+    return $api.get('/experts/avatar', { responseType: 'blob' })
+  }
+
+  static async getVoice(){
+    return $api.get('/experts/voice', { responseType: 'blob' })
   }
 
   static async getAvatarById(id: number): Promise<AxiosResponse>{
-    return $api.get(`/experts/avatar/${id}`,
-      { responseType: 'blob' }// replace this with 'arraybuffer' and response.data will be a buffer)
-    )
+    return $api.get(`/experts/avatar/${id}`, { responseType: 'blob' })
   }
 }
