@@ -4,10 +4,12 @@ import { IExpert } from '@/shared/types';
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
 import Avatar, { FetchAvatar } from "@/shared/ui/avatar/Avatar";
 import { ExpertService } from '@/shared/services';
+import Link from 'next/link';
 
-type IProps = Pick<IExpert, 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'>
+type IProps = Pick<IExpert, 'id' | 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'>
 
 const ExpertPersonal:FC<IProps> = ({
+  id,
   name = '',
   brief = '',
   description = '',
@@ -30,23 +32,24 @@ const ExpertPersonal:FC<IProps> = ({
               {
                 fetch: ExpertService.getAvatar as FetchAvatar,
                 queryParams: {
-                  queryKey: ['expertAvatar']
+                  queryKey: ['expertAvatar', id]
                 }
               }
             }
           />
-          {/* <Image
-            src={avatar || accountDefaultAvatar}
-            alt=""
-            width={120}
-            height={120}
-            className="rounded-[10px] w-[120px] h-[120px]"
-          /> */}
-
-          <div>
+          <div className="flex flex-col justify-between md:block">
             <Rating value={4.5} className="" />
-            <h3 className="text-lg leading-none mt-4">{name}</h3>
-            <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>
+            <div>
+              <h3 className="text-lg leading-none mt-0 md:mt-4">{name}</h3>
+              <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>
+            </div>
+            <Link
+              href={`/experts/${id}`}
+              className="md:hidden"
+              style={{textDecoration: 'underline'}}
+            >
+              Моя страница
+            </Link>
           </div>
         </div>
 

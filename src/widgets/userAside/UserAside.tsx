@@ -3,11 +3,6 @@
 import { FC, useEffect, useState } from 'react'
 import { Button, Chips, Icon } from '@/shared/ui'
 
-interface IProps {
-  expertId?: number,
-  onChoice?: (div: string) => void
-}
-
 import { USER_NAV_LINKS } from '@/shared/constants'
 import { isExpert } from '@/shared/utils'
 
@@ -25,6 +20,11 @@ const data = [
     name: 'Профиль',
   },
 ]
+
+interface IProps {
+  expertId?: number,
+  onChoice?: (div: string) => void
+}
 
 const UserAside:FC<IProps> = ({
   expertId,
@@ -53,19 +53,16 @@ const UserAside:FC<IProps> = ({
       ))}
 
       {isExpert() && expertId && (
-        <>
-
+        <div className="hidden md:block">
           <Icon type='verticalThreeDots' color='black' size={32} />
-
           <Button
-            compact
-            inline
-            style={{marginRight: 'auto', background: 'rgb(238 236 232)', color: '#000'}}
+            compact inline
             href={`/experts/${expertId}`}
+            style={{marginRight: 'auto', marginTop: 17,  background: 'rgb(238 236 232)', color: '#000'}}
           >
             Моя страница
           </Button>
-        </>
+        </div>
       )}
     </nav>
   )
