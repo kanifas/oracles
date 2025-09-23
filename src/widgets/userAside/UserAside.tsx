@@ -1,13 +1,15 @@
 'use client'
 
 import { FC, useEffect, useState } from 'react'
-import { Chips } from '@/shared/ui'
+import { Button, Chips, Icon } from '@/shared/ui'
 
 interface IProps {
+  expertId?: number,
   onChoice?: (div: string) => void
 }
 
 import { USER_NAV_LINKS } from '@/shared/constants'
+import { isExpert } from '@/shared/utils'
 
 const data = [
   {
@@ -25,6 +27,7 @@ const data = [
 ]
 
 const UserAside:FC<IProps> = ({
+  expertId,
   onChoice = () => {}
 }) => {
   const [currentKey, setCurrentKey] = useState(USER_NAV_LINKS.BALANCE)
@@ -48,6 +51,22 @@ const UserAside:FC<IProps> = ({
           </Chips>
         </div>
       ))}
+
+      {isExpert() && expertId && (
+        <>
+
+          <Icon type='verticalThreeDots' color='black' size={32} />
+
+          <Button
+            compact
+            inline
+            style={{marginRight: 'auto', background: 'rgb(238 236 232)', color: '#000'}}
+            href={`/experts/${expertId}`}
+          >
+            Моя страница
+          </Button>
+        </>
+      )}
     </nav>
   )
 }

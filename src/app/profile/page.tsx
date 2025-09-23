@@ -372,7 +372,8 @@ const Page = () => {
             {clientData && clientProfileState.name}
             {expertData && expertData.name}
           </h1>
-          <UserAside onChoice={key => setNavKey(key)} />
+          {clientData && <UserAside onChoice={key => setNavKey(key)} />}
+          {expertData && <UserAside onChoice={key => setNavKey(key)} expertId={expertData.id} />}
         </div>
         <div className="hidden md:block max-w-52">
           <Button

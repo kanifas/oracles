@@ -40,6 +40,7 @@ export enum EType {
   iconDzen = 'iconDzen',
   iconTelegram = 'iconTelegram',
   iconMail = 'iconMail',
+  verticalThreeDots = 'verticalThreeDots'
 }
 
 interface IProps extends HTMLAttributes<HTMLDivElement> {
@@ -424,6 +425,13 @@ const Icon:FC<IProps> = ({
         )
     }
 
+    if (type === EType.verticalThreeDots) {
+      Component = (
+        <svg xmlns="http://www.w3.org/2000/svg" style={svgStyle} width="16" height="16" fill={color} viewBox="0 0 16 16">
+          <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/>
+        </svg>
+      )
+    }
 
   if (round) {
     return (
