@@ -38,6 +38,7 @@ const ScrollingTime: FC<IProps> = ({
     minutesColumn.push(i < 10 ? '0' + i : i)
   }
 
+  const renderedOnce = useRef(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const hoursColumnRef = useRef<HTMLDivElement>(null);
   const minutesColumnRef = useRef<HTMLDivElement>(null);
@@ -50,6 +51,13 @@ const ScrollingTime: FC<IProps> = ({
   const touchStartTime = useRef(0);
   const oldHoursColumnOffset = useRef(0);
   const oldMinutesColumnOffset = useRef(0);
+
+  useEffect(() => {
+    if (!renderedOnce.current) {
+      renderedOnce.current = true;
+      onChange(date);
+    }
+  }, [onChange, date]);
 
   useEffect(() => {
     setHour(date.hour());

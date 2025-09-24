@@ -5,7 +5,7 @@ type TProps = {
   rate: number
   name: string
   cover: string | null | undefined
-  rating: number
+  rating?: number
   isOnline: boolean
   speciality: string
 }
@@ -25,8 +25,8 @@ export const ExpertHero: FC<TProps> = ({
         backgroundColor: '#3a2260',
         backgroundImage: `url("${cover}")`,
         backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'right top',
-        backgroundSize: '100% 100%',
+        backgroundPosition: 'center center',
+        backgroundSize: 'cover',
       }}
     >
       <div style={{
@@ -45,12 +45,7 @@ export const ExpertHero: FC<TProps> = ({
         p-5
       ">
         <div className="flex gap-2 items-center">
-          {rating && (
-            <Rating
-              value={5.3}
-              className="hidden md:inline-flex"
-            />
-          )}
+          {rating && <Rating value={rating} className="hidden md:inline-flex"/>}
           <div className='ml-auto md:ml-0 flex flex-col md:flex-row gap-2'>
             {isOnline && (
               <span className="

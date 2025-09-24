@@ -6,13 +6,13 @@ import { FC, useState } from 'react'
 import Image from "next/image"
 import Link from 'next/link'
 import logo from '@/shared/assets/images/logo.svg'
-import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 import { usePathname } from 'next/navigation'
 
 import { /* Modal, Auth,*/ Button } from '@/shared/ui'
 import { ROUTS } from '@/shared/constants'
 import { hasRole, isClient, /*isExpert*/ } from '@/shared/utils'
 import Avatar, { /*FetchAvatar */} from "@/shared/ui/avatar/Avatar";
+import defaultAvatar from '@/shared/assets/images/anonym-avatar.svg'
 import { ClientService, ExpertService } from "@/shared/services";
 
 const Header: FC = () => {
@@ -75,7 +75,7 @@ const Header: FC = () => {
               fetchSetting={{
                 fetch: isClient() ? ClientService.getAvatar : ExpertService.getAvatar,
                 queryParams: {
-                    queryKey: ['clientAvatar'],
+                    queryKey: [isClient() ? 'clientAvatar' : 'expertAvatar'],
                 }
               }}
               onClick={() => router.push(ROUTS.PROFILE)}

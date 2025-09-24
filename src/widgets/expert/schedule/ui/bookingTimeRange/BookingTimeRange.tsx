@@ -72,7 +72,7 @@ const BookingTimeRange:FC<IProps> = ({
         >
           <div className="min-h-52">
             <ScrollingTime
-              title="Начало"
+              title="Время начала сеанса"
               error={error}
               date={startDateState}
               onChange={date => {

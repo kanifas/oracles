@@ -2,7 +2,7 @@ export interface IFeedBack {
   id: string
   date: string
   clientId: string
-  rating: number
+  rating?: number
   text: string
   published: boolean
 }
@@ -77,6 +77,7 @@ export type TExpertProfileAction =
 export interface IExpert {
   id: number
   rate: number,
+  rating?: number,
   phone: string
   name: string
   speciality: ISpeciality

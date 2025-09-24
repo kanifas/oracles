@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   ExpertHero,
   ExpertCardSchedule,
-  Feedbacks,
+  // Feedbacks,
   ExpertCardScheduleMobileModal,
 } from '@/widgets';
 import {
@@ -90,7 +90,6 @@ const ExpertPage = () => {
             cover={cover}
             name={expert.name}
             isOnline={isOnline(expert)}
-            rating={5}
             speciality={expert.speciality.name}
           />
 
@@ -106,7 +105,7 @@ const ExpertPage = () => {
             &ldquo;{expert.slogan}&rdquo;
           </h2>
 
-          <Hello/>
+          <Hello />
 
           <h2 className="
             mt-[18px]
@@ -148,7 +147,7 @@ const ExpertPage = () => {
             ))}
           </div>
 
-          <Feedbacks />
+          {/* <Feedbacks /> */}
 
           <div className="md:hidden mt-8">
             <ConsultDetails />
@@ -182,6 +181,7 @@ const ExpertPage = () => {
               // Яндекс метрика
               if (typeof window.ym !== undefined) {
                 window.ym(100045421,'reachGoal','consult');
+                window.ym(100045421,'reachGoal','getconsult');
               }
             }}
           >

@@ -146,22 +146,6 @@ const Page = () => {
     }
   }, [router]);
 
-  const fetchExpertAvatar = useCallback(async (id: number) => {
-    if (!id) {
-      return
-    }
-    try {
-      const { data, status, statusText } = await ExpertService.getAvatarById(id)
-      if (status === 200) {
-        const url = URL.createObjectURL(data);
-        return url;
-      }
-      throw new Error(`${status}: ${statusText}`);
-    } catch (err) {
-      return Promise.reject(err)
-    }
-  }, []);
-
 /*
   isError
   error
@@ -170,12 +154,12 @@ const Page = () => {
   data
 */
   const {
-    data: clientData,
-    // isLoading: isClientDataLoading,
-    // isError: isClientDataError,
-    // isSuccess: isClientDataSuccess
+    data: client,
+    // isLoading: isclientLoading,
+    // isError: isclientError,
+    // isSuccess: isclientSuccess
   } = useQuery({
-    queryKey: ['clientData'],
+    queryKey: ['client'],
     queryFn: fetchClient,
     enabled: isClient(),
     refetchInterval: 10000, /* рефетч данных каждые 10 секунд */
@@ -192,45 +176,37 @@ const Page = () => {
   });
 
   const {
-    data: expertData,
-    refetch: refetchExpertData,
+    data: expert,
+    refetch: refetchexpert,
   } = useQuery({
-    queryKey: ['expertData'],
+    queryKey: ['expert'],
     queryFn: fetchExpert,
     enabled: isExpert(),
     refetchInterval: 10000, /* рефетч данных 10 секунд */
   });
 
-  const {
-    data: expertAvatar,
-  } = useQuery({
-    queryKey: ['expertAvatar', expertData?.id],
-    queryFn: expertData ? () => fetchExpertAvatar(expertData.id) : () => '',
-    enabled: Boolean(expertData)
-  });
+  useEffect(() => {
+    if (client) {
+      clientProfileDispatch({key: 'name', value: client.name});
+      clientProfileDispatch({key: 'email', value: client.email});
+      clientProfileDispatch({key: 'sex', value: client.sex});
+      clientProfileDispatch({key: 'birthday', value: client.birthday});
+      clientProfileDispatch({key: 'notificationMethods', value: client.notificationMethods});
+      clientProfileDispatch({key: 'commentAnonymously', value: client.commentAnonymously});
+    }
+  }, [client]);
 
   useEffect(() => {
-    if (clientData) {
-      clientProfileDispatch({key: 'name', value: clientData.name});
-      clientProfileDispatch({key: 'email', value: clientData.email});
-      clientProfileDispatch({key: 'sex', value: clientData.sex});
-      clientProfileDispatch({key: 'birthday', value: clientData.birthday});
-      clientProfileDispatch({key: 'notificationMethods', value: clientData.notificationMethods});
-      clientProfileDispatch({key: 'commentAnonymously', value: clientData.commentAnonymously});
+    if (expert) {
+      expertProfileDispatch({key: 'notificationMethods', value: expert.notificationMethods})
     }
-  }, [clientData]);
-
-  useEffect(() => {
-    if (expertData) {
-      expertProfileDispatch({key: 'notificationMethods', value: expertData.notificationMethods})
-    }
-  }, [expertData]);
+  }, [expert]);
 
   // Добавим обработку успешной оплаты
   useEffect(() => {
     const handlePaymentReturn = async () => {
       // 1. Проверяем параметры URL чтобы убедиться, что это возврат с платежа
-      if (!clientData) return;
+      if (!client) return;
 
       const urlParams = new URLSearchParams(window.location.search);
       const isPaymentReturn = urlParams.has('payment_return');
@@ -263,13 +239,13 @@ const Page = () => {
         });
 
         // 6. Вычисляем новый баланс
-        const newBalance = (clientData.balance || 0) + paymentData.amount;
+        const newBalance = (client.balance || 0) + paymentData.amount;
 
         // 7. Обновляем баланс на сервере
         await ClientService.updateClientBalance(
           paymentData.clientId,
           newBalance,
-          clientData
+          client
         );
 
         // 8. Очищаем данные и URL
@@ -277,7 +253,7 @@ const Page = () => {
         window.history.replaceState({}, '', window.location.pathname);
 
         // 9. Обновляем данные клиента
-        // await refetchClientData();
+        // await refetchclient();
 
         resolve();
       } catch (error) {
@@ -288,7 +264,7 @@ const Page = () => {
     };
 
     handlePaymentReturn();
-  }, [clientData]);
+  }, [client]);
 
   const handleClientAvatarChange = useCallback(async (file: File) => {
     if (!file) {
@@ -339,10 +315,10 @@ const Page = () => {
 
   const saveChanges = async () => {
     let payload;
-    if (clientData) {
+    if (client) {
       payload = clientProfileState
     }
-    if(expertData) {
+    if(expert) {
       payload = expertProfileState
     }
     if (!payload) {
@@ -393,10 +369,11 @@ const Page = () => {
       <aside className={`${styles.aside} aside flex flex-col justify-between`}>
         <div className="md:mb-28">
           <h1 className="text-[28px] leading-none font-serif mb-8">
-            {clientData && clientProfileState.name}
-            {expertData && expertData.name}
+            {client && clientProfileState.name}
+            {expert && expert.name}
           </h1>
-          <UserAside onChoice={key => setNavKey(key)} />
+          {client && <UserAside onChoice={key => setNavKey(key)} />}
+          {expert && <UserAside onChoice={key => setNavKey(key)} expertId={expert.id} />}
         </div>
         <div className="hidden md:block max-w-52">
           <Button
@@ -424,14 +401,14 @@ const Page = () => {
       <div className={`${styles.balance} balance`}>
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
-            {clientData && (
+            {client && (
               <ClientBalance
-                balance={clientData.balance}
-                clientId={clientData.id}
+                balance={client.balance}
+                clientId={client.id}
               />
             )}
-            {expertData && (
-              <ExpertBalance balance={expertData.balance} />
+            {expert && (
+              <ExpertBalance balance={expert.balance} />
             )}
           </>
         )}
@@ -441,21 +418,20 @@ const Page = () => {
             {clientBooks && (
               <ClientFutureSessions books={clientBooks || []} refetch={refetchBooks} />
             )}
-            {expertData && (
-              <ExpertCommingRequiests schedule={expertData.schedule} refetch={refetchExpertData} />
+            {expert && (
+              <ExpertCommingRequiests schedule={expert.schedule} refetch={refetchexpert} />
             )}
           </>
         )}
 
         {navKey === USER_NAV_LINKS.PROFILE && (
           <>
-            {clientData && (
+            {client && (
               <ClientPersonal
-                name={clientData.name}
-                clientId={clientData.id}
-                birthday={formateBirthday(clientData.birthday)}
-                sex={clientData.sex}
-                commentAnonymously={clientData.commentAnonymously}
+                name={client.name}
+                birthday={formateBirthday(client.birthday)}
+                sex={client.sex}
+                commentAnonymously={client.commentAnonymously}
                 onAvatarChange={handleClientAvatarChange}
                 onNameChange={onClientNameChange}
                 onBirthdayChange={onClientBirthdayChange}
@@ -463,15 +439,15 @@ const Page = () => {
                 onAnonChange={onClientAnonChange}
               />
             )}
-            {expertData && (
+            {expert && (
               <ExpertPersonal
-                name={expertData.name}
-                avatar={expertAvatar}
-                categories={expertData.categories}
-                speciality={expertData.speciality}
-                brief={expertData.brief}
-                description={expertData.description}
-                slogan={expertData.slogan}
+                id={expert.id}
+                name={expert.name}
+                categories={expert.categories}
+                speciality={expert.speciality}
+                brief={expert.brief}
+                description={expert.description}
+                slogan={expert.slogan}
               />
             )}
           </>
@@ -481,10 +457,10 @@ const Page = () => {
       <div className={`${styles.experts} experts flex flex-col`}>
         {navKey === USER_NAV_LINKS.BALANCE && (
           <>
-            {clientData && (
-              <ClientExperts experts={clientData.experts} />
+            {client && (
+              <ClientExperts experts={client.experts} />
             )}
-            {expertData && (
+            {expert && (
               <ExpertPaymentHistory />
             )}
           </>
@@ -492,45 +468,46 @@ const Page = () => {
 
         {navKey === USER_NAV_LINKS.SESSIONS && (
           <>
-            {clientData && (
+            {client && (
               <ClientLastSessions />
             )}
-            {expertData && (
-              <ExpertFutureSessions schedule={expertData.schedule} refetch={refetchExpertData} />
+            {expert && (
+              <ExpertFutureSessions schedule={expert.schedule} refetch={refetchexpert} />
             )}
           </>
         )}
 
         {navKey === USER_NAV_LINKS.PROFILE && (
           <>
-            {clientData && (
+            {client && (
               <>
                 <ClientContacts
-                  phone={clientData.phone}
-                  defaultEmailValue={clientData.email}
+                  phone={client.phone}
+                  defaultEmailValue={client.email}
                   onEmailChange={onClientEmailChange}
                 />
+                <div className="mb-8" />
                 <ClientNotifies
-                  defaultValues={clientData.notificationMethods}
+                  defaultValues={client.notificationMethods}
                   onChange={onClientNotifiesChange}
                 />
               </>
             )}
-            {expertData && (
+            {expert && (
               <div>
                 <ExpertContacts
-                  phone={expertData.phone}
-                  email={expertData.email}
+                  phone={expert.phone}
+                  email={expert.email}
                 />
                 <br /><br />
                 <ExpertProfileSchedule
-                  data={expertData.schedule}
-                  expertId={expertData.id}
-                  refetch={refetchExpertData}
+                  data={expert.schedule}
+                  expertId={expert.id}
+                  refetch={refetchexpert}
                 />
                 <br /><br />
                 <ExpertNotifies
-                  defaultValues={expertData.notificationMethods}
+                  defaultValues={expert.notificationMethods}
                   onChange={onExpertNotifiesChange}
                 />
               </div>

@@ -1,17 +1,17 @@
 import { FC } from 'react';
-import Image from 'next/image';
 import { Rating } from '@/shared/ui';
 import { IExpert } from '@/shared/types';
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
+import Avatar, { FetchAvatar } from "@/shared/ui/avatar/Avatar";
+import { ExpertService } from '@/shared/services';
+import Link from 'next/link';
 
-interface IProps extends Pick<IExpert, 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'> {
-  avatar: string | undefined,
-  onAvatarChange?: (f: File) => void
-}
+type IProps = Pick<IExpert, 'id' | 'name' | 'rating' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'>
 
 const ExpertPersonal:FC<IProps> = ({
+  id,
   name = '',
-  avatar = '',
+  rating,
   brief = '',
   description = '',
   slogan = '',
@@ -26,18 +26,31 @@ const ExpertPersonal:FC<IProps> = ({
 
       <div className="bg-peach rounded-[10px] p-4">
         <div className="flex gap-4 mb-[26px]">
-          <Image
-            src={avatar || accountDefaultAvatar}
-            alt=""
-            width={120}
-            height={120}
-            className="rounded-[10px] w-[120px] h-[120px]"
+          <Avatar
+            className="rounded-[10px] w-[120px] h-[120px] flex"
+            imageSetting={{alt: 'avatar', defaultImg: accountDefaultAvatar.src}}
+            fetchSetting={
+              {
+                fetch: ExpertService.getAvatar as FetchAvatar,
+                queryParams: {
+                  queryKey: ['expertAvatar', id]
+                }
+              }
+            }
           />
-
-          <div>
-            <Rating value={4.5} className="" />
-            <h3 className="text-lg leading-none mt-4">{name}</h3>
-            <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>
+          <div className="flex flex-col justify-between md:block">
+            {rating &&<Rating value={rating} />}
+            <div>
+              <h3 className="text-lg leading-none mt-0 md:mt-4">{name}</h3>
+              <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>
+            </div>
+            <Link
+              href={`/experts/${id}`}
+              className="md:hidden"
+              style={{textDecoration: 'underline'}}
+            >
+              Моя страница
+            </Link>
           </div>
         </div>
 
@@ -64,7 +77,7 @@ const ExpertPersonal:FC<IProps> = ({
         <div className="w-full h-px bg-[#858493] my-5" />
 
         <div className="text-[#1E1D2B] text-sm leading-[19px]">
-          Для внесения изменений в регистрационные данные и экспертную информацию напишите нам на почту: info@oracles.com
+          Для внесения изменений в регистрационные данные и экспертную информацию напишите нам на почту: info@oracles.ru
         </div>
       </div>
     </div>

@@ -40,6 +40,7 @@ export enum EType {
   iconDzen = 'iconDzen',
   iconTelegram = 'iconTelegram',
   iconMail = 'iconMail',
+  verticalThreeDots = 'verticalThreeDots'
 }
 
 interface IProps extends HTMLAttributes<HTMLDivElement> {
@@ -130,15 +131,6 @@ const Icon:FC<IProps> = ({
     )
   }
 
-  if (type === EType.pause) {
-    Component = (
-      <svg style={svgStyle} width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="3" height="12" fill={color}/>
-        <rect x="7" width="3" height="12" fill={color}/>
-      </svg>
-    )
-  }
-
   if (type === EType.star) {
     Component = (
       <svg style={svgStyle} width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -148,6 +140,15 @@ const Icon:FC<IProps> = ({
   }
 
   if (type === EType.play) {
+    Component = (
+      <svg style={svgStyle} width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="3" height="12" fill={color}/>
+        <rect x="7" width="3" height="12" fill={color}/>
+      </svg>
+    )
+  }
+
+  if (type === EType.pause) {
     Component = (
       <svg style={svgStyle} width="11" height="13" viewBox="0 0 11 13" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M10.668 6.66602L0.167969 12.7282V0.603838L10.668 6.66602Z" fill={color}/>
@@ -424,6 +425,13 @@ const Icon:FC<IProps> = ({
         )
     }
 
+    if (type === EType.verticalThreeDots) {
+      Component = (
+        <svg xmlns="http://www.w3.org/2000/svg" style={svgStyle} width="16" height="16" fill={color} viewBox="0 0 16 16">
+          <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/>
+        </svg>
+      )
+    }
 
   if (round) {
     return (
