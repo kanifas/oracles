@@ -11,6 +11,7 @@ dayjs.extend(durationPlugin);
 
 interface IProps {
   book: IClientBook
+  rating?: number
   refetch?: () => void
 }
 
@@ -26,6 +27,7 @@ const ClientFutureSessionCard:FC<IProps> = ({
     expertName,
     // scheduleRecordId,
   },
+  rating,
   refetch = () => {},
 }) => {
   const [cancelingModalOpen, setCancelingModalOpen] = useState(false);
@@ -96,7 +98,7 @@ const ClientFutureSessionCard:FC<IProps> = ({
               Специализация
             </div>
           </div>
-          <Rating value={4.95} />
+          {rating && <Rating value={rating} />}
         </div>
       </div>
 

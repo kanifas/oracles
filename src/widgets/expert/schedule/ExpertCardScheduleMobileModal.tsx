@@ -31,6 +31,7 @@ import defaultAvatar from '@/shared/assets/images/account_default_avatar.svg'
 interface IProps extends HTMLAttributes<HTMLElement> {
   data: IScheduleRecord[]
   rate: number,
+  rating?: number,
   expertId: number,
   expertName: string,
   onClose: () => void,
@@ -71,6 +72,7 @@ interface IBookContext {
 const ExpertCardSchedule: FC<IProps> = ({
   data = [],
   rate,
+  rating,
   expertId,
   expertName,
   onClose,
@@ -231,7 +233,7 @@ const ExpertCardSchedule: FC<IProps> = ({
           />
         </div>
         <div className="flex flex-col justify-between">
-          <Rating value={4.95} compact />
+          {rating && <Rating value={rating} compact />}
           <div>
             <div className="font-serif text-lg leading-none">
               {expertName}
