@@ -98,7 +98,7 @@ const ClientFutureSessionCard:FC<IProps> = ({
               Специализация
             </div>
           </div>
-          {rating && <Rating value={rating} />}
+          {!!rating && <Rating value={rating} />}
         </div>
       </div>
 

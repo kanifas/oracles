@@ -45,7 +45,7 @@ export const ExpertHero: FC<TProps> = ({
         p-5
       ">
         <div className="flex gap-2 items-center">
-          {rating && <Rating value={rating} className="hidden md:inline-flex"/>}
+          {!!rating && <Rating value={rating} className="hidden md:inline-flex"/>}
           <div className='ml-auto md:ml-0 flex flex-col md:flex-row gap-2'>
             {isOnline && (
               <span className="
