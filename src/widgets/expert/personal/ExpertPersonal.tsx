@@ -6,11 +6,12 @@ import Avatar, { FetchAvatar } from "@/shared/ui/avatar/Avatar";
 import { ExpertService } from '@/shared/services';
 import Link from 'next/link';
 
-type IProps = Pick<IExpert, 'id' | 'name' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'>
+type IProps = Pick<IExpert, 'id' | 'name' | 'rating' | 'categories' | 'speciality' | 'brief' | 'description' | 'slogan'>
 
 const ExpertPersonal:FC<IProps> = ({
   id,
   name = '',
+  rating,
   brief = '',
   description = '',
   slogan = '',
@@ -38,7 +39,7 @@ const ExpertPersonal:FC<IProps> = ({
             }
           />
           <div className="flex flex-col justify-between md:block">
-            <Rating value={4.5} className="" />
+            {rating &&<Rating value={rating} />}
             <div>
               <h3 className="text-lg leading-none mt-0 md:mt-4">{name}</h3>
               <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>
