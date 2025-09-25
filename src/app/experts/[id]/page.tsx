@@ -62,9 +62,10 @@ const ExpertPage = () => {
     }
   }, [params])
 
-  const { data: cover = null} = useQuery({
+  const { data: cover } = useQuery({
     queryKey: ['expertCover', params.id],
     queryFn: fetchCover,
+    enabled: Boolean(params.id)
   })
 
   const expert = expertsList.find(({ id }) => id.toString() === params.id)
