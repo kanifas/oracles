@@ -204,66 +204,66 @@ const Page = () => {
 
   // Добавим обработку успешной оплаты
   useEffect(() => {
-    const handlePaymentReturn = async () => {
-      // 1. Проверяем параметры URL чтобы убедиться, что это возврат с платежа
-      if (!client) return;
+    if (isClient() && client) {
+      const handlePaymentReturn = async () => {
+        // 1. Проверяем параметры URL чтобы убедиться, что это возврат с платежа
+        const urlParams = new URLSearchParams(window.location.search);
+        const isPaymentReturn = urlParams.has('payment_return');
+        if (!isPaymentReturn) return;
 
-      const urlParams = new URLSearchParams(window.location.search);
-      const isPaymentReturn = urlParams.has('payment_return');
-      if (!isPaymentReturn) return;
+        const paymentData = ClientService.getPendingPayment();
 
-      const paymentData = ClientService.getPendingPayment();
+        // Если это не возврат с платежа - выходим
+        if (!isPaymentReturn) return;
 
-      // Если это не возврат с платежа - выходим
-      if (!isPaymentReturn) return;
-
-      // 2. Получаем данные о платеже
-      if (!paymentData) {
-        window.history.replaceState({}, '', window.location.pathname);
-        return;
-      }
-      try {
-        // 4. Проверяем, что данные не старше 1 часа
-        if (Date.now() - paymentData.timestamp > 3600000) {
-          ClientService.clearPendingPayment();
+        // 2. Получаем данные о платеже
+        if (!paymentData) {
           window.history.replaceState({}, '', window.location.pathname);
           return;
         }
+        try {
+          // 4. Проверяем, что данные не старше 1 часа
+          if (Date.now() - paymentData.timestamp > 3600000) {
+            ClientService.clearPendingPayment();
+            window.history.replaceState({}, '', window.location.pathname);
+            return;
+          }
 
-        // 5. Подготавливаем уведомление
-        const { promise, resolve } = createPromiseManipulator();
-        toast.promise(promise, {
-          loading: 'Подтверждение платежа...',
-          success: <b>Баланс успешно пополнен на {paymentData.amount} ₽!</b>,
-          error: <b>Не удалось подтвердить платеж</b>,
-        });
+          // 5. Подготавливаем уведомление
+          const { promise, resolve } = createPromiseManipulator();
+          toast.promise(promise, {
+            loading: 'Подтверждение платежа...',
+            success: <b>Баланс успешно пополнен на {paymentData.amount} ₽!</b>,
+            error: <b>Не удалось подтвердить платеж</b>,
+          });
 
-        // 6. Вычисляем новый баланс
-        const newBalance = (client.balance || 0) + paymentData.amount;
+          // 6. Вычисляем новый баланс
+          const newBalance = (client.balance || 0) + paymentData.amount;
 
-        // 7. Обновляем баланс на сервере
-        await ClientService.updateClientBalance(
-          paymentData.clientId,
-          newBalance,
-          client
-        );
+          // 7. Обновляем баланс на сервере
+          await ClientService.updateClientBalance(
+            paymentData.clientId,
+            newBalance,
+            client
+          );
 
-        // 8. Очищаем данные и URL
-        ClientService.clearPendingPayment();
-        window.history.replaceState({}, '', window.location.pathname);
+          // 8. Очищаем данные и URL
+          ClientService.clearPendingPayment();
+          window.history.replaceState({}, '', window.location.pathname);
 
-        // 9. Обновляем данные клиента
-        // await refetchclient();
+          // 9. Обновляем данные клиента
+          // await refetchclient();
 
-        resolve();
-      } catch (error) {
-        console.error('Ошибка обработки платежа:', error);
-        // Показываем ошибку только если это действительно был платеж
-        toast.error('Не удалось подтвердить платеж. Пожалуйста, обратитесь в поддержку.');
-      }
-    };
+          resolve();
+        } catch (error) {
+          console.error('Ошибка обработки платежа:', error);
+          // Показываем ошибку только если это действительно был платеж
+          toast.error('Не удалось подтвердить платеж. Пожалуйста, обратитесь в поддержку.');
+        }
+      };
 
-    handlePaymentReturn();
+      handlePaymentReturn();
+    }
   }, [client]);
 
   const handleClientAvatarChange = useCallback(async (file: File) => {
