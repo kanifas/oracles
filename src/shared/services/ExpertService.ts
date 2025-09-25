@@ -55,6 +55,10 @@ export class ExpertService {
     return $api.get('/experts/voice', { responseType: 'blob' })
   }
 
+  static async getByIdVoice(expertId: number){
+    return $api.get(`/experts/voice/${expertId}`, { responseType: 'blob' })
+  }
+
   static async getAvatarById(id: number): Promise<AxiosResponse>{
     return $api.get(`/experts/avatar/${id}`, { responseType: 'blob' })
   }

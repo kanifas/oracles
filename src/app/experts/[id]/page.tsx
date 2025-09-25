@@ -130,7 +130,7 @@ const ExpertPage = () => {
             &ldquo;{expert.slogan}&rdquo;
           </h2>
 
-          <Hello />
+          <Hello expertId={expert.id} title="Слушать приветствие эксперта" />
 
           <h2 className="
             mt-[18px]

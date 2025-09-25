@@ -1,34 +1,46 @@
-import { hasRole, isExpert } from "../utils";
-
 const isCSR = typeof window !== 'undefined';
 const key = 'user-history-state';
 
 type TState = {
-  rangeId: number,
-  start: string,
-  duration: number, // asMinutes - полное количество минут (то есть, включая часы)
+  book?: {
+    rangeId: number,
+    start: string,
+    duration: number, // asMinutes - полное количество минут (то есть, включая часы)
+  },
+  balance?: number
 }
 
 class UserHistory {
   save(state: TState) {
     if (!isCSR) return; // на этапе сервера нет localStorage
-    localStorage.setItem(key, JSON.stringify(state));
+    const storageState = this.getState();
+    const newState = {
+      ...storageState,
+      ...state,
+    }
+    localStorage.setItem(key, JSON.stringify(newState));
   }
 
-  clearState() {
+  clearBook() {
     if (!isCSR) return; // на этапе сервера нет localStorage
-    localStorage.removeItem(key);
+    const storageState = this.getState();
+    delete storageState.book;
+    this.save(storageState);
+  }
+
+  clearBalance() {
+    if (!isCSR) return; // на этапе сервера нет localStorage
+    const storageState = this.getState();
+    delete storageState.balance;
+    this.save(storageState);
   }
 
   getState() {
     if (!isCSR) return; // на этапе сервера нет localStorage
-    // if (!isClient()) return;
-    if (hasRole() && isExpert()) {
-      this.clearState();
-      return null;
+    if (!localStorage.getItem(key)) {
+      localStorage.setItem(key, JSON.stringify({}));
     }
-    const stateDataString = localStorage.getItem(key);
-    return stateDataString ? JSON.parse(stateDataString) : null
+    return JSON.parse(localStorage.getItem(key)!)
   }
 }
 
