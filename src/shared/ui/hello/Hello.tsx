@@ -1,19 +1,28 @@
 "use client"
 
-import { useRef, useState } from "react"
 import clsx from "clsx"
-import { ExpertService } from "@/shared/services"
+import { FC, useRef, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
+import { ExpertService } from "@/shared/services"
 
-export const Hello = () => {
+interface IProps {
+  title: string
+  expertId: number
+}
+
+export const Hello:FC<IProps> = ({
+  title,
+  expertId,
+}) => {
   const player = useRef<HTMLAudioElement | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
   const fetchVoice = async () => {
     try {
-      const { data, status, statusText } = await ExpertService.getVoice()
+      const { data, status, statusText } = await ExpertService.getByIdVoice(expertId)
       // new File([response.data], `voice.mp3`, { type: response.headers['content-type'] || 'audio/mpeg' });
       if (status === 200) {
+        console.log(data);
         if (data.size === 0) {
           return ''
         }
@@ -54,13 +63,13 @@ export const Hello = () => {
         onClick={onPlayClick}
       >
         <div className="expert-play-button-icon-container">
-          <span className="expert-play-button-icon expert-play-button-icon-before"></span>
-          <span className="expert-play-button-icon expert-play-button-icon-after"></span>
+          <span className="expert-play-button-icon expert-play-button-icon-before"/>
+          <span className="expert-play-button-icon expert-play-button-icon-after"/>
         </div>
       </div>
 
-      <figcaption className="text-base leading-5 font-sans">
-        Слушать приветствие эксперта
+      <figcaption className="text-base leading-5 font-sans font-semibold">
+        {title}
       </figcaption>
 
       <audio className="hidden" ref={player} controls src={media} />

@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Rating } from '@/shared/ui';
+import { Hello, Rating } from '@/shared/ui';
 import { IExpert } from '@/shared/types';
 import accountDefaultAvatar from '@/shared/assets/images/account_default_avatar.svg';
 import Avatar, { FetchAvatar } from "@/shared/ui/avatar/Avatar";
@@ -39,9 +39,13 @@ const ExpertPersonal:FC<IProps> = ({
             }
           />
           <div className="flex flex-col justify-between md:block">
-            {!!rating &&<Rating value={rating} />}
+            {!!rating && (
+              <div className="mb-0 md:mb-4">
+                <Rating value={rating} />
+              </div>
+            )}
             <div>
-              <h3 className="text-lg leading-none mt-0 md:mt-4">{name}</h3>
+              <h3 className="text-lg leading-none">{name}</h3>
               <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>
             </div>
             <Link
@@ -72,6 +76,10 @@ const ExpertPersonal:FC<IProps> = ({
         <h4 className="text-[#1E1D2B] mt-5 mb-2 font-serif">Работа со сферами жизни</h4>
         <div className="text-[15px] text-[#858493] leading-[19px]">
           {categories.map(({ name }) => name + ', ')}
+        </div>
+
+        <div className="my-5">
+          <Hello expertId={id} title="Прослушать приветствие" />
         </div>
 
         <div className="w-full h-px bg-[#858493] my-5" />

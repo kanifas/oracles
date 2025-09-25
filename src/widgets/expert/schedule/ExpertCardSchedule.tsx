@@ -159,13 +159,13 @@ const ExpertCardSchedule: FC<IProps> = ({
     if (searchParams.has('restore')) {
       if (isExpert()) {
         // Если незалогиненным оказался Эксперт, то чистим стор
-        userHistory.clearState();
+        userHistory.clearBook();
       }
       if (isClient()) {
         // Пробуем достать из стора
         const state = userHistory.getState();
         // Сразу чистим
-        userHistory.clearState();
+        userHistory.clearBook();
         // Если есть сохранённое, то восстанавливаем
         if (state) {
           setBookContext(context => ({
@@ -190,11 +190,13 @@ const ExpertCardSchedule: FC<IProps> = ({
     }
     if (!hasRole()) {
       userHistory.save({
-        rangeId: bookContext.rangeId,
-        // min?: Dayjs
-        // max?: Dayjs
-        start: bookContext.start.format('YYYY-MM-DD HH:mm:ss'),
-        duration: bookContext.duration.asMinutes() // Полное количество минут (то есть, включая часы)
+        book: {
+          rangeId: bookContext.rangeId,
+          // min?: Dayjs
+          // max?: Dayjs
+          start: bookContext.start.format('YYYY-MM-DD HH:mm:ss'),
+          duration: bookContext.duration.asMinutes() // Полное количество минут (то есть, включая часы)
+        }
       });
       router.push(`/login?expert=${expertId}`);
       return;
@@ -395,7 +397,9 @@ const ExpertCardSchedule: FC<IProps> = ({
               {!isEnoughFunds && (
                 <div className="leading-5 text-[#C36739] text-sm">
                   Не хватает средств<br />
-                  <Link href="/profile" style={{textDecoration:'underline'}}>Пополните баланс на {finalyRateSum-clientBalance!} ₽ в профиле</Link>
+                  <Link href="/profile" style={{textDecoration:'underline'}}>
+                    Пополните баланс на {finalyRateSum-clientBalance!} ₽ в профиле
+                  </Link>
                 </div>
               )}
               <div className='text-[#858493] text-sm my-5'>
