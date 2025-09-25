@@ -67,7 +67,7 @@ const ExpertTeaser: FC<IProps> = ({
         type === 'vertical' ? 'mx-4 mb-4 min-h-[221px] h-[221px]' : ''
       )}>
         <div className='flex gap-2 absolute right-4 top-4'>
-          {rating && (<Rating value={rating} />)}
+          {!!rating && (<Rating value={rating} />)}
           {rate && (
             <div className={clsx(
               'px-[12px] py-[8px] leading-none rounded-3xl text-[14px] border border-solid',

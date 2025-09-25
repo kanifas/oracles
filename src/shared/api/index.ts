@@ -20,7 +20,6 @@ $api.interceptors.response.use(
       // - Log out the user if the 403 indicates an expired session/token
       // Example: Redirecting to a home page or login page
       // window.location.href = '/login'; // Or use a router's navigate function
-      localStorage.removeItem('role');
     }
     // Re-throw the error so subsequent .catch blocks can handle it
     return Promise.reject(error);

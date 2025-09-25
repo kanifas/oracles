@@ -233,7 +233,7 @@ const ExpertCardSchedule: FC<IProps> = ({
           />
         </div>
         <div className="flex flex-col justify-between">
-          {rating && <Rating value={rating} compact />}
+          {!!rating && <Rating value={rating} compact />}
           <div>
             <div className="font-serif text-lg leading-none">
               {expertName}

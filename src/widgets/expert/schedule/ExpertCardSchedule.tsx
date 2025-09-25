@@ -25,12 +25,14 @@ import scheduleSlider from './utils/scheduleSlider';
 // import BookingModal from './BookingModal';
 import { ClientService, userHistory } from '@/shared/services';
 import { BookingTimeRange } from './ui';
+import Link from 'next/link';
 
 interface IProps extends HTMLAttributes<HTMLElement> {
   data: IScheduleRecord[]
   rate: number,
   expertId: number,
   refetch?: () => void,
+  clientBalance?: number,
 }
 
 type THashRecord = {
@@ -69,6 +71,7 @@ const ExpertCardSchedule: FC<IProps> = ({
   rate,
   expertId,
   refetch = () => {},
+  clientBalance,
   ...otherProps
 }) => {
   const router = useRouter();
@@ -235,6 +238,8 @@ const ExpertCardSchedule: FC<IProps> = ({
     finalyRateSum = rate * bookContext.duration.minutes()
   }
 
+  const isEnoughFunds = clientBalance !== undefined && clientBalance < finalyRateSum ? false : true
+
   return (
     <div {...otherProps}>
       <LocalizationProvider
@@ -387,12 +392,18 @@ const ExpertCardSchedule: FC<IProps> = ({
                   </div>
                 </div>
               )}
+              {!isEnoughFunds && (
+                <div className="leading-5 text-[#C36739] text-sm">
+                  Не хватает средств<br />
+                  <Link href="/profile" style={{textDecoration:'underline'}}>Пополните баланс на {finalyRateSum-clientBalance!} ₽ в профиле</Link>
+                </div>
+              )}
               <div className='text-[#858493] text-sm my-5'>
                 Выберите длительность консультации - от 10 минут и более. Нажимая “Забронировать”,
                 вы вносите депозит на счет в личном кабинете для бронирования сеанса.
                 В случае отмены или досрочного завершения сеанса, средства вернутся в ваш личный кабинет.
               </div>
-              <Button onClick={handleBook} disabled={Boolean(bookContext.error)}>
+              <Button onClick={handleBook} disabled={Boolean(bookContext.error) || !isEnoughFunds}>
                 Забронировать
               </Button>
             </div>

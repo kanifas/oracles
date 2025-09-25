@@ -40,7 +40,7 @@ const Feedback:FC<IProps> = ({
           <h2 className="font-semibold text-base text-brand-black leading-none">{name}</h2>
           <time className="font-semibold text-xs text-[#858493] leading-none">{date}</time>
         </div>
-        {rating && (<FeedbackRating value={rating} className="ml-auto self-start" />)}
+        {!!rating && (<FeedbackRating value={rating} className="ml-auto self-start" />)}
       </div>
 
       <div className="mt-4">

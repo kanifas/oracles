@@ -39,7 +39,7 @@ const ExpertPersonal:FC<IProps> = ({
             }
           />
           <div className="flex flex-col justify-between md:block">
-            {rating &&<Rating value={rating} />}
+            {!!rating &&<Rating value={rating} />}
             <div>
               <h3 className="text-lg leading-none mt-0 md:mt-4">{name}</h3>
               <div className="text-sm leading-none text-[#858493]">{speciality.name}</div>

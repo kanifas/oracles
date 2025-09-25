@@ -15,12 +15,36 @@ import {
   Button,
   // Breadcrumbs,
 } from '@/shared/ui';
-import { ExpertService } from '@/shared/services';
-import { isOnline } from '@/shared/utils';
+import { ExpertService, ClientService } from '@/shared/services';
+import { isClient, isOnline } from '@/shared/utils';
 
 const ExpertPage = () => {
   const params = useParams<{id: string}>();
   const [isMobileBookingModalOpen, setIsMobileBookingModalOpen] = useState(false);
+
+  const fetchClient = async () => {
+    try {
+      const { data, status, statusText } = await ClientService.getClient();
+      if (status === 200) {
+        return data
+      }
+      throw new Error(`${status}: ${statusText}`)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  };
+
+  const {
+    data: client,
+    // isLoading: isclientLoading,
+    // isError: isclientError,
+    // isSuccess: isclientSuccess
+  } = useQuery({
+    queryKey: ['client'],
+    queryFn: fetchClient,
+    enabled: isClient(),
+    refetchInterval: 10000, /* рефетч данных каждые 10 секунд */
+  });
 
   const fetchExpertsList = useCallback(async () => {
     try {
@@ -62,9 +86,10 @@ const ExpertPage = () => {
     }
   }, [params])
 
-  const { data: cover = null} = useQuery({
+  const { data: cover } = useQuery({
     queryKey: ['expertCover', params.id],
     queryFn: fetchCover,
+    enabled: Boolean(params.id)
   })
 
   const expert = expertsList.find(({ id }) => id.toString() === params.id)
@@ -161,6 +186,7 @@ const ExpertPage = () => {
             data={expert.schedule}
             expertId={expert.id}
             refetch={refetch}
+            clientBalance={client?.balance}
           />
 
           <ConsultDetails />
