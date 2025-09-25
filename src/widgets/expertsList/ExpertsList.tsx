@@ -3,9 +3,10 @@
 import clsx from 'clsx'
 import dayjs from 'dayjs'
 import { FC, memo, useCallback, useRef } from 'react'
+import { useQuery, /*useInfiniteQuery*/ } from '@tanstack/react-query'
+import { useSearchParams } from 'next/navigation'
 import { ExpertTeaser, ExpertTeaserMobile, Icon, /*LoadingSpinner*/ } from '@/shared/ui'
 import { ExpertService } from '@/shared/services'
-import { useQuery, /*useInfiniteQuery*/ } from '@tanstack/react-query'
 import { TExpertsFilterState } from '@/shared/types'
 import { isOnline } from '@/shared/utils'
 // import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll'
@@ -36,6 +37,7 @@ const ExpertsList: FC<IProps> = ({
   title = '',
   onlineOnly = false,
 }) => {
+  const searchParams = useSearchParams();
   const animateFrameRef = useRef<HTMLDivElement | null>(null)
   const step = useRef(0)
 
@@ -147,6 +149,13 @@ const ExpertsList: FC<IProps> = ({
     return actualScheduleRecord;
   });
 
+  if (!searchParams.has('test')) {
+    // Убираем всех тестовых
+    filteredExpertsList = filteredExpertsList.filter(expert => {
+      return !expert.name.toLocaleLowerCase().includes('test') && !expert.name.toLocaleLowerCase().includes('тест')
+    });
+  }
+
   const onLeftClick = useCallback(() => {
     if (!animateFrameRef.current) {
       return
@@ -187,10 +196,7 @@ const ExpertsList: FC<IProps> = ({
             )}
           </div>
           {title && (
-            <h2
-              className="text-2xl md:text-[28px] font-serif"
-              style={{ marginTop: 0, marginBottom: 0 }}
-            >
+            <h2 className="text-2xl md:text-[28px] font-serif" style={{ marginTop: 0, marginBottom: 0 }}>
               {title}
             </h2>
           )}
